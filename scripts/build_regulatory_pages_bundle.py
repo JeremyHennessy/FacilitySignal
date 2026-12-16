@@ -210,19 +210,21 @@ def verify(bundle, manifest):
     federal.check_manifest(m)
     from scripts import water_history_admission as history
     history.check_manifest(m)
+    from scripts import institutional_refresh_admission as refresh
+    refresh.check_manifest(m)
     records = m["files"]
     names = {x["path"] for x in records}
     require(len(records) == len(names) == m["runtime_files"] and inventory(bundle) == names, "bundle inventory")
     require(sum(x["bytes"] for x in records) == m["runtime_bytes"], "bundle byte total")
     for x in records:
-        require(set(x) == {"path", "bytes", "sha256", "origin"} and x["origin"] in ("verified-regulatory-blob", "approved-checkout", snf.ORIGIN, counts.ORIGIN, property_release.ORIGIN, detail.ORIGIN, citations.ORIGIN, expenses.ORIGIN, water.ORIGIN, federal.ORIGIN, history.ORIGIN), "bundle file pin")
+        require(set(x) == {"path", "bytes", "sha256", "origin"} and x["origin"] in ("verified-regulatory-blob", "approved-checkout", snf.ORIGIN, counts.ORIGIN, property_release.ORIGIN, detail.ORIGIN, citations.ORIGIN, expenses.ORIGIN, water.ORIGIN, federal.ORIGIN, history.ORIGIN, refresh.ORIGIN), "bundle file pin")
         k = x["path"]
         require(record(bundle / k, k) == {j: x[j] for j in ("path", "bytes", "sha256")}, "bundle file drift")
     require(sum(x["origin"] == "verified-regulatory-blob" for x in records) == m["regulatory_files"], "Blob-origin count")
     return m
 
 
-def build(restored, restore_receipt, out, manifest, root=ROOT, pin_path=PIN, *, admit_snf=False, admit_roles=False, admit_property=False, admit_detail=False, admit_citations=False, admit_expenses=False, admit_water=False, admit_federal=False, admit_history=False):
+def build(restored, restore_receipt, out, manifest, root=ROOT, pin_path=PIN, *, admit_snf=False, admit_roles=False, admit_property=False, admit_detail=False, admit_citations=False, admit_expenses=False, admit_water=False, admit_federal=False, admit_history=False, admit_refresh=False):
     require(not out.exists() and not manifest.exists(), "new output required")
     pin, reg = restored_paths(restored, restore_receipt, pin_path)
     require(not reg & STATIC, "runtime scope overlap")
@@ -287,6 +289,10 @@ def build(restored, restore_receipt, out, manifest, root=ROOT, pin_path=PIN, *, 
         from scripts import water_history_admission as history
         require(admit_federal, "retain national context")
         history.append_projection(out, root, result)
+    if admit_refresh:
+        from scripts import institutional_refresh_admission as refresh
+        require(admit_history, "retain historical water editions")
+        refresh.append_projection(out, root, result)
     with manifest.open("xb") as f:
         f.write(blob.a.encode(result))
     verify(out, manifest)
@@ -307,6 +313,7 @@ def main():
     p.add_argument("--admit-citations", action="store_true")
     p.add_argument("--admit-expenses", action="store_true")
     p.add_argument("--admit-water", action="store_true")
+    p.add_argument("--admit-refresh", action="store_true")
     p.add_argument("--admit-history", action="store_true")
     p.add_argument("--admit-federal", action="store_true")
     p.add_argument("--verify", action="store_true")
@@ -342,10 +349,13 @@ def main():
         if args.admit_history:
             from scripts import water_history_admission as history
             history.check_manifest(m, required=True)
+        if args.admit_refresh:
+            from scripts import institutional_refresh_admission as refresh
+            refresh.check_manifest(m, required=True)
         print("FACILITYSIGNAL_REGULATORY_PAGES_BUNDLE_RECHECK PASS")
     else:
         require(args.restored is not None and args.restore_receipt is not None, "Blob restore evidence required")
-        build(args.restored, args.restore_receipt, args.out, args.manifest, pin_path=edition_pin(args.edition), admit_snf=args.admit_snf, admit_roles=args.admit_roles, admit_property=args.admit_property, admit_detail=args.admit_detail, admit_citations=args.admit_citations, admit_expenses=args.admit_expenses, admit_water=args.admit_water, admit_federal=args.admit_federal, admit_history=args.admit_history)
+        build(args.restored, args.restore_receipt, args.out, args.manifest, pin_path=edition_pin(args.edition), admit_snf=args.admit_snf, admit_roles=args.admit_roles, admit_property=args.admit_property, admit_detail=args.admit_detail, admit_citations=args.admit_citations, admit_expenses=args.admit_expenses, admit_water=args.admit_water, admit_federal=args.admit_federal, admit_history=args.admit_history, admit_refresh=args.admit_refresh)
 
 
 if __name__ == "__main__":

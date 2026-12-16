@@ -13,6 +13,9 @@ on:
       - scripts/snf_expense_admission.py
       - scripts/water_admission.py
       - scripts/water_history_admission.py
+      - scripts/institutional_refresh_admission.py
+      - research/institutional_refresh_admission_20261216.json
+      - tests/test_institutional_refresh_admission.py
       - research/water_history_projection_20261215.json
       - scripts/federal_context_admission.py
       - scripts/check_federal_context.py
@@ -96,6 +99,9 @@ on:
       - scripts/snf_expense_admission.py
       - scripts/water_admission.py
       - scripts/water_history_admission.py
+      - scripts/institutional_refresh_admission.py
+      - research/institutional_refresh_admission_20261216.json
+      - tests/test_institutional_refresh_admission.py
       - research/water_history_projection_20261215.json
       - scripts/federal_context_admission.py
       - scripts/check_federal_context.py
@@ -249,7 +255,7 @@ jobs:
           fi
           RELEASE=$(python -c 'from scripts.build_regulatory_pages_bundle import edition_pin,load;import sys;print(load(edition_pin(sys.argv[1]))["release"])' "$EDITION")
           python -m scripts.regulatory_blob_delivery restore --release "$RELEASE" --output "$RUNNER_TEMP/regulatory-restore" --receipt "$RUNNER_TEMP/regulatory-restore.json"
-          python -m scripts.build_regulatory_pages_bundle --admit-snf --admit-roles --admit-property --admit-detail --admit-citations --admit-expenses --admit-water --admit-federal --admit-history --edition "$EDITION" --restored "$RUNNER_TEMP/regulatory-restore" --restore-receipt "$RUNNER_TEMP/regulatory-restore.json" --out "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
+          python -m scripts.build_regulatory_pages_bundle --admit-snf --admit-roles --admit-property --admit-detail --admit-citations --admit-expenses --admit-water --admit-federal --admit-history --admit-refresh --edition "$EDITION" --restored "$RUNNER_TEMP/regulatory-restore" --restore-receipt "$RUNNER_TEMP/regulatory-restore.json" --out "$RUNNER_TEMP/regulatory-pages" --manifest "$RUNNER_TEMP/regulatory-pages-manifest.json"
       - run: python -m playwright install --with-deps chromium
       - name: Browser qualification of the actual restored runtime
         run: |
