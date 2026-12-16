@@ -1,0 +1,30 @@
+name: Public hospital and survey release readback
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/check_hosted_hospital_739.py
+permissions:
+  contents: read
+jobs:
+  hosted:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'verify/hosted-hospital-739-20261216' && github.event.pull_request.base.sha == 'b5edf4fbb63243ecbdb523de15377ec364654acf'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python -u -m scripts.check_hosted_hospital_739
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hosted-hospital-and-survey
+          path: ${{ runner.temp }}/public-739/
+          retention-days: 7
+          if-no-files-found: warn
