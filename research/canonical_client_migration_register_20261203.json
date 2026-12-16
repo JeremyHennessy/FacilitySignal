@@ -1,4 +1,74 @@
 {
+  "hospital_and_water_checkpoint_20261216": {
+    "checkpoint": "2026-12-16",
+    "canonical": "https://jeremyhennessy.github.io/FacilitySignal/product/",
+    "public_input": {
+      "sha": "3cbdacd21473f71364bff0edfb5ca0873ed6e5a7",
+      "run": 49757658521,
+      "artifact": 16981998618,
+      "live_acceptance": "passed"
+    },
+    "hospital_fiscal_overlap": {
+      "reports": 3561,
+      "providers": 3508,
+      "reported_cost_cells": 43931,
+      "reported_detail_cells": 61138,
+      "shards": 420,
+      "matched_reports": 1587,
+      "matched_providers": 1579,
+      "distinct_source_rows": 9420,
+      "tag_rows": 5755,
+      "memo_rows": 3665,
+      "no_record": 140,
+      "outside_period": 1831,
+      "ambiguous": 3,
+      "scope": "Same CCN, jurisdiction and inclusive fiscal dates only"
+    },
+    "water": {
+      "distribution_rows": 242865,
+      "historical": 224713,
+      "september": 18152,
+      "cdc_waterborne_reports": 3106,
+      "listing_legionella": 937,
+      "individual_facility_attributions": 0,
+      "massdep_indexes": 24,
+      "eligible_document_references": 421,
+      "documents_obtained": 0
+    },
+    "organization_links": {
+      "run": 49681155426,
+      "urls": 90534,
+      "groups": 612,
+      "scopes": 1949,
+      "matching_organization_captures": 39
+    },
+    "weekly_comparison": {
+      "run": 49680947702,
+      "sources": 14,
+      "published": false
+    },
+    "candidate": {
+      "pr": 739,
+      "sha": "5a64b3c6f64ba975d1b310e0f8348998bee6d59c",
+      "status": "Independent fiscal replay passed. See PR for subsequent gate results."
+    },
+    "review": "Live job 153515898543 passed. Compared prepared 16981538493 and hosted 17015369234. All seven case-linked notice captures matched, with 3,079 of 3,143 equal overall. Inspected the three differing notice round trips at 1440, 1920 and 3440 alongside their prepared versions. The same action and notice remained visible. Ordinary and ChatGPT UTM warm loads recorded product.js `6a1e9be2acf0c0aaddb762b5e48d36a6d5714b39f094afd063252665a884c280`. The hospital statement check returned the expected five rows at all seven widths.\n\n**Combined delivery.** #739 incorporates the functionality of #733 through #737. The restored browser run 49825222211, artifact 17015222648, exercised exact notice and filtered return at all seven widths and Missouri temporary outage recovery at 1440. The isolated fiscal tests in 49825222197 covered temporary recovery, persistent outage, missing and altered evidence at 390 and 1440. Production run 49833756254 on `b5edf4fbb63243ecbdb523de15377ec364654acf` deployed artifact 17019409079. The independent replay passed on these bytes as well. All 15 targeted restored captures matched preparation 17018534801.\n\n**Hosted verification.** Job 153582444179 passed both financial projections and recorded HTTP 503 for dialysis services. Ordinary Chrome later matched 2,194 records and filter totals 2,043 and 981. Job 153589864183 saw a 503 during fiscal validation. Jobs 153597042028 and 153601658891 found zero survey groups at different points. Their cause is unconfirmed. Focused live run 49849806731 passed existing survey checks and the hospital workflow at all seven widths against exact product.js `fc59de7cf7d583fca8d8d721844b64beccb50386a44138b9b65f0d153f01f52a`. Inspected artifact 17023969342. Ordinary and ChatGPT UTM warm captures matched for 13 of 14 pairs. The 390 px returned view retained the same selected action and filters at different scroll positions. A separate certification request aborted during the test. Job 153607250610 stopped on HTTP 503 for the Maryland ASC file. #741 qualifies a single 503 retry on the two fiscal files only and is separate from production. Focused run 49853210296 subsequently verified the Maryland digest and 54 ASC files at 390 and 1440 px. Job 153618812869 passed the earlier steps and then failed national HHA verification. Its cause was not logged. Artifact 17027479602 matched preparation on all 36 HPT-related captures it contained. Independent run 49860010694 verified 134,770 home health rows at both widths. Inspected ASC and home health evidence 17025303543 and 17027822625. **Accepted release.** Full [live job 153643607346](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49833756254/job/153643607346) subsequently passed on the unchanged deployment. Hosted artifact 17033825879 matched the prepared product.js digest on both ordinary and UTM warm visits and all 14 new provider notice and filtered return images. Inspected those images across seven widths. Of 3,157 hosted PNGs, 3,112 matched exactly. Two different HPT round trips retained the same action and notice on visual review. Do not claim global pixel identity. The one preparation-only image is the injected Missouri 503 test. No synthetic outage was injected in production. Preserve the intermittent hosting failures as a reliability issue.",
+    "production_739": {
+      "sha": "b5edf4fbb63243ecbdb523de15377ec364654acf",
+      "run": 49833756254,
+      "artifact": 17019409079,
+      "focused_hospital": 49849806731,
+      "focused_asc": 49853210296,
+      "focused_hha": 49860010694,
+      "passed": true,
+      "live_job": 153643607346,
+      "prepared": 17018534801,
+      "hosted": 17033825879,
+      "matched_targeted_images": 14,
+      "hosted_png": 3157,
+      "identical_png": 3112
+    }
+  },
   "format_version": 1,
   "as_of": "2026-12-05",
   "canonical": "/FacilitySignal/product/",

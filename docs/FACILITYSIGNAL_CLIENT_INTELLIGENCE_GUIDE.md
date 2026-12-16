@@ -1,5 +1,11 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-16 — Hospital financial reports and CMS survey evidence
+
+The [canonical application](https://jeremyhennessy.github.io/FacilitySignal/product/) connects historical hospital cost reports to survey observations by CCN, jurisdiction and inclusive fiscal dates. The [released bundle](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49757658521) at `3cbdacd21473f71364bff0edfb5ca0873ed6e5a7` and [combined candidate #739](https://github.com/JeremyHennessy/FacilitySignal/pull/739) returned the same ordered source rows as the independent date comparison for all 3,561 reports. Of these, 1,587 reports for 1,579 provider records matched 5,755 tag rows and 3,665 memos. A further 1,831 reports had no observations within the period, 140 had no matching record and three were ambiguous. None of those outcomes establishes compliance or connects spending to a finding.
+
+Start in historical hospital reports, select a financial measure and open the exact report. Use the period survey table to reach a memo or tag and return to that report. Inspect the full survey history when dates fall outside the period. Keep the source edition and report key in exports. The [execution register](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) records the release checks, coverage gaps and water source holds.
+
 ## 2026-12-15 — Distribution measurements and waterborne outbreak history
 
 [FS-195](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49552841836) and [FS-184](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49553310454) passed private delivery and readback. The [readback register](../research/water_history_readback_20261215.json) binds the reviewed contracts and counts to their separate editions. Use `python -m scripts.water_history_tables INPUT_DIRECTORY NEW_DATABASE` with the two extracted readbacks and a private destination outside the checkout. Keep onset, exposure area, overlapping care settings and NYC sampling months separate. No site linkage or public admission. Do not reacquire these editions. Preserve the existing September public scope.

@@ -1,5 +1,11 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## 2026-12-16 — Hospital financial reports and CMS survey evidence
+
+The [canonical application](https://jeremyhennessy.github.io/FacilitySignal/product/) connects historical hospital cost reports to survey observations by CCN, jurisdiction and inclusive fiscal dates. The [released bundle](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49757658521) at `3cbdacd21473f71364bff0edfb5ca0873ed6e5a7` and [combined candidate #739](https://github.com/JeremyHennessy/FacilitySignal/pull/739) returned the same ordered source rows as the independent date comparison for all 3,561 reports. Of these, 1,587 reports for 1,579 provider records matched 5,755 tag rows and 3,665 memos. A further 1,831 reports had no observations within the period, 140 had no matching record and three were ambiguous. None of those outcomes establishes compliance or connects spending to a finding.
+
+Use the [latest evidence checkpoint](CLIENT_INTELLIGENCE_EXECUTION_STATUS.md) for release state. Use #739 as the public reference for the next guarded promotion. Preserve the exact notice edition, case, provider and search context. Keep incomplete evidence distinct from an empty result. Next review the five changed water and property sources against their archived editions and resolve the remaining regulatory holds before expanding public scope.
+
 ## 2026-12-14 20:30 UTC — Nursing expenses by reporting period
 
 [Private readback](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49382324865) of the FY2024 CMS-2540-10 archive confirmed 221,562 of 268,160 selected cells on 13,408 reports for 12,894 provider records. The five shards reproduced the existing contract personnel file and both capacity fields. All complete, unsplit expense rows balanced. The report total balanced in every report. No publisher requests.
