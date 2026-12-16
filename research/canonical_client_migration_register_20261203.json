@@ -4022,7 +4022,42 @@
     "deployed": false,
     "source_admission_changed": false,
     "exact_main_release_lock_preserved": true,
-    "unchanged_product_asset_candidate": "faf4a4c72028d92a75533e32fd57125d17c84b11"
+    "unchanged_product_asset_candidate": "faf4a4c72028d92a75533e32fd57125d17c84b11",
+    "checked_at_utc": "2026-12-16T14:23:06.980Z",
+    "status": "CHECKOUT_AND_SEALED_RUNTIME_PASSED_CANDIDATE_ONLY_MAIN_LOCKED",
+    "checkout_browser_verified": {
+      "run": 49812672154,
+      "job": 153473580165,
+      "artifact": 17007983906,
+      "sha256": "f1ea7087ad16d93e5cea0b90d5d9b9349cb1613dc552a4c28ea61a155b577eee",
+      "layout": 3669,
+      "regulatory": 91
+    },
+    "restored_browser_verified": {
+      "run": 49812672160,
+      "job": 153473584164,
+      "artifact": 17010205941,
+      "sha256": "cc7021e06799a57ae24add935ae7d4c33cdd127a68f2cc761485970f4d13dba7",
+      "receipt_sha256": "37b520bcc55038591d3d40cb96991c18c32cf33268127916f569fdd4bb630771",
+      "layout": 3800,
+      "regulatory": 91,
+      "unchanged_paths": 3780,
+      "total_paths": 3782
+    },
+    "cross_runtime_identical_screenshot_widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "visual_review_widths": [
+      390,
+      1440
+    ],
+    "promoted": false
   },
   "public_live_browser_bootstrap_20261216": {
     "observed_utc": "2026-12-16T13:21:38.062Z",
