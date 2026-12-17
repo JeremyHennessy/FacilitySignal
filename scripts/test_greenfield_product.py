@@ -3,7 +3,9 @@ import argparse,csv,hashlib,json,os,subprocess,time
 import re
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urljoin, urlsplit
+from urllib.error import HTTPError
 from urllib.request import urlopen
+from hha_browser_fixture import read_hha_browser_fixture
 from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser();parser.add_argument("--live",action="store_true");args=parser.parse_args()
@@ -1422,22 +1424,16 @@ try:
         hha_present=args.live or (ROOT/"web/cms-qcor-hha-factual/manifest.json").is_file()
         def hha_bytes(path):
             if args.live:
-                with urlopen(BASE+"../web/cms-qcor-hha-factual/"+path,timeout=45) as r:return r.read()
+                try:
+                    with urlopen(BASE+"../web/cms-qcor-hha-factual/"+path,timeout=45) as r:return r.read()
+                except HTTPError as exc:
+                    if re.fullmatch(r"manifest\.json|shards/[A-Z]{2}\.json",path):
+                        print("HHA_HOSTED_EVIDENCE_HTTP",json.dumps({"path":path,"status":exc.code}),flush=True)
+                    raise
             return (ROOT/"web/cms-qcor-hha-factual"/path).read_bytes()
         if hha_present:
-            hha_raw=hha_bytes("manifest.json")
-            assert hashlib.sha256(hha_raw).hexdigest()=="5f9b09fa60bec68d849215a0a2fd01cb89893220a4664b1e483079fa03cb2243"
-            hha_m=json.loads(hha_raw);hha_fields=hha_m["source"]["fields"]
-            assert len(hha_m["shards"])==55 and hha_m["summary"]["source_observations"]==134770 and len(hha_fields)==30
-            for hha_state in sorted(hha_m["shards"],key=lambda k:(k!="AL",hha_m["shards"][k]["rows"])):
-                hha_raw=hha_bytes("shards/"+hha_state+".json")
-                assert hashlib.sha256(hha_raw).hexdigest()==hha_m["shards"][hha_state]["sha256"]
-                hha_rows=json.loads(hha_raw)["rows"]
-                hha_linked=next((x for x in hha_rows if x[27] and x[4] and x[24]=="nonmemo_tag"),None)
-                hha_unresolved=next((x for x in hha_rows if x[24]=="unresolved_tag_kind"),None)
-                hha_unlinked=next((x for x in hha_rows if x[4] is None and not x[27]),None)
-                if hha_linked and hha_unresolved and hha_unlinked:break
-            else:raise AssertionError("No HHA state fixture with all expected row types")
+            hha_m,hha_state,hha_rows,hha_linked,hha_unresolved,hha_unlinked=read_hha_browser_fixture(hha_bytes)
+            hha_fields=hha_m["source"]["fields"]
             hha_ccn=hha_linked[4]
         def hha_csv(v):
             if v is None:return ""
@@ -6481,6 +6477,7 @@ try:
                     "remaining-spending-claim":("structured","matched-VA"),
                     "remaining-psi-precision":("structured","matched-VT"),
                     "remaining-vha-timely":("vha","vha-unlinked-OK"),
+                    "remaining-vha-behavioral":("vha","vha-unlinked-OK"),
                 }
                 transient_503=not args.live and width==1440 and k in transient_cases
                 if transient_503:
