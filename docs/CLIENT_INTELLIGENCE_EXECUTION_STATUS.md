@@ -1,5 +1,14 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-17 — National issue navigation candidate
+
+[Release #764](https://github.com/JeremyHennessy/FacilitySignal/pull/764) merged the exact #763 tower head b7ff80d at d76c7b0. Keep [its guarded acceptance](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50096141507) separate from this candidate. Preserve #761 as the last confirmed recovery point until hosted acceptance is recorded.
+
+The candidate adds seven workspaces, directory counts by category, global provider search, local saved filters, property and finance links and direct jumps into provider records. In Issues and Risks, 17 existing CMS tag groups now show nursing citation counts by jurisdiction with survey ranges and a summary export. The restored #761 edition contains 418,682 health and 200,387 fire rows across 14,686 providers. Check the generated index with `python scripts/build_topic_summary.py <restored-web-directory>` and exercise the local bundle with `python tests/check_issue_navigation.py http://127.0.0.1:8093/FacilitySignal/product/`. Do not add counts across topics to estimate unique providers.
+
+Next, verify both releases separately. Continue regulatory admission, confirmed building and operator links, multi-year costs, profile organization and change monitoring. Keep the MassDEP document hold. The 181-entry December 2 register and 19 distinct workflow receipt files do not constitute a current Azure inventory. No new source admission.
+
+
 ## 2026-12-17 — Hospital exports, nursing statements and property review
 
 [Release #761](https://github.com/JeremyHennessy/FacilitySignal/pull/761) at `f4bc59c12181a548c30cb47f88a623b2c3e4ec36` passed the [production suite](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50064772447) and the [live download checks](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50072886938). The ordinary and ChatGPT-tagged entries matched the prepared assets on warm reload. Live screenshots were inspected across all seven widths from 390 to 3440 pixels. The [restored replay](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50054528143) also tested a corrupt nursing statement. Bed capacity remained separate from the unavailable dollar amounts. Of 1,960 comparable suite screenshots, 1,926 matched byte for byte. Review of the 34 differences found no visible loss of evidence. The focused check also covered 49 live captures, including warm reloads.
