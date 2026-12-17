@@ -1,4 +1,21 @@
 {
+  "saved_portfolio_directory_shared_style_recovery_20261217": {
+    "pr": 772,
+    "failed_head": "151aaa21982234e8be5586f10470a615a2e00e4b",
+    "failed_standard": 50172170144,
+    "failed_private_fixture": 50172170167,
+    "error": "Private view style pin requires requalification",
+    "first_failure_layer": "Shared product stylesheet bytes",
+    "local_failure_reproduced": true,
+    "shared_style_exact_restored": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d1f25f31a8c30a8802eee512",
+    "candidate_head": "7970a1704091f7dbffcd31cb095961a7cc08b7d5",
+    "public_js_sha": "ddfd3020cad16704aae20ad4a123b19be03a48186e6139030a69a9f3cf5b1daf",
+    "public_visual_candidate": 50177083143,
+    "standard_ci": 50177083170,
+    "candidate_live": false,
+    "private_source_admission": false,
+    "private_guard_changed": false
+  },
   "saved_portfolio_directory_mobile_candidate_20261217": {
     "pr": 772,
     "observed_head": "118172023ebf1df28573fbfa7e348e5b152ea93f",

@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 17, 22:51 UTC — Portfolio comparison preserves the private stylesheet pin
+
+[Exact regression and recovery](../research/saved_portfolio_directory_exact_readback_20261217.md): the superseded draft changed product.css, which the private fixture correctly refused. The revised draft uses existing card styles with byte-identical shared CSS; local pin and syntax checks pass, and [exact public browser qualification](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50177083143) is running. No guard change or publication.
+
 ## December 17, 22:23 UTC — Mobile saved-provider review
 
 The earlier seven-width #772 candidate passed automation, but the 390px screenshot placed the comparison verdict offscreen. [Exact readback and repair evidence](../research/saved_portfolio_directory_exact_readback_20261217.md) records the isolated card layout, added browser regression and checked asset pins. [Exact new candidate](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50172170520) is running; hosted portfolio remains unchanged. Keep #771's release path separate.
