@@ -1,6 +1,8 @@
 """Exact browser fixture for the currently admitted CMS home-health edition."""
 import hashlib
 import json
+import re
+from urllib.parse import urljoin, urlsplit
 
 HHA_MANIFEST = "5f9b09fa60bec68d849215a0a2fd01cb89893220a4664b1e483079fa03cb2243"
 HHA_STATE = "SD"
@@ -32,3 +34,25 @@ def read_hha_browser_fixture(read_bytes):
             and unlinked[4] is None and unlinked[27] is False):
         raise ValueError("HHA browser fixture no longer exercises the required cases")
     return manifest, HHA_STATE, rows, linked, unresolved, unlinked
+
+
+def national_hha_request_failures(events, base, jurisdictions):
+    """Keep only transport outcomes for the admitted, same-origin HHA manifest and shards."""
+    root = urlsplit(urljoin(base, "../web/cms-qcor-hha-factual/"))
+    allowed = {"manifest.json"} | {f"shards/{state}.json" for state in jurisdictions
+                                  if re.fullmatch(r"[A-Z]{2}", state)}
+    result = []
+    for event in events:
+        url = urlsplit(event["path"])
+        if (url.scheme, url.netloc) != (root.scheme, root.netloc) or not url.path.startswith(root.path):
+            continue
+        path = url.path[len(root.path):]
+        if path not in allowed:
+            continue
+        status, failure = event.get("status"), event.get("failure")
+        if type(status) is int and 400 <= status <= 599:
+            result.append({"path": path, "status": status})
+        elif failure is not None:
+            code = failure if isinstance(failure, str) and re.fullmatch(r"net::ERR_[A-Z0-9_]+", failure) else "request_failed"
+            result.append({"path": path, "failure": code})
+    return result[-20:]

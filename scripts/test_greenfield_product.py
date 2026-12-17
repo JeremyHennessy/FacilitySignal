@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urljoin, urlsplit
 from urllib.error import HTTPError
 from urllib.request import urlopen
-from hha_browser_fixture import read_hha_browser_fixture
+from hha_browser_fixture import national_hha_request_failures, read_hha_browser_fixture
 from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser();parser.add_argument("--live",action="store_true");args=parser.parse_args()
@@ -1720,10 +1720,18 @@ try:
                     page.locator("#hha-results").scroll_into_view_if_needed()
                     capture("hha-verification-recovered")
                 if width==1440:
-                    page.goto(BASE+"#hha-regulatory?state=all")
+                    start_failures=len(readiness_failures)
                     national_scope='#hha-regulatory-history[data-jurisdiction="all"]'
-                    page.locator(national_scope+'[data-ready="true"], '+national_scope+'[data-ready="error"]').wait_for(timeout=120000)
-                    assert page.locator(national_scope).get_attribute("data-ready")=="true","National HHA returned an explicit source verification error"
+                    try:
+                        page.goto(BASE+"#hha-regulatory?state=all")
+                        page.locator(national_scope+'[data-ready="true"], '+national_scope+'[data-ready="error"]').wait_for(timeout=120000)
+                        assert page.locator(national_scope).get_attribute("data-ready")=="true","National HHA returned an explicit source verification error"
+                    except Exception:
+                        outcomes=national_hha_request_failures(readiness_failures[start_failures:],BASE,hha_m["shards"])
+                        receipt={"width":width,"admitted_shards":len(hha_m["shards"]),"public_request_failures":outcomes}
+                        print("NATIONAL_HHA_READINESS_FAILURE",json.dumps(receipt,sort_keys=True),flush=True)
+                        (OUT/f"{width}-hha-national-request-failure.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
+                        raise
                     ready("hha-regulatory")
                     assert page.locator("#hha-results").get_attribute("data-rows")=="134770"
                     capture("hha-national")
