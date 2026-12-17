@@ -3972,6 +3972,24 @@ function icfReducedRowRef(ccn,row){
 function icfReducedGroupRows(rows,ref){
  return rows.filter(row=>row[1]===ref.event&&row[2]===ref.date&&(!ref.observation||row[0]===Number(ref.observation)))
 }
+const icfPublicRoute="https://jeremyhennessy.github.io/FacilitySignal/product/";
+function icfReducedExportRows(source,ref,rows,withLinks=false){
+ const fields=["source_id","source_sha256","source_capture","source_ccn","source_state","directory_association",...extensionQcorFields];
+ if(!withLinks)return [fields,...rows.map(row=>[ref.sid,ref.edition,source.source_capture,ref.ccn,"","No applicable directory family; source-native only",...row])];
+ const group={sid:ref.sid,ccn:ref.ccn,event:ref.event,date:ref.date,edition:ref.edition},seen=new Set();
+ need(!ref.observation&&rows.length>0&&source.source_sha256===ref.edition&&
+  icfReducedGroupRef(new URLSearchParams(group)),"Unverified ICF-IID group for linked export");
+ const groupURL=icfPublicRoute+route("additional-regulatory",group);
+ const links=rows.map(row=>{
+  const observation=String(row[0]);
+  need(row[1]===group.event&&row[2]===group.date&&!seen.has(observation)&&
+   icfReducedGroupRef(new URLSearchParams({...group,observation})),"Unverified ICF-IID observation for linked export");
+  seen.add(observation);
+  return [groupURL,icfPublicRoute+route("additional-regulatory",{...group,observation})];
+ });
+ const legacy=icfReducedExportRows(source,ref,rows);
+ return [[...legacy[0],"exact_group_url","exact_observation_url"],...legacy.slice(1).map((row,i)=>[...row,...links[i]])];
+}
 function icfReducedGroup(sec,source,record,ref){
  const back=link("Back to retained ICF-IID source records",route("additional-regulatory",{sid:ref.sid,ccn:ref.ccn}),"button secondary");
  const single=Boolean(ref.observation),group={sid:ref.sid,ccn:ref.ccn,event:ref.event,date:ref.date,edition:ref.edition};
@@ -3980,11 +3998,12 @@ function icfReducedGroup(sec,source,record,ref){
  const note=node("p","small","Reduced CMS QCOR archive captured "+source.source_capture.slice(0,10)+". Publisher edition and source state not reported. No individual tag codes, survey type, correction evidence, narratives, confirmed facility/property, or current compliance are inferred.");
  const rows=icfReducedGroupRows(record?.rows||[],ref);
  if(!rows.length||(single&&rows.length!==1)){const nav=add(controls(),back);if(context)nav.prepend(context);sec.replaceChildren(head,note,node("p","notice",single?"No exact observation matches this source identifier, event, date, row and edition. No other record was substituted.":"No exact group matches this source identifier, event, date and edition. No other record was substituted."),nav);sec.dataset.ready="true";return}
- const out=button(single?"Export this exact ICF-IID observation":"Export this exact ICF-IID survey group",()=>csv("facilitysignal-FS-031-"+ref.ccn+"-"+ref.date+"-row-"+rows[0][0]+(single?"-observation.csv":"-survey.csv"),[["source_id","source_sha256","source_capture","source_ccn","source_state","directory_association",...extensionQcorFields],...rows.map(row=>[ref.sid,ref.edition,source.source_capture,ref.ccn,"","No applicable directory family; source-native only",...row])]),"secondary");
+ const out=button(single?"Export this exact ICF-IID observation":"Export this exact ICF-IID survey group",()=>csv("facilitysignal-FS-031-"+ref.ccn+"-"+ref.date+"-row-"+rows[0][0]+(single?"-observation.csv":"-survey.csv"),icfReducedExportRows(source,ref,rows)),"secondary");
  const results=table(["Source row","Survey event ID","Survey date","Retained row kind"],rows.map(row=>{const number=String(row[0]);if(single)return [number,row[1],row[2],extensionQcorKinds[row[3]]];const a=link(number,route("additional-regulatory",{...group,observation:number}));a.setAttribute("aria-label","Open ICF-IID source observation "+number);return [a,row[1],row[2],extensionQcorKinds[row[3]]]}));
  results.querySelector("table").setAttribute("aria-label","Retained survey rows");
  for(const header of results.querySelectorAll("thead th"))header.scope="col";
  const nav=add(controls(),back,out);if(context)nav.prepend(context);
+ if(!single)nav.append(button("Export ICF-IID group with source links",()=>csv("facilitysignal-FS-031-"+ref.ccn+"-"+ref.date+"-row-"+rows[0][0]+"-linked-survey.csv",icfReducedExportRows(source,ref,rows,true)),"secondary"));
  sec.replaceChildren(head,note,facts([["Source identifier",ref.ccn],["Reported event ID",ref.event],["Reported survey date",ref.date],[single?"Source row":"Original source rows",single?ref.observation:n(rows.length)],["Memo rows (not deficiency citations)",n(rows.filter(row=>row[3]==="memo").length)]]),nav,add(node("div","icf-exact-rows"),results));
  sec.dataset.ready="true"
 }

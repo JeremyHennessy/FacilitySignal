@@ -5120,6 +5120,28 @@ try:
             # An original ordinal within the exact provider/event/date/edition is shareable on its own.
             page.goto(url);ready("additional-regulatory")
             group=page.locator("#extension-qcor-history[data-ready=true]")
+            if width in (390,1440):
+                with page.expect_download() as link_download:
+                    group.get_by_role("button",name="Export ICF-IID group with source links",exact=True).click()
+                with open(link_download.value.path(),newline="",encoding="utf-8") as file:
+                    linked_export=list(csv.DictReader(file))
+                public_product="https://jeremyhennessy.github.io/FacilitySignal/product/"
+                assert link_download.value.suggested_filename=="facilitysignal-FS-031-10G087-2025-07-30-row-61928-linked-survey.csv"
+                assert [int(r["source_ordinal"]) for r in linked_export]==[61928,61929,61930]
+                assert [r["row_kind"] for r in linked_export]==["memo","nonmemo_tag","nonmemo_tag"]
+                assert all(r["source_state"]=="" and r["exact_group_url"]==public_product+"#additional-regulatory?"+urlencode(valid) for r in linked_export)
+                for exported_row in linked_export:
+                    row=exported_row["source_ordinal"]
+                    actual=group.get_by_role("link",name=f"Open ICF-IID source observation {row}",exact=True).get_attribute("href")
+                    assert exported_row["exact_observation_url"]==public_product+actual
+                # Round-trip the exported exact row in the QA runtime without leaving this environment.
+                exported_href=urlsplit(linked_export[-1]["exact_observation_url"]).fragment
+                page.goto(BASE+"#"+exported_href);ready("additional-regulatory")
+                expect(page.locator("#extension-qcor-history tbody tr")).to_have_count(1)
+                expect(page.locator("#extension-qcor-history tbody tr")).to_contain_text("61930")
+                page.go_back();ready("additional-regulatory")
+                expect(group.get_by_role("heading",name="Exact historical ICF-IID survey group")).to_be_visible()
+                group.scroll_into_view_if_needed();capture("icf-reduced-linked-export")
             first=group.get_by_role("link",name="Open ICF-IID source observation 61928",exact=True)
             expect(first).to_have_attribute("href","#additional-regulatory?"+urlencode({**valid,"observation":"61928"}))
             first.press("Enter");ready("additional-regulatory")
