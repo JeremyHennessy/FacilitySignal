@@ -1,4 +1,38 @@
 {
+  "checkpoint_2026_12_17_1020_linked_icf_restore": {
+    "checked_utc": "2026-12-17T10:23:00.060Z",
+    "main_commit": "d923c8e68852782ce9a6af034034c3b3a0a99ef4",
+    "live_commit": "c0958263ce7055a020d2be81de1c5295cb0fcea7",
+    "checkout_original": {
+      "artifact": 17100463341,
+      "sha256": "e5135f67af4e27cc316598bd87226b58f3e516dc380c14e6c5c983e84b8bfcee",
+      "layout_checks": 3754,
+      "regulatory_checks": 91,
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ]
+    },
+    "candidate": {
+      "pr": 759,
+      "code_only_composite": "05f84e67b5b00e84f2087205881bee84a6bf5feb",
+      "qualified_branch_head": "21690518d0adb5f1cc190142471c08a1c509b9c2",
+      "status": "queued for full restored qualification",
+      "runs": [
+        50030625154,
+        50030625146,
+        50030625142
+      ],
+      "product_js_sha256": "412080c7a9bc6d8078c5164849bc4b52dac92ff2b1130226af4f8405eada10b0",
+      "release_after_758_acceptance": true,
+      "production_changed": false
+    }
+  },
   "checkpoint_2026_12_17_0950_registry_recovery": {
     "checked_at_utc": "2026-12-17T09:53:59.014Z",
     "production_commit": "c0958263ce7055a020d2be81de1c5295cb0fcea7",
