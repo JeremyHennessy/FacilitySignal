@@ -1,4 +1,20 @@
 {
+  "checkpoint_2026_12_17_0720_hha_guarded": {
+    "main": "c0958263ce7055a020d2be81de1c5295cb0fcea7",
+    "icf_pr": 756,
+    "guarded_run": 49988484512,
+    "failing_live_job": 154104869077,
+    "latest_live_job": 154121392266,
+    "status": "SCOPED_ICF_LIVE_VERIFIED_FULL_GUARD_REPLAY_IN_PROGRESS",
+    "prior_failure": "national HHA explicit source verification at width 1440; transport versus integrity not classified",
+    "ordinary_national_rows_verified": 134770,
+    "diagnostics_draft": {
+      "pr": 757,
+      "head": "8fbe7b039cc292827b58eadcc8173fea11450344",
+      "product_change": false
+    },
+    "main_lock": true
+  },
   "checkpoint_2026_12_17_0651_icf_hosted": {
     "main": "c0958263ce7055a020d2be81de1c5295cb0fcea7",
     "pr": 756,
