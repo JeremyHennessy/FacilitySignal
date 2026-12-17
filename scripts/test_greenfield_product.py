@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urljoin, urlsplit
 from urllib.error import HTTPError
 from urllib.request import urlopen
-from hha_browser_fixture import read_hha_browser_fixture
+from hha_browser_fixture import national_qcor_request_failures, read_hha_browser_fixture
 from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser();parser.add_argument("--live",action="store_true");args=parser.parse_args()
@@ -1453,6 +1453,18 @@ try:
             readiness_failures=[]
             page.on("requestfailed",lambda req:readiness_failures.append({"path":req.url.split("?")[0],"failure":req.failure}))
             page.on("response",lambda resp:readiness_failures.append({"path":resp.url.split("?")[0],"status":resp.status}) if resp.status>=400 else None)
+            def national_qcor_failure(dataset, jurisdictions, start_failures, section):
+                outcomes=national_qcor_request_failures(readiness_failures[start_failures:],BASE,jurisdictions,dataset)
+                # Nonwaiting DOM read only; do not echo the URL, page text, or exception.
+                try:
+                    states=page.locator(section).evaluate_all("(els) => els.map(el => el.getAttribute('data-ready'))")
+                    state=states[0] if len(states)==1 and states[0] in {"true","error","invalid","loading"} else "unknown"
+                except Exception:
+                    state="unknown"
+                receipt={"dataset":dataset,"width":width,"admitted_shards":len(jurisdictions),
+                         "section_state":state,"public_request_failures":outcomes}
+                print("NATIONAL_QCOR_READINESS_FAILURE",json.dumps(receipt,sort_keys=True),flush=True)
+                (OUT/f"{width}-{dataset}-national-request-failure.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
             def ready(view):
                 try:
                     page.locator(f'main[data-ready="{view}"]').wait_for(timeout=30000)
@@ -1584,8 +1596,14 @@ try:
                     page.goto(BASE+"#hospice-regulatory?state="+hospice_state);page.reload();ready("hospice-regulatory")
                     assert page.locator("#hospice-regulatory-history").get_attribute("data-ready")=="error"
                     page.unroute("**/web/cms-qcor-hospice/shards/"+hospice_state+".json?*")
-                    page.goto(BASE+"#hospice-regulatory?state=all");ready("hospice-regulatory")
-                    assert page.locator("#hospice-results").get_attribute("data-rows")=="78509"
+                    start_failures=len(readiness_failures)
+                    try:
+                        page.goto(BASE+"#hospice-regulatory?state=all");ready("hospice-regulatory")
+                        assert page.locator("#hospice-regulatory-history").get_attribute("data-ready")=="true", "National hospice did not verify all admitted sources"
+                        assert page.locator("#hospice-results").get_attribute("data-rows")=="78509"
+                    except Exception:
+                        national_qcor_failure("hospice",hm["shards"],start_failures,"#hospice-regulatory-history")
+                        raise
                     capture("hospice-national")
             else:
                 page.goto(BASE+"#hospice-regulatory?state=AL");ready("hospice-regulatory")
@@ -1720,12 +1738,17 @@ try:
                     page.locator("#hha-results").scroll_into_view_if_needed()
                     capture("hha-verification-recovered")
                 if width==1440:
-                    page.goto(BASE+"#hha-regulatory?state=all")
+                    start_failures=len(readiness_failures)
                     national_scope='#hha-regulatory-history[data-jurisdiction="all"]'
-                    page.locator(national_scope+'[data-ready="true"], '+national_scope+'[data-ready="error"]').wait_for(timeout=120000)
-                    assert page.locator(national_scope).get_attribute("data-ready")=="true","National HHA returned an explicit source verification error"
-                    ready("hha-regulatory")
-                    assert page.locator("#hha-results").get_attribute("data-rows")=="134770"
+                    try:
+                        page.goto(BASE+"#hha-regulatory?state=all")
+                        page.locator(national_scope+'[data-ready="true"], '+national_scope+'[data-ready="error"]').wait_for(timeout=120000)
+                        assert page.locator(national_scope).get_attribute("data-ready")=="true","National HHA returned an explicit source verification error"
+                        ready("hha-regulatory")
+                        assert page.locator("#hha-results").get_attribute("data-rows")=="134770"
+                    except Exception:
+                        national_qcor_failure("hha",hha_m["shards"],start_failures,national_scope)
+                        raise
                     capture("hha-national")
             else:
                 page.goto(BASE+"#hha-regulatory?state=AL");ready("hha-regulatory")
