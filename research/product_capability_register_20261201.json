@@ -1,4 +1,21 @@
 {
+  "equipment_readback_and_issue_comparison_20261217": {
+    "private_refresh": 50100773282,
+    "inventory": 50102591422,
+    "inventory_artifact": 17139291041,
+    "inventory_digest": "b5a024757bb97a753c0ba5331f1d3d4117f9604b8397437028a88d47d5286df9",
+    "objects": 2024,
+    "editions": 212,
+    "boiler_candidates": 11,
+    "elevator_candidates": 6,
+    "confirmed_property_links": 0,
+    "public_promotion": false,
+    "prior_candidate": "088189119a1480c1d8b916c6fe023d12dec91cbc",
+    "topic_state_exports": 804,
+    "matching_citations": 137541,
+    "prior_candidate_run": 50100372225,
+    "live_attempt_one": "50096141507 Ohio IPF 503, focused check successful, guarded retry pending"
+  },
   "azure_metadata_audit_20261217": {
     "audit": 50097641713,
     "artifact": 17136527420,
