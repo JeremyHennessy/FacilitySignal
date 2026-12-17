@@ -4953,6 +4953,35 @@ function renderCliaSurveyRows(sec,m,rows,{registry=false,page=1,exactGroup=false
  }
  sec.append(detail);draw()
 }
+function cliaEarlierTagRows(stateRows,anchor,anchorRows){
+ const tags=new Set(anchorRows.filter(x=>cliaExactMatches(x,anchor)&&x[5]==="nonmemo_tag"&&x[4]).map(x=>x[4]));
+ return stateRows.filter(x=>x[7]==="qualified_postal_code"&&x[6]===anchor.state&&x[1]===anchor.clia&&x[3]<anchor.date&&x[5]==="nonmemo_tag"&&tags.has(x[4])&&cliaExactRowRef(x))
+  .sort((a,b)=>b[3].localeCompare(a[3])||a[0]-b[0])
+}
+function cliaEarlierTagExport(m,anchor,rows){
+ return [["source_id","source_sha256","source_capture","anchor_survey_event","anchor_survey_date",...cliaSurveyFields],...rows.map(x=>[m.source.source_id,cliaSurveySource,m.source.source_capture,anchor.event,anchor.date,...x])]
+}
+function cliaEarlierTagPanel(m,anchor,anchorRows,stateRows){
+ const rows=cliaEarlierTagRows(stateRows,anchor,anchorRows);
+ const box=node("section","panel");box.id="clia-earlier-tags";box.setAttribute("aria-labelledby","clia-earlier-tags-title");
+ const title=node("h3",null,"Earlier matching CLIA tags");title.id="clia-earlier-tags-title";
+ box.append(title,node("p","small","Matches only the same reported laboratory identifier and jurisdiction, the same non-memo tag, and a strictly earlier survey date in this retained source. This does not establish repeat violations, remediation or current compliance. Same-day records are not treated as earlier."));
+ if(!rows.length){
+  box.append(node("p","notice",anchorRows.some(x=>x[5]==="nonmemo_tag")?"No strictly earlier matching tags in the retained observations. This is not evidence of compliance.":"This survey has no retained non-memo tags to compare."));
+  return box
+ }
+ const groups=new Set(rows.map(cliaSurveyEvent));
+ box.append(facts([["Earlier matching source observations",n(rows.length)],["Earlier source-scoped event keys",n(groups.size)]]),
+  button("Export earlier matching CLIA tags",()=>csv("facilitysignal-clia-earlier-matching-tags.csv",cliaEarlierTagExport(m,anchor,rows)),"secondary"));
+ const details=node("details");details.append(node("summary",null,rows.length>12?"Open the 12 most recent matching observations":"Open earlier matching observations"));
+ const list=node("div","dossier-grid");
+ for(const x of rows.slice(0,12)){
+  const p=cliaExactRowRef(x),a=link("Open earlier survey "+p.event,route("clia-regulatory",p));
+  a.setAttribute("aria-label","Open earlier survey "+p.event+" dated "+p.date+", source row "+x[0]);
+  list.append(add(node("article","panel"),node("strong",null,"Reported tag "+x[4]),facts([["Survey date",x[3]],["Source row",x[0]]]),a));
+ }
+ details.append(list);box.append(details);return box
+}
 function cliaSurveyUnavailable(sec){sec.replaceChildren(node("h2",null,cliaSurveyTitle),node("p","notice","Verified historical CLIA observations unavailable. No certification, compliance or facility association inferred."));sec.dataset.ready="error"}
 function cliaExactUnavailable(sec){
  sec.replaceChildren(node("h2",null,"Exact reported CLIA survey unavailable"),node("p","notice","No retained observations were verified for the complete survey key and edition. No broader lookup was substituted."),link("Search historical CLIA observations",route("clia-regulatory"),"button secondary"));
@@ -4968,11 +4997,11 @@ async function cliaSurveyResearch(p,signal,epoch){
    const m=await cliaSurveyManifest(signal),{state,clia,event,date}=exactGroup;
    if(epoch!==serial||signal.aborted)return;
    if(!Object.hasOwn(m.shards,state)||date<m.summary.survey_date_min||date>m.summary.survey_date_max){cliaExactUnavailable(sec);return}
-   const rows=(await cliaSurveyShard(m,state,signal)).filter(x=>cliaExactMatches(x,exactGroup));
+   const stateRows=await cliaSurveyShard(m,state,signal),rows=stateRows.filter(x=>cliaExactMatches(x,exactGroup));
    if(epoch!==serial||signal.aborted)return;
    if(!rows.length){cliaExactUnavailable(sec);return}
    sec.replaceChildren(node("h2",null,"Exact reported CLIA survey group"),cliaSurveyLimit(),facts([["Reported CLIA identifier",clia],["Reported jurisdiction",state],["Survey event ID",event],["Reported survey date",date],["Source capture",m.source.source_capture.slice(0,10)],["Historical registry period",m.source.certification_period]]),link("Search this laboratory's historical observations",route("clia-regulatory",{state,q:clia}),"button secondary"));
-   renderCliaSurveyRows(sec,m,rows,{exactGroup:true});sec.append(provenance("CMS QCOR CLIA 2567 structured workbook",m.source.source_url));sec.dataset.ready="true";
+   renderCliaSurveyRows(sec,m,rows,{exactGroup:true});sec.append(cliaEarlierTagPanel(m,exactGroup,rows,stateRows),provenance("CMS QCOR CLIA 2567 structured workbook",m.source.source_url));sec.dataset.ready="true";
    await appendExactCliaRegistry(sec,exactGroup,m,rows,signal,epoch);return
   }
   const m=await cliaSurveyManifest(signal),st=p.state||"",q=String(p.q||"").trim().toUpperCase(),kind=p.kind||"",association=p.association||"",lo=p.from||"",hi=p.to||"",sort=p.sort||"source";

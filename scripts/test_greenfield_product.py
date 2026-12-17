@@ -5868,6 +5868,34 @@ try:
                     page.goto(bad);ready("clia-regulatory")
                     assert page.locator("#clia-history[data-ready=invalid]").count()==1
                     assert page.locator("#clia-results").count()==0
+                page.goto(exact_url);ready("clia-regulatory")
+                empty_prior=page.locator("#clia-earlier-tags")
+                expect(empty_prior.get_by_text("No strictly earlier matching tags in the retained observations. This is not evidence of compliance.",exact=True)).to_be_visible()
+                assert empty_prior.get_by_role("button",name="Export earlier matching CLIA tags",exact=True).count()==0
+                earlier_anchor={"state":"AK","clia":"02D0663791","event":"WFWY11","date":"2021-11-07","edition":cliam["source"]["source_sha256"]}
+                earlier_url=BASE+"#clia-regulatory?"+urlencode(earlier_anchor)
+                page.goto(earlier_url);ready("clia-regulatory")
+                old=page.locator("#clia-earlier-tags")
+                old.locator("summary").click()
+                expect(old.get_by_text("Reported tag D2016",exact=True)).to_have_count(2)
+                assert old.evaluate("(el)=>el.scrollWidth <= el.clientWidth")
+                old.get_by_role("heading",name="Earlier matching CLIA tags",exact=True).scroll_into_view_if_needed()
+                capture("clia-earlier-matching-tags")
+                with page.expect_download() as dl:
+                    old.get_by_role("button",name="Export earlier matching CLIA tags",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:
+                    got=list(csv.DictReader(f))
+                assert [(x["source_ordinal"],x["reported_clia_id"],x["survey_event"],x["survey_date"],x["deficiency_tag"],x["anchor_survey_date"]) for x in got]==[
+                    ("4856","02D0663791","UE8311","2020-09-09","D2016","2021-11-07"),
+                    ("4859","02D0663791","3FWM11","2018-05-22","D2016","2021-11-07"),
+                ]
+                assert all(x["source_sha256"]==earlier_anchor["edition"] and x["row_kind"]=="nonmemo_tag" and x["reported_state"]=="AK" for x in got)
+                old.get_by_role("link",name="Open earlier survey UE8311 dated 2020-09-09, source row 4856",exact=True).click()
+                ready("clia-regulatory")
+                exact_prior_url=BASE+"#clia-regulatory?"+urlencode({**earlier_anchor,"event":"UE8311","date":"2020-09-09"})
+                assert page.url==exact_prior_url and page.locator("#clia-results tbody").get_by_text("4856",exact=True).count()==1
+                page.go_back();ready("clia-regulatory")
+                assert page.url==earlier_url
                 exact_group_checked=True
                 exact_group_contract={"state":group_state,"clia":group_clia,"event":group_event,"reported_date":group_date,
                     "edition":cliam["source"]["source_sha256"],"export_ordinals":[x[0] for x in group_rows],
