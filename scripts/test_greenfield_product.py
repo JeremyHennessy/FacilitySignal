@@ -2564,6 +2564,47 @@ try:
             with open(dl.value.path(),newline="",encoding="utf-8") as f:scoped_list=list(csv.DictReader(f))
             assert scoped_list==[{"source":r["source"],"state":r["state"],"ccn":r["ccn"],"reported_name":r["name"],"saved_release":r["release"]} for r in expected_saved]
             capture("portfolio-filtered")
+            # Directory review uses exact live source keys, not captured names or inferred closure.
+            if width in (390,1440):
+                old=dict(expected_saved[0],name="Previously saved display name",release="2026-01-01")
+                page.evaluate("(r)=>localStorage.setItem('facilitysignal.public.portfolio.v1',JSON.stringify([r]))",old)
+                page.reload();ready("portfolio")
+                scoped_url=page.url
+                portfolio.get_by_role("link",name="Review directory changes",exact=True).click();ready("portfolio")
+                review=page.locator("#portfolio-directory-review[data-ready='true']")
+                expect(review.get_by_text("Exact record; different edition and reported name",exact=True)).to_be_visible()
+                directory_url=page.url
+                with page.expect_download() as dl:
+                    review.get_by_role("button",name="Export directory comparison CSV",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:result=list(csv.DictReader(f))
+                assert result==[{"source":old["source"],"reported_state":old["state"],"source_identifier":old["ccn"],"saved_directory_edition":old["release"],"saved_reported_name":old["name"],"verified_directory_edition":"2026-11-12","verified_reported_name":expected_saved[0]["name"],"directory_status":"Exact record; different edition and reported name"}]
+                assert page.evaluate("JSON.parse(localStorage.getItem('facilitysignal.public.portfolio.v1'))")==[old]
+                comparison=review.get_by_role("region",name="Saved provider directory comparison",exact=True)
+                comparison.scroll_into_view_if_needed()
+                card=comparison.get_by_role("article")
+                expect(card).to_have_count(1)
+                result_cell=card.get_by_text("Exact record; different edition and reported name",exact=True)
+                card_box=card.bounding_box()
+                result_box=result_cell.bounding_box()
+                assert card_box and result_box and card_box["x"] >= 0 and card_box["x"]+card_box["width"] <= width
+                assert result_box["y"] < card.locator("dl").bounding_box()["y"]
+                assert result_box["x"] >= card_box["x"] and result_box["x"]+result_box["width"] <= card_box["x"]+card_box["width"]+1
+                assert comparison.evaluate("(el)=>el.scrollWidth <= el.clientWidth")
+                assert card.locator("dl").evaluate("(el)=>el.scrollWidth <= el.clientWidth")
+                expect(card.locator("dt")).to_have_text(["Saved edition","Saved name","Verified edition","Current reported name"])
+                capture("portfolio-directory-review")
+                page.go_back();ready("portfolio")
+                assert page.url==scoped_url
+                page.go_forward();ready("portfolio")
+                assert page.url==directory_url
+                review.get_by_role("link",name=expected_saved[0]["name"],exact=True).click();ready("facility")
+                page.get_by_role("link",name="Back to research",exact=True).click();ready("portfolio")
+                assert page.url==directory_url
+                review.get_by_role("link",name="Back to saved portfolio",exact=True).click();ready("portfolio")
+                assert page.url==scoped_url
+                page.evaluate("(r)=>localStorage.setItem('facilitysignal.public.portfolio.v1',r)",original_storage)
+                page.reload();ready("portfolio")
+                assert portfolio.locator("tbody tr").count()==1
             portfolio.get_by_role("link",name="Investigate portfolio evidence",exact=True).click();ready("portfolio-evidence")
             assert page.get_by_text("1 of 1 exact published source records resolved",exact=False).count()==1
             page.get_by_role("link",name="Back to saved portfolio",exact=True).click();ready("portfolio")

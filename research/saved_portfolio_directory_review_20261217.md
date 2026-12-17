@@ -1,0 +1,7 @@
+# Saved portfolio directory comparison — candidate qualification
+
+Built from eeffe3b846d93abdf499d26bb8611025989f4524. This is an opt-in browser-local review of only fields already saved by the public portfolio (published name and directory edition) against current verified public directory records. Exact identity: category + reported jurisdiction + source identifier. No archived directory backfill, private account access, ingestion, change of source approval, or automatic re-save. A missing record is distinct from an unavailable directory and is not evidence of closure, ownership or a certification change. Old portfolio CSVs and routes remain unchanged.
+
+- Entry: My portfolio → filter category/jurisdiction → Review directory changes. The report has exact dossier/return links and its own CSV.
+- Browser candidate tests at 390 and 1440 explicitly exercise a labeled older synthetic saved name, the verified live-source name, exact export, scoped Back/Forward, dossier and scoped return, and unchanged saved storage. Existing seven-width suite remains binding. Run Node fixture `node scripts/check_portfolio_directory_review.mjs` for all six disposition states and no cross-source/jurisdiction join; exact JS syntax, Python compile and asset-stamp check passed locally.
+- No candidate or production acceptance at commit time. Qualify the exact head and reconcile with active #771 before promotion; do not merge over a locked release.

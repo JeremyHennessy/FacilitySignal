@@ -6647,8 +6647,66 @@ function portfolioScope(p){
  return {source,state}
 }
 function portfolioOrigin(p){return portfolioScope({source:p.portfolio_source,state:p.portfolio_state})}
+const portfolioDirectoryLabels=Object.freeze({
+ same:"Exact record; saved edition and name match",
+ new_edition:"Exact record; different edition, same reported name",
+ different_name:"Exact record; different edition and reported name",
+ same_edition_mismatch:"Saved name differs from the same published edition",
+ unmatched:"No exact record in verified edition",
+ unavailable:"Directory source unavailable"
+});
+function comparePortfolioDirectoryRecords(rows,verified){
+ return rows.map(saved=>{
+  const pack=verified.get(saved.source);
+  const record=pack?.records.get(key(saved))||null;
+  const status=!pack?"unavailable":!record?"unmatched":record.release===saved.release
+   ?(record.name===saved.name?"same":"same_edition_mismatch")
+   :(record.name===saved.name?"new_edition":"different_name");
+  return {saved,record,edition:pack?.edition||"",status};
+ });
+}
+function portfolioDirectoryReviewExport(entries){
+ return [["source","reported_state","source_identifier","saved_directory_edition","saved_reported_name","verified_directory_edition","verified_reported_name","directory_status"],...entries.map(({saved,record,edition,status})=>[saved.source,saved.state,saved.ccn,saved.release,saved.name,edition,record?.name||"",portfolioDirectoryLabels[status]])];
+}
+async function reviewPortfolioDirectory(scope,signal,epoch){
+ const rows=saved().filter(r=>(!scope.source||r.source===scope.source)&&(!scope.state||r.state===scope.state));
+ const origin=route("portfolio",{...scope,directory_review:1});
+ const sec=panel("Saved provider directory changes",
+  node("p","small","This compares the saved name and edition with the pinned public directory for the same provider category, jurisdiction and ID. A different name is a publisher label difference, not a confirmed rename. A missing record is not evidence of closure or a certification change. No inspections, ownership or property history are compared."),
+  link("Back to saved portfolio",route("portfolio",scope),"button secondary"));
+ sec.id="portfolio-directory-review";
+ app.append(pagehead("Portfolio / directory review","Compare saved directory records","This check is local to your browser and never changes your saved records."),sec);
+ if(!rows.length){sec.append(node("p","notice","No saved provider records match this scope."));sec.dataset.ready="empty";return}
+ const pending=node("p","loading","Verifying the exact published directory records…");sec.append(pending);
+ const verified=new Map(),sources=[...new Set(rows.map(r=>r.source))];
+ await Promise.all(sources.map(async source=>{
+  try{
+   const current=await directory(source,signal);
+   verified.set(source,{edition:sourcePins[source][1],records:new Map(current.map(r=>[key(r),r]))});
+  }catch(e){signal.throwIfAborted()}
+ }));
+ if(epoch!==serial||signal.aborted)return;
+ const entries=comparePortfolioDirectoryRecords(rows,verified);
+ pending.replaceWith(node("p","notice",n(entries.filter(r=>r.record).length)+" of "+n(entries.length)+" exact published directory records resolved."));
+ const comparison=node("section","dossier-grid");
+ comparison.id="portfolio-directory-review-records";comparison.setAttribute("aria-label","Saved provider directory comparison");
+ for(const {saved,record,edition,status} of entries){
+  const card=node("article","panel");
+  const title=record?link(record.name,route("facility",{source:record.source,state:record.state,ccn:record.ccn,return:origin})):node("span",null,saved.name);
+  const facts=node("dl","facts");
+  for(const [label,value] of [["Saved edition",saved.release],["Saved name",saved.name],["Verified edition",edition||"Unavailable"],["Current reported name",record?.name||"—"]]){
+   facts.append(add(node("div"),node("dt",null,label),node("dd",null,value)));
+  }
+  card.append(add(node("div"),add(node("h3"),title),node("small",null,saved.ccn+" · "+saved.state)),
+   node("p","notice",portfolioDirectoryLabels[status]),facts);
+  comparison.append(card);
+ }
+ sec.append(button("Export directory comparison CSV",()=>csv("facilitysignal-portfolio-directory-comparison.csv",portfolioDirectoryReviewExport(entries)),"secondary"),comparison);
+ sec.dataset.ready="true";
+}
 async function portfolio(p,signal,epoch){
  const scope=portfolioScope(p);
+ if(p.directory_review!==undefined){need(p.directory_review==="1"&&!p.opo_evidence&&!p.nursing_evidence,"Invalid portfolio directory mode");await reviewPortfolioDirectory(scope,signal,epoch);return}
  if(p.opo_evidence==="1"){app.append(pagehead("Portfolio / browser-local evidence","OPO survey bookmarks","Return to an exact saved CMS-reported organ procurement organization survey."));await savedOpoPanel(scope,signal,epoch);return}
  if(p.nursing_evidence==="1"){app.append(pagehead("Portfolio / browser-local evidence","Nursing evidence bookmarks","Return to the exact saved CMS finding or two-row comparison."),savedNursingEvidencePanel(scope));return}
  const all=saved(),rows=all.filter(r=>(!scope.source||r.source===scope.source)&&(!scope.state||r.state===scope.state)),scoped=Boolean(scope.source||scope.state);
@@ -6660,7 +6718,7 @@ async function portfolio(p,signal,epoch){
  const status=node("small",null,"Select 2–4 saved records to compare.");
  const data=rows.map(r=>{const check=node("input");check.type="checkbox";check.setAttribute("aria-label","Compare "+r.name);check.addEventListener("change",()=>{if(check.checked&&picked.size===4){check.checked=false;return}if(check.checked)picked.add(key(r));else picked.delete(key(r));go.disabled=picked.size<2;status.textContent=picked.size+" selected"});return [check,providerLink(r),r.state,r.release,button("Remove",()=>{try{localStorage.setItem(storeKey,JSON.stringify(saved().filter(x=>key(x)!==key(r))));render()}catch(e){status.textContent=e.message}},"secondary compact")]});
  const exportCompat=button("Export filtered portfolio CSV",()=>csv("facilitysignal-saved-portfolio.csv",[["source","source_identifier","reported_name_at_save","reported_state","saved_source_release","current_published_release","evidence_scope"],...rows.map(r=>[r.source,r.ccn,r.name,r.state,r.release,sourcePins[r.source][1],"Saved public source record; not a unique property or an inferred ownership relationship"])]),"secondary");
- const box=panel(scoped?n(rows.length)+" of "+n(all.length)+" saved records":n(all.length)+" saved records",form,add(controls(),go,status,link("Saved nursing evidence",route("portfolio",{...scope,nursing_evidence:1}),"button secondary"),link("Saved OPO surveys",route("portfolio",{...scope,opo_evidence:1}),"button secondary"),link("Investigate portfolio evidence",route("portfolio-evidence",{...scope,...origin}),"button secondary"),button("Export saved list",()=>csv("facilitysignal-saved-list.csv",[["source","state","ccn","reported_name","saved_release"],...rows.map(r=>[r.source,r.state,r.ccn,r.name,r.release])]),"secondary"),exportCompat,link("Discover facilities",route("directory"),"button secondary")),rows.length?table(["Select","Provider","Reported state","Saved edition","Action"],data):node("p","notice",all.length?"No saved records match these filters.":"No saved provider records. Start in Discover."));
+ const box=panel(scoped?n(rows.length)+" of "+n(all.length)+" saved records":n(all.length)+" saved records",form,add(controls(),go,status,link("Saved nursing evidence",route("portfolio",{...scope,nursing_evidence:1}),"button secondary"),link("Saved OPO surveys",route("portfolio",{...scope,opo_evidence:1}),"button secondary"),link("Investigate portfolio evidence",route("portfolio-evidence",{...scope,...origin}),"button secondary"),link("Review directory changes",route("portfolio",{...scope,directory_review:1}),"button secondary"),button("Export saved list",()=>csv("facilitysignal-saved-list.csv",[["source","state","ccn","reported_name","saved_release"],...rows.map(r=>[r.source,r.state,r.ccn,r.name,r.release])]),"secondary"),exportCompat,link("Discover facilities",route("directory"),"button secondary")),rows.length?table(["Select","Provider","Reported state","Saved edition","Action"],data):node("p","notice",all.length?"No saved records match these filters.":"No saved provider records. Start in Discover."));
  box.id="portfolio-list";app.append(box)
 }
 async function resolvePortfolioEvidence(chosen,signal){
