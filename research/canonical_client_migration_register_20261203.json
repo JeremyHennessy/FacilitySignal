@@ -1,4 +1,34 @@
 {
+  "checkpoint_2026_12_17_1250_combined_financial_source_oracle": {
+    "checked_utc": "2026-12-17T12:53:21.986Z",
+    "main_commit": "f523e20805268d594c88c6d3a1dc9291f3ca1397",
+    "candidate": {
+      "pr": 761,
+      "head": "6d67caf94bd8ab3d32d9d67e553846a64feb56bf",
+      "product_sha256": "70e7434cc5617fd27d4116370253fe139e90eef748e563d9946ca080b7a6964e",
+      "standard_run": 50054482830,
+      "full_checkout_run": 50054482855,
+      "full_checkout_status": "in_progress",
+      "archived_browser_run": 50054528143,
+      "artifact": 17117730377,
+      "artifact_sha256": "2688a7aca7af15bd00a550dd32b9516a22e37558de7278078b9b4cecb633d2da",
+      "screenshot_total": 49,
+      "visually_inspected": 12,
+      "hospital_reports": 3561,
+      "hospital_measures": 38
+    },
+    "public_nursing": {
+      "reports": 13408,
+      "report_measure_links": 134080,
+      "reported_amounts": 128160,
+      "ordinary_blanks": 5865,
+      "withheld_split": 55,
+      "synthetic_reported_zero_match": true,
+      "adverse_refusals": 9,
+      "oracle": "research/verification/2026-12-17-combined-financial-brief-source-oracle.cjs"
+    },
+    "acceptance": "not deployed; exact full candidate gate active"
+  },
   "checkpoint_2026_12_17_1220_vha_failure_and_combined_candidate": {
     "checked_utc": "2026-12-17T12:26:15.306Z",
     "main_commit": "f523e20805268d594c88c6d3a1dc9291f3ca1397",
