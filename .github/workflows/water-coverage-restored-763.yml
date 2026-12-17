@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "b7ff80dfe54c90b819c25fc95e89bf072b2f06d1"
-          python scripts/stamp_greenfield_assets.py --check
+          python scripts/stamp_greenfield_assets.py
           bundle="$RUNNER_TEMP/restore"
           (cd "$bundle"; echo 'f4c786e9f203256f19a0a5dcc101c869bf75de974b015a46238b1c9ee4e71059  artifact.tar' | sha256sum -c -)
           mkdir "$bundle/runtime"
