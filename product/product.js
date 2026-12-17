@@ -1682,6 +1682,12 @@ async function systemCohort(providers,f,signal){
  signal.throwIfAborted();need(checked===providers.length,"Incomplete regional evidence");
  return hits;
 }
+// A dossier return is derived from the verified record, never from an arbitrary URL.
+function infectionDossierReturn(value,source,state,ccn,eligible){
+ if(!eligible||!["nursing","hospital"].includes(source))return "";
+ const expected=route("facility",{source,state,ccn,section:"water"});
+ return value===expected?expected:"";
+}
 function systemFindingHref(r,hit,f,back){
  const {family,position,row}=hit;
  return route("nursing-finding",{ccn:r.ccn,state:r.state,family,position,edition:r.release,pack:nursingRegulatoryPin,
@@ -3194,6 +3200,8 @@ async function nursingFindingDetail(p,signal,epoch,routeHash){
   if(match)app.append(link("Back to cost report "+match.report_key,route("historical-report",{source:"nursing",state,ccn,report:match.report_key,return:typeof p.fiscal_return==="string"&&p.fiscal_return.length<1000&&/^#historical-reports\?[^#]+$/.test(p.fiscal_return)?p.fiscal_return:""})))
  }
  const f=i=>regulatoryCell(fields[i],row[i]),label=nursingRegulatoryLabels[family],dataset=nursingRegulatorySources[family][0];
+ const profileBack=infectionDossierReturn(p.return,"nursing",state,ccn,family==="health_citations"&&row[2]==="F0880");
+ if(profileBack)app.append(link("Back to water and infection control",profileBack));
  app.append(link(dateContext?"Back to facility date context":"Back to facility regulatory history",back),pagehead("Nursing / "+label,"Deficiency tag "+f(2),r.name+" · "+state+" · "+ccn+" · "+f(0)));
  const identity=panel("Published finding",facts([["Survey date",f(0)],["Survey type",f(1)],["Deficiency tag",f(2)],["Category",f(3)],["Scope / severity code",f(5)]]),nursingScopeSeverityNote(family,row[5]),node("p","small","Scope and severity are shown as published. This historical observation is not a current compliance conclusion."),node("h3",null,"Published tag description"),node("p",null,f(4)),node("p","small","The description is the generic CMS tag wording, not the individual inspection narrative."));identity.id="nursing-finding-record";
  const correction=panel("Reported correction evidence",facts([["Reported correction wording",f(6)],["Correction interpretation",f(7)],["Reported correction date",f(8)],["Date evidence",f(9)]]),node("p","small","Reported correction is not independent evidence of a completed correction or revisit. Individual inspection narratives and follow-up verification remain unavailable."));correction.id="nursing-finding-correction";
@@ -3370,6 +3378,8 @@ async function hospitalFindingDetail(p,signal,epoch){
  const association=candidates.length===1?"One exact CCN and reported-state directory candidate ("+sourceLabel(candidates[0])+")":candidates.length>1?"Multiple exact CCN and state directory candidates; unresolved":"No exact directory candidate; source-native record only";
  const isMemo=row[7]==="memo",title=isMemo?"CMS survey memo":"CMS deficiency-tag observation";
  const links=[link(back.qcor_view==="survey"?"Back to matching survey keys":"Back to matching QCOR records",route("hospital-regulatory",back),"button secondary")];
+ const profileBack=infectionDossierReturn(p.return,"hospital",state,ccn,candidates.length===1&&candidates[0]==="hospital"&&row[4]==="A0750"&&row[6]==="Standard"&&row[7]==="tag"&&row[8]==="Short Term");
+ if(profileBack)links.unshift(link("Back to water and infection control",profileBack,"button secondary"));
  const timelineSource=candidates.length===1&&candidates[0]===p.source&&p.timeline_focus==="1"?candidates[0]:"";
  if(candidates.length===1&&candidates[0]==="hospital"&&/^\d{1,20}$/.test(p.fiscal_report||"")&&fiscalDate(row[2])){
   let periods;
@@ -6429,7 +6439,7 @@ async function fillFacilitySummary(sec,r,p,signal,epoch,hhaRows=null){
    const tags=record.rows.filter(x=>x[7]==="tag"),memos=record.rows.filter(x=>x[7]==="memo"),dates=record.rows.map(x=>x[2]).filter(fiscalDate).sort();
    tile("hospital-tag-rows","Deficiency-tag records",n(tags.length),"Historical QCOR source rows");tile("hospital-memo-rows","Survey memo records",n(memos.length),"Memos are not deficiency citations");tile("hospital-latest-date","Most recent retained survey date",dates.at(-1)||"Not available","Historical source date");
    if(r.source==="hospital"){
-    const rows=tags.filter(row=>row[4]==="A0750"&&row[6]==="Standard"&&row[8]==="Short Term").map(row=>[row[2],link("A0750",route("hospital-finding",{state:r.state,ccn:r.ccn,ordinal:row[0]})),row[5]]);
+    const rows=tags.filter(row=>row[4]==="A0750"&&row[6]==="Standard"&&row[8]==="Short Term").map(row=>[row[2],link("A0750",route("hospital-finding",{state:r.state,ccn:r.ccn,ordinal:row[0],return:route("facility",{source:r.source,state:r.state,ccn:r.ccn,section:"water"})})),row[5]]);
     clinical=add(node("div"),node("p",null,"Short-term hospitals · Historical A0750 standard-tag records · "+n(rows.length)+". Other tags are outside this count."),
      rows.length?table(["Survey date","Open finding","Reported description"],rows):null)
    }
