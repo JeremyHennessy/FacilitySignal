@@ -1,4 +1,37 @@
 {
+  "checkpoint_2026_12_17_1150_registry_live_normal_path": {
+    "checked_utc": "2026-12-17T11:52:48.068Z",
+    "main_commit": "f523e20805268d594c88c6d3a1dc9291f3ca1397",
+    "guard": 50035462401,
+    "admission": 154243807634,
+    "prepare": 154243981766,
+    "deploy": 154276768692,
+    "full_hosted": 154277011880,
+    "full_hosted_state": "in_progress",
+    "prepared_artifact": 17110464904,
+    "prepared_sha256": "c6fdc020d247f2ffa568aca7587f72b9159091398bb6a20d798efed49ba46b5d",
+    "pages_artifact": 17110833651,
+    "pages_zip_sha256": "dbe7d69292a75943ec42650b4de15f30017c9549f548fb64d4adca8539b28d6b",
+    "pages_tar_sha256": "fba7065beff73ebdafa205b6862f92b88d6320df426cad93c29523beb6e6b798",
+    "prepared_layout": 3881,
+    "prepared_regulatory": 91,
+    "ordinary_live": {
+      "url": "https://jeremyhennessy.github.io/FacilitySignal/product/#certification-registry?registry=clia&key=02D0640332",
+      "script_stamp": "5831545ccc0f1923",
+      "ordinal": 11441,
+      "observations": 8,
+      "projected_fields_matched": 13,
+      "csv_sha256": "db9bfa907cc0151a0da6454a1140942bb60573659b4dd61e5be53a17e012b49e",
+      "tagged_warm_reload": true,
+      "back_forward": true
+    },
+    "successor": {
+      "pr": 759,
+      "standard": "pass",
+      "checkout": "in_progress",
+      "merge_allowed": false
+    }
+  },
   "checkpoint_2026_12_17_1120_icf_promotion_candidate": {
     "checked_utc": "2026-12-17T11:20:57.747Z",
     "main_commit": "f523e20805268d594c88c6d3a1dc9291f3ca1397",
