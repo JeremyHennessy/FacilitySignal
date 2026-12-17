@@ -3956,31 +3956,36 @@ function extensionAscEventView(sec,ref,record,source){
 }
 const icfReducedSid="FS-031",icfReducedKeys=["sid","ccn","event","date","edition"];
 function icfReducedGroupRef(q){
- if(!["event","date","edition"].some(key=>q.has(key)))return undefined;
- if(q.size!==icfReducedKeys.length||icfReducedKeys.some(key=>q.getAll(key).length!==1))return null;
+ if(!["event","date","edition","observation"].some(key=>q.has(key)))return undefined;
+ const keys=q.has("observation")?[...icfReducedKeys,"observation"]:icfReducedKeys;
+ if(q.size!==keys.length||keys.some(key=>q.getAll(key).length!==1))return null;
  const k=Object.fromEntries(q);
  if(k.sid!==icfReducedSid||!extensionQcorKey(k.sid,k.ccn)||!fiscalDate(k.date)
     ||!k.event||k.event.length>100||k.event.trim()!==k.event||/[\x00-\x1f\x7f]/.test(k.event)
-    ||k.edition!==extensionQcorSources[icfReducedSid][1])return null;
+    ||k.edition!==extensionQcorSources[icfReducedSid][1]
+    ||(q.has("observation")&&(!/^[1-9][0-9]{0,5}$/.test(k.observation)||+k.observation<2||+k.observation>385313)))return null;
  return k;
 }
 function icfReducedRowRef(ccn,row){
  return icfReducedGroupRef(new URLSearchParams({sid:icfReducedSid,ccn,event:row[1],date:row[2],edition:extensionQcorSources[icfReducedSid][1]}))
 }
 function icfReducedGroupRows(rows,ref){
- return rows.filter(row=>row[1]===ref.event&&row[2]===ref.date)
+ return rows.filter(row=>row[1]===ref.event&&row[2]===ref.date&&(!ref.observation||row[0]===Number(ref.observation)))
 }
 function icfReducedGroup(sec,source,record,ref){
  const back=link("Back to retained ICF-IID source records",route("additional-regulatory",{sid:ref.sid,ccn:ref.ccn}),"button secondary");
- const head=node("h2",null,"Exact historical ICF-IID survey group");
+ const single=Boolean(ref.observation),group={sid:ref.sid,ccn:ref.ccn,event:ref.event,date:ref.date,edition:ref.edition};
+ const context=single?link("Back to this exact survey group",route("additional-regulatory",group),"button secondary"):null;
+ const head=node("h2",null,single?"Exact historical ICF-IID observation":"Exact historical ICF-IID survey group");
  const note=node("p","small","Reduced CMS QCOR archive captured "+source.source_capture.slice(0,10)+". Publisher edition and source state not reported. No individual tag codes, survey type, correction evidence, narratives, confirmed facility/property, or current compliance are inferred.");
  const rows=icfReducedGroupRows(record?.rows||[],ref);
- if(!rows.length){sec.replaceChildren(head,note,node("p","notice","No exact group matches this source identifier, event, date and edition. No other record was substituted."),add(controls(),back));sec.dataset.ready="true";return}
- const out=button("Export this exact ICF-IID survey group",()=>csv("facilitysignal-FS-031-"+ref.ccn+"-"+ref.date+"-row-"+rows[0][0]+"-survey.csv",[["source_id","source_sha256","source_capture","source_ccn","source_state","directory_association",...extensionQcorFields],...rows.map(row=>[ref.sid,ref.edition,source.source_capture,ref.ccn,"","No applicable directory family; source-native only",...row])]),"secondary");
- const results=table(["Source row","Survey event ID","Survey date","Retained row kind"],rows.map(row=>[String(row[0]),row[1],row[2],extensionQcorKinds[row[3]]]));
+ if(!rows.length||(single&&rows.length!==1)){const nav=add(controls(),back);if(context)nav.prepend(context);sec.replaceChildren(head,note,node("p","notice",single?"No exact observation matches this source identifier, event, date, row and edition. No other record was substituted.":"No exact group matches this source identifier, event, date and edition. No other record was substituted."),nav);sec.dataset.ready="true";return}
+ const out=button(single?"Export this exact ICF-IID observation":"Export this exact ICF-IID survey group",()=>csv("facilitysignal-FS-031-"+ref.ccn+"-"+ref.date+"-row-"+rows[0][0]+(single?"-observation.csv":"-survey.csv"),[["source_id","source_sha256","source_capture","source_ccn","source_state","directory_association",...extensionQcorFields],...rows.map(row=>[ref.sid,ref.edition,source.source_capture,ref.ccn,"","No applicable directory family; source-native only",...row])]),"secondary");
+ const results=table(["Source row","Survey event ID","Survey date","Retained row kind"],rows.map(row=>{const number=String(row[0]);if(single)return [number,row[1],row[2],extensionQcorKinds[row[3]]];const a=link(number,route("additional-regulatory",{...group,observation:number}));a.setAttribute("aria-label","Open ICF-IID source observation "+number);return [a,row[1],row[2],extensionQcorKinds[row[3]]]}));
  results.querySelector("table").setAttribute("aria-label","Retained survey rows");
  for(const header of results.querySelectorAll("thead th"))header.scope="col";
- sec.replaceChildren(head,note,facts([["Source identifier",ref.ccn],["Reported event ID",ref.event],["Reported survey date",ref.date],["Original source rows",n(rows.length)],["Memo rows (not deficiency citations)",n(rows.filter(row=>row[3]==="memo").length)]]),add(controls(),back,out),add(node("div","icf-exact-rows"),results));
+ const nav=add(controls(),back,out);if(context)nav.prepend(context);
+ sec.replaceChildren(head,note,facts([["Source identifier",ref.ccn],["Reported event ID",ref.event],["Reported survey date",ref.date],[single?"Source row":"Original source rows",single?ref.observation:n(rows.length)],["Memo rows (not deficiency citations)",n(rows.filter(row=>row[3]==="memo").length)]]),nav,add(node("div","icf-exact-rows"),results));
  sec.dataset.ready="true"
 }
 function renderExtensionQcor(sec,sid,ccn,record,source,r=null){
