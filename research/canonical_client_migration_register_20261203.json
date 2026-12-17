@@ -4939,4 +4939,39 @@
     },
     "azure_writes": 0
   }
+,
+  "checkpoint_2026_12_17_0452": {
+    "checked_at": "2026-12-17T04:52:13.093Z",
+    "main": "b3fcd151f320076b6debbe14dfc9ea9dba56f209",
+    "guarded_run": 49971564296,
+    "guarded_phase": "DEPLOYED_SCOPED_LIVE_VERIFIED_FULL_ACCEPTANCE_PENDING",
+    "live_job": 154053180412,
+    "pages_artifact": 17081144673,
+    "pages_sha256": "7f09590b221a4fb1b2727941db363a634037549d5cfed5a786b47407065e00c0",
+    "prep_artifact": 17082310515,
+    "prep_sha256": "a5a9b4138b22b7901672f18eeccd04c8e2306d9c447ea4e55edf2869aa05d981",
+    "hha_live_csv_rows": [
+      3,
+      4,
+      15
+    ],
+    "hospice_live_csv_rows": [
+      710
+    ],
+    "verified_refusals": 2,
+    "icf": {
+      "pr": 756,
+      "head": "d61763f89ad7544486bb135a55ac2f919398d895",
+      "ci": 49975033942,
+      "browser_run": 49975033858,
+      "artifact": 17080689982,
+      "sha256": "0197172ac936c8f10a839a57dcd3e699d8c9d866634c7e3058ec4b32a168347d",
+      "report_sha256": "69704e9efae984a177579916d425cc77b89221ac6c1e67bc5841ebe41bb8633c",
+      "widths": 7,
+      "layout": 3750,
+      "regulatory": 91,
+      "deployed": false
+    },
+    "azure_writes": 0
+  }
 }
