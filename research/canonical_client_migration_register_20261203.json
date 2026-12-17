@@ -1,4 +1,45 @@
 {
+  "checkpoint_2026_12_17_1220_vha_failure_and_combined_candidate": {
+    "checked_utc": "2026-12-17T12:26:15.306Z",
+    "main_commit": "f523e20805268d594c88c6d3a1dc9291f3ca1397",
+    "guard_run": 50035462401,
+    "failed_hosted_job": 154277011880,
+    "failed_artifact": 17116586952,
+    "actual_release_state": "deployed; hosted acceptance failed",
+    "failure": {
+      "view": "hospital-final-catalog",
+      "width": 2560,
+      "status": 503,
+      "paths": [
+        "remaining-vha-behavioral-vha-unlinked-OR.json",
+        "remaining-vha-behavioral-vha-unlinked-KS.json"
+      ],
+      "upstream_cause": "unknown"
+    },
+    "ordinary": {
+      "rows": 660,
+      "fields": 19,
+      "jurisdictions": 49,
+      "affected_rows_each": 10,
+      "csv_sha256": "6329bc8f90758c9c1baf5bc749a933839a16bde119baf8a003b96a7b9d84f753",
+      "tagged_reload": true
+    },
+    "candidate": {
+      "pr": 761,
+      "head": "699f124bda45bf8638a33d3eed64512edefa5743",
+      "sha256": "00cddf8ffc8f8db32a3e94369164fc76204e3cf4c4cb5bb48a156a0fca862b93",
+      "standard": 50052307117,
+      "checkout": 50052307206,
+      "regulatory": 50052307114,
+      "financial_reports": 3561,
+      "financial_measures": 38,
+      "reported_amounts": 105069,
+      "financial_missing": 30249,
+      "icf_links": 385312,
+      "live": false
+    },
+    "separate_icf_exact_checkout": "success; overlaps integrated candidate; not promoted"
+  },
   "checkpoint_2026_12_17_1150_registry_live_normal_path": {
     "checked_utc": "2026-12-17T11:52:48.068Z",
     "main_commit": "f523e20805268d594c88c6d3a1dc9291f3ca1397",
