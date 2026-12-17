@@ -1,32 +1,41 @@
-import json,hashlib,os,io,base64
-from pathlib import Path
-from PIL import Image
-root=Path(os.environ['RUNNER_TEMP'])
-a=next((root/'prep').rglob('greenfield-product-evidence'))
-b=next((root/'live').rglob('greenfield-product-live'))
-def read(d):
- return json.loads((d/'report.json').read_bytes())
-def index(d):
- return {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in d.rglob('*.png')}
-x,y=index(a.parent),index(b.parent)
-print('COMPARE',len(x),len(y),sum(v==x.get(k) for k,v in y.items()))
-expected=read(a)['entry_checks'][0]['browser_asset_sha256']
-assert expected['product.js']=='5bb5b5ed690884c37ad5830d9c9167d7919e6689dbca9e60a80c698e427887d4'
-widths=[390,768,1024,1440,1920,2560,3440]
-assert read(b)['widths']==widths
-visits=read(b)['entry_checks']
-assert {r['url'] for r in visits}=={'https://jeremyhennessy.github.io/FacilitySignal/product/'+q for q in ('','?utm_source=chatgpt.com')}
-assert all(r['warm_reload'] and r['browser_asset_sha256']==expected for r in visits)
-for mode,d in [('prepared',a.parent),('live',b)]:
- w=json.loads(next(d.rglob('water-review.json')).read_bytes())
- assert w['status']=='PASS' and w['mode']==mode and w['widths']==widths and w['water_sha256']=='02a8d34a68d6fda12e92fd944c34364440a45d00046897bb6b7f402742427c5b'
-targets=['water-changes','water-archived-tower','ipf-return-ordinary','ipf-return-utm']+['water-updated-FS-'+n for n in ('094','185','186','191','192')]
-for t in targets:
- names=[str(w)+'-'+t+'.png' for w in widths]
- assert all(n in x and n in y for n in names)
- print('TARGET',t,sum(x[n]==y[n] for n in names))
-for t in ['icf-reduced-exact-observation','icf-reduced-exact-group']:
- names=[str(w)+'-'+t+'.png' for w in (390,1440)]
- assert all(n in x and n in y for n in names)
- print('TARGET',t,sum(x[n]==y[n] for n in names))
-print("CHECKED",expected['product.js'],len(visits))
+import csv,json,threading,http.server,functools
+from playwright.sync_api import sync_playwright
+s=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(http.server.SimpleHTTPRequestHandler,directory='.'))
+threading.Thread(target=s.serve_forever,daemon=True).start()
+base=f'http://127.0.0.1:{s.server_port}/FacilitySignal/product/'
+d=json.load(open('FacilitySignal/web/nyc-property-refresh/evidence.json'))
+expected={}
+for pair in {x[-2] for x in d['sites'] if d['properties'].get(x[-2],{}).get('FS-094')}:
+ for i,k in enumerate(('FS-094','FS-095')):
+  for r in d['properties'][pair].get(k,[]):
+   key=(pair,str(r[d['columns'][k].index('system_id')] or '').strip())
+   expected.setdefault(key,[0,0])[i]+=1
+def download(name,tag):
+ btn=p.get_by_role('button',name=name,exact=True)
+ btn.evaluate("e=>e.scrollIntoView({block:'center'})")
+ assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+ p.screenshot(path=f'review/{w}-{tag}.png')
+ with p.expect_download() as event:btn.click()
+ with open(event.value.path(),encoding='utf-8-sig') as f:return list(csv.DictReader(f))
+with sync_playwright() as pw:
+ b=pw.chromium.launch(args=['--no-sandbox'])
+ for w in [390,768,1024,1440,1920,2560,3440]:
+  p=b.new_page(viewport=dict(width=w,height=960))
+  p.set_default_timeout(12000)
+  p.on('pageerror',lambda e: print(str(e)[:200]))
+  p.goto(base+'#commercial?context=building-water')
+  p.locator('select[name=family]').select_option('FS-094')
+  p.get_by_role('button',name='Find city sites').click()
+  a=download('Export cooling tower review CSV','towers')
+  assert len(a)==len(expected) and {(r['building_lot'],r['system_id']):[int(r['registration_rows']),int(r['inspection_rows'])] for r in a}==expected
+  p.goto(base+'#hospital-brief?source=hospital&state=NY&ccn=330204')
+  rows=download('Download hospital evidence brief CSV','brief')
+  vals=[r['value'] for r in rows if r['evidence_section']=='NYC address candidates']
+  assert vals[:3]==['2','10','3'],vals
+  p.get_by_role('heading',name='NYC address candidates').evaluate("e=>e.scrollIntoView({block:'center'})")
+  p.screenshot(path=f'review/{w}-brief.png')
+  p.goto(base+'#additional-regulatory?sid=FS-031&ccn=10G087&event=HWLQ11&date=2025-07-30&edition=4522aff6cf8242a7315814d1629c58729c2a17971038b51a3e717780ca8e4dda')
+  links=download('Export ICF-IID group with source links','links')
+  assert [r['source_ordinal'] for r in links]==['61928','61929','61930']
+  print(w,len(a),vals,len(links),flush=True)
+  p.close()
