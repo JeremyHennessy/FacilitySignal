@@ -99,7 +99,7 @@ def main():
                             expect(combo.locator(f'option[value="{FLUSH_ID}"]')).to_have_text(FLUSH+" · "+LABEL)
                             combo.select_option(FLUSH_ID)
                             page.get_by_role("button",name="Compare sites",exact=True).click()
-                            table=page.get_by_role("table",name="Property comparison")
+                            table=page.get_by_role("region",name="Property comparison",exact=True).get_by_role("table")
                             expect(table).to_contain_text(FLUSH)
                             expect(table.get_by_role("row").filter(has_text="Building / lot")).to_contain_text("Unresolved")
                             assert page.evaluate("document.documentElement.scrollWidth===innerWidth")
