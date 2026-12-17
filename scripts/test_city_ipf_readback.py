@@ -25,11 +25,16 @@ for t in targets:
  names=[str(w)+'-'+t+'.png' for w in widths]
  assert all(n in x and n in y for n in names)
  print('TARGET',t,sum(x[n]==y[n] for n in names))
-board=Image.new('RGB',(960,900),'white')
-for i,n in enumerate([str(w)+'-'+t+'.png' for t in ['water-changes','water-updated-FS-094'] for w in widths]):
- im=Image.open(b/'water'/n).convert('RGB')
- im.thumbnail((318,178))
- board.paste(im,((i%3)*320,(i//3)*180))
+n,=[k for k in y if 'water-updated-FS-186' in k and y[k]!=x.get(k)]
+print('TARGET',n)
+from PIL import ImageChops
+left=Image.open(a.parent/'water'/n).convert('RGB')
+right=Image.open(b/'water'/n).convert('RGB')
+print('TARGET',left.size,right.size,ImageChops.difference(left,right).getbbox())
+board=Image.new('RGB',(1240,790),'white')
+for i,im in enumerate([left,right]):
+ im.thumbnail((618,788))
+ board.paste(im,(620*i,0))
 buf=io.BytesIO()
 board.save(buf,format='JPEG',quality=78)
 data=base64.b64encode(buf.getvalue()).decode()
