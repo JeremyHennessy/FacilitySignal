@@ -25,7 +25,7 @@ with sync_playwright() as p,p.chromium.launch() as browser:
    for key,name,boro,zip in sites:
     label="Street address not reported · "+boro+", "+zip
     page.goto(base+urlencode(dict(q=name)))
-    result=page.locator('main tbody tr').filter(has=page.locator('a[href*="'+key+'"]'))
+    result=page.locator('main tbody tr').filter(has=page.get_by_role("link",name=name,exact=True)).filter(has_text=label)
     expect(result).to_contain_text(label)
     with page.expect_download() as dl:page.get_by_role("button",name="Export matching sites CSV").click()
     row,=[r for r in csv.DictReader(dl.value.path().open(encoding="utf-8-sig")) if r["row"]==key]
