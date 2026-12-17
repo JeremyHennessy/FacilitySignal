@@ -1,5 +1,29 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 17 — Equipment refresh and issue comparison
+
+[Private equipment refresh](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50100773282) screened 171,734 Minnesota boiler and pressure vessel rows and 52,083 elevator rows. Independent restore verified 11 and 6 candidate rows respectively. These are new editions of existing sources. Do not add their counts to prior editions. Zero confirmed property links. Reuse pending. The [second metadata inventory](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50102591422) matched both new receipt identities and payload sizes and retained all earlier editions. Current scope is 2,024 objects and 212 source editions. This does not verify every payload or authorize publication.
+
+[Release #764](https://github.com/JeremyHennessy/FacilitySignal/pull/764) reached Pages. The exact hosted HTML, styles and script matched the tested version on 28 plain, tagged and warm browser checks. Seven inspected tower screenshots matched byte for byte and the filtered export reconciled. The [first full live attempt](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50096141507) failed at 390px on HTTP 503 for the matched Ohio psychiatric quality file. A later direct live browser check passed with its original digest and 1,411 distinct national export rows. Full acceptance remains separate.
+
+[Candidate 0881891](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50100372225) passed seven widths. Restored-data checks reconciled 804 state and topic downloads to 137,541 historical nursing citation rows, 48 financial measures grouped by fiscal dates and 2,492 city tower inspection rows grouped by reported type. The subsequent candidate adds one identical Ohio 503 retry. Offline fault checks and a simulated first 503 followed by the real restored file passed. Keep main fixed through guarded acceptance, then qualify and verify the new candidate independently.
+
+## 2026-12-17 — Source inventory and comparison update
+
+[Read-only Azure run](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50097641713) at d76c7b0 returned two stable listings of 2,014 objects (13,184,617,448 bytes). Archive 17136527420 matched its GitHub SHA-256. The metadata covers 190 expected and 20 additional source editions, 420 source payload files and 30 delivery releases. Six objects remain unclassified. No source bytes were rehashed by this audit. Compare [previous inventory](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49374961410) by receipt identity. The six additional editions concern CDC outbreaks, SDWIS medical history, the MassDEP index, NPPES, NYC distribution history and NYC procurement. Retain the procurement reuse review and MassDEP restrictions. Do not infer six new public datasets.
+
+[Candidate #765](https://github.com/JeremyHennessy/FacilitySignal/pull/765) adds survey-year and tag breakdowns, six water research entry points and report medians grouped by exact fiscal dates. Reconcile median exports against underlying statements, including losses and withheld values. Keep both the site and data work subject to current production checks.
+
+
+## 2026-12-17 — National issue navigation candidate
+
+[Release #764](https://github.com/JeremyHennessy/FacilitySignal/pull/764) merged the exact #763 tower head b7ff80d at d76c7b0. Keep [its guarded acceptance](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50096141507) separate from this candidate. Preserve #761 as the last confirmed recovery point until hosted acceptance is recorded.
+
+The candidate adds seven workspaces, directory counts by category, global provider search, local saved filters, property and finance links and direct jumps into provider records. In Issues and Risks, 17 existing CMS tag groups now show nursing citation counts by jurisdiction with survey ranges and a summary export. The restored #761 edition contains 418,682 health and 200,387 fire rows across 14,686 providers. Check the generated index with `python scripts/build_topic_summary.py <restored-web-directory>` and exercise the local bundle with `python tests/check_issue_navigation.py http://127.0.0.1:8093/FacilitySignal/product/`. Do not add counts across topics to estimate unique providers.
+
+Next, verify both releases separately. Continue regulatory admission, confirmed building and operator links, multi-year costs, profile organization and change monitoring. Keep the MassDEP document hold. The 181-entry December 2 register and 19 distinct workflow receipt files do not constitute a current Azure inventory. No new source admission.
+
+
 ## 2026-12-17 — Hospital exports, nursing statements and property review
 
 [Release #761](https://github.com/JeremyHennessy/FacilitySignal/pull/761) at `f4bc59c12181a548c30cb47f88a623b2c3e4ec36` passed the [production suite](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50064772447) and the [live download checks](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50072886938). The ordinary and ChatGPT-tagged entries matched the prepared assets on warm reload. Live screenshots were inspected across all seven widths from 390 to 3440 pixels. The [restored replay](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50054528143) also tested a corrupt nursing statement. Bed capacity remained separate from the unavailable dollar amounts. Of 1,960 comparable suite screenshots, 1,926 matched byte for byte. Review of the 34 differences found no visible loss of evidence. The focused check also covered 49 live captures, including warm reloads.

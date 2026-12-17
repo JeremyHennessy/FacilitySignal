@@ -187,3 +187,33 @@
  .organization-evidence-summary-mobile .facts{grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0 0}
  .organization-evidence-summary-mobile .facts>div:last-child{grid-column:1/-1}
 }
+
+/* Customer navigation and national directory */
+.masthead nav,.client-status nav,.topic-list,#global-search{display:flex;align-items:center;flex-wrap:wrap}
+.masthead nav{gap:0 16px;overflow:visible}
+.client-status nav{gap:6px 20px}
+.client-status nav details{max-width:min(100%,28rem)}
+.client-status summary,.panel summary{cursor:pointer;font-weight:700}
+#global-search{gap:6px;max-width:100%;flex:1 1 270px}
+#global-search input{flex:1;min-width:100px;max-width:320px}
+#global-search input,#global-search button{min-height:40px;padding:8px 12px}
+.topic-list{gap:10px;margin:16px 0}
+.topic-list .button,.topic-list button{white-space:normal;text-align:left}
+.category-list a{display:grid;grid-template-columns:minmax(170px,1fr) 2fr 75px 100px;align-items:center;gap:14px;min-height:44px;padding:8px;border-bottom:1px solid #dde6dd;text-decoration:none}
+.category-list a:hover,.category-list a:focus-visible{background:#eef5ed}
+.category-list strong,.category-list small{text-align:right;font-variant-numeric:tabular-nums}
+.category-list span{text-decoration:underline;text-underline-offset:3px}
+.category-list meter{width:100%;height:18px}
+.category-list meter::-webkit-meter-optimum-value{background:#16674e}
+@media(max-width:700px){
+ .category-list a{grid-template-columns:1fr auto;gap:4px 10px}
+ .category-list meter{grid-row:2}
+ .client-status nav{gap:8px 14px}
+ .masthead nav a{min-height:44px}
+}
+.masthead nav a{min-height:44px}
+.panel>details:has(>.table-scroll){min-width:0}
+.evidence-breakdown>.table-scroll,#topic-states{margin-top:12px}
+#fiscal-periods td:first-child,#topic-states td:first-child{min-width:8em}
+.evidence-breakdown .table-scroll:focus-visible,#topic-states:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.panel>.evidence-breakdown,.evidence-breakdown>details{min-width:0}.evidence-breakdown>details{margin:12px 0;padding:10px;border-left:3px solid var(--line)}

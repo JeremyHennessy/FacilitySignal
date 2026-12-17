@@ -1524,7 +1524,10 @@ try:
             page.locator("#client-home").get_by_role("button",name="Find facilities").click();ready("directory")
             assert page.locator("tbody tr").count()>=1
             page.goto(BASE+"#inspections");ready("inspections")
-            assert page.locator(".client-task-grid a").count()==14
+            assert page.locator(".client-task-grid a").count()==(20 if '/FacilitySignal/product/' in BASE else 14)
+            if '/FacilitySignal/product/' in BASE:
+                assert page.locator(".client-task-grid a[href*='context=building-water']").count()==5
+                assert page.locator(".client-task-grid a[href*='context=medical-water']").count()==1
             assert page.locator("a[href='#hha-regulatory']").count()==1
             assert page.locator("a[href='#hospice-regulatory']").count()==1
             assert page.locator("a[href='#clia-regulatory']").count()==1

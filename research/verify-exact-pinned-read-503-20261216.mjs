@@ -10,6 +10,7 @@ assert.ok(loader, "actual product loader must be present");
 const source = '{"edition":"exact","rows":[1]}';
 const pin = createHash("sha256").update(source).digest("hex");
 const paths = [
+  "cms-hospital-catalog/shards/catalog-ipf-facility-matched-OH.json",
   "dialysis-service-evidence.json",
   "cms-held-factual-asc/shards/catalog-asc-quality-facility-unmatched-MD.json",
 ];
@@ -72,7 +73,7 @@ for (const path of paths) {
   assert.equal(abort.cache.size,0);
   scenarios++;
 }
-for(const path of ["other.json","dialysis-service-evidence.json.bak","cms-held-factual-asc/shards/catalog-asc-quality-facility-unmatched-VA.json"]){
+for(const path of ["cms-hospital-catalog/shards/catalog-ipf-facility-matched-PA.json","other.json","dialysis-service-evidence.json.bak","cms-held-factual-asc/shards/catalog-asc-quality-facility-unmatched-VA.json"]){
  const f=fixture([response(503)]);
  await assert.rejects(f.exact(path,pin,new AbortController().signal),/Source unavailable/);
  assert.equal(f.calls.length,1);

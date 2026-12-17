@@ -1,4 +1,46 @@
 {
+  "equipment_readback_and_issue_comparison_20261217": {
+    "private_refresh": 50100773282,
+    "inventory": 50102591422,
+    "inventory_artifact": 17139291041,
+    "inventory_digest": "b5a024757bb97a753c0ba5331f1d3d4117f9604b8397437028a88d47d5286df9",
+    "objects": 2024,
+    "editions": 212,
+    "boiler_candidates": 11,
+    "elevator_candidates": 6,
+    "confirmed_property_links": 0,
+    "public_promotion": false,
+    "prior_candidate": "088189119a1480c1d8b916c6fe023d12dec91cbc",
+    "topic_state_exports": 804,
+    "matching_citations": 137541,
+    "prior_candidate_run": 50100372225,
+    "live_attempt_one": "50096141507 Ohio IPF 503, focused check successful, guarded retry pending"
+  },
+  "azure_metadata_audit_20261217": {
+    "audit": 50097641713,
+    "artifact": 17136527420,
+    "archive_sha256": "d7b73411496585f68955a164f265031708e17629f29d27ce5ec55eebe616b230",
+    "stable_objects": 2014,
+    "bytes": 13184617448,
+    "matched_expected_editions": 190,
+    "additional_complete_receipts": 20,
+    "unclassified_objects": 6,
+    "source_payload_files": 420,
+    "delivery_releases": 30,
+    "payload_rehashed": false,
+    "public_admission": false
+  },
+  "national_issue_navigation_20261217": {
+    "base": "d76c7b00c58a4717679c449b86a2ee460cb29ad4",
+    "base_run": 50096141507,
+    "status": "candidate, no production claim",
+    "categories": 7,
+    "provider_records": 48004,
+    "topics": 17,
+    "citation_rows_checked": 619069,
+    "source_manifest_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+    "scope": "Historical nursing citations only. Distinct providers within each topic. No equipment, liability or current compliance inference."
+  },
   "financial_briefs_and_property_20261217": {
     "canonical": "https://jeremyhennessy.github.io/FacilitySignal/product/",
     "release": "f4bc59c12181a548c30cb47f88a623b2c3e4ec36",
