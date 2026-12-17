@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+### December 17 — NYC tower counts verified on the live app
+
+[Focused publication receipt](../research/tower_review_live_and_inspection_scope_20261217.md): the registration scope and Bellevue show exact row and group counts; both live CSVs matched. The exact full guarded live suite was still open at this check. Separate #765 inspection-type function audit matched 944 filtered scopes from the unchanged public archive; its own browser gate remains required.
+
 ### December 17 — National issue summary source readback
 
 [Independent check](../research/national_issue_candidate_readback_20261217.md) reproduced all 804 nonempty topic/jurisdiction scopes from 415 pinned shards for #765. This is data qualification only; #764 is merged at `d76c7b00c58a4717679c449b86a2ee460cb29ad4`, with guarded production acceptance still pending when checked. The historical replay below records its actual earlier state.

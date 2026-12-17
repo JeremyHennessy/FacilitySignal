@@ -1,4 +1,22 @@
 {
+  "nyc_tower_live_focused_20261217": {
+    "base_release": "d76c7b00c58a4717679c449b86a2ee460cb29ad4",
+    "workflow": 50096141507,
+    "focused_live": true,
+    "full_live_acceptance_at_check": false,
+    "checked_utc": "2026-12-17T16:55:35.552Z",
+    "receipt": "research/tower_review_live_and_inspection_scope_20261217.md",
+    "prepared_artifact": 17140337199,
+    "pages_artifact": 17140965821,
+    "inspection_candidate": "088189119a1480c1d8b916c6fe023d12dec91cbc",
+    "inspection_scope_audit": {
+      "scopes": 944,
+      "nonempty": 419,
+      "exportedRowsAcrossScopes": 21180,
+      "distinctSourceRows": 2492,
+      "sourceProperties": 95
+    }
+  },
   "national_issue_candidate_readback_20261217": {
     "candidate": "773fb91b554354d490c358b97195688e8a31fb66",
     "source_release": "f4bc59c12181a548c30cb47f88a623b2c3e4ec36",
