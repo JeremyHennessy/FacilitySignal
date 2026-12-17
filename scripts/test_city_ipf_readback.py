@@ -38,4 +38,21 @@ with sync_playwright() as pw:
   links=download('Export ICF-IID group with source links','links')
   assert [r['source_ordinal'] for r in links]==['61928','61929','61930']
   print(w,len(a),vals,len(links),flush=True)
+  p.goto(base+'#historical-reports?source=hospital&finance=maintenance'+('' if w==1440 else '&state=NY'))
+  matrix=download('Export all 38 measures for matching reports','finance')
+  def raw(file):
+   return json.load(open('FacilitySignal/web/'+file+'.json'))['records']
+  costs={tuple(k):v for k,v,_ in raw('cms-hospital-fy2024/property-periods') if w==1440 or k[2]=='NY'}
+  detail={tuple(k):v for k,v in raw('cms-hospital-fiscal-detail/statement')}
+  assert len(matrix)==len(costs)>25
+  for r in matrix:
+   k=tuple(r[c] for c in ['report_key','ccn','state','period_begin','period_end'])
+   v=detail[k]
+   assert list(r.values())[6:44]==['' if x is None else str(int(float(x))) for x in costs.pop(k)+v[15:]+v[:15]],k
+   assert r['report_url'].startswith(base+'#historical-report?') and 'report='+k[0] in r['report_url']
+  assert not costs
+  print('FINANCIAL',w,len(matrix),flush=True)
+  p.goto(matrix[0]['report_url'])
+  p.locator('main[data-ready=historical-report]').wait_for()
+  p.get_by_role('button',name='Export all 38 financial measures CSV',exact=True).wait_for()
   p.close()
