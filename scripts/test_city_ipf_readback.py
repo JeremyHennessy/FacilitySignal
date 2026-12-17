@@ -1,73 +1,37 @@
-from playwright.sync_api import sync_playwright,expect
+import json,hashlib,os,io,base64
 from pathlib import Path
-import json,hashlib,csv,threading
-from urllib.parse import urlencode,parse_qs,urlsplit
-from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
-class Local(SimpleHTTPRequestHandler):
- def log_message(self,*args): pass
-server=ThreadingHTTPServer(('127.0.0.1',0),Local)
-threading.Thread(target=server.serve_forever,daemon=True).start()
-root=f'http://127.0.0.1:{server.server_port}/FacilitySignal/product/'
-out=Path("review")
-out.mkdir(exist_ok=True)
-
-with sync_playwright() as p,p.chromium.launch() as browser:
- for width in (390,768,1024,1440,1920,2560,3440):
-  for utm in ('','?utm_source=chatgpt.com'):
-   page=browser.new_page(viewport=dict(width=width,height=960),service_workers="block")
-   page.set_default_timeout(30000)
-   base=root+utm
-   with page.expect_response(lambda r:"/product/product.js?" in r.url) as response:page.goto(base+"#facility?source=home-health&state=AL&ccn=017000")
-   assert hashlib.sha256(response.value.body()).hexdigest()=="97b923b3afc72f78fceb2189867f034f74cece94ddba5f73294fb259d4e5288a"
-   tag=page.locator('a[href*="provider=017000"][href*="tag=G0682"]').first
-   tag.click()
-   res=page.locator('#hha-results')
-   expect(res).to_have_attribute("data-rows","3")
-   page.reload()
-   expect(res).to_have_attribute("data-rows","3")
-   with page.expect_download() as dl:res.get_by_role('button',name="Export matching home health observations").click()
-   rows=list(csv.DictReader(dl.value.path().open(encoding='utf-8-sig')))
-   assert sorted(int(r['source_ordinal']) for r in rows)==[3,4,15]
-   assert all(r['qualified_ccn_literal']=='017000' and r['deficiency_tag']=='G0682' for r in rows)
-   assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-   res.evaluate("e=>e.scrollIntoView({block:'start'})")
-   page.screenshot(path=out/f'{width}-tag-{bool(utm)}.png')
-   page.get_by_role('link',name="Return to home health dossier").click()
-   expect(tag).to_be_visible(timeout=30000)
-   page.goto(base+"#hospice-regulatory?state=NC")
-   page.locator('#hospice-results tbody tr').first.get_by_role('button',name='34479',exact=True).click()
-   link=page.get_by_role('link',name='Open permanent hospice observation link')
-   href=link.get_attribute("href")
-   link.click()
-   detail=page.locator("#hospice-row-detail")
-   expect(detail).to_have_attribute("data-ordinal","34479")
-   page.reload()
-   expect(page.locator('#hospice-results')).to_have_attribute('data-rows','1')
-   expect(detail.locator("tbody tr")).to_have_count(31)
-   with page.expect_download() as dl:page.get_by_role('button',name="Export matching hospice observations").click()
-   row,=list(csv.DictReader(dl.value.path().open(encoding='utf-8-sig')))
-   assert row['source_ordinal']=='34479' and row['state_code']=='NC' and row['qualified_ccn_literal']=='341500'
-   assert row['source_sha256']=='a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6'
-   assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-   detail.evaluate("e=>e.scrollIntoView({block:'start'})")
-   page.screenshot(path=out/f'{width}-hospice-{bool(utm)}.png')
-   for bad in [href.replace('state=NC','state=AL'),href+'&row=34479',href.replace(row['source_sha256'],'0'*64)]:
-    page.goto('about:blank')
-    page.goto(base+bad)
-    expect(page.locator('#hospice-regulatory-history')).to_contain_text('does not identify a retained hospice source observation')
-    assert not page.locator('#hospice-results').count()
-   page.close()
-with sync_playwright() as p,p.chromium.launch() as browser:
- page=browser.new_page(viewport=dict(width=1440,height=960))
- calls=[]
- def inject(route):
-  calls.append(route.request.url)
-  if len(calls)==1:route.fulfill(status=503,body="Temporary unavailable")
-  else:route.continue_()
- page.route('**/web/cms-hospital-remaining-vha/shards/remaining-vha-behavioral-vha-unlinked-OK.json?*',inject)
- page.goto(root+"#hospital-final-catalog?kind=remaining-vha-behavioral&state=")
- page.locator('main[data-ready=hospital-final-catalog]').wait_for()
- expect(page.locator('#final-catalog-research-results')).to_contain_text('660 matching')
- assert len(calls)==2 and calls[0]==calls[1]
- page.close()
-server.shutdown()
+from PIL import Image
+root=Path(os.environ['RUNNER_TEMP'])
+a=next((root/'prep').rglob('greenfield-product-evidence'))
+b=next((root/'live').rglob('greenfield-product-live'))
+def read(d):
+ return json.loads((d/'report.json').read_bytes())
+def index(d):
+ return {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in d.rglob('*.png')}
+x,y=index(a.parent),index(b.parent)
+print('COMPARE',len(x),len(y),sum(v==x.get(k) for k,v in y.items()))
+expected=read(a)['entry_checks'][0]['browser_asset_sha256']
+assert expected['product.js']=='e10a673eeb4f0ff7a2776153fd0eb67bdb99b93cb0c5118a09054a318a900f41'
+widths=[390,768,1024,1440,1920,2560,3440]
+assert read(b)['widths']==widths
+visits=read(b)['entry_checks']
+assert {r['url'] for r in visits}=={'https://jeremyhennessy.github.io/FacilitySignal/product/'+q for q in ('','?utm_source=chatgpt.com')}
+assert all(r['warm_reload'] and r['browser_asset_sha256']==expected for r in visits)
+for mode,d in [('prepared',a.parent),('live',b)]:
+ w=json.loads(next(d.rglob('water-review.json')).read_bytes())
+ assert w['status']=='PASS' and w['mode']==mode and w['widths']==widths and w['water_sha256']=='02a8d34a68d6fda12e92fd944c34364440a45d00046897bb6b7f402742427c5b'
+targets=['water-changes','water-archived-tower','ipf-return-ordinary','ipf-return-utm']+['water-updated-FS-'+n for n in ('094','185','186','191','192')]
+for t in targets:
+ names=[str(w)+'-'+t+'.png' for w in widths]
+ assert all(n in x and n in y for n in names)
+ print('TARGET',t,sum(x[n]==y[n] for n in names))
+board=Image.new('RGB',(960,900),'white')
+for i,n in enumerate([str(w)+'-'+t+'.png' for t in ['water-changes','water-updated-FS-094'] for w in widths]):
+ im=Image.open(b/'water'/n).convert('RGB')
+ im.thumbnail((318,178))
+ board.paste(im,((i%3)*320,(i//3)*180))
+buf=io.BytesIO()
+board.save(buf,format='JPEG',quality=78)
+data=base64.b64encode(buf.getvalue()).decode()
+for i in range(0,len(data),1900): print("SCREEN",data[i:i+1900])
+print("CHECKED",expected['product.js'],len(visits),len(data))
