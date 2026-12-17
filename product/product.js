@@ -4463,12 +4463,24 @@ function hospiceSurveyRowRef(x){
  return hospiceSurveyRef(new URLSearchParams({state:x[1],ccn:x[4],event:x[10],date:x[9],reporter:x[6],edition:hospiceSurveySource}))
 }
 function hospiceSurveyRefMatches(x,p){const key=hospiceSurveyRowRef(x);return !!key&&hospiceSurveyRefKeys.every(k=>key[k]===p[k])}
-function renderHospiceSurveyRows(sec,m,rows,{dossier=false,exactSurvey=false}={}){
+const hospiceObservationKeys=["state","row","edition"];
+function hospiceObservationRef(params){
+ if(!params.has("row"))return undefined;
+ if(params.size!==hospiceObservationKeys.length||hospiceObservationKeys.some(k=>params.getAll(k).length!==1))return null;
+ const [state,row,edition]=hospiceObservationKeys.map(k=>params.get(k)),ordinal=Number(row);
+ return /^[A-Z]{2}$/.test(state)&&/^[1-9][0-9]{0,4}$/.test(row)&&ordinal>=2&&ordinal<=89042&&edition===hospiceSurveySource?{state,row,edition}:null
+}
+function hospiceObservationMatches(x,ref){return x[1]===ref.state&&x[0]===Number(ref.row)}
+function renderHospiceSurveyRows(sec,m,rows,{dossier=false,exactSurvey=false,exactObservation=false}={}){
  const detail=node("div","panel");detail.id="hospice-results";detail.dataset.rows=String(rows.length);detail.setAttribute("aria-live","polite");
  const stats=facts([["Matching historical observations",n(rows.length)],["Non-memo tag rows",n(rows.filter(x=>x[23]==="nonmemo_tag").length)],["Memo rows",n(rows.filter(x=>x[23]==="memo").length)],["No reported tag",n(rows.filter(x=>x[23]==="no_tag_reported").length)],["Directory candidate observations",n(rows.filter(x=>x[28]).length)]]);
  const out=button("Export matching hospice observations",()=>csv("facilitysignal-hospice-surveys.csv",[["source_id","source_sha256","source_period",...hospiceSurveyFields],...rows.map(x=>[m.source.source_id,hospiceSurveySource,m.source.report_period,...x])]),"secondary");out.disabled=!rows.length;
  const record=panel("Source observation detail",node("p","small","Select a source row to inspect all retained factual fields and qualification states."));record.id="hospice-row-detail";
- function inspect(x){record.replaceChildren(node("h3",null,"Source observation "+x[0]),hospiceSurveyLimit(),table(["Source field","Retained value"],hospiceSurveyFields.map((k,i)=>[k.replaceAll("_"," "),x[i]])));record.dataset.ordinal=String(x[0]);record.scrollIntoView({block:"nearest"})}
+ function inspect(x,scroll=true){
+  record.replaceChildren(node("h3",null,"Source observation "+x[0]),hospiceSurveyLimit(),table(["Source field","Retained value"],hospiceSurveyFields.map((k,i)=>[k.replaceAll("_"," "),x[i]])));
+  if(!exactObservation)record.append(link("Open permanent hospice observation link",route("hospice-regulatory",{state:x[1],row:x[0],edition:hospiceSurveySource}),"button secondary"));
+  record.dataset.ordinal=String(x[0]);if(scroll)record.scrollIntoView({block:"nearest"})
+ }
  let index=1;const max=Math.max(1,Math.ceil(rows.length/25));
  function draw(){
   const pager=add(node("div","pager"),node("span","page-count","Page "+index+" of "+max));if(index>1)pager.append(button("Previous",()=>{index--;draw()},"secondary"));if(index<max)pager.append(button("Next",()=>{index++;draw()},"secondary"));
@@ -4479,18 +4491,30 @@ function renderHospiceSurveyRows(sec,m,rows,{dossier=false,exactSurvey=false}={}
   });
   detail.replaceChildren(stats,add(controls(),out),entries.length?table(["Source row","Qualified CCN","Jurisdiction","Survey end date","Survey event","Tag","Record kind","Immediate jeopardy","Authority","Provider association"],entries):node("p","notice","No retained hospice observations match this scope; not evidence of compliance."),pager,record)
  }
- sec.append(detail);draw()
+ sec.append(detail);draw();if(exactObservation&&rows.length===1)inspect(rows[0],false)
 }
 function hospiceSurveyUnavailable(sec){sec.replaceChildren(node("h2",null,hospiceSurveyTitle),node("p","notice","Verified historical hospice observations unavailable. No certification, compliance or facility association inferred."));sec.dataset.ready="error"}
 async function hospiceSurveyResearch(p,signal,epoch){
  app.append(pagehead("Inspections & risk / hospice","Hospice survey research","Search admitted published historical source observations, reported tags and qualified provider associations."),panel("Related research",link("Return to inspections & risk",route("inspections"),"button secondary"),link("Browse hospice providers",route("directory",{source:"hospice"}),"button secondary")));
  const sec=panel(hospiceSurveyTitle,node("p","loading","Checking qualified historical hospice records…"));sec.id="hospice-regulatory-history";app.append(sec);
  try{
-  const key=hospiceSurveyRef(new URLSearchParams(location.hash.split("?").slice(1).join("?")));
-  const invalid=()=>{sec.replaceChildren(node("h2",null,hospiceSurveyTitle),node("p","notice","This link does not identify a retained hospice survey group. No broader results or compliance status are inferred."),link("Search all hospice observations",route("hospice-regulatory"),"button secondary"));sec.dataset.ready="invalid"};
+  const params=new URLSearchParams(location.hash.split("?").slice(1).join("?")),observation=hospiceObservationRef(params);
+  const key=observation===undefined?hospiceSurveyRef(params):undefined;
+  const invalid=(name="survey group")=>{sec.replaceChildren(node("h2",null,hospiceSurveyTitle),node("p","notice","This link does not identify a retained hospice "+name+". No broader results or compliance status are inferred."),link("Search all hospice observations",route("hospice-regulatory"),"button secondary"));sec.dataset.ready="invalid"};
+  if(observation===null){invalid("source observation");return}
   if(key===null){invalid();return}
   const m=await hospiceSurveyManifest(signal);
   if(epoch!==serial||signal.aborted)return;
+  if(observation){
+   if(!Object.hasOwn(m.shards,observation.state)){invalid("source observation");return}
+   const rows=(await hospiceSurveyShard(m,observation.state,signal)).filter(x=>hospiceObservationMatches(x,observation));
+   if(epoch!==serial||signal.aborted)return;
+   if(rows.length!==1){invalid("source observation");return}
+   sec.replaceChildren(node("h2",null,"Exact reported hospice observation"),hospiceSurveyLimit(),
+    facts([["Reported jurisdiction",observation.state],["Source row",observation.row],["Source report period",m.source.report_period]]),
+    link("Browse hospice observations in this jurisdiction",route("hospice-regulatory",{state:observation.state}),"button secondary"));
+   renderHospiceSurveyRows(sec,m,rows,{exactObservation:true});sec.append(provenance("CMS QCOR published hospice structured survey workbook",m.source.report_url));sec.dataset.ready="true";return
+  }
   if(key){
    if(!Object.hasOwn(m.shards,key.state)){invalid();return}
    const rows=(await hospiceSurveyShard(m,key.state,signal)).filter(x=>hospiceSurveyRefMatches(x,key));
@@ -4587,6 +4611,14 @@ function hhaObservationRef(params){
  const state=params.get("state"),row=params.get("row"),edition=params.get("edition"),ordinal=Number(row);
  return /^[A-Z]{2}$/.test(state)&&/^[1-9][0-9]{0,5}$/.test(row)&&ordinal>=2&&ordinal<=134771&&edition===hhaSurveySource?{state,row,edition}:null
 }
+const hhaProviderTagKeys=["state","provider","tag","edition"];
+function hhaProviderTagRef(params){
+ if(!params.has("provider"))return undefined;
+ if(params.size!==hhaProviderTagKeys.length||hhaProviderTagKeys.some(k=>params.getAll(k).length!==1))return null;
+ const [state,provider,tag,edition]=hhaProviderTagKeys.map(k=>params.get(k));
+ return /^[A-Z]{2}$/.test(state)&&/^[0-9A-E][0-9][0-9]{4}$/.test(provider)&&/^[A-Z][0-9]{4}$/.test(tag)&&edition===hhaSurveySource?{state,provider,tag,edition}:null
+}
+function hhaProviderTagMatches(x,p){return x[1]===p.state&&x[4]===p.provider&&x[12]===p.tag&&x[24]==="nonmemo_tag"&&x[27]===true}
 function hhaObservationMatches(observation,ref){return observation[1]===ref.state&&observation[0]===Number(ref.row)}
 function renderHhaSurveyRows(sec,m,rows,{dossier=false,exactSurvey=false,exactObservation=false}={}){
  const detail=node("div","panel");detail.id="hha-results";detail.dataset.rows=String(rows.length);detail.setAttribute("aria-live","polite");
@@ -4620,11 +4652,22 @@ async function hhaSurveyResearch(p,signal,epoch){
   if(reload){sec.dataset.ready="loading";sec.replaceChildren(node("h2",null,hhaSurveyTitle),node("p","loading","Checking qualified historical home-health records…"))}
  try{
    const params=new URLSearchParams(location.hash.split("?").slice(1).join("?")),observation=hhaObservationRef(params);
-   const key=observation===undefined?hhaSurveyRef(params):undefined;
+   const providerTag=hhaProviderTagRef(params),key=observation===undefined&&providerTag===undefined?hhaSurveyRef(params):undefined;
    const invalidEvent=(name="survey group")=>{sec.replaceChildren(node("h2",null,hhaSurveyTitle),node("p","notice","This link does not identify a retained home health "+name+". No broader results or compliance status are inferred."),link("Search all home health observations",route("hha-regulatory"),"button secondary"));sec.dataset.ready="invalid"};
+   if(providerTag===null){invalidEvent("provider and deficiency tag");return}
    if(observation===null){invalidEvent("source observation");return}
    if(key===null){invalidEvent();return}
    const m=await hhaSurveyManifest(signal,reload);
+   if(providerTag){
+    if(!Object.hasOwn(m.shards,providerTag.state)){invalidEvent("provider and deficiency tag");return}
+    const rows=(await hhaSurveyShard(m,providerTag.state,signal,reload)).filter(x=>hhaProviderTagMatches(x,providerTag));
+    if(epoch!==serial||signal.aborted)return;
+    if(!rows.length){invalidEvent("provider and deficiency tag");return}
+    sec.replaceChildren(node("h2",null,"Exact home health provider deficiency tag"),hhaSurveyLimit(),
+     facts([["Qualified CCN",providerTag.provider],["Reported jurisdiction",providerTag.state],["Reported tag",providerTag.tag],["Source report period",m.source.report_period]]),
+     link("Return to home health dossier",route("facility",{source:"home-health",state:providerTag.state,ccn:providerTag.provider}),"button secondary"));
+    renderHhaSurveyRows(sec,m,rows,{dossier:true});sec.append(provenance("CMS QCOR published home-health structured survey workbook",m.source.report_url));sec.dataset.ready="true";return
+   }
    if(observation){
     if(epoch!==serial||signal.aborted)return;
     if(!Object.hasOwn(m.shards,observation.state)){invalidEvent("source observation");return}
@@ -6004,7 +6047,7 @@ async function fillFacilitySummary(sec,r,p,signal,epoch,hhaRows=null){
    tile("hha-ij-rows","Reported immediate jeopardy observations",n(hhaRows.filter(x=>String(x[16]).toLowerCase()==="yes").length),"Reported yes only; not unique surveys");
    tile("hha-latest-date","Most recent retained survey date",dates.at(-1)||"Not reported","Historical source date, not present compliance");
    const tags=new Map();for(const row of nonmemo){if(row[12])tags.set(row[12],(tags.get(row[12])||0)+1)}
-   if(tags.size)notes.append(add(node("section","client-summary-detail"),node("h3",null,"Most frequent retained home health deficiency tags"),table(["Reported tag","Historical source observations"],[...tags].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,5).map(([tag,count])=>[link(tag,route("hha-regulatory",{state:r.state,q:tag,kind:"nonmemo_tag"})),n(count)]))));
+   if(tags.size)notes.append(add(node("section","client-summary-detail"),node("h3",null,"Most frequent retained home health deficiency tags"),table(["Reported tag","Historical source observations"],[...tags].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,5).map(([tag,count])=>[link(tag,route("hha-regulatory",{state:r.state,provider:r.ccn,tag,edition:hhaSurveySource})),n(count)]))));
    notes.append(node("p","small","These historical records may overlap the earlier QCOR edition. No matched observations is not evidence of compliance. Inspect source rows and qualification states below."));
   }
  }
