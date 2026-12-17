@@ -980,6 +980,19 @@ function hospitalAmountsFor(evidence,r,x){
  return [...row.amounts,...(row.details||Array(22).fill(undefined))];
 }
 const showHospitalAmount=v=>v===null?"Not reported":(v<0?"−":"")+"$"+n(Math.abs(v));
+function hospitalFiscalMatrix(items,evidence){
+ const fields=fiscalMeasures.map(([id])=>id+"_usd");
+ need(fields.length===38&&new Set(fields).size===38,"Hospital financial columns");
+ const seen=new Set();
+ return [["ccn","state","provider","report_key","period_begin","period_end",...fields,"report_url","costs_projection_sha256","statement_projection_sha256","scope"],
+ ...items.map(({provider:r,report:x})=>{
+  const values=hospitalAmountsFor(evidence,r,x);
+  need(!seen.has(x.report_key)&&values.length===fields.length&&values.every(v=>v===null||Number.isSafeInteger(v)),"Incomplete or duplicate fiscal report");
+  seen.add(x.report_key);
+  const href=route("historical-report",{source:r.source,state:r.state,ccn:r.ccn,report:x.report_key});
+  return [r.ccn,r.state,r.name,x.report_key,x.period_begin,x.period_end,...values,new URL(href,location.href).href,hospitalFiscalPin.sha,hospitalDetailPin.sha,"CMS FY2024. Blank amounts are unknown. Measures may overlap. Compare identical fiscal dates only. See the report for definitions and worksheets."]
+ })]
+}
 function hospitalFinancialCSV(items,evidence,indices){
  return [["ccn","state","provider","report_key","period_begin","period_end","metric","label","value_usd","status","definition","worksheet","source","source_sha256","projection_sha256","scope"],
  ...items.flatMap(({provider:r,report:x})=>{
@@ -1068,7 +1081,8 @@ async function fiscalSearch(p,rows,periods,signal,epoch){
   const sheet=button("Export selected reports CSV",()=>csv("facilitysignal-selected-reports.csv",hospitalFinancialCSV(picked(),evidence,fiscalMeasures.map((_,i)=>i))),"secondary");
   save.disabled=compareReports.disabled=sheet.disabled=true;
   feedback.setAttribute("role","status");
-  result.append(add(controls(),button(i>=16?"Export matching financial measure CSV":"Export all matching costs CSV",()=>csv("facilitysignal-hospital-"+p.finance+".csv",hospitalFinancialCSV(hits,evidence,[i])),"secondary"),save,compareReports,evidence.values().next().value.details?sheet:null,link("Open portfolio","#portfolio","button secondary")),feedback,
+  result.append(add(controls(),button(i>=16?"Export matching financial measure CSV":"Export all matching costs CSV",()=>csv("facilitysignal-hospital-"+p.finance+".csv",hospitalFinancialCSV(hits,evidence,[i])),"secondary"),save,compareReports,evidence.values().next().value.details?sheet:null,
+   evidence.values().next().value.details?button("Export all 38 measures for matching reports",()=>csv("facilitysignal-matching-hospital-reports.csv",hospitalFiscalMatrix(hits,evidence)),"secondary"):null,link("Open portfolio","#portfolio","button secondary")),feedback,
    namedTable("hospital-expense-results","Hospital expense matches",["Save","Provider","Report key","Fiscal period",fiscalMeasures[i][1]+" (USD)"],subset.map(item=>{
     const {provider:r,report:x}=item,c=node("input");c.type="checkbox";c.setAttribute("aria-label","Select "+r.name+" report "+x.report_key);
     c.addEventListener("change",()=>{
