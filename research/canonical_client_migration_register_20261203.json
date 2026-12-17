@@ -1,4 +1,18 @@
 {
+  "national_issues_fiscal_hosted_readback_20261217": {
+    "checked_utc": "2026-12-17T18:26:21.786Z",
+    "main": "316ab1db12b862553b6cd546ab78215c145f8eff",
+    "guard": 50116239703,
+    "prepared_zip_artifact": 17150465168,
+    "focused_hosted_browser": true,
+    "full_hosted_acceptance": false,
+    "alaska_rows": 49,
+    "alaska_providers": 20,
+    "exact_fiscal_periods": 113,
+    "exact_tower_rows": 2492,
+    "source_admitted": false,
+    "receipt": "research/national_issues_fiscal_live_20261217.md"
+  },
   "fiscal_comparison_readback_20261217": {
     "checked_utc": "2026-12-17T18:23:28.550Z",
     "candidate": "316ab1db12b862553b6cd546ab78215c145f8eff",

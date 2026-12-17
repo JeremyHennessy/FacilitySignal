@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+### December 17 — #765 reaches production; focused browser acceptance
+
+[Independent hosted readback](../research/national_issues_fiscal_live_20261217.md) matched 49 Alaska sprinkler CMS rows, the exact saved-search round trip, 113 hospital maintenance cohorts, and the four inspection groups containing 2,492 historical tower rows. The prepared script repeated the full 48-measure arithmetic audit. Qualify, prepare and deploy passed; the full hosted gate remains open. Do not advance main while it runs.
+
 ### December 17 — Fiscal period comparison replay
 
 [Public-source calculation readback](../research/fiscal_period_comparison_readback_20261217.md) verified 9,592 period rows across 48 hospital and nursing amounts in #765. Missing and split amounts remained blank, negative and half-dollar medians retained numeric values, and drill-down links retained the exact dates and active scope. This is separate from the ongoing hosted guard; no new financial data was admitted.
