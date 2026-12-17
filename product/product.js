@@ -1972,6 +1972,30 @@ function waterFilters(sites,p){
   (!p.source||r.address_candidates.some(([k,id])=>k===p.source&&id===p.ccn))&&
   (!text||[r.facname,r.address,r.zipcode,r.reported_organization,r.bin_bbl,r.uid].some(x=>String(x??"").toUpperCase().includes(text))))
 }
+function waterTowerReview(d,sites){
+ const pairs=new Map(),values=[];
+ for(const site of sites){
+  if(!site.bin_bbl)continue;
+  if(!pairs.has(site.bin_bbl))pairs.set(site.bin_bbl,new Set());
+  pairs.get(site.bin_bbl).add(site.row)
+ }
+ for(const [pair,siteRows] of pairs){
+  const records=d.properties[pair],groups=new Map();
+  for(const family of ["FS-094","FS-095"]){
+   for(const raw of records[family]||[]){
+    const row=waterValues(raw,d.columns[family]),id=String(row.system_id??"").trim();
+    if(!groups.has(id))groups.set(id,{"FS-094":[],"FS-095":[]});
+    groups.get(id)[family].push(row.row)
+   }
+  }
+  for(const [id,group] of groups){
+   const reg=group["FS-094"],ins=group["FS-095"];
+   const status=!id?"Missing system ID. Rows cannot be linked.":!reg.length?"Inspection rows only. Check registry history.":!ins.length?"Registration rows only. Request inspection records.":"Both sources report the ID. Review inspection details.";
+   values.push([pair,id,reg.length,ins.length,status,reg.join(" | "),ins.join(" | "),[...siteRows].join(" | ")])
+  }
+ }
+ return values
+}
 function waterList(d,sites,p){
  const types=waterOptions(sites,"factype","All site types"),boroughs=waterOptions(sites,"boro","All boroughs");
  need((!p.family||Object.hasOwn(waterFamilies,p.family))&&(!p.boro||boroughs.some(x=>x[0]===p.boro))&&
@@ -1990,6 +2014,15 @@ function waterList(d,sites,p){
   ["Pairs corroborated by building and parcel data",n(properties.filter(k=>d.properties[k]["FS-188"]).length)],
   ["Pairs with equipment, permit or benchmark evidence",n(properties.filter(k=>Object.keys(d.properties[k]).some(id=>id!=="FS-188")).length)]]));
  if(rows.length){
+  const towers=waterTowerReview(d,rows);
+  if(towers.length){
+   const systems=towers.filter(row=>row[1]&&row[2]).length;
+   section.append(node("p","small",n(systems)+" registered building and system ID pairs across matching sites. Shared properties count once. Inspection rows may repeat a visit. Missing records do not establish compliance or equipment use."),
+    button("Export cooling tower review CSV",()=>csv("FacilitySignal-tower-review.csv",[
+     ["building_lot","system_id","registration_rows","inspection_rows","review","registration_source_rows","inspection_source_rows","matching_city_site_rows","registration_dataset","registration_updated_utc","inspection_dataset","inspection_updated_utc","evidence_sha256","scope"],
+     ...towers.map(row=>[...row,d.sources["FS-094"].dataset,d.sources["FS-094"].rows_updated_utc,d.sources["FS-095"].dataset,d.sources["FS-095"].rows_updated_utc,waterPin.sha,"Property evidence only. Counts are source rows. Verify current operation, responsibility and compliance independently."])
+    ]),"secondary"))
+  }
   const columns=d.columns["FS-182"].filter(x=>x!=="address_candidates");
   section.append(button("Export matching sites CSV",()=>csv("FacilitySignal-city-sites.csv",[[...columns,"site_url","city_dataset","updated_utc","evidence_sha256","limits"],...rows.map(r=>[
    ...columns.map(k=>r[k]),new URL(siteHref(r),location.origin+location.pathname).href,d.sources["FS-182"].dataset,d.sources["FS-182"].rows_updated_utc,waterPin.sha,waterBoundary])])),
