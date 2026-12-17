@@ -1,7 +1,7 @@
-"""Regression checks for public-only HHA hosted diagnostics."""
+"""Regression checks for public-only national QCOR hosted diagnostics."""
 import unittest
 
-from hha_browser_fixture import national_hha_request_failures
+from hha_browser_fixture import national_hha_request_failures, national_qcor_request_failures
 
 
 class TestNationalHhaRequestFailures(unittest.TestCase):
@@ -25,6 +25,23 @@ class TestNationalHhaRequestFailures(unittest.TestCase):
             {"path": "manifest.json", "failure": "net::ERR_TIMED_OUT"},
             {"path": "shards/AK.json", "failure": "request_failed"},
         ])
+
+    def test_hospice_cannot_report_previous_hha_failure(self):
+        hospice = self.root.replace("cms-qcor-hha-factual", "cms-qcor-hospice")
+        rows = [
+            {"path": hospice + "shards/AL.json?v=pin", "status": 503, "body": "do not retain"},
+            {"path": hospice + "manifest.json", "failure": "unexpected details"},
+            {"path": hospice + "shards/ZZ.json", "status": 429},
+            {"path": self.root + "shards/AL.json", "status": 503},
+        ]
+        self.assertEqual(national_qcor_request_failures(rows, self.base, ["AL"], "hospice"), [
+            {"path": "shards/AL.json", "status": 503},
+            {"path": "manifest.json", "failure": "request_failed"},
+        ])
+
+    def test_caller_cannot_select_an_unreviewed_pack(self):
+        with self.assertRaises(KeyError):
+            national_qcor_request_failures([], self.base, [], "../private")
 
     def test_bounds_to_latest_twenty(self):
         rows = [{"path": self.root + "manifest.json", "status": 400 + i} for i in range(30)]

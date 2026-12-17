@@ -38,7 +38,13 @@ def read_hha_browser_fixture(read_bytes):
 
 def national_hha_request_failures(events, base, jurisdictions):
     """Keep only transport outcomes for the admitted, same-origin HHA manifest and shards."""
-    root = urlsplit(urljoin(base, "../web/cms-qcor-hha-factual/"))
+    return national_qcor_request_failures(events, base, jurisdictions, "hha")
+
+
+def national_qcor_request_failures(events, base, jurisdictions, dataset):
+    """The two admitted national QCOR paths are explicit; never accept a caller-supplied path."""
+    pack = {"hha": "cms-qcor-hha-factual", "hospice": "cms-qcor-hospice"}[dataset]
+    root = urlsplit(urljoin(base, f"../web/{pack}/"))
     allowed = {"manifest.json"} | {f"shards/{state}.json" for state in jurisdictions
                                   if re.fullmatch(r"[A-Z]{2}", state)}
     result = []
