@@ -1,4 +1,34 @@
 {
+  "checkpoint_2026_12_17_1120_icf_promotion_candidate": {
+    "checked_utc": "2026-12-17T11:20:57.747Z",
+    "main_commit": "f523e20805268d594c88c6d3a1dc9291f3ca1397",
+    "last_accepted_live": "c0958263ce7055a020d2be81de1c5295cb0fcea7",
+    "registry_guard": {
+      "run": 50035462401,
+      "admission": 154243807634,
+      "prepare": 154243981766,
+      "state": "in_progress; actual restore verification"
+    },
+    "linked_icf": {
+      "pr": 759,
+      "exact_code_only": "3a5e60cc36cde99879ef85f34e583a883c71ae72",
+      "exact_restore": 50030625142,
+      "restore_artifact": 17106168061,
+      "restore_sha256": "7511ef7552ce809a162ecdf43ebc152dab12d98aa69a0c0b92419a44d903bbb7",
+      "checkout_artifact": 17107321615,
+      "checkout_sha256": "5a3ccead9e6a524b5119fa693dc37cd52a035d801dd908c456c6895582ee5e80",
+      "layout_checks": 3885,
+      "regulatory_checks": 91,
+      "registry_returns": 8,
+      "visual_widths": [
+        390,
+        1440
+      ],
+      "promotion_standard": 50040946418,
+      "promotion_checkout": 50040946497,
+      "merged": false
+    }
+  },
   "checkpoint_2026_12_17_1050_registry_guard": {
     "checked_utc": "2026-12-17T10:50:14.331Z",
     "main_commit": "f523e20805268d594c88c6d3a1dc9291f3ca1397",
