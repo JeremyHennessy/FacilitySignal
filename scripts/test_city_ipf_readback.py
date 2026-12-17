@@ -9,28 +9,27 @@ out=Path(os.environ['RUNNER_TEMP'])/'public-check'
 out.mkdir(exist_ok=True)
 
 with sync_playwright() as p,p.chromium.launch() as browser:
- request=browser.new_context().request
- source="https://jeremyhennessy.github.io/FacilitySignal/web/cms-qcor-clia/"
- manifest=request.get(source+"manifest.json")
- assert hashlib.sha256(manifest.body()).hexdigest()=="805a4ef4baaadb6c48335a22717ba8a5813ed4d6d30e41f9ae59a4d8ab8b3cfb"
- raw=request.get(source+"shards/AK.json")
- assert hashlib.sha256(raw.body()).hexdigest()==manifest.json()['shards']['AK']['sha256']
+ req=browser.new_context().request
+ raw=req.get("https://jeremyhennessy.github.io/FacilitySignal/web/cms-qcor-opo/shards/observations.json")
+ assert hashlib.sha256(raw.body()).hexdigest()=="b7213eccf433f5b797aa43ec6d8fbde4625010e951a05b7302dfa3c77f46fc31"
  rows=raw.json()["rows"]
- key=next(x[1] for x in rows if x[8]=="clia_registry_candidate" and x[5]=="nonmemo_tag")
+ key=rows[0][1]
  expected=[x for x in rows if x[1]==key]
  for width in [390,768,1024,1440,1920,2560,3440]:
-  page=browser.new_page(viewport=dict(width=width,height=900),service_workers="block")
-  page.on("response",lambda r:print("HTTP",r.status,urlsplit(r.url).path) if r.status>=400 else None)
-  with page.expect_response(lambda r:"/product/product.js?" in r.url) as response:page.goto(root+"#clia-regulatory?state=AK")
+  page=browser.new_page(viewport=dict(width=width,height=915),service_workers='block')
+  page.on('response',lambda r:print('HTTP',r.status,urlsplit(r.url).path) if r.status>=400 else None)
+  with page.expect_response(lambda r:"/product/product.js?" in r.url) as response:page.goto(root+'#opo-regulatory')
   assert hashlib.sha256(response.value.body()).hexdigest()=="5bb5b5ed690884c37ad5830d9c9167d7919e6689dbca9e60a80c698e427887d4"
-  sec=page.locator("#clia-history[data-ready=true]")
-  sec.locator('input[name=q]').fill(key)
-  sec.get_by_role("button",name="Search CLIA surveys").click()
-  page.locator("#clia-results").get_by_role("link",name=key,exact=True).first.click()
+  op=page.locator("#opo-history[data-ready=true]")
+  od=op.locator("#opo-results")
+  op.locator("input[name=opo_q]").fill(key)
+  op.get_by_role("button",name="Apply OPO filters").click()
+  with page.expect_download() as dl:od.get_by_role("button",name="Export matching OPO observations",exact=True).click()
+  assert [int(x["source_ordinal"]) for x in csv.DictReader(dl.value.path().open(encoding="utf-8-sig"))]==[x[0] for x in expected]
+  od.get_by_role("link",name=key,exact=True).first.click()
   page.locator('main[data-ready=certification-registry]').wait_for()
-  assert page.locator("#certification-history[data-ready=true]").count()==1
-  assert sec.locator("#clia-results tbody tr").count()==min(25,len(expected))
-  sec.get_by_role("link",name="Search source CLIA observations",exact=True).click()
-  expect(sec.locator("input[name=q]")).to_have_value(key)
+  assert od.locator("tbody tr").count()==min(25,len(expected))
+  op.get_by_role("link",name="Search all historical OPO observations",exact=True).click()
+  expect(op.locator('input[name=opo_q]')).to_be_visible()
   print("TARGET",width,key,len(expected))
   page.close()
