@@ -1,4 +1,26 @@
 {
+  "checkpoint_2026_12_17_0920_icf_portable_links": {
+    "main": "d923c8e68852782ce9a6af034034c3b3a0a99ef4",
+    "draft": 759,
+    "commit": "1b114dee394e2e3db241b5c4550c7f8673c750bb",
+    "source_id": "FS-031",
+    "public_artifact": 17086944817,
+    "verified_shards": 32,
+    "identifiers": 6239,
+    "groups": 113034,
+    "observations": 385312,
+    "memo_rows": 143667,
+    "native_tests": [
+      390,
+      1440
+    ],
+    "fixture_unit_pass": true,
+    "checkout_run": 50019667403,
+    "standard_run": 50019667382,
+    "published": false,
+    "reserved_candidate": 758,
+    "other_active": 747
+  },
   "checkpoint_2026_12_17_0850_icf_full_acceptance": {
     "pr": 756,
     "release_commit": "c0958263ce7055a020d2be81de1c5295cb0fcea7",
