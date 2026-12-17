@@ -5082,5 +5082,43 @@
     "guarded_run": 49988484512,
     "recovery_main": "b3fcd151f320076b6debbe14dfc9ea9dba56f209",
     "no_new_source_or_azure_write": true
+  },
+  "guarded_756_national_hospice_diagnostic_20261217_0750": {
+    "checked_utc": "2026-12-17T07:52:46.519Z",
+    "exact_main_sha": "c0958263ce7055a020d2be81de1c5295cb0fcea7",
+    "guarded_run": 49988484512,
+    "status": "SCOPED_LIVE_VERIFIED_GUARD_ACTIVE",
+    "first_hosted_failure": {
+      "job": 154104869077,
+      "scope": "national HHA explicit source verification error"
+    },
+    "second_hosted_failure": {
+      "job": 154121392266,
+      "at": "2026-12-17T07:36:37Z",
+      "scope": "national hospice",
+      "observed": "results table absent at exact test line 1588",
+      "cause": null,
+      "partial_artifact": 17091178023,
+      "sha256": "25de1700c71246802150560a1cc0464f30e987f4889c8c5cc5876cbd5c6313b4"
+    },
+    "latest_hosted": {
+      "job": 154133770692,
+      "state": "in_progress"
+    },
+    "ordinary_chrome": {
+      "scope": "national hospice",
+      "rows": 78509,
+      "asset_stamp": "5bb5b5ed690884c3",
+      "section_state": "true"
+    },
+    "draft": {
+      "pr": 757,
+      "sha": "01bceb3ec01077917619c73c8e863f5588414d50",
+      "focused_tests": 4,
+      "standard_run": 50004582205,
+      "browser_run": 50004582186
+    },
+    "last_full_recovery": "b3fcd151f320076b6debbe14dfc9ea9dba56f209",
+    "no_new_source_or_azure_write": true
   }
 }
