@@ -1,25 +1,43 @@
-from urllib.request import urlopen
-import json,hashlib
-BASE='https://jeremyhennessy.github.io/FacilitySignal/product/'
-args=type('Args',(),{'live':True})
-hha_present=True
-if True:
-    def hha_bytes(path):
-        if args.live:
-            with urlopen(BASE+"../web/cms-qcor-hha-factual/"+path,timeout=45) as r:return r.read()
-        return (ROOT/"web/cms-qcor-hha-factual"/path).read_bytes()
-    if hha_present:
-        hha_raw=hha_bytes("manifest.json")
-        assert hashlib.sha256(hha_raw).hexdigest()=="5f9b09fa60bec68d849215a0a2fd01cb89893220a4664b1e483079fa03cb2243"
-        hha_m=json.loads(hha_raw);hha_fields=hha_m["source"]["fields"]
-        assert len(hha_m["shards"])==55 and hha_m["summary"]["source_observations"]==134770 and len(hha_fields)==30
-        for hha_state in sorted(hha_m["shards"],key=lambda k:(k!="AL",hha_m["shards"][k]["rows"])):
-            hha_raw=hha_bytes("shards/"+hha_state+".json")
-            assert hashlib.sha256(hha_raw).hexdigest()==hha_m["shards"][hha_state]["sha256"]
-            hha_rows=json.loads(hha_raw)["rows"]
-            hha_linked=next((x for x in hha_rows if x[27] and x[4] and x[24]=="nonmemo_tag"),None)
-            hha_unresolved=next((x for x in hha_rows if x[24]=="unresolved_tag_kind"),None)
-            hha_unlinked=next((x for x in hha_rows if x[4] is None and not x[27]),None)
-            if hha_linked and hha_unresolved and hha_unlinked:break
-        else:raise AssertionError("No HHA state fixture with all expected row types")
-    print("HHA_PASS",hha_state,len(hha_rows))
+from playwright.sync_api import sync_playwright,expect
+from pathlib import Path
+import json,hashlib,csv,threading
+from urllib.parse import urlencode,parse_qs,urlsplit
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+class Local(SimpleHTTPRequestHandler):
+ def log_message(self,*args): pass
+server=ThreadingHTTPServer(('127.0.0.1',0),Local)
+threading.Thread(target=server.serve_forever,daemon=True).start()
+root=f'http://127.0.0.1:{server.server_port}/FacilitySignal/product/'
+out=Path("review")
+out.mkdir(exist_ok=True)
+
+sites=[("row-sknr-3873_pkvy","NORTH CENTRAL BRONX HOSPITAL","BRONX","10467"),("row-8z89~aafy.e6wk","JAMAICA HOSPITAL MEDICAL CENTER","QUEENS","11418"),("row-2mrz~49ni.93bv","FLUSHING HOSPITAL MEDICAL CENTER","QUEENS","11355")]
+with sync_playwright() as p,p.chromium.launch() as browser:
+ for width in [390,768,1024,1440,1920,2560,3440]:
+  for utm in ("","?utm_source=chatgpt.com"):
+   page=browser.new_page(viewport=dict(width=width,height=940),service_workers="block")
+   base=root+utm+"#commercial?context=building-water&"
+   with page.expect_response(lambda r:"/product/product.js?" in r.url) as response:page.goto(base+"site=row-irzf.9xyj~vrbb")
+   assert hashlib.sha256(response.value.body()).hexdigest()=="e10a673eeb4f0ff7a2776153fd0eb67bdb99b93cb0c5118a09054a318a900f41"
+   for key,name,boro,zip in sites:
+    label="Street address not reported · "+boro+", "+zip
+    expect(page.locator('select[name=other] option[value="'+key+'"]')).to_have_text(name+" · "+label)
+   for key,name,boro,zip in sites:
+    label="Street address not reported · "+boro+", "+zip
+    page.goto(base+urlencode(dict(q=name)))
+    result=page.locator('main tbody tr').filter(has=page.get_by_role("link",name=name,exact=True)).filter(has_text=label)
+    expect(result).to_contain_text(label)
+    with page.expect_download() as dl:page.get_by_role("button",name="Export matching sites CSV").click()
+    row,=[r for r in csv.DictReader(dl.value.path().open(encoding="utf-8-sig")) if r["row"]==key]
+    assert row['address']==row['bin_bbl']=='' and row['boro']==boro and row['zipcode']==zip
+    result.get_by_role("link",name=name,exact=True).click()
+    item=page.locator("main dd").filter(has_text=label).first
+    expect(item).to_be_visible()
+    expect(page.locator('main')).to_contain_text('This city site record has no usable building and tax lot pair.')
+    assert not page.get_by_role('button',name='Review building changes').count()
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+    if key==sites[0][0]:
+     item.evaluate("e=>e.scrollIntoView({block:'center'})")
+     page.screenshot(path=out/f"{width}-street-{bool(utm)}.png")
+   page.close()
+server.shutdown()
