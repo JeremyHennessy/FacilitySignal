@@ -4417,8 +4417,26 @@ try:
             assert hd.get_by_role("button",name="Export matching hospital records").is_disabled()
             for qstate,qccn,qbucket,qrecord in (unmatched_qcor,ambiguous_qcor):
                 page.goto(BASE+"#hospital-regulatory?"+urlencode({"state":qstate,"ccn":qccn}));ready("hospital-regulatory")
-                qsec=page.locator("#hospital-qcor-history[data-ready=true]")
-                assert qsec.locator("#hospital-qcor-results tbody tr").count()==min(25,len(qrecord["rows"]))
+                # A hash-only transition can still have the previous route's ready marker.
+                # Wait for the requested identity and the exact section to settle, then assert rows.
+                qsec=page.locator("#hospital-qcor-history")
+                try:
+                    expect(page.get_by_role("searchbox",name="Reported CCN",exact=True)).to_have_value(qccn,timeout=30000)
+                    expect(page.get_by_role("searchbox",name="Reported state (two letters)",exact=True)).to_have_value(qstate,timeout=30000)
+                    expect(qsec).to_have_attribute("data-ready","true",timeout=30000)
+                    expected_ordinals=[str(row[0]) for row in qrecord["rows"][:25]]
+                    assert qsec.locator("#hospital-qcor-results tbody tr td:first-child").all_text_contents()==expected_ordinals
+                except Exception:
+                    try:
+                        print("QCOR_EXACT_ROUTE_FAILURE",json.dumps({
+                            "width":width,"state":qstate,"ccn":qccn,
+                            "section_state":qsec.get_attribute("data-ready",timeout=1000),
+                            "section_rows":qsec.locator("#hospital-qcor-results tbody tr").count(),
+                            "expected_rows":min(25,len(qrecord["rows"])),
+                            "requests":[item for item in readiness_failures if "/web/cms-qcor-hospital/" in item.get("path","")][-12:]}),flush=True)
+                    except Exception as diagnostic_error:
+                        print("QCOR_EXACT_ROUTE_DIAGNOSTIC_UNAVAILABLE",str(diagnostic_error),flush=True)
+                    raise
                 assert qsec.get_by_text("No exact directory candidate; source-native record only" if not qrecord["directory_sources"] else "Multiple exact CCN and state directory candidates; unresolved",exact=True).count()==1
                 if qrecord["directory_sources"]:
                     page.goto(BASE+"#facility?"+urlencode({"source":qrecord["directory_sources"][0],"state":qstate,"ccn":qccn}));ready("facility")
