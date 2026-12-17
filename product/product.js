@@ -48,7 +48,7 @@ const namedTable=(id,label,headers,rows)=>{const t=table(headers,rows);t.id=id;t
 function controls(){return node("div","toolbar")}
 function srcOpts(){return [["","All categories"],...keys.map(k=>[k,sourceLabel(k)])]}
 function stateOpts(){return [["","All jurisdictions"],...baseline.manifest.jurisdictions.map(s=>[s,s])]}
-async function exact(path,hash,signal,maxBytes=20_000_000,reload=false){need(/^[a-f0-9]{64}$/.test(hash),"Unpinned source");const id=path+hash;if(cache.has(id))return cache.get(id);const url=ROOT+path+"?v="+hash.slice(0,16);const narrowlyRecoverable=["dialysis-service-evidence.json","cms-held-factual-asc/shards/catalog-asc-quality-facility-unmatched-MD.json","cms-hospital-remaining-vha/shards/remaining-vha-behavioral-vha-unlinked-OK.json"].includes(path),policy=narrowlyRecoverable?{redirect:"error"}:{};let r=await fetch(url,reload?{signal,cache:"reload",...policy}:{signal,...policy});if(r.status===503&&(narrowlyRecoverable?!r.redirected:/^(?:cms-hospital-remaining-structured\/shards\/remaining-(?:spending-claim|psi-precision)-(?:matched|unmatched)-[A-Z]{2}|cms-hospital-remaining-vha\/shards\/remaining-vha-timely-vha-unlinked-[A-Z]{2}|cms-qcor-extension\/shards\/FS-032-(?:[0-2][0-9]|3[01])|cms-hospital-general\/shards\/MO)\.json$/.test(path))&&!signal.aborted){await new Promise(resolve=>setTimeout(resolve,250));signal.throwIfAborted();r=await fetch(url,{signal,cache:"reload",...policy})}if(!r.ok)throw Object.assign(new Error("Source unavailable"),{status:r.status,sourcePath:path});const bytes=await r.arrayBuffer();need(bytes.byteLength<maxBytes,"Source too large");const actual=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");need(actual===hash,"Source edition changed; requalification required");const doc=JSON.parse(new TextDecoder().decode(bytes));cache.set(id,doc);return doc}
+async function exact(path,hash,signal,maxBytes=20_000_000,reload=false){need(/^[a-f0-9]{64}$/.test(hash),"Unpinned source");const id=path+hash;if(cache.has(id))return cache.get(id);const url=ROOT+path+"?v="+hash.slice(0,16);const narrowlyRecoverable=["cms-qcor-hospice/shards/VI.json","dialysis-service-evidence.json","cms-held-factual-asc/shards/catalog-asc-quality-facility-unmatched-MD.json","cms-hospital-remaining-vha/shards/remaining-vha-behavioral-vha-unlinked-OK.json"].includes(path),policy=narrowlyRecoverable?{redirect:"error"}:{};let r=await fetch(url,reload?{signal,cache:"reload",...policy}:{signal,...policy});if(r.status===503&&(narrowlyRecoverable?!r.redirected:/^(?:cms-hospital-remaining-structured\/shards\/remaining-(?:spending-claim|psi-precision)-(?:matched|unmatched)-[A-Z]{2}|cms-hospital-remaining-vha\/shards\/remaining-vha-timely-vha-unlinked-[A-Z]{2}|cms-qcor-extension\/shards\/FS-032-(?:[0-2][0-9]|3[01])|cms-hospital-general\/shards\/MO)\.json$/.test(path))&&!signal.aborted){await new Promise(resolve=>setTimeout(resolve,250));signal.throwIfAborted();r=await fetch(url,{signal,cache:"reload",...policy})}if(!r.ok)throw Object.assign(new Error("Source unavailable"),{status:r.status,sourcePath:path});const bytes=await r.arrayBuffer();need(bytes.byteLength<maxBytes,"Source too large");const actual=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");need(actual===hash,"Source edition changed; requalification required");const doc=JSON.parse(new TextDecoder().decode(bytes));cache.set(id,doc);return doc}
 async function start(signal){const [manifest,market,boundaries]=await Promise.all(["public-directory/manifest.json","market-summary.json","market-boundaries.json"].map(p=>exact(p,pins[p],signal)));need(manifest.provider_rows===48004&&market.provider_rows===manifest.provider_rows&&manifest.citation_source_rows===619069&&manifest.jurisdictions.length===56&&market.public_manifest_sha256===pins["public-directory/manifest.json"],"National source scope mismatch");for(const k of keys){const p=sourcePins[k],m=market.sources[k];need(m.release===p[1]&&m.rows===p[2]&&m.sha256===p[3]&&manifest.sources[k].published_records===p[2]&&Object.values(market.regions).reduce((a,r)=>a+r[k],0)===p[2],"Category source scope mismatch")}need(Object.keys(market.regions).length===56&&boundaries.regions.length===56,"Geographic scope mismatch");return {manifest,market,boundaries}}
 async function directory(k,signal){need(Object.hasOwn(sourcePins,k),"Unknown provider category");const p=sourcePins[k],d=await exact("public-directory/"+k+".json",p[3],signal);need(d.source===k&&d.release===p[1]&&d.row_count===p[2]&&d.records.length===p[2],"Directory edition mismatch");const result=d.records.map(r=>{need(/^[A-Z0-9]{6}$/.test(r.ccn)&&baseline.manifest.jurisdictions.includes(r.state)&&typeof r.name==="string","Invalid source identity");return {...r,source:k,release:p[1]}});need(new Set(result.map(key)).size===result.length,"Duplicate exact source keys");return result}
 function validSaved(r){return r&&Object.keys(r).sort().join("|")==="ccn|name|release|source|state"&&Object.hasOwn(sourcePins,r.source)&&baseline.manifest.jurisdictions.includes(r.state)&&/^[A-Z0-9]{6}$/.test(r.ccn)&&typeof r.name==="string"&&r.name.length>0&&r.name.length<=300&&/^\d{4}-\d{2}-\d{2}$/.test(r.release)}
@@ -1972,6 +1972,30 @@ function waterFilters(sites,p){
   (!p.source||r.address_candidates.some(([k,id])=>k===p.source&&id===p.ccn))&&
   (!text||[r.facname,r.address,r.zipcode,r.reported_organization,r.bin_bbl,r.uid].some(x=>String(x??"").toUpperCase().includes(text))))
 }
+function waterTowerReview(d,sites){
+ const pairs=new Map(),values=[];
+ for(const site of sites){
+  if(!site.bin_bbl)continue;
+  if(!pairs.has(site.bin_bbl))pairs.set(site.bin_bbl,new Set());
+  pairs.get(site.bin_bbl).add(site.row)
+ }
+ for(const [pair,siteRows] of pairs){
+  const records=d.properties[pair],groups=new Map();
+  for(const family of ["FS-094","FS-095"]){
+   for(const raw of records[family]||[]){
+    const row=waterValues(raw,d.columns[family]),id=String(row.system_id??"").trim();
+    if(!groups.has(id))groups.set(id,{"FS-094":[],"FS-095":[]});
+    groups.get(id)[family].push(row.row)
+   }
+  }
+  for(const [id,group] of groups){
+   const reg=group["FS-094"],ins=group["FS-095"];
+   const status=!id?"Missing system ID. Rows cannot be linked.":!reg.length?"Inspection rows only. Check registry history.":!ins.length?"Registration rows only. Request inspection records.":"Both sources report the ID. Review inspection details.";
+   values.push([pair,id,reg.length,ins.length,status,reg.join(" | "),ins.join(" | "),[...siteRows].join(" | ")])
+  }
+ }
+ return values
+}
 function waterList(d,sites,p){
  const types=waterOptions(sites,"factype","All site types"),boroughs=waterOptions(sites,"boro","All boroughs");
  need((!p.family||Object.hasOwn(waterFamilies,p.family))&&(!p.boro||boroughs.some(x=>x[0]===p.boro))&&
@@ -1990,6 +2014,15 @@ function waterList(d,sites,p){
   ["Pairs corroborated by building and parcel data",n(properties.filter(k=>d.properties[k]["FS-188"]).length)],
   ["Pairs with equipment, permit or benchmark evidence",n(properties.filter(k=>Object.keys(d.properties[k]).some(id=>id!=="FS-188")).length)]]));
  if(rows.length){
+  const towers=waterTowerReview(d,rows);
+  if(towers.length){
+   const systems=towers.filter(row=>row[1]&&row[2]).length;
+   section.append(node("p","small",n(systems)+" registered building and system ID pairs across matching sites. Shared properties count once. Inspection rows may repeat a visit. Missing records do not establish compliance or equipment use."),
+    button("Export cooling tower review CSV",()=>csv("FacilitySignal-tower-review.csv",[
+     ["building_lot","system_id","registration_rows","inspection_rows","review","registration_source_rows","inspection_source_rows","matching_city_site_rows","registration_dataset","registration_updated_utc","inspection_dataset","inspection_updated_utc","evidence_sha256","scope"],
+     ...towers.map(row=>[...row,d.sources["FS-094"].dataset,d.sources["FS-094"].rows_updated_utc,d.sources["FS-095"].dataset,d.sources["FS-095"].rows_updated_utc,waterPin.sha,"Property evidence only. Counts are source rows. Verify current operation, responsibility and compliance independently."])
+    ]),"secondary"))
+  }
   const columns=d.columns["FS-182"].filter(x=>x!=="address_candidates");
   section.append(button("Export matching sites CSV",()=>csv("FacilitySignal-city-sites.csv",[[...columns,"site_url","city_dataset","updated_utc","evidence_sha256","limits"],...rows.map(r=>[
    ...columns.map(k=>r[k]),new URL(siteHref(r),location.origin+location.pathname).href,d.sources["FS-182"].dataset,d.sources["FS-182"].rows_updated_utc,waterPin.sha,waterBoundary])])),
@@ -3972,6 +4005,24 @@ function icfReducedRowRef(ccn,row){
 function icfReducedGroupRows(rows,ref){
  return rows.filter(row=>row[1]===ref.event&&row[2]===ref.date&&(!ref.observation||row[0]===Number(ref.observation)))
 }
+const icfPublicRoute="https://jeremyhennessy.github.io/FacilitySignal/product/";
+function icfReducedExportRows(source,ref,rows,withLinks=false){
+ const fields=["source_id","source_sha256","source_capture","source_ccn","source_state","directory_association",...extensionQcorFields];
+ if(!withLinks)return [fields,...rows.map(row=>[ref.sid,ref.edition,source.source_capture,ref.ccn,"","No applicable directory family; source-native only",...row])];
+ const group={sid:ref.sid,ccn:ref.ccn,event:ref.event,date:ref.date,edition:ref.edition},seen=new Set();
+ need(!ref.observation&&rows.length>0&&source.source_sha256===ref.edition&&
+  icfReducedGroupRef(new URLSearchParams(group)),"Unverified ICF-IID group for linked export");
+ const groupURL=icfPublicRoute+route("additional-regulatory",group);
+ const links=rows.map(row=>{
+  const observation=String(row[0]);
+  need(row[1]===group.event&&row[2]===group.date&&!seen.has(observation)&&
+   icfReducedGroupRef(new URLSearchParams({...group,observation})),"Unverified ICF-IID observation for linked export");
+  seen.add(observation);
+  return [groupURL,icfPublicRoute+route("additional-regulatory",{...group,observation})];
+ });
+ const legacy=icfReducedExportRows(source,ref,rows);
+ return [[...legacy[0],"exact_group_url","exact_observation_url"],...legacy.slice(1).map((row,i)=>[...row,...links[i]])];
+}
 function icfReducedGroup(sec,source,record,ref){
  const back=link("Back to retained ICF-IID source records",route("additional-regulatory",{sid:ref.sid,ccn:ref.ccn}),"button secondary");
  const single=Boolean(ref.observation),group={sid:ref.sid,ccn:ref.ccn,event:ref.event,date:ref.date,edition:ref.edition};
@@ -3980,11 +4031,12 @@ function icfReducedGroup(sec,source,record,ref){
  const note=node("p","small","Reduced CMS QCOR archive captured "+source.source_capture.slice(0,10)+". Publisher edition and source state not reported. No individual tag codes, survey type, correction evidence, narratives, confirmed facility/property, or current compliance are inferred.");
  const rows=icfReducedGroupRows(record?.rows||[],ref);
  if(!rows.length||(single&&rows.length!==1)){const nav=add(controls(),back);if(context)nav.prepend(context);sec.replaceChildren(head,note,node("p","notice",single?"No exact observation matches this source identifier, event, date, row and edition. No other record was substituted.":"No exact group matches this source identifier, event, date and edition. No other record was substituted."),nav);sec.dataset.ready="true";return}
- const out=button(single?"Export this exact ICF-IID observation":"Export this exact ICF-IID survey group",()=>csv("facilitysignal-FS-031-"+ref.ccn+"-"+ref.date+"-row-"+rows[0][0]+(single?"-observation.csv":"-survey.csv"),[["source_id","source_sha256","source_capture","source_ccn","source_state","directory_association",...extensionQcorFields],...rows.map(row=>[ref.sid,ref.edition,source.source_capture,ref.ccn,"","No applicable directory family; source-native only",...row])]),"secondary");
+ const out=button(single?"Export this exact ICF-IID observation":"Export this exact ICF-IID survey group",()=>csv("facilitysignal-FS-031-"+ref.ccn+"-"+ref.date+"-row-"+rows[0][0]+(single?"-observation.csv":"-survey.csv"),icfReducedExportRows(source,ref,rows)),"secondary");
  const results=table(["Source row","Survey event ID","Survey date","Retained row kind"],rows.map(row=>{const number=String(row[0]);if(single)return [number,row[1],row[2],extensionQcorKinds[row[3]]];const a=link(number,route("additional-regulatory",{...group,observation:number}));a.setAttribute("aria-label","Open ICF-IID source observation "+number);return [a,row[1],row[2],extensionQcorKinds[row[3]]]}));
  results.querySelector("table").setAttribute("aria-label","Retained survey rows");
  for(const header of results.querySelectorAll("thead th"))header.scope="col";
  const nav=add(controls(),back,out);if(context)nav.prepend(context);
+ if(!single)nav.append(button("Export ICF-IID group with source links",()=>csv("facilitysignal-FS-031-"+ref.ccn+"-"+ref.date+"-row-"+rows[0][0]+"-linked-survey.csv",icfReducedExportRows(source,ref,rows,true)),"secondary"));
  sec.replaceChildren(head,note,facts([["Source identifier",ref.ccn],["Reported event ID",ref.event],["Reported survey date",ref.date],[single?"Source row":"Original source rows",single?ref.observation:n(rows.length)],["Memo rows (not deficiency citations)",n(rows.filter(row=>row[3]==="memo").length)]]),nav,add(node("div","icf-exact-rows"),results));
  sec.dataset.ready="true"
 }
@@ -6562,17 +6614,51 @@ function hospitalBriefReturn(r,raw){
  }catch{/* Invalid or retired public links return to the provider. */}
  return ["Back to provider dossier",fallback];
 }
+function hospitalPropertyRows(r,d,sites){
+ const href=waterRoute({source:"hospital",ccn:r.ccn}),section="NYC address candidates";
+ const association="Street and ZIP match only. Verify facility identity, equipment use, ownership and current conditions independently. Source rows may repeat visits.";
+ const base={section,href,association,sha:waterPin.sha,reference:null,source:"FS-182 · NYC care sites",metric:"Matching city site rows",unit:"source rows"};
+ if(!d)return [{...base,value:null,state:"source_unavailable",period:"Edition unavailable"}];
+ const matches=waterFilters(sites,{source:"hospital",ccn:r.ccn});
+ const result=[{...base,value:matches.length||null,state:matches.length?"retained":"no_match",period:d.sources["FS-182"].rows_updated_utc}];
+ const pairs=new Map(matches.filter(s=>s.bin_bbl).map(s=>[s.bin_bbl,s]));
+ for(const [pair,site] of pairs){
+  for(const family of ["FS-094","FS-095","FS-183","FS-185","FS-186","FS-191","FS-192","FS-193"]){
+   const records=site.records[family];
+   if(!records?.length)continue;
+   const src=d.sources[family],row={...base,reference:pair,href:waterRoute({site:site.row,family}),source:family+" · "+src.dataset,period:src.rows_updated_utc,state:"retained"};
+   result.push({...row,metric:pair+" · "+waterFamilies[family]+" (rows)",value:records.length});
+   if(family==="FS-094"){
+    const ids=waterTowerReview(d,[site]).filter(x=>x[1]&&x[2]).length;
+    result.push({...row,metric:pair+" · Distinct registered system IDs",value:ids||null,state:ids?"retained":"not_reported",unit:"system IDs"})
+   }
+  }
+ }
+ return result
+}
+async function loadHospitalPropertyRows(r,signal){
+ if(r.state!=="NY"||!snfPublic())return [];
+ let d,sites;
+ try{
+  d=await exact(waterPin.file,waterPin.sha,signal);
+  sites=waterIndex(d)
+ }catch(error){signal.throwIfAborted();return hospitalPropertyRows(r,null,[])}
+ return hospitalPropertyRows(r,d,sites)
+}
 async function hospitalFacilityBrief(p,signal,epoch){
  need(p.source==="hospital"&&baseline.manifest.jurisdictions.includes(p.state)&&/^[A-Z0-9]{6}$/.test(p.ccn||""),"Invalid exact hospital brief identity");
  const dir=await directory("hospital",signal);signal.throwIfAborted();if(epoch!==serial)return;
  const r=dir.find(x=>x.state===p.state&&x.ccn===p.ccn);need(r,"Exact hospital provider not in the published directory");
  const [label,href]=hospitalBriefReturn(r,p.return),loading=node("p","loading","Checking exact CMS regulatory, hospital quality and cost-report evidence…");
  app.append(link(label,href),pagehead("Discover / due diligence","Hospital evidence brief",r.name+" · "+r.state+" · CMS "+r.ccn),loading);
- const rows=await loadHospitalBrief(r,signal);if(epoch!==serial||signal.aborted)return;
+ const [rows,propertyRows]=await Promise.all([loadHospitalBrief(r,signal),loadHospitalPropertyRows(r,signal)]);
+ if(epoch!==serial||signal.aborted)return;
+ rows.push(...propertyRows);
  loading.remove();
  app.append(panel("Evidence and export",node("p","small","QCOR and EMTALA rows may overlap. Tag and memo rows are not distinct inspections or current violations. Price transparency rows are historical actions, not distinct fines, dollar amounts or current compliance. Legal notices and rescissions are separate dated observations, not proof of an effective termination. Reported hospital ownership is not property ownership. Fiscal-period beds are not current certified capacity."),add(controls(),button("Download hospital evidence brief CSV",()=>csv("facilitysignal-hospital-brief-"+r.state+"-"+r.ccn+".csv",nursingBriefExportRows(r,rows,location.href)),"secondary"),link("Open provider dossier",nursingBriefHref(r,"facility"),"button secondary")),node("p","small","Import directory_ccn and source_reference as text in spreadsheets to preserve leading zeros.")));
  for(const section of [...new Set(rows.map(x=>x.section))]){
   const displayRows=rows.filter(x=>x.section===section).map(x=>[x.metric,x.value===null?nursingBriefStates[x.state]:typeof x.value==="number"?n(x.value):x.value,nursingBriefStates[x.state],x.period,x.source,link(x.reference===null?"Open evidence":"Open "+x.reference,x.href)]);
+  if(section==="NYC address candidates")app.append(node("p","small",propertyRows[0].association));
   app.append(panel(section,namedTable("hospital-brief-"+section.toLowerCase().replaceAll(" ","-"),section,["Evidence","Reported value","Evidence status","Edition / period","Source","Drill-down"],displayRows)));
  }
 }
