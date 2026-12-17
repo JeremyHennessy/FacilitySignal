@@ -1,4 +1,19 @@
 {
+  "qcor_exact_route_gate_20261217": {
+    "release": "d76c7b00c58a4717679c449b86a2ee460cb29ad4",
+    "guard": 50096141507,
+    "first_live_job": 154489689843,
+    "second_live_job": 154502440997,
+    "focused_waters_live_pass": true,
+    "full_guard_pass": false,
+    "focused_qcor_live_pass": true,
+    "assertion_trigger_confirmed": false,
+    "test_patch": "c8ff749a1ee290993c5b9269b9e02602740787fe",
+    "reproduction_harness": "36ecbedf8fb65759e4c8d931b16fc353db71846e",
+    "reproduction_run": 50113213969,
+    "checked_utc": "2026-12-17T17:24:48.757Z",
+    "receipt": "research/qcor_guard_route_identity_20261217.md"
+  },
   "nyc_tower_live_focused_20261217": {
     "base_release": "d76c7b00c58a4717679c449b86a2ee460cb29ad4",
     "workflow": 50096141507,

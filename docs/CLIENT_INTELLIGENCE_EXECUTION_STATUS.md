@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+### December 17 — Focused tower release passed; full QCOR gate is still blocked
+
+[Exact failure and recovery evidence](../research/qcor_guard_route_identity_20261217.md). Live water and source CSVs passed at seven sizes. The full run failed first on an Ohio IPF source HTTP 503 and then on a QCOR assertion without source-state diagnostics. Both QCOR fixtures currently render their exact pinned rows. A test-only identity/readiness candidate is in isolated replay; keep main fixed.
+
 ### December 17 — NYC tower counts verified on the live app
 
 [Focused publication receipt](../research/tower_review_live_and_inspection_scope_20261217.md): the registration scope and Bellevue show exact row and group counts; both live CSVs matched. The exact full guarded live suite was still open at this check. Separate #765 inspection-type function audit matched 944 filtered scopes from the unchanged public archive; its own browser gate remains required.
