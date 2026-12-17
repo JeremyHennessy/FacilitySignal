@@ -5121,6 +5121,52 @@ try:
                     expect(page.get_by_role("heading",name="Exact historical ICF-IID survey group")).to_be_visible()
             valid={"sid":"FS-031","ccn":"10G087","event":icevent,"date":icdate,"edition":extmanifest["sources"]["FS-031"]["source_sha256"]}
             url=BASE+"#additional-regulatory?"+urlencode(valid)
+            # An original ordinal within the exact provider/event/date/edition is shareable on its own.
+            page.goto(url);ready("additional-regulatory")
+            group=page.locator("#extension-qcor-history[data-ready=true]")
+            first=group.get_by_role("link",name="Open ICF-IID source observation 61928",exact=True)
+            expect(first).to_have_attribute("href","#additional-regulatory?"+urlencode({**valid,"observation":"61928"}))
+            first.press("Enter");ready("additional-regulatory")
+            obs=page.locator("#extension-qcor-history[data-ready=true]")
+            expect(obs.get_by_role("heading",name="Exact historical ICF-IID observation",exact=True)).to_be_visible()
+            expect(obs.get_by_role("table",name="Retained survey rows",exact=True).locator("tbody tr")).to_have_count(1)
+            expect(obs.locator("tbody tr")).to_contain_text("Memo (not a deficiency citation)")
+            with page.expect_download() as row_download:
+                obs.get_by_role("button",name="Export this exact ICF-IID observation",exact=True).click()
+            assert row_download.value.suggested_filename=="facilitysignal-FS-031-10G087-2025-07-30-row-61928-observation.csv"
+            with open(row_download.value.path(),newline="",encoding="utf-8") as file:
+                exact_csv=list(csv.DictReader(file))
+            assert len(exact_csv)==1 and [exact_csv[0][f] for f in
+                ["source_id","source_sha256","source_capture","source_ccn","source_state","directory_association",*extmanifest["sources"]["FS-031"]["fields"]]]==[
+                "FS-031",valid["edition"],extmanifest["sources"]["FS-031"]["source_capture"],"10G087","",
+                "No applicable directory family; source-native only","61928",icevent,icdate,"memo"]
+            page.go_back();ready("additional-regulatory")
+            expect(group.get_by_role("heading",name="Exact historical ICF-IID survey group",exact=True)).to_be_visible()
+            page.go_forward();ready("additional-regulatory")
+            expect(obs.locator("tbody tr")).to_have_count(1)
+            if width in (390,1440):
+                page.goto(BASE+"?utm_source=chatgpt#additional-regulatory?"+urlencode({**valid,"observation":"61928"}));ready("additional-regulatory")
+                page.reload();ready("additional-regulatory")
+                expect(obs.get_by_role("heading",name="Exact historical ICF-IID observation",exact=True)).to_be_visible()
+                box=obs.locator(".icf-exact-rows .table-scroll")
+                if width==390: assert box.evaluate("(el)=>el.scrollWidth<=el.clientWidth+1")
+                obs.scroll_into_view_if_needed();capture("icf-reduced-exact-observation")
+                obs.get_by_role("link",name="Back to this exact survey group",exact=True).click();ready("additional-regulatory")
+                expect(group.locator("tbody tr")).to_have_count(3)
+            invalid_ordinal_cases=[
+              ({**valid,"ccn":"45H307","observation":"61928"},"No other record was substituted."),
+              ({**valid,"observation":"2"},"No other record was substituted."),
+              ({**valid,"observation":"061928"},"No substitute record was opened."),
+              ({**valid,"observation":"61928","edition":"0"*64},"No substitute record was opened."),
+              ({**valid,"observation":"61928","state":"NY"},"No substitute record was opened."),
+            ]
+            for bad,notice in invalid_ordinal_cases:
+                page.goto(BASE+"#additional-regulatory?"+urlencode(bad));ready("additional-regulatory")
+                expect(page.get_by_text(notice,exact=False)).to_be_visible()
+                assert page.get_by_role("button",name="Export this exact ICF-IID observation",exact=True).count()==0
+            page.goto(url+"&observation=61928&observation=61929");ready("additional-regulatory")
+            expect(page.get_by_text("No substitute record was opened.",exact=False)).to_be_visible()
+            assert page.locator("#extension-qcor-results").count()==0
             page.goto(url+"&event="+icevent);ready("additional-regulatory")
             expect(page.get_by_text("No substitute record was opened.",exact=False)).to_be_visible()
             assert not page.get_by_role("button",name="Export this exact ICF-IID survey group").count()
