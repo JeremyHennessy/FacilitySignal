@@ -262,7 +262,7 @@ jobs:
           set -euo pipefail
           mkdir "$RUNNER_TEMP/regulatory-pages/scripts" "$RUNNER_TEMP/regulatory-local"
           cp scripts/test_greenfield_product.py scripts/verify_pages_live_visual.py "$RUNNER_TEMP/regulatory-pages/scripts/"
-          RUNNER_TEMP="$RUNNER_TEMP/regulatory-local" python "$RUNNER_TEMP/regulatory-pages/scripts/test_greenfield_product.py"
+          RUNNER_TEMP="$RUNNER_TEMP/regulatory-local" PYTHONPATH="$GITHUB_WORKSPACE/scripts" python "$RUNNER_TEMP/regulatory-pages/scripts/test_greenfield_product.py"
           RUNNER_TEMP="$RUNNER_TEMP/regulatory-local" python "$RUNNER_TEMP/regulatory-pages/scripts/verify_pages_live_visual.py" --local
           rm "$RUNNER_TEMP/regulatory-pages/scripts/test_greenfield_product.py" "$RUNNER_TEMP/regulatory-pages/scripts/verify_pages_live_visual.py"
           rmdir "$RUNNER_TEMP/regulatory-pages/scripts"
