@@ -1,4 +1,40 @@
 {
+  "checkpoint_2026_12_17_1450_linked_exports_and_hosted_feature_replay": {
+    "checked_utc": "2026-12-17T14:53:53.422Z",
+    "main": "f4bc59c12181a548c30cb47f88a623b2c3e4ec36",
+    "pr": 761,
+    "full_guard": 50064772447,
+    "full_job": 154372491829,
+    "full_status": "in_progress",
+    "full_accepted": false,
+    "focus_run": 50072886938,
+    "focus_job": 154372787842,
+    "focus_artifact": 17125228152,
+    "focus_sha256": "a7a9cb053a137acb11ce2baa50596200567980ec33aa44329c7625f644deac14",
+    "focus_members": 49,
+    "inspected": 12,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "icf_oracle": "research/verification/2026-12-17-icf-portable-hosted-oracle.py",
+    "icf_shard": "FS-031-07",
+    "icf_ordinal": [
+      61928,
+      61929,
+      61930
+    ],
+    "icf_exact_urls": 6,
+    "icf_columns": 12,
+    "icf_sha256": "f8fb7fb8d8f7825fc2909d98d61758d7f22f99511ce2990caed42ca4bc155dab",
+    "azure_writes": false,
+    "new_public_admission": false
+  },
   "checkpoint_2026_12_17_1420_combined_customer_workflows": {
     "observed_utc": "2026-12-17T14:27:25.301Z",
     "pr": 761,
