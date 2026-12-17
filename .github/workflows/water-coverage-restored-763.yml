@@ -1,0 +1,53 @@
+name: Read-only restored water coverage candidate
+on:
+  push:
+    branches:
+      - verify/water-coverage-restored-763-20261217
+    paths:
+      - .github/workflows/water-coverage-restored-763.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  restored:
+    if: github.repository == 'JeremyHennessy/FacilitySignal' && github.ref == 'refs/heads/verify/water-coverage-restored-763-20261217'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b7ff80dfe54c90b819c25fc95e89bf072b2f06d1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: 50064772447
+          path: ${{ runner.temp }}/restore
+          github-token: ${{ github.token }}
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Exercise exact candidate on sealed public data at seven widths
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "b7ff80dfe54c90b819c25fc95e89bf072b2f06d1"
+          python scripts/stamp_greenfield_assets.py --check
+          bundle="$RUNNER_TEMP/restore"
+          (cd "$bundle"; echo 'f4c786e9f203256f19a0a5dcc101c869bf75de974b015a46238b1c9ee4e71059  artifact.tar' | sha256sum -c -)
+          mkdir "$bundle/runtime"
+          tar xf "$bundle/artifact.tar" -C "$bundle/runtime" ./web ./product
+          (cd "$bundle/runtime"; echo '70e7434cc5617fd27d4116370253fe139e90eef748e563d9946ca080b7a6964e  product/product.js' | sha256sum -c -)
+          cp product/index.html product/product.js "$bundle/runtime/product/"
+          (cd "$bundle/runtime"; echo '884818dda3d2966555aa250a994177cdbf7b043948933833211689ffa559532e  product/product.js' | sha256sum -c -)
+          python -m scripts.check_water_evidence --runtime "$bundle/runtime" --out "$bundle/proof"
+          (cd "$bundle/runtime"; sha256sum product/index.html product/product.js web/nyc-property-refresh/evidence.json) > "$bundle/proof/exact-assets.sha256"
+          printf '%s\n' "$(git rev-parse HEAD)" > "$bundle/proof/candidate.txt"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: restored-water-763-proof
+          path: ${{ runner.temp }}/restore/proof
+          if-no-files-found: warn
+          retention-days: 7
