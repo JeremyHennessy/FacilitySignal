@@ -4910,4 +4910,33 @@
     "source_state_inferred": false,
     "no_new_source_or_private_admission": true
   }
+,
+  "checkpoint_2026_12_17_0422": {
+    "checked_at": "2026-12-17T04:22:23.643Z",
+    "main": "b3fcd151f320076b6debbe14dfc9ea9dba56f209",
+    "last_fully_accepted": "136535874a3a12a8e7dc2dc8ad0cbd2fb57f4580",
+    "guarded_run": 49971564296,
+    "guard_status": "RESTORED_BROWSER_PREP_ACTIVE",
+    "icf": {
+      "pr": 756,
+      "failed_checkout": "8bf5e2d00b601867d30f1758f6a186b83e22f187",
+      "failed_job": 154031290372,
+      "failed_layer": "prebrowser asset cache key had 17 hex characters",
+      "corrected_head": "d61763f89ad7544486bb135a55ac2f919398d895",
+      "corrected_index_blob": "49acaf0d775629d4f0b267b617e6c760e87982d1",
+      "browser_run": 49975033858,
+      "standard_run": 49975033942,
+      "stamp_pass": true,
+      "dataset_oracle": {
+        "shards": 32,
+        "rows": 385312,
+        "groups": 113034,
+        "memos": 143667,
+        "exports": 20,
+        "refusals": 160
+      },
+      "deployed": false
+    },
+    "azure_writes": 0
+  }
 }
