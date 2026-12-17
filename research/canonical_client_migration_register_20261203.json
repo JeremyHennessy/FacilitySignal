@@ -4699,7 +4699,7 @@
     "base": "6a8723d017f192894a9eeaa4e4bf85588f58a8e3",
     "candidate": "188eece45847fc5f1bd5260ec6188aee58ce0ad8",
     "pages_artifact": 17074899249,
-    "status": "DEPLOYED_EXACT_TARGETED_CHROME_PASS_FULL_GUARD_PENDING",
+    "status": "FULL_ACTUAL_ACCEPTANCE_VERIFIED",
     "editions": 2,
     "original_source_rows": 478,
     "missing_street_per_edition": 3,
@@ -4742,8 +4742,8 @@
     ],
     "main": "136535874a3a12a8e7dc2dc8ad0cbd2fb57f4580",
     "guarded_run": 49957212019,
-    "prepare_job": 153983545607,
-    "full_live_acceptance": false,
+    "prepare_job": 154012630563,
+    "full_live_acceptance": true,
     "live_job": 154012576690,
     "prepared_artifact": 17074984005,
     "partial_prior_hosted_artifact": 17075237975,
@@ -4753,7 +4753,23 @@
       "lenox_identifiers": "1082185/1014110001",
       "back": true,
       "utm_comparison": true
-    }
+    },
+    "exact_main_lock_cleared": true,
+    "hosted_artifact": 17078732270,
+    "hosted_sha256": "c1b7e2c911fb6e92a2e70e5ee55fe2f1e89fe932fbc65adbe19c4f60f3542a0e",
+    "hosted_browser_report_sha256": "271d8c59c4b546b6f22d363b38b4c719f0920fa7d39e1c27751e51e3851345f2",
+    "hosted_legacy_report_sha256": "779a834ef86a72751839d249c447e9dea3430a19e6f8737cfd086d2a10bf974f",
+    "layout_checks": 3797,
+    "regulatory_checks": 91,
+    "legacy_screens": 264,
+    "product_png_matching": 1920,
+    "product_png_same_path": 1956,
+    "legacy_png_matching": 729,
+    "legacy_png_same_path": 756,
+    "actual_city_visual_widths": [
+      390,
+      1440
+    ]
   },
   "hha_exact_hosted_fixture_20261217": {
     "pr": 751,
@@ -4850,7 +4866,7 @@
   "integrated_home_care_release_20261217": {
     "pr": 754,
     "head": "c56c45ea395c7983a2ca74a439cd3a07792ba2d5",
-    "status": "DRAFT_CHECKOUT_TESTED_WAITING_COMBINED_BROWSER_AND_MAIN_GATE",
+    "status": "MERGED_NEW_EXACT_MAIN_RELEASE_PREPARING",
     "components": [
       751,
       752,
@@ -4865,6 +4881,33 @@
       "sha": "57f6700fc5f1235f211c86c86b1beb7e7e71aa5ecbaa419b66ae183c85a6cc68",
       "scope": "single existing public Oklahoma behavioral shard; fail closed"
     },
-    "production": false
+    "production": false,
+    "prior_release_lock_cleared": true,
+    "merged_main": "b3fcd151f320076b6debbe14dfc9ea9dba56f209",
+    "merged_main_standard": 49971564388,
+    "current_release_lock": 49971564296,
+    "combined_browser_artifact": 17078722830,
+    "combined_browser_artifact_sha256": "dcd7b2cf9517e3d686fa4452ecf1b6d9392fe762c4f5a06c6cde20b98d177c3d",
+    "combined_report_sha256": "f1ca7f26b173ee20fffd49bd23a8db69d861c6671b466c95f53e4f76b1772f44"
+  },
+  "icf_exact_observation_20261217": {
+    "pr": 756,
+    "head": "8bf5e2d00b601867d30f1758f6a186b83e22f187",
+    "base": "b3fcd151f320076b6debbe14dfc9ea9dba56f209",
+    "production": false,
+    "status": "DRAFT_REBASED_EXACT_BROWSER_AND_STANDARD_PENDING",
+    "source_id": "FS-031",
+    "shards": 32,
+    "admitted_rows": 385312,
+    "survey_groups": 113034,
+    "memo_rows": 143667,
+    "exact_export_witnesses": 20,
+    "negative_controls": 160,
+    "initial_standard_ci": 49971206567,
+    "rebased_standard_ci": 49971705792,
+    "rebased_candidate_browser": 49971705830,
+    "compiled_sha256": "5bb5b5ed690884c37ad5830d9c9167d7919e6689dbca9e60a80c698e427887d4",
+    "source_state_inferred": false,
+    "no_new_source_or_private_admission": true
   }
 }
