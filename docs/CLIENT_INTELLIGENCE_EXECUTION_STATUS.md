@@ -1,5 +1,11 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 17, 19:53 UTC — exact infection dossier return
+
+#769 merged at eeffe3b846d93abdf499d26bb8611025989f4524 with verified PR matrices; its guarded production run [50140153775](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50140153775) was preparing. Ordinary public Chrome still served the prior 53da047d54cb5b48 product JS at the checked hospital profile. No claim of profile-topic deployment yet.
+
+[Isolated #770](https://github.com/JeremyHennessy/FacilitySignal/pull/770) adds a visible same-provider return from qualified A0750/F0880 records to the exact Water and infection control tab. It preserves underlying historical links, evidence identity, data scope and editions. Candidate b7005e8ee38e65888ae82d61417c65112db0c6b4 passed JS/Python compile and strict local context checks; both exact journeys are now wired into the standard guarded browser matrix. Browser and release verification pending.
+
 ## December 17, 19:24 UTC — fiscal infrastructure recovery
 
 #766 landed in main but [guard 50126713288](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50126713288) stopped before deployment on the renamed report evidence region. [Exact #769 replay](../research/fiscal_infrastructure_scope_readback_20261217.md) independently verifies 13,408 public report periods on 415 pinned shards: infrastructure scope matches the predecessor, while 6,219 F0880 report memberships remain in all-citation history. Guarded candidate/browser acceptance remains required.
