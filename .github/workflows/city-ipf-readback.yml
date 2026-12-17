@@ -1,4 +1,4 @@
-name: Inspect 768px ordinary and tagged provider results
+name: Check live exact record links and retained fields
 on:
   pull_request:
     paths:
@@ -23,10 +23,17 @@ jobs:
           python-version: '3.12'
       - uses: actions/download-artifact@v4
         with:
-          artifact-ids: 17081397077
-          run-id: 49978490994
+          artifact-ids: 17082310515
+          run-id: 49971564296
           github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/check
+          path: ${{ runner.temp }}/prep
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 17083663382
+          run-id: 49971564296
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/live
           merge-multiple: true
       - run: python -m pip install Pillow
       - run: python -u -m scripts.test_city_ipf_readback
