@@ -4657,15 +4657,32 @@
     "js_sha256": "3b2755b1e9bc93cfdca399763d4c355b66391472adb5cc0b2ee8494299d6bfc8",
     "node_controller_fixtures": 18,
     "restored_browser": "pending",
-    "live": false,
-    "source_rights": "unchanged existing approved national home-health projection"
+    "live": true,
+    "source_rights": "unchanged existing approved national home-health projection",
+    "full_acceptance": false,
+    "main": "6a8723d017f192894a9eeaa4e4bf85588f58a8e3",
+    "guarded_run": 49941285432,
+    "live_job": 153957763574,
+    "pages_artifact": 17069915342,
+    "tar_sha256": "3c40745c4c945d1aa511935064c4809a3e6f8dac30528af07c13284cb97e84a7",
+    "published_js_sha256": "94bf2b2911f98d837c1e5cf06fb6ad74844002fc87b240733670be9c51a03f82",
+    "source_readback": {
+      "shards": 55,
+      "rows": 134770,
+      "state": "AL",
+      "ordinal": 2,
+      "ccn": "017000",
+      "csv_columns": 33,
+      "csv_sha256": "fd4a332c77555c587d1b7af479f6b61cc2a9229d120656eb0c254512226f6f76",
+      "wrong_state_fallback": false
+    }
   },
   "city_reported_street_missingness_20261217": {
     "pr": 750,
     "base": "6a8723d017f192894a9eeaa4e4bf85588f58a8e3",
     "candidate": "188eece45847fc5f1bd5260ec6188aee58ce0ad8",
     "pages_artifact": 17060396820,
-    "status": "DRAFT_EXACT_REBASED_LOCAL_PASS_HOSTED_PENDING",
+    "status": "DRAFT_EXACT_PROPERTY_BOUNDARY_FIXED_LOCAL_PASS_PENDING_UPDATED_BROWSER",
     "editions": 2,
     "original_source_rows": 478,
     "missing_street_per_edition": 3,
@@ -4677,9 +4694,23 @@
     "source_export_unchanged": true,
     "live_release": false,
     "release_lock": 49941285432,
-    "rebased_candidate": "cd436561bbb55591ebe86a1a683af7cd9e7236cd",
-    "scoped_browser_run": 49945449762,
-    "companion": "8dd134a6da1a808ad7bf362cdb8bbaa42a5842e0",
-    "standard_pr_run": 49945430374
+    "rebased_candidate": "856cb7c371de8d6c144cb7ae64bce97ea7053018",
+    "scoped_browser_run": 49950040178,
+    "companion": "2c24d573a57feea04a6f1d925b3b563011af1232",
+    "standard_pr_run": 49950018697,
+    "boundary_defect": "Missing building and lot pair wrongly displayed text asserting same building and lot",
+    "candidate_js_sha256": "e10a673eeb4f0ff7a2776153fd0eb67bdb99b93cb0c5118a09054a318a900f41",
+    "previous_focus": {
+      "failed_run": 49945449762,
+      "artifact": 17067855099,
+      "reason": "Named region was treated as named table; comparison shown in screenshot",
+      "corrected_run": 49949606281,
+      "corrected_artifact": 17067284434,
+      "widths": 7,
+      "inspected": [
+        390,
+        1440
+      ]
+    }
   }
 }
