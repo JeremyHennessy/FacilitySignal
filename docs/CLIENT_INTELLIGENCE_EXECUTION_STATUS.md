@@ -1,5 +1,13 @@
 # FacilitySignal — rolling client intelligence execution status
 
+### December 17 10:50 UTC pass — Exact registry recovery entered guarded release
+
+[Registry recovery #758](https://github.com/JeremyHennessy/FacilitySignal/pull/758) merged to `f523e20805268d594c88c6d3a1dc9291f3ca1397` only after the exact code-only head `c1e1e86191576b61d1e81db796f6a6663c9dce82` passed standard [50025215631](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50025215631) and checkout browser [50025215772](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50025215772). Exact reviewed product and test blobs matched restored qualification; the four-file merge contains no workflow, archive, permission, source-admission or legacy change. The previous #756 guard was terminal successful and no concurrent main guard existed at promotion.
+
+[Guarded Pages run 50035462401](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50035462401) is active. Preserve the exact-main lock and last accepted #756 `c0958263ce7055a020d2be81de1c5295cb0fcea7` until it finishes. Standard 50035462526 and checkout 50035462507 were queued on that main SHA. Do not claim registry recovery live until the delivered artifact, loaded asset hashes, ordinary/UTM warm-cache checks and inspected desktop/mobile captures pass. A fixture-injected HTTP 503 still does not classify the prior intermittent CLIA failure. There has been no Azure, cost, custody, scheduler or source-use change.
+
+[Linked ICF-IID export #759](https://github.com/JeremyHennessy/FacilitySignal/pull/759) is still reserved behind #758; combined normal checks 50030625146 passed, while exact checkout 50030625154 and restored-runtime 50030625142 were still in browser checks. Preserve its testable composite and do not remove the temporary qualifier while the run needs it. No branch-only workflow changes may reach main.
+
 ### December 17 10:20 UTC pass — Linked ICF-IID export reconciled for full browser qualification
 
 [Draft #759](https://github.com/JeremyHennessy/FacilitySignal/pull/759) preserves its first tested snapshot `1b114dee394e2e3db241b5c4550c7f8673c750bb`. Independently rehashed and CRC-verified checkout [artifact 17100463341](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50019667403/artifacts/17100463341), SHA-256 `e5135f67af4e27cc316598bd87226b58f3e516dc380c14e6c5c983e84b8bfcee`: seven widths, 3,754 layout checks and 91 regulatory checks. Inspected actual checkout screenshots at 390/1440px with both original and linked export controls, the source-only label, and all three restored sample row links. The test downloads the linked CSV and opens exact row 61930; this is checkout evidence, not full national runtime or live linked-CSV acceptance.

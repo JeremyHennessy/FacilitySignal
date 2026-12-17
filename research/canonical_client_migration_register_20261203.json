@@ -1,4 +1,29 @@
 {
+  "checkpoint_2026_12_17_1050_registry_guard": {
+    "checked_utc": "2026-12-17T10:50:14.331Z",
+    "main_commit": "f523e20805268d594c88c6d3a1dc9291f3ca1397",
+    "last_accepted_live": "c0958263ce7055a020d2be81de1c5295cb0fcea7",
+    "change": {
+      "pr": 758,
+      "qualified_head": "c1e1e86191576b61d1e81db796f6a6663c9dce82",
+      "restored_runtime": 50015364218,
+      "checkout_browser": 50025215772,
+      "standard": 50025215631
+    },
+    "guard": {
+      "run": 50035462401,
+      "state": "active; acceptance pending",
+      "standard": 50035462526,
+      "checkout": 50035462507
+    },
+    "successor": {
+      "pr": 759,
+      "standard": 50030625146,
+      "checkout": 50030625154,
+      "restored_runtime": 50030625142,
+      "ready_to_promote": false
+    }
+  },
   "checkpoint_2026_12_17_1020_linked_icf_restore": {
     "checked_utc": "2026-12-17T10:23:00.060Z",
     "main_commit": "d923c8e68852782ce9a6af034034c3b3a0a99ef4",
