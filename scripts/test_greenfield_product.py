@@ -6431,6 +6431,7 @@ try:
                     "remaining-spending-claim":("structured","matched-VA"),
                     "remaining-psi-precision":("structured","matched-VT"),
                     "remaining-vha-timely":("vha","vha-unlinked-OK"),
+                    "remaining-vha-behavioral":("vha","vha-unlinked-OK"),
                 }
                 transient_503=not args.live and width==1440 and k in transient_cases
                 if transient_503:
