@@ -1957,6 +1957,14 @@ function waterSource(d,id){
   node("p","small","Source row is the city’s row identifier for this edition. Blank fields are unknown. City agencies retain their data. This independent summary carries no city endorsement or warranty."));
  return fields
 }
+function waterSiteLocation(r){
+ const tail=[r.boro,r.zipcode].filter(Boolean).join(", ");
+ const street=r.address||"Street address not reported";
+ return tail?street+(r.address?", ":" · ")+tail:street
+}
+function waterSiteBoundary(pair){
+ return (pair?waterBoundary:"This city site record has no usable building and tax lot pair. No equipment or inspection records can be linked by that identifier.")+" Property title remains unverified."
+}
 function waterFilters(sites,p){
  const text=(p.q||"").trim().toUpperCase();
  return sites.filter(r=>(!p.type||r.factype===p.type)&&(!p.boro||r.boro===p.boro)&&
@@ -1987,13 +1995,13 @@ function waterList(d,sites,p){
    ...columns.map(k=>r[k]),new URL(siteHref(r),location.origin+location.pathname).href,d.sources["FS-182"].dataset,d.sources["FS-182"].rows_updated_utc,waterPin.sha,waterBoundary])])),
    namedTable("water-sites","New York City sites",["Facility","Reported address","Building / lot","Records at this property"],subset.map(r=>[
     add(node("div"),link(r.facname,siteHref(r)),node("small",null,r.factype)),
-    [r.address,r.boro,r.zipcode].filter(Boolean).join(", "),r.bin_bbl||"Unresolved",
+    waterSiteLocation(r),r.bin_bbl||"Unresolved",
     Object.entries(r.records).map(([k,v])=>waterFamilies[k]+" ("+n(v.length)+")").join(" · ")||"None linked"])),nav)
  }else section.append(node("p",null,"No site matched this search. Coverage outside these city records remains unknown."));
  section.append(waterSource(d,"FS-182"));app.append(section)
 }
 function waterComparison(d,sites,r,p){
- const choice=field("Compare with another city site","other",p.other||"",[["","Select a site"],...sites.filter(s=>s!==r).map(s=>[s.row,s.facname+" · "+(s.address||s.uid||s.row)])]);
+ const choice=field("Compare with another city site","other",p.other||"",[["","Select a site"],...sites.filter(s=>s!==r).map(s=>[s.row,s.facname+" · "+(s.address||waterSiteLocation(s))])]);
  const form=waterForm({site:r.row,family:p.family,back:p.back},[choice],"Compare sites");
  const section=panel("Compare property evidence",form);
  if(p.other){
@@ -2126,10 +2134,10 @@ function waterSite(d,sites,p,signal){
  const k=r.bin_bbl,[bin,bbl]=k.split("/");
  if(Object.hasOwn(p,"record"))return waterExactDetail(d,r,p);
  const drill=panel(r.facname,link("Return to city sites",waterRoute(waterListReturn(p.back))),
-  facts([["Reported site type",r.factype],["Building and tax lot check",r.records["FS-188"]?"Confirmed in city building and parcel records":k?"Site record only. Independent match unresolved.":"Identifiers missing or incomplete"],["Address",[r.address,r.boro,r.zipcode].filter(Boolean).join(", ")],["Building ID (BIN)",bin||"Unresolved"],["Tax lot (BBL)",bbl||"Unresolved"],
+  facts([["Reported site type",r.factype],["Building and tax lot check",r.records["FS-188"]?"Confirmed in city building and parcel records":k?"Site record only. Independent match unresolved.":"Identifiers missing or incomplete"],["Reported address",waterSiteLocation(r)],["Building ID (BIN)",bin||"Unresolved"],["Tax lot (BBL)",bbl||"Unresolved"],
    ["Reported institutional operator",r.reported_organization||"Unknown or withheld"],["Operator type",r.optype],["Oversight",r.overagency],
    ["Reported capacity",r.capacity],["Capacity unit",r.captype],["City facility ID",r.uid],["Source agency record",r.datasource],["Source row",r.row]]),
-  node("p","notice",waterBoundary+" Property title remains unverified."),waterSource(d,"FS-182"));
+  node("p","notice",waterSiteBoundary(k)),waterSource(d,"FS-182"));
  if(k&&waterPin.sha!==originalWaterPin.sha)drill.append(cityChanges(d,r,signal));
  app.append(drill,waterComparison(d,sites,r,p));
  const others=k?sites.filter(x=>x.row!==r.row&&x.bin_bbl===k):[];
