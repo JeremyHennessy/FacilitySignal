@@ -1417,7 +1417,7 @@ const systemTagLabels={K0351:"Installation",K0352:"Supervision",K0353:"Inspectio
 const clinicalTopics={
  infection_control:["Infection prevention and control",["F0880"]],
 };
-const issueTopics={...clinicalTopics,...systemTopics};
+const nursingIssueTopics={...clinicalTopics,...systemTopics};
 const issueTagLabels={F0880:"Infection prevention and control program",...systemTagLabels};
 const issueFollowUp={
  infection_control:"Review the original finding and any reported correction. This broad tag alone does not establish a water problem, Legionella, an outbreak or a current infection.",
@@ -1450,7 +1450,7 @@ function reportFindingCsv(rows,f){
  return [["state","ccn","provider","report_key","period_begin","period_end","available_beds_at_period_end","available_bed_days","contract_labor_usd","amount_status",
   "matching_citation_rows","topic","survey_dates","matched_tags","citation_references","report_url","research_url","source","financial_projection_sha256","capacity_sha256","citation_pack_sha256","use_limit"],
   ...rows.map(({r,x,amount,findings})=>[r.state,r.ccn,r.name,x.report_key,x.period_begin,x.period_end,x.measures.available_beds_at_period_end,x.measures.available_bed_days,amount,historicalStatus(amount),
-   findings.length,issueTopics[f.topic][0],[...new Set(findings.map(h=>h.row[0]))].sort().join(" | "),[...new Set(findings.map(h=>h.row[2]))].sort().join(" | "),
+   findings.length,nursingIssueTopics[f.topic][0],[...new Set(findings.map(h=>h.row[0]))].sort().join(" | "),[...new Set(findings.map(h=>h.row[2]))].sort().join(" | "),
    findings.map(h=>h.family+" #"+h.position+" "+h.row[0]+" "+h.row[2]).join(" | "),
    "https://jeremyhennessy.github.io/FacilitySignal/product/"+route("historical-report",{source:"nursing",state:r.state,ccn:r.ccn,report:x.report_key}),
    "https://jeremyhennessy.github.io/FacilitySignal/product/"+route("commercial",{...f,minimum:undefined,context:"nursing-systems",review:"periods"}),
@@ -1639,15 +1639,15 @@ function systemFilters(p,states){
  need(Object.keys(p).every(k=>["context","state","topic","tag","q","city","min","from","to","severity","correction","page","review","period_page"].includes(k))&&
   (!p.review||(["periods","reported","missing"].includes(p.review)&&state&&snfPublic()))&&
   (!p.period_page||p.review&&/^[1-9][0-9]{0,4}$/.test(p.period_page))&&
-  p.context==="nursing-systems"&&(!state||states.has(state))&&Object.hasOwn(issueTopics,topic)&&
-  (!tag||issueTopics[topic][1].includes(tag))&&q.length<=100&&city.length<=100&&
+  p.context==="nursing-systems"&&(!state||states.has(state))&&Object.hasOwn(nursingIssueTopics,topic)&&
+  (!tag||nursingIssueTopics[topic][1].includes(tag))&&q.length<=100&&city.length<=100&&
   (!from||fiscalDate(from))&&(!to||fiscalDate(to))&&(!from||!to||from<=to)&&
   nursingSeverityFilter(severity)!=="invalid"&&nursingCorrectionFilter(correction)!=="invalid"&&
   (!p.page||/^[1-9][0-9]{0,4}$/.test(p.page))&&route("commercial",p).length<970,"Invalid infrastructure filters");
  return {state,topic,tag,q:q.trim(),city:city.trim(),min,minimum:boundedInteger(min,0,1000000),from,to,severity,correction};
 }
 function systemMatches(records,f){
- const matches=[],codes=f.tag?[f.tag]:issueTopics[f.topic][1];
+ const matches=[],codes=f.tag?[f.tag]:nursingIssueTopics[f.topic][1];
  for(const family of nursingCitationFamilies){
   records[family].forEach((row,i)=>{
    if(!codes.includes(row[2]))return;
@@ -1700,7 +1700,7 @@ function systemExport(rows,hits,f){
   "cms_dataset","source_sha256","public_pack_sha256","position_in_provider_family",...fields,"finding_url","suggested_follow_up","use_limit"]];
  for(const r of rows)for(const hit of hits.get(key(r))){
   const {family,position,row}=hit,[dataset,pin]=nursingRegulatorySources[family];
-  output.push([r.ccn,r.state,r.name,r.city,cap(r),r.release,sourcePins.nursing[3],issueTopics[f.topic][0],family,dataset,pin,
+  output.push([r.ccn,r.state,r.name,r.city,cap(r),r.release,sourcePins.nursing[3],nursingIssueTopics[f.topic][0],family,dataset,pin,
    nursingRegulatoryPin,position,...row,"https://jeremyhennessy.github.io/FacilitySignal/product/"+systemFindingHref(r,hit,f,""),issueFollowUp[f.topic],
    "Historical CMS record only. Current status, installation, remediation and purchasing intent are unknown."]);
  }
@@ -1708,11 +1708,11 @@ function systemExport(rows,hits,f){
 }
 async function systemResearch(p,signal,epoch){
  const dir=await directory("nursing",signal);if(epoch!==serial)return;
- const states=new Set(dir.map(r=>r.state).sort()),f=systemFilters(p,states),[label,tags]=issueTopics[f.topic];
- const topic=field("Issue topic","topic",f.topic,Object.entries(issueTopics).map(([k,x])=>[k,x[0]]));
+ const states=new Set(dir.map(r=>r.state).sort()),f=systemFilters(p,states),[label,tags]=nursingIssueTopics[f.topic];
+ const topic=field("Issue topic","topic",f.topic,Object.entries(nursingIssueTopics).map(([k,x])=>[k,x[0]]));
  const tag=field("CMS deficiency tag","tag",f.tag,[["","All listed tags for this topic"],...tags.map(t=>[t,t+" · "+issueTagLabels[t]])]);
  topic.querySelector("select").addEventListener("change",()=>{
-  const choices=issueTopics[topic.querySelector("select").value][1],picker=tag.querySelector("select");
+  const choices=nursingIssueTopics[topic.querySelector("select").value][1],picker=tag.querySelector("select");
   picker.replaceChildren(new Option("All listed tags for this topic",""),...choices.map(t=>new Option(t+" · "+issueTagLabels[t],t)));
  });
  const locationField=field("Reported jurisdiction","state",f.state,[["","Choose a jurisdiction"],...[...states].map(s=>[s,s])]);
@@ -6126,11 +6126,11 @@ function directoryOverview(){
   list,node("p","small",n(m.provider_rows)+" provider records across "+n(m.jurisdictions.length)+" jurisdictions. Multiple providers can share one building."))
 }
 function issueTopics(){
- need(nationalTopics.pin===nursingRegulatoryPin&&Object.keys(issueTopics).every(k=>JSON.stringify(nationalTopics.topics[k])===JSON.stringify(issueTopics[k][1])),"Issue summary needs a matching source edition");
+ need(nationalTopics.pin===nursingRegulatoryPin&&Object.keys(nursingIssueTopics).every(k=>JSON.stringify(nationalTopics.topics[k])===JSON.stringify(nursingIssueTopics[k][1])),"Issue summary needs a matching source edition");
  const box=panel("Find a reported problem",node("p","small","Counts show historical nursing home citations by state, provider and CMS tag. Select a topic to see the breakdown. A citation does not establish a current problem."));
  const list=node("div","topic-list");
- for(const [topic,[name]] of Object.entries(issueTopics))list.append(link(name+" · "+n(Object.values(nationalTopics.states[topic]).reduce((sum,v)=>sum+v[0],0))+" rows",route("commercial",{context:"nursing-systems",topic}),"button secondary"));
- box.append(list,add(node("details"),node("summary",null,"How topics are defined"),table(["Topic","Included CMS tags"],Object.values(issueTopics).map(([name,tags])=>[name,tags.join(", ")]))));
+ for(const [topic,[name]] of Object.entries(nursingIssueTopics))list.append(link(name+" · "+n(Object.values(nationalTopics.states[topic]).reduce((sum,v)=>sum+v[0],0))+" rows",route("commercial",{context:"nursing-systems",topic}),"button secondary"));
+ box.append(list,add(node("details"),node("summary",null,"How topics are defined"),table(["Topic","Included CMS tags"],Object.values(nursingIssueTopics).map(([name,tags])=>[name,tags.join(", ")]))));
  return box
 }
 function financialCenter(){
@@ -6254,7 +6254,7 @@ function citationTrends(rows,hits,p){
 }
 
 function issueSummary(topic){
- const [name,tags]=issueTopics[topic];
+ const [name,tags]=nursingIssueTopics[topic];
  need(nationalTopics.pin===nursingRegulatoryPin&&JSON.stringify(nationalTopics.topics[topic])===JSON.stringify(tags),"Topic edition changed");
  const states=Object.entries(nationalTopics.states[topic]).sort((a,b)=>b[1][0]-a[1][0]);
  const rows=states.reduce((sum,[,v])=>sum+v[0],0),providers=states.reduce((sum,[,v])=>sum+v[1],0);
