@@ -1,4 +1,22 @@
 {
+  "saved_portfolio_directory_mobile_candidate_20261217": {
+    "pr": 772,
+    "observed_head": "118172023ebf1df28573fbfa7e348e5b152ea93f",
+    "observed_run": 50161041830,
+    "observed_artifact": 17168601954,
+    "observed_artifact_sha256": "41885cdf24568127fc3e3749a7d23d7c00e178ca7be62b3c7d27b41e60e1ae3a",
+    "observed_layout_checks": 3770,
+    "confirmed_defect": "At 390px the review conclusion was clipped by the horizontal table and required sideways panning.",
+    "candidate_head": "151aaa21982234e8be5586f10470a615a2e00e4b",
+    "candidate_run": 50172170520,
+    "candidate_js_sha256": "1efe6f3073aa1ddc2d2eff6a2bb0e488bdbac48fa1ca46f6cca34cd7b3995e87",
+    "candidate_css_sha256": "c04f3d8af49f16a2e1275ecdff1ee06971d436fc027e5ccf0364f8f26aad7718",
+    "candidate_browser_result": "pending",
+    "candidate_live": false,
+    "public_source_admission": false,
+    "current_live_script": "53da047d54cb5b48",
+    "release_dependency": "Reconcile lead-owned #771 and full guarded site acceptance before promoting #772."
+  },
   "saved_portfolio_directory_exact_readback_20261217": {
     "pr": 772,
     "head": "118172023ebf1df28573fbfa7e348e5b152ea93f",

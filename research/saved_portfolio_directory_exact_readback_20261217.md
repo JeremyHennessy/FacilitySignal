@@ -20,3 +20,12 @@ Reproduce: extract only `./web/public-directory` from the matching prepared publ
 ## Release gate
 
 Standard verification [50161041750](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50161041750) passed on the candidate. [Browser candidate 50161041830](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50161041830) was still executing during this readback. #771 remains the active clinical/property recovery with its own lead. Leave main and production unchanged; reconcile exact concurrently approved release state and browser artifacts before merging or promoting this candidate.
+
+
+## December 17, 22:23 UTC — Rendered mobile defect and isolated repair
+
+[Original candidate 50161041830](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50161041830) passed seven widths and 3,770 layout assertions. Its artifact 17168601954, SHA-256 `41885cdf24568127fc3e3749a7d23d7c00e178ca7be62b3c7d27b41e60e1ae3a`, independently matched the digest and all 1,903 entries passed ZIP CRC. Visual inspection of `390-portfolio-directory-review.png` found the essential result was offscreen inside the six-column comparison despite its presence in the DOM; at 1440 the same result could be read. This reproduces a real defect in the draft, not a production incident. Original saved name and edition are synthetic controls; current directory source is genuine.
+
+At `151aaa21982234e8be5586f10470a615a2e00e4b`, the exact comparison now renders as semantic provider cards with the conclusion above the compact source facts. The underlying identity match, confirmed vs unavailable distinctions, CSV bytes for the existing fixture, scoped dossier return and no-write behavior remain the same. Added browser checks for result coordinates and no horizontal overflow on both 390px and 1440px. Node syntax, Python compile and exact product asset parity passed. [Revised seven-width candidate 50172170520](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50172170520) is in progress. The approved client stylesheet pin remains unchanged.
+
+At this checkpoint the canonical hosted Chrome page loaded `product.js?v=53da047d54cb5b48` and the existing portfolio opened; the draft entry was absent. #771 remains separately owned; this branch is not a delivery and no workflow was manually triggered. Inspect the revised exact candidate screenshots and compare publication lock before any merge.

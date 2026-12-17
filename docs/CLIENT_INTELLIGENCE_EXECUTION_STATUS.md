@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 17, 22:23 UTC — Mobile saved-provider review
+
+The earlier seven-width #772 candidate passed automation, but the 390px screenshot placed the comparison verdict offscreen. [Exact readback and repair evidence](../research/saved_portfolio_directory_exact_readback_20261217.md) records the isolated card layout, added browser regression and checked asset pins. [Exact new candidate](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50172170520) is running; hosted portfolio remains unchanged. Keep #771's release path separate.
+
 ## December 17, 21:53 UTC — Saved portfolio directory comparison readback
 
 [Exact #772 data and comparison readback](../research/saved_portfolio_directory_exact_readback_20261217.md) loaded all 48,004 records from the seven pinned public editions, checked exact identity, raw leading zeros and six review outcomes, and refused seven corrupted shard controls. Independent Chrome checked the basic portfolio/dossier return on the unchanged live JS 53da047d54cb5b48; the new candidate is not live. Exact [candidate browser job](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50161041830) running at this checkpoint; reconcile #771 and full protected acceptance before promoting #772.
