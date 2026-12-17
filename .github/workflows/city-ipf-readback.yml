@@ -7,6 +7,7 @@ on:
       - .github/workflows/city-ipf-readback.yml
 permissions:
   contents: read
+  actions: read
   
 jobs:
   readback:
@@ -20,13 +21,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install playwright==1.51.0 openpyxl==3.1.5 Pillow
-      - run: python -m playwright install --with-deps chromium
-      - run: python -u -m scripts.test_city_ipf_readback
-      - if: always()
-        uses: actions/upload-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
-          name: public-check
-          path: ${{ runner.temp }}/public-check
-          retention-days: 7
-          if-no-files-found: warn
+          artifact-ids: 17087134206
+          run-id: 49988484512
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/prep
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 17096587273
+          run-id: 49988484512
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/live
+          merge-multiple: true
+      - run: python -m pip install Pillow
+      - run: python -u -m scripts.test_city_ipf_readback
