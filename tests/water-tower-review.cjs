@@ -17,3 +17,14 @@ test("Shared sites, separate buildings, unmatched and missing identifiers",()=>{
  assert.deepEqual(review(d,[sites[2]]),[]);
  assert.match(result[3][4],/cannot be linked/);
 });
+test("Hospital brief retains distinct pairs and separates missing sources from unmatched addresses",()=>{
+ const brief=Function("waterTowerReview","waterPin","waterFamilies","waterRoute",get("waterFilters")+"\n"+get("hospitalPropertyRows")+"\nreturn hospitalPropertyRows")(review,{sha:"abc"},{"FS-094":"Registrations"},JSON.stringify);
+ const r={ccn:"330204"},pair="1086515/1009620100",records={"FS-094":[["r1","1"],["r2","1"]]};
+ const d={sources:{"FS-182":{rows_updated_utc:"date"},"FS-094":{rows_updated_utc:"date",dataset:"registry"}},properties:{[pair]:records},columns:{"FS-094":["row","system_id"]}};
+ const site={row:"one",bin_bbl:pair,address_candidates:[["hospital",r.ccn]],records};
+ const rows=brief(r,d,[site,{...site,row:"two"},{...site,row:"third",address_candidates:[["nursing",r.ccn]]}]);
+ assert.deepEqual(rows.map(x=>x.value),[2,2,1]);
+ assert.equal(rows[2].reference,pair);
+ assert.equal(brief(r,d,[])[0].state,"no_match");
+ assert.equal(brief(r,null,[])[0].state,"source_unavailable");
+});

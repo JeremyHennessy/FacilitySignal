@@ -6595,17 +6595,51 @@ function hospitalBriefReturn(r,raw){
  }catch{/* Invalid or retired public links return to the provider. */}
  return ["Back to provider dossier",fallback];
 }
+function hospitalPropertyRows(r,d,sites){
+ const href=waterRoute({source:"hospital",ccn:r.ccn}),section="NYC address candidates";
+ const association="Street and ZIP match only. Verify facility identity, equipment use, ownership and current conditions independently. Source rows may repeat visits.";
+ const base={section,href,association,sha:waterPin.sha,reference:null,source:"FS-182 · NYC care sites",metric:"Matching city site rows",unit:"source rows"};
+ if(!d)return [{...base,value:null,state:"source_unavailable",period:"Edition unavailable"}];
+ const matches=waterFilters(sites,{source:"hospital",ccn:r.ccn});
+ const result=[{...base,value:matches.length||null,state:matches.length?"retained":"no_match",period:d.sources["FS-182"].rows_updated_utc}];
+ const pairs=new Map(matches.filter(s=>s.bin_bbl).map(s=>[s.bin_bbl,s]));
+ for(const [pair,site] of pairs){
+  for(const family of ["FS-094","FS-095","FS-183","FS-185","FS-186","FS-191","FS-192","FS-193"]){
+   const records=site.records[family];
+   if(!records?.length)continue;
+   const src=d.sources[family],row={...base,reference:pair,href:waterRoute({site:site.row,family}),source:family+" · "+src.dataset,period:src.rows_updated_utc,state:"retained"};
+   result.push({...row,metric:pair+" · "+waterFamilies[family]+" (rows)",value:records.length});
+   if(family==="FS-094"){
+    const ids=waterTowerReview(d,[site]).filter(x=>x[1]&&x[2]).length;
+    result.push({...row,metric:pair+" · Distinct registered system IDs",value:ids||null,state:ids?"retained":"not_reported",unit:"system IDs"})
+   }
+  }
+ }
+ return result
+}
+async function loadHospitalPropertyRows(r,signal){
+ if(r.state!=="NY"||!snfPublic())return [];
+ let d,sites;
+ try{
+  d=await exact(waterPin.file,waterPin.sha,signal);
+  sites=waterIndex(d)
+ }catch(error){signal.throwIfAborted();return hospitalPropertyRows(r,null,[])}
+ return hospitalPropertyRows(r,d,sites)
+}
 async function hospitalFacilityBrief(p,signal,epoch){
  need(p.source==="hospital"&&baseline.manifest.jurisdictions.includes(p.state)&&/^[A-Z0-9]{6}$/.test(p.ccn||""),"Invalid exact hospital brief identity");
  const dir=await directory("hospital",signal);signal.throwIfAborted();if(epoch!==serial)return;
  const r=dir.find(x=>x.state===p.state&&x.ccn===p.ccn);need(r,"Exact hospital provider not in the published directory");
  const [label,href]=hospitalBriefReturn(r,p.return),loading=node("p","loading","Checking exact CMS regulatory, hospital quality and cost-report evidence…");
  app.append(link(label,href),pagehead("Discover / due diligence","Hospital evidence brief",r.name+" · "+r.state+" · CMS "+r.ccn),loading);
- const rows=await loadHospitalBrief(r,signal);if(epoch!==serial||signal.aborted)return;
+ const [rows,propertyRows]=await Promise.all([loadHospitalBrief(r,signal),loadHospitalPropertyRows(r,signal)]);
+ if(epoch!==serial||signal.aborted)return;
+ rows.push(...propertyRows);
  loading.remove();
  app.append(panel("Evidence and export",node("p","small","QCOR and EMTALA rows may overlap. Tag and memo rows are not distinct inspections or current violations. Price transparency rows are historical actions, not distinct fines, dollar amounts or current compliance. Legal notices and rescissions are separate dated observations, not proof of an effective termination. Reported hospital ownership is not property ownership. Fiscal-period beds are not current certified capacity."),add(controls(),button("Download hospital evidence brief CSV",()=>csv("facilitysignal-hospital-brief-"+r.state+"-"+r.ccn+".csv",nursingBriefExportRows(r,rows,location.href)),"secondary"),link("Open provider dossier",nursingBriefHref(r,"facility"),"button secondary")),node("p","small","Import directory_ccn and source_reference as text in spreadsheets to preserve leading zeros.")));
  for(const section of [...new Set(rows.map(x=>x.section))]){
   const displayRows=rows.filter(x=>x.section===section).map(x=>[x.metric,x.value===null?nursingBriefStates[x.state]:typeof x.value==="number"?n(x.value):x.value,nursingBriefStates[x.state],x.period,x.source,link(x.reference===null?"Open evidence":"Open "+x.reference,x.href)]);
+  if(section==="NYC address candidates")app.append(node("p","small",propertyRows[0].association));
   app.append(panel(section,namedTable("hospital-brief-"+section.toLowerCase().replaceAll(" ","-"),section,["Evidence","Reported value","Evidence status","Edition / period","Source","Drill-down"],displayRows)));
  }
 }
