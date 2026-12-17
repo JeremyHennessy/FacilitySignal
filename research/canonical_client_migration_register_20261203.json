@@ -1,4 +1,22 @@
 {
+  "profile_topics_20261217": {
+    "base": "316ab1db12b862553b6cd546ab78215c145f8eff",
+    "guard": 50116239703,
+    "pinned_nursing_rows": 619069,
+    "topic_groups": 18,
+    "distinct_tags": 70,
+    "selected_citation_rows": 161954,
+    "f0880": {
+      "jurisdictions": 53,
+      "providers": 12011,
+      "rows": 24413,
+      "first": "2018-01-04",
+      "last": "2026-09-17"
+    },
+    "profile_topics": 9,
+    "status": "Isolated candidate pending protected deployment and public checks. Preserve the prior accepted release.",
+    "limits": "Broad infection control evidence only. No specific water event, infection, ownership, equipment or compliance inferred."
+  },
   "equipment_readback_and_issue_comparison_20261217": {
     "private_refresh": 50100773282,
     "inventory": 50102591422,

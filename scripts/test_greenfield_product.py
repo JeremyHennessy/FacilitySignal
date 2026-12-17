@@ -3489,6 +3489,15 @@ try:
                 assert summary.locator(f'[data-metric="{family}"] strong').inner_text()==f"{len(regobs[family]):,}"
             page.evaluate("window.scrollTo(0,0)")
             capture("client-nursing-summary")
+            if summary.locator(".dossier-topics").count():
+                tabs=summary.locator(".dossier-topics [role=tab]")
+                assert tabs.count()==9
+                tabs.nth(2).click()
+                assert summary.locator("#answer-water").is_visible()
+                assert summary.locator("#answer-water table tbody tr").count()==sum(row[2]=="F0880" for row in regobs["health_citations"])
+                capture("profile-infection-control")
+                tabs.nth(2).press("Home")
+                assert tabs.first.get_attribute("aria-selected")=="true"
             summary.get_by_role("button",name="CMS inspections & regulatory history",exact=True).click()
             assert page.locator("#nursing-regulatory-history h2").evaluate("e=>document.activeElement===e")
             regsec=page.locator("#nursing-regulatory-history[data-ready=true]")
@@ -4421,7 +4430,10 @@ try:
             for qstate,qccn,qbucket,qrecord in (unmatched_qcor,ambiguous_qcor):
                 page.goto(BASE+"#hospital-regulatory?"+urlencode({"state":qstate,"ccn":qccn}));ready("hospital-regulatory")
                 qsec=page.locator("#hospital-qcor-history[data-ready=true]")
-                assert qsec.locator("#hospital-qcor-results tbody tr").count()==min(25,len(qrecord["rows"]))
+                rendered=qsec.locator("#hospital-qcor-results tbody tr").count()
+                if rendered!=min(25,len(qrecord["rows"])):
+                    page.screenshot(path=str(OUT/f"{width}-hospital-{qstate}-{qccn}-count.png"),animations="disabled")
+                    raise AssertionError({"state":qstate,"ccn":qccn,"expected":min(25,len(qrecord["rows"])),"rendered":rendered,"section":page.locator("#hospital-qcor-history").get_attribute("data-ready",timeout=3000),"requests":readiness_failures[-12:]})
                 assert qsec.get_by_text("No exact directory candidate; source-native record only" if not qrecord["directory_sources"] else "Multiple exact CCN and state directory candidates; unresolved",exact=True).count()==1
                 if qrecord["directory_sources"]:
                     page.goto(BASE+"#facility?"+urlencode({"source":qrecord["directory_sources"][0],"state":qstate,"ccn":qccn}));ready("facility")
