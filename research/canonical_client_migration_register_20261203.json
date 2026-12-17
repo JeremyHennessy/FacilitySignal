@@ -4769,7 +4769,7 @@
     "pr": 752,
     "head": "3c768721966d2c2da882f1805032e9f63d44e9a6",
     "base": "136535874a3a12a8e7dc2dc8ad0cbd2fb57f4580",
-    "status": "DRAFT_SOURCE_PARITY_PASSED_BROWSER_PENDING",
+    "status": "DRAFT_EXACT_RESTORED_AND_STANDARD_VERIFIED",
     "current_live_defect": {
       "state": "AL",
       "provider": "017000",
@@ -4787,6 +4787,46 @@
     "ci": 49958886379,
     "browser_run": 49958944722,
     "comparison_standard_ci": 49950018697,
-    "last_recovery": "6a8723d017f192894a9eeaa4e4bf85588f58a8e3"
+    "last_recovery": "6a8723d017f192894a9eeaa4e4bf85588f58a8e3",
+    "artifact": 17072543251,
+    "artifact_sha": "dd1e8d4bf62e7ac216efb6bc65bc40a37d48be11a297f225ffac0e880b27f90b",
+    "report_sha": "c930934fdf7ef67acf6ae84359c88a38e6000d44415e1b4bdba618745989d1db",
+    "browser_job": 153989099874,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "inspected": [
+      390,
+      1440
+    ],
+    "export_columns": 33,
+    "production": false
+  },
+  "hospice_observation_permalink_20261217": {
+    "pr": 753,
+    "head": "70d545a10d0653909b0d929be2aea5185cfd695a",
+    "base": "136535874a3a12a8e7dc2dc8ad0cbd2fb57f4580",
+    "source_id": "FS-021",
+    "public_shards": 54,
+    "public_observations": 78509,
+    "excluded_ordinals": 10532,
+    "no_private_values_read": true,
+    "example": {
+      "state": "AL",
+      "ordinal": 710,
+      "ccn": "011500",
+      "tag": "L0529",
+      "absent_ordinal": 2
+    },
+    "standard_ci": 49962797547,
+    "browser_ref": "7e71f38c6b919dbb6c0d653d945208d41ab4434e",
+    "browser_run": 49962853982,
+    "production": false
   }
 }
