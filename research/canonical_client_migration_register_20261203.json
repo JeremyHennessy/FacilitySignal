@@ -4698,8 +4698,8 @@
     "pr": 750,
     "base": "6a8723d017f192894a9eeaa4e4bf85588f58a8e3",
     "candidate": "188eece45847fc5f1bd5260ec6188aee58ce0ad8",
-    "pages_artifact": 17060396820,
-    "status": "MERGED_EXACT_GUARD_PREPARING_NOT_LIVE",
+    "pages_artifact": 17074899249,
+    "status": "DEPLOYED_EXACT_TARGETED_CHROME_PASS_FULL_GUARD_PENDING",
     "editions": 2,
     "original_source_rows": 478,
     "missing_street_per_edition": 3,
@@ -4709,7 +4709,7 @@
       "row-2mrz~49ni.93bv"
     ],
     "source_export_unchanged": true,
-    "live_release": false,
+    "live_release": true,
     "release_lock": 49941285432,
     "rebased_candidate": "856cb7c371de8d6c144cb7ae64bce97ea7053018",
     "scoped_browser_run": 49950040178,
@@ -4742,7 +4742,18 @@
     ],
     "main": "136535874a3a12a8e7dc2dc8ad0cbd2fb57f4580",
     "guarded_run": 49957212019,
-    "prepare_job": 153983545607
+    "prepare_job": 153983545607,
+    "full_live_acceptance": false,
+    "live_job": 154012576690,
+    "prepared_artifact": 17074984005,
+    "partial_prior_hosted_artifact": 17075237975,
+    "tar_sha256": "7151df35fe5ad1e824be5433ed8391ca6508a8e1a02a31860f1b4bc28eb9f875",
+    "ordinary_chrome": {
+      "flushing": "street not reported; building and lot unresolved",
+      "lenox_identifiers": "1082185/1014110001",
+      "back": true,
+      "utm_comparison": true
+    }
   },
   "hha_exact_hosted_fixture_20261217": {
     "pr": 751,
@@ -4827,6 +4838,33 @@
     "standard_ci": 49962797547,
     "browser_ref": "7e71f38c6b919dbb6c0d653d945208d41ab4434e",
     "browser_run": 49962853982,
+    "production": false,
+    "browser_artifact": 17073599616,
+    "browser_job": 154002093639,
+    "report_sha": "f5f9f44ab36a60effc7cbdd0502c1555997186d938d57b4c4673c4320b39a134",
+    "standard_ci_result": "success",
+    "browser_status": "exact_restored_seven_width_pass",
+    "export_columns": 34,
+    "superseding_draft": 754
+  },
+  "integrated_home_care_release_20261217": {
+    "pr": 754,
+    "head": "c56c45ea395c7983a2ca74a439cd3a07792ba2d5",
+    "status": "DRAFT_CHECKOUT_TESTED_WAITING_COMBINED_BROWSER_AND_MAIN_GATE",
+    "components": [
+      751,
+      752,
+      753
+    ],
+    "standard_ci": 49966019789,
+    "combined_browser": 49966019807,
+    "release_lock": 49957212019,
+    "verified_vha_recovery": {
+      "fixture_rows": 10,
+      "cases": 12,
+      "sha": "57f6700fc5f1235f211c86c86b1beb7e7e71aa5ecbaa419b66ae183c85a6cc68",
+      "scope": "single existing public Oklahoma behavioral shard; fail closed"
+    },
     "production": false
   }
 }
