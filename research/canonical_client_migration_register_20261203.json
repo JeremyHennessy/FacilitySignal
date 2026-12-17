@@ -11,6 +11,8 @@
     "candidate_head": "7970a1704091f7dbffcd31cb095961a7cc08b7d5",
     "public_js_sha": "ddfd3020cad16704aae20ad4a123b19be03a48186e6139030a69a9f3cf5b1daf",
     "public_visual_candidate": 50177083143,
+    "standard_ci_result": "success",
+    "independent_exact_public_replay": {"rows":48004,"wrong_directory_bytes_refused":7,"private_data_opened":false},
     "standard_ci": 50177083170,
     "candidate_live": false,
     "private_source_admission": false,
