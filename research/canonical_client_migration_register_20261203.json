@@ -4662,7 +4662,7 @@
     "full_acceptance": false,
     "main": "6a8723d017f192894a9eeaa4e4bf85588f58a8e3",
     "guarded_run": 49941285432,
-    "live_job": 153957763574,
+    "live_job": 153962734958,
     "pages_artifact": 17069915342,
     "tar_sha256": "3c40745c4c945d1aa511935064c4809a3e6f8dac30528af07c13284cb97e84a7",
     "published_js_sha256": "94bf2b2911f98d837c1e5cf06fb6ad74844002fc87b240733670be9c51a03f82",
@@ -4675,6 +4675,13 @@
       "csv_columns": 33,
       "csv_sha256": "fd4a332c77555c587d1b7af479f6b61cc2a9229d120656eb0c254512226f6f76",
       "wrong_state_fallback": false
+    },
+    "initial_current_live_failure": {
+      "job": 153957763574,
+      "http_status": 503,
+      "stage": "HHA public fixture shard in hosted browser test setup",
+      "specific_relative_path": "not recorded",
+      "artifact": 17069064181
     }
   },
   "city_reported_street_missingness_20261217": {
@@ -4682,7 +4689,7 @@
     "base": "6a8723d017f192894a9eeaa4e4bf85588f58a8e3",
     "candidate": "188eece45847fc5f1bd5260ec6188aee58ce0ad8",
     "pages_artifact": 17060396820,
-    "status": "DRAFT_EXACT_PROPERTY_BOUNDARY_FIXED_LOCAL_PASS_PENDING_UPDATED_BROWSER",
+    "status": "DRAFT_QUALIFIED_EXACT_SEVEN_WIDTH_AND_STANDARD_AWAIT_749",
     "editions": 2,
     "original_source_rows": 478,
     "missing_street_per_edition": 3,
@@ -4711,6 +4718,38 @@
         390,
         1440
       ]
-    }
+    },
+    "exact_final_verification_artifact": 17068094001,
+    "exact_final_report_sha256": "601b3febce5493de3302aab36d3c8c759544974821fb0018ecb0f94698b6a54b",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ]
+  },
+  "hha_exact_hosted_fixture_20261217": {
+    "pr": 751,
+    "head": "6ca4c50746a628d92d7d9fa33d65c29104cfeacf",
+    "status": "DRAFT_LOCAL_PASS_CI_PENDING",
+    "source_run": 49941285432,
+    "source_pages_artifact": 17069915342,
+    "old_candidate_reads": 10,
+    "new_candidate_reads": 1,
+    "state": "SD",
+    "state_rows": 173,
+    "exact_ordinals": [
+      88133,
+      88112,
+      130155
+    ],
+    "national_check_unchanged": true,
+    "runner_retry": false,
+    "focused_passed": 7,
+    "ci": 49954567195,
+    "candidate": 49954567079
   }
 }
