@@ -133,6 +133,30 @@ def verify_browser(browser,base,width,utm,data,pin,out):
             set(entry['matching_city_site_rows'].split(' | '))==
             {site[0] for site in valid if site[-2]==entry['building_lot']}
             for entry in review),'tower review preserves unique pairs, source counts and matching site rows')
+        def check_tower_summary(expected_rows, tag):
+            heading = find('heading','Cooling tower evidence for matching sites')
+            if not expected_rows:
+                expect(heading).to_have_count(0)
+                return
+            expect(heading).to_be_visible()
+            labels = [
+                'Building/lot pairs with tower evidence','Registered building/lot + system ID groups',
+                'Registered groups also in inspection source','Inspection-only building/lot + system ID groups',
+                'Original registration rows','Original inspection rows','Original rows without a linkable system ID',
+            ]
+            values = [
+                len({pair for pair,_ in expected_rows}),
+                sum(bool(system) and reg>0 for (_,system),(reg,ins) in expected_rows.items()),
+                sum(bool(system) and reg>0 and ins>0 for (_,system),(reg,ins) in expected_rows.items()),
+                sum(bool(system) and not reg and ins>0 for (_,system),(reg,ins) in expected_rows.items()),
+                sum(reg for reg,ins in expected_rows.values()),sum(ins for reg,ins in expected_rows.values()),
+                sum(reg+ins for (_,system),(reg,ins) in expected_rows.items() if not system),
+            ]
+            facts = heading.evaluate("e=>[...e.nextElementSibling.querySelectorAll('dt,dd')].map(n=>n.textContent)")
+            require(facts[::2]==labels and [int(s.replace(',','')) for s in facts[1::2]]==values,
+                    'tower summary matches distinct source grains: '+tag)
+            capture(tag,heading)
+        check_tower_summary(expected,'tower-source-coverage')
         anchor = sites.locator('tbody tr').first.locator('a')
         href = anchor.get_attribute('href')
         selected_scope = parse_qs(page.evaluate('location.hash').partition('?')[2])
@@ -246,6 +270,15 @@ def verify_browser(browser,base,width,utm,data,pin,out):
         expect(comparison).to_contain_text(second[2])
         page.go_forward()
         expect(page.locator('select[name=family]')).to_have_value('FS-094')
+        if pin==gate.DIGEST:
+            visit(q='1086515',family='FS-094')
+            selected_towers = {key: counts for key,counts in expected.items() if key[0]=='1086515/1009620100'}
+            require(bool(selected_towers),'sealed Bellevue tower fixture')
+            check_tower_summary(selected_towers,'tower-source-coverage-bellevue')
+            if width in (390,1440):
+                page.reload()
+                expect(page.locator('input[name=q]')).to_have_value('1086515')
+                check_tower_summary(selected_towers,'tower-source-coverage-bellevue-reload')
         if pin==gate.DIGEST and width in (390,1440):
             scope=dict(source='nursing',ccn='335570',q='Amsterdam Nursing Home',family='FS-094')
             visit(**scope)
