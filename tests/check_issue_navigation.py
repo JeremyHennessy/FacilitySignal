@@ -2,6 +2,7 @@
 import csv
 import sys
 from urllib.parse import urlparse
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 url = sys.argv[1]
@@ -72,3 +73,54 @@ with sync_playwright() as pw:
  p.get_by_label('Remove search Bellevue').click()
  assert not p.get_by_text('Bellevue',exact=True).count()
  print('Removed')
+ import statistics,collections,json
+ for src,query,filename,i in [('hospital','finance=maintenance','cms-hospital-fy2024/property-periods',0),('nursing','snf_cost=plant','cms-snf-expenses/statement',2),('hospital','finance=net_income','cms-hospital-fiscal-detail/statement',20)]:
+  groups=collections.defaultdict(list)
+  for record in json.load(open(str(Path(__file__).resolve().parents[1]/'web')+'/'+filename+'.json'))['records']:
+   k,v=record[:2]
+   groups['/'.join(k[3:])].append(None if v[i] is None else int(v[i]))
+  p.set_viewport_size(dict(width=390,height=930))
+  go('#historical-reports?source='+src+'&'+query)
+  p.get_by_text('Compare reported amounts by fiscal period').click()
+  p.locator('.evidence-breakdown').first.evaluate('el=>el.scrollIntoView()')
+  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  with p.expect_download() as d:p.get_by_text('Export period comparison').click()
+  data=list(csv.DictReader(open(d.value.path(),encoding='utf-8-sig')))
+  print(src,query,len(groups),len(data),data[0])
+  assert len(groups)==len(data)
+  for row in data:
+   vals=groups[row['period']]
+   a=[v for v in vals if v is not None]
+   assert len(vals)==int(row['reports']) and len(a)==int(row['reported'])
+   assert (float(row['median_usd'])==statistics.median(a) if len(a)>=2 else not row['median_usd']),row
+  print('verified',sum(len(v) for v in groups.values()))
+ for w in [390,768,1024,1440,1920,2560,3440]:
+  p.set_viewport_size(dict(width=w,height=930))
+  go('#inspections')
+  links=p.locator('.client-task-grid a').evaluate_all('a=>a.slice(0,6).map(x=>x.hash)')
+  assert len(links)==6
+  if w==390:
+   for h in links:
+    go(h);assert not p.locator('main .error').count()
+   for f in ['FS-094','FS-095']:
+    go('#sources?id='+f)
+    assert p.locator("main a[href*='family="+f+"']").count()==1
+  go('#commercial?context=nursing-systems&topic=sprinkler&state=CA')
+  d=p.locator('details').filter(has_text='Compare survey years and reported tags').first
+  d.locator('summary').click()
+  d.locator("#survey-tags").wait_for(state="visible")
+  d.scroll_into_view_if_needed()
+  assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+  for i in [0,1]:
+   table=d.locator('table').nth(i)
+   table.wait_for(state="visible")
+   totals=table.locator('tbody tr td:nth-child(2)').all_text_contents()
+   assert sum(int(x.replace(',','')) for x in totals)==2729
+   if w==390:
+    a=table.locator('a').first.get_attribute('href')
+    go(a)
+    assert p.get_by_text('Historical citation rows',exact=True).locator('..').locator('dd').inner_text()==totals[0]
+    print(a,totals[0])
+    go('#commercial?context=nursing-systems&topic=sprinkler&state=CA')
+    d.locator('summary').click()
+  print(w)

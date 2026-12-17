@@ -1,4 +1,18 @@
 {
+  "azure_metadata_audit_20261217": {
+    "audit": 50097641713,
+    "artifact": 17136527420,
+    "archive_sha256": "d7b73411496585f68955a164f265031708e17629f29d27ce5ec55eebe616b230",
+    "stable_objects": 2014,
+    "bytes": 13184617448,
+    "matched_expected_editions": 190,
+    "additional_complete_receipts": 20,
+    "unclassified_objects": 6,
+    "source_payload_files": 420,
+    "delivery_releases": 30,
+    "payload_rehashed": false,
+    "public_admission": false
+  },
   "national_issue_navigation_20261217": {
     "base": "d76c7b00c58a4717679c449b86a2ee460cb29ad4",
     "base_run": 50096141507,

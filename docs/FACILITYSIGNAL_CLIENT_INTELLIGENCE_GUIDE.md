@@ -1,5 +1,12 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-17 — Source inventory and comparison update
+
+[Read-only Azure run](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50097641713) at d76c7b0 returned two stable listings of 2,014 objects (13,184,617,448 bytes). Archive 17136527420 matched its GitHub SHA-256. The metadata covers 190 expected and 20 additional source editions, 420 source payload files and 30 delivery releases. Six objects remain unclassified. No source bytes were rehashed by this audit. Compare [previous inventory](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49374961410) by receipt identity. The six additional editions concern CDC outbreaks, SDWIS medical history, the MassDEP index, NPPES, NYC distribution history and NYC procurement. Retain the procurement reuse review and MassDEP restrictions. Do not infer six new public datasets.
+
+[Candidate #765](https://github.com/JeremyHennessy/FacilitySignal/pull/765) adds survey-year and tag breakdowns, six water research entry points and report medians grouped by exact fiscal dates. Reconcile median exports against underlying statements, including losses and withheld values. Keep both the site and data work subject to current production checks.
+
+
 ## 2026-12-17 — National issue navigation candidate
 
 [Release #764](https://github.com/JeremyHennessy/FacilitySignal/pull/764) merged the exact #763 tower head b7ff80d at d76c7b0. Keep [its guarded acceptance](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50096141507) separate from this candidate. Preserve #761 as the last confirmed recovery point until hosted acceptance is recorded.
