@@ -1,4 +1,40 @@
 {
+  "national_issue_candidate_readback_20261217": {
+    "candidate": "773fb91b554354d490c358b97195688e8a31fb66",
+    "source_release": "f4bc59c12181a548c30cb47f88a623b2c3e4ec36",
+    "archive_artifact": 17124439227,
+    "source_only": true,
+    "browser_acceptance": false,
+    "receipt": "research/national_issue_candidate_readback_20261217.md",
+    "nonzero_scopes": 804,
+    "overlapping_tags": {},
+    "providers": 14686,
+    "rows_by_topic": {
+      "backup_water_supply": 41,
+      "construction": 17865,
+      "critical_power": 1222,
+      "electrical": 2595,
+      "electrical_testing": 19399,
+      "elevators": 896,
+      "emergency_power": 12952,
+      "essential_equipment": 1934,
+      "fire_alarm": 12787,
+      "fire_protection": 6104,
+      "heating_and_ventilation": 4691,
+      "mechanical": 1843,
+      "medical_equipment": 2392,
+      "medical_gas": 5475,
+      "medical_supply": 1640,
+      "smoke_barriers": 23865,
+      "sprinkler": 21840
+    },
+    "shards": 415,
+    "source_rows": {
+      "fire_citations": 200387,
+      "health_citations": 418682
+    },
+    "topics": 17
+  },
   "nyc_tower_coverage_restored_20261217": {
     "candidate": "b7ff80dfe54c90b819c25fc95e89bf072b2f06d1",
     "main_at_replay": "5f469e1f11aa30384acdab5e2b30bece72f4a05e",
