@@ -6688,17 +6688,17 @@ async function reviewPortfolioDirectory(scope,signal,epoch){
  if(epoch!==serial||signal.aborted)return;
  const entries=comparePortfolioDirectoryRecords(rows,verified);
  pending.replaceWith(node("p","notice",n(entries.filter(r=>r.record).length)+" of "+n(entries.length)+" exact published directory records resolved."));
- const comparison=node("section","portfolio-directory-records");
+ const comparison=node("section","dossier-grid");
  comparison.id="portfolio-directory-review-records";comparison.setAttribute("aria-label","Saved provider directory comparison");
  for(const {saved,record,edition,status} of entries){
-  const card=node("article","portfolio-directory-record");
+  const card=node("article","panel");
   const title=record?link(record.name,route("facility",{source:record.source,state:record.state,ccn:record.ccn,return:origin})):node("span",null,saved.name);
-  const facts=node("dl","portfolio-directory-facts");
+  const facts=node("dl","facts");
   for(const [label,value] of [["Saved edition",saved.release],["Saved name",saved.name],["Verified edition",edition||"Unavailable"],["Current reported name",record?.name||"—"]]){
    facts.append(add(node("div"),node("dt",null,label),node("dd",null,value)));
   }
-  card.append(add(node("h3"),title),node("small",null,saved.ccn+" · "+saved.state),
-   node("p","portfolio-directory-result",portfolioDirectoryLabels[status]),facts);
+  card.append(add(node("div"),add(node("h3"),title),node("small",null,saved.ccn+" · "+saved.state)),
+   node("p","notice",portfolioDirectoryLabels[status]),facts);
   comparison.append(card);
  }
  sec.append(button("Export directory comparison CSV",()=>csv("facilitysignal-portfolio-directory-comparison.csv",portfolioDirectoryReviewExport(entries)),"secondary"),comparison);
