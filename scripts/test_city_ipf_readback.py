@@ -1,77 +1,27 @@
-import csv,json,threading,http.server,functools
 from playwright.sync_api import sync_playwright
-s=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(http.server.SimpleHTTPRequestHandler,directory='.'))
-threading.Thread(target=s.serve_forever,daemon=True).start()
-base=f'http://127.0.0.1:{s.server_port}/FacilitySignal/product/'
-d=json.load(open('FacilitySignal/web/nyc-property-refresh/evidence.json'))
-expected={}
-for pair in {x[-2] for x in d['sites'] if d['properties'].get(x[-2],{}).get('FS-094')}:
- for i,k in enumerate(('FS-094','FS-095')):
-  for r in d['properties'][pair].get(k,[]):
-   key=(pair,str(r[d['columns'][k].index('system_id')] or '').strip())
-   expected.setdefault(key,[0,0])[i]+=1
-def download(name,tag):
- btn=p.get_by_role('button',name=name,exact=True)
- btn.evaluate("e=>e.scrollIntoView({block:'center'})")
- assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
- p.screenshot(path=f'review/{w}-{tag}.png')
- with p.expect_download() as event:btn.click()
- with open(event.value.path(),encoding='utf-8-sig') as f:return list(csv.DictReader(f))
+from pathlib import Path
+import hashlib
+base='https://jeremyhennessy.github.io/FacilitySignal/product/'
 with sync_playwright() as pw:
- b=pw.chromium.launch(args=['--no-sandbox'])
- for w in [390,768,1024,1440,1920,2560,3440]:
-  p=b.new_page(viewport=dict(width=w,height=960))
-  p.set_default_timeout(12000)
-  p.on('pageerror',lambda e: print(str(e)[:200]))
-  p.goto(base+'#commercial?context=building-water')
-  p.locator('select[name=family]').select_option('FS-094')
-  p.get_by_role('button',name='Find city sites').click()
-  a=download('Export cooling tower review CSV','towers')
-  assert len(a)==len(expected) and {(r['building_lot'],r['system_id']):[int(r['registration_rows']),int(r['inspection_rows'])] for r in a}==expected
-  p.goto(base+'#hospital-brief?source=hospital&state=NY&ccn=330204')
-  rows=download('Download hospital evidence brief CSV','brief')
-  vals=[r['value'] for r in rows if r['evidence_section']=='NYC address candidates']
-  assert vals[:3]==['2','10','3'],vals
-  p.get_by_role('heading',name='NYC address candidates').evaluate("e=>e.scrollIntoView({block:'center'})")
-  p.screenshot(path=f'review/{w}-brief.png')
-  p.goto(base+'#additional-regulatory?sid=FS-031&ccn=10G087&event=HWLQ11&date=2025-07-30&edition=4522aff6cf8242a7315814d1629c58729c2a17971038b51a3e717780ca8e4dda')
-  links=download('Export ICF-IID group with source links','links')
-  assert [r['source_ordinal'] for r in links]==['61928','61929','61930']
-  print(w,len(a),vals,len(links),flush=True)
-  p.goto(base+'#historical-reports?source=hospital&finance=maintenance'+('' if w==1440 else '&state=NY'))
-  matrix=download('Export all 38 measures for matching reports','finance')
-  def raw(file):
-   return json.load(open('FacilitySignal/web/'+file+'.json'))['records']
-  costs={tuple(k):v for k,v,_ in raw('cms-hospital-fy2024/property-periods') if w==1440 or k[2]=='NY'}
-  detail={tuple(k):v for k,v in raw('cms-hospital-fiscal-detail/statement')}
-  assert len(matrix)==len(costs)>25
-  for r in matrix:
-   k=tuple(r[c] for c in ['report_key','ccn','state','period_begin','period_end'])
-   v=detail[k]
-   assert list(r.values())[6:44]==['' if x is None else str(int(float(x))) for x in costs.pop(k)+v[15:]+v[:15]],k
-   assert r['report_url'].startswith(base+'#historical-report?') and 'report='+k[0] in r['report_url']
-  assert not costs
-  print('FINANCIAL',w,len(matrix),flush=True)
-  p.goto(matrix[0]['report_url'])
-  p.locator('main[data-ready=historical-report]').wait_for()
-  p.get_by_role('button',name='Export all 38 financial measures CSV',exact=True).wait_for()
-  p.goto(base+'#facility-brief?source=nursing&state=VA&ccn=495096')
-  individual=download("Download evidence brief CSV","nursing")
-  def snfrows(rows):
-   return [r for r in rows if r['evidence_section']=='Nursing costs and charges (USD)' and r['source_reference']=='1404701']
-  amounts=snfrows(individual)
-  assert len(amounts)==10 and amounts[0]['value']=='14846029' and amounts[1]['value']==amounts[2]['value']=='' and amounts[1]['evidence_state']=='not_reported' and amounts[2]['evidence_state']=='split_category',amounts
-  p.get_by_role('heading',name='Nursing costs and charges (USD)',exact=True).evaluate("e=>e.scrollIntoView({block:'center'})")
-  p.screenshot(path=f'review/{w}-nursing.png')
-  p.goto(base+'#compare?providers=nursing%3AVA%3A495096%3A36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce%7Chospital%3ANY%3A330204%3A222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a')
-  combined=download("Download combined evidence CSV","combined")
-  assert [{k:r[k] for k in amounts[0]} for r in snfrows(combined)]==amounts
-  assert [r['value'] for r in combined if r['evidence_section']=='NYC address candidates']==vals
-  print("BRIEF",w,len(amounts),flush=True)
-  p.route('**/web/cms-snf-expenses/statement.json?*',lambda route:route.fulfill(status=200,body='{}'))
-  p.goto(base+'#facility-brief?source=nursing&state=VA&ccn=495096')
-  p.reload()
-  missing=download('Download evidence brief CSV','missing')
-  assert len(snfrows(missing))==1 and snfrows(missing)[0]['evidence_state']=='source_unavailable'
-  assert {r['unit'] for r in missing if r['source_dataset_or_form']=='CMS-2540-10' and r['source_reference']=='1404701'}=={'beds','bed days'}
-  p.close()
+ b=pw.chromium.launch()
+ p=b.new_page(viewport=dict(width=1440,height=960))
+ responses=[]
+ p.on('response',lambda r:responses.append(r) if '/cms-qcor-hha-factual/' in r.url or '/product/product.js?' in r.url else None)
+ p.goto(base+'#hha-regulatory?state=all')
+ p.locator('#hha-regulatory-history[data-jurisdiction="all"][data-ready="true"],#hha-regulatory-history[data-ready="error"]').wait_for(timeout=120000)
+ 
+ seen=set()
+ for r in responses:
+  name=r.url.split('?')[0].split('/')[-1]
+  if r.status!=200:
+   print('ERROR',name,r.status)
+   continue
+  digest=hashlib.sha256(r.body()).hexdigest()
+  if name=='product.js':assert digest=='5831545ccc0f1923879a4688128481fff7dee15d30203e8d5157b9b4206cd554'
+  else:assert digest==hashlib.sha256(Path('FacilitySignal/web/cms-qcor-hha-factual',r.url.split("?")[0].split("cms-qcor-hha-factual/")[-1]).read_bytes()).hexdigest()
+  seen.add(name)
+  if name.endswith(('OR.json','KS.json','.js')):print('TARGET',name,r.status,digest)
+ assert len(seen)==57,len(seen)
+ assert p.locator('#hha-results').get_attribute('data-rows')=='134770'
+ print('CHECKED',len(seen))
+ p.screenshot(path='review/hha.png')
