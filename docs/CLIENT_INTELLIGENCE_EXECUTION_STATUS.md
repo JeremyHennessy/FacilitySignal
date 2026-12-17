@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-17 · Exact clinical/property recovery candidate passed
+
+[Candidate #771](https://github.com/JeremyHennessy/FacilitySignal/pull/771) passed its seven-width browser candidate and the unmodified 137,541-position property export oracle. The old failure was reproduced on exact #769 with the same source inputs. Independent visual comparison found 1,873 of 1,904 frames unchanged byte for byte and no content-scale differences. Both evidence-return routes passed. Production still served #765 assets at this check. Next: existing lead promotes only through the exact guarded release and verifies actual hosted narrow and desktop routes; retain #761 as the accepted recovery anchor.
+
 ## December 17, 20:23 UTC — clinical/property guard recovery
 
 #769 did not deploy: [guard 50140153775](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50140153775) stopped at the unchanged property-scope oracle. [Exact #771 replay](../research/clinical_property_scope_guard_readback_20261217.md) verified 137,541 property positions and 24,413 separate clinical positions across all 53 jurisdictions. The exact #770 return passed candidate browser journeys at seven widths and is already present in #771. Full guarded release/actual hosted acceptance remains required.

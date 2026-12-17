@@ -15,7 +15,50 @@
     "jurisdictions": 53,
     "exact_return_candidate_run": 50143369054,
     "full_release_accepted": false,
-    "evidence": "research/clinical_property_scope_guard_readback_20261217.md"
+    "evidence": "research/clinical_property_scope_guard_readback_20261217.md",
+    "candidate_independent_qualification_2050_utc": {
+      "candidate": "2cc9c9002f5f09d7ad3e4e1e8e9b836074a6e60e",
+      "candidate_job": 154640546517,
+      "candidate_run": 50148796697,
+      "qualified": true,
+      "production_accepted": false,
+      "browser_artifact": {
+        "id": 17161139188,
+        "sha256": "81c0a3a1717637988547132e04a66da710ad0024846f79e00a807c6fc12ee2f5",
+        "files": 1905,
+        "widths": [
+          390,
+          768,
+          1024,
+          1440,
+          1920,
+          2560,
+          3440
+        ],
+        "layout_checks": 3754
+      },
+      "independent_visual_comparison": {
+        "reference_artifact": 17159616896,
+        "pngs_compared": 1904,
+        "byte_identical": 1873,
+        "changed": 31,
+        "total_changed_pixels": 452,
+        "max_rgb_delta": 3,
+        "exact_infection_dossier_returns_preserved": true
+      },
+      "native_guard_control": {
+        "broken_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+        "failed_as_expected": "F0880 unexpectedly included in property group object",
+        "exact_candidate_pass": true,
+        "property_tags": 69,
+        "property_groups": 17,
+        "positions": 137541
+      },
+      "hosted": {
+        "app_script_version_at_check": "53da047d54cb5b48",
+        "candidate_live": false
+      }
+    }
   },
   "fiscal_infrastructure_scope_readback_20261217": {
     "failed_main": "23f01ce425d393c5992bc5d1946750b4db1d85d4",

@@ -15,3 +15,11 @@ node research/verify_clinical_property_scope_guard_readback_20261217.mjs RESTORE
 node scripts/check_system_research.mjs candidate.js RESTORED_ROOT/web /tmp/expected.json
 ```
 Read-only public artifact; no current production writes, private admissions, external calls or permissions.
+
+## Exact #771 candidate qualification, independent readback
+
+[Candidate browser run 50148796697](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50148796697) succeeded for `2cc9c9002f5f09d7ad3e4e1e8e9b836074a6e60e`. Independently downloaded [artifact 17161139188](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50148796697/artifacts/17161139188), verified full CRC/ZIP SHA-256 `81c0a3a1717637988547132e04a66da710ad0024846f79e00a807c6fc12ee2f5`; 1,905 entries, seven widths, and 3,754 retained layout assertions. Ordinary/UTM candidate assets in the report match the exact script digest above. All seven hospital QCOR, seven property and seven paired infection-dossier result objects equal the earlier #770 candidate; mobile and desktop images were inspected.
+
+A complete candidate-to-candidate visual comparison found 1,873/1,904 PNGs byte identical, unchanged dimensions and 452 differing pixels across the other 31 images, with at most 3/255 per RGB channel. The largest-node bounding boxes were inspected and showed no content/layout change. This is a comparison of restored candidates, not a hosted acceptance suite. [Reproducer](verify_exact_clinical_property_candidate_visual_20261217.py), with the above #770 and #771 archives and Pillow (uses `get_flattened_data`).
+
+Replayed the unmodified JavaScript oracle for both exact scripts against the same 415-shard restored public pack and source-derived 69-tag expected observations. Failed main reproduced the property-map assertion with the extra F0880. Exact #771 returned 53 jurisdictions, 17 groups, 69 tags and 137,541 verified export positions (13,676 providers). This replay did not invoke unrelated archive imports in the deployment wrapper. The unchanged hosted script remained `53da047d54cb5b48`; the Alabama dossier had not acquired the candidate topics. No promotion triggered while the existing product lead owns #771. Preserve #761 as recovery anchor and retain the failed release receipts.
