@@ -39,7 +39,29 @@
       "pr": 758,
       "checkout": 50009364932,
       "standard": 50009365372,
-      "restored": "skipped"
+      "restored": "skipped",
+      "reconciled": "2fadd09c9fc9224f9b0a5e78bb0a593f0b1f6e74",
+      "qualifier": "418b0dac03b2f5fdc058b26cd935f0b2068cd12e",
+      "qualifier_runs": [
+        [
+          50015364180,
+          "FacilitySignal verification",
+          "in_progress",
+          null
+        ],
+        [
+          50015364218,
+          "FacilitySignal canonical directory full restored runtime candidate",
+          "in_progress",
+          null
+        ],
+        [
+          50015364248,
+          "FacilitySignal greenfield product candidate",
+          "in_progress",
+          null
+        ]
+      ]
     },
     "historical_runner_failure_cause": "not established"
   },
