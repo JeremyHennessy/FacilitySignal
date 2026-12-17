@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 17, 23:52 UTC — Linked earlier laboratory evidence
+
+[Draft #773](https://github.com/JeremyHennessy/FacilitySignal/pull/773) connects an exact CLIA survey to earlier reported matches for the same laboratory, jurisdiction and non-memo tag. Independent Python and exact JS replay agreed across all 56 pinned state shards: 187,643 observations, 6,239 event keys with earlier evidence and 18,400 anchor-to-row links (not a count of distinct citations). [Exact readback](https://github.com/JeremyHennessy/FacilitySignal/blob/528f8faaffc012b4bf6620a32ceb50fdb92551d1/research/clia_earlier_matching_tags_readback_20261217.md) includes the Alaska positive and Louisiana empty controls. [Browser candidate](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50187196896) and standard CI pending. No admission, private-data access or production change; preserve the lead's #771 recovery and the already qualified #772.
+
 ## December 17, 23:22 UTC — Portfolio candidate passed seven widths
 
 [Exact candidate evidence](../research/saved_portfolio_directory_exact_readback_20261217.md) verifies mobile and desktop review cards, unchanged pinned CSS, and 48,004 genuine directory records. The local candidate passed warm ordinary/UTM; public production is unchanged. An offline composition independently preserved all 137,541 exact regulatory property positions and the separate infection-control scope. Reconcile the lead-owned #771 production recovery before advancing #772.

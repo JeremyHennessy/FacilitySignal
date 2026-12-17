@@ -1,5 +1,33 @@
 
 {
+  "clia_earlier_matching_tags_candidate_20261217": {
+    "draft_pr": 773,
+    "head": "528f8faaffc012b4bf6620a32ceb50fdb92551d1",
+    "base": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "artifact_id": 17150465168,
+    "local_states": 56,
+    "local_rows": 187643,
+    "local_source_event_keys": 82873,
+    "local_groups_with_prior": 6239,
+    "local_anchor_observation_links": 18400,
+    "anchor_positive": {
+      "state": "AK",
+      "reported_clia_id": "02D0663791",
+      "event": "WFWY11",
+      "date": "2021-11-07",
+      "earlier_ordinals": [
+        4856,
+        4859
+      ]
+    },
+    "local_node_replay": "pass",
+    "candidate_browser_run": 50187196896,
+    "standard_ci_run": 50187196797,
+    "candidate_live": false,
+    "source_admission": false,
+    "private_styles_changed": false,
+    "blocked_independent_release": "#771 lead remains separate; #772 qualified not released"
+  },
   "saved_directory_candidate_visual_acceptance_20261217": {
     "pr": 772,
     "exact_head": "7970a1704091f7dbffcd31cb095961a7cc08b7d5",
