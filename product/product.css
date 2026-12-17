@@ -40,3 +40,13 @@ main{max-width:none;margin:auto;padding:clamp(20px,3.6vw,48px);min-height:70vh;d
   .clinical-row-details,.clinical-row-details>section{padding:10px}
   .clinical-row-details>section>.facts{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Saved directory comparison: show the conclusion without sideways scrolling. */
+.portfolio-directory-records{display:grid;gap:12px;min-width:0}
+.portfolio-directory-record{min-width:0;background:#f7f9f5;border:1px solid #cbd8cb;border-radius:8px;padding:14px;overflow-wrap:anywhere}
+.portfolio-directory-record h3{margin:0 0 4px;font-size:1rem}
+.portfolio-directory-result{margin:10px 0 12px;color:#173f31;font-weight:700}
+.portfolio-directory-facts{display:grid;gap:10px 16px;grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
+.portfolio-directory-facts dt{font-size:.8rem;font-weight:700}
+.portfolio-directory-facts dd{margin:3px 0 0}
+@media(max-width:768px){.portfolio-directory-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -2579,7 +2579,19 @@ try:
                 with open(dl.value.path(),newline="",encoding="utf-8") as f:result=list(csv.DictReader(f))
                 assert result==[{"source":old["source"],"reported_state":old["state"],"source_identifier":old["ccn"],"saved_directory_edition":old["release"],"saved_reported_name":old["name"],"verified_directory_edition":"2026-11-12","verified_reported_name":expected_saved[0]["name"],"directory_status":"Exact record; different edition and reported name"}]
                 assert page.evaluate("JSON.parse(localStorage.getItem('facilitysignal.public.portfolio.v1'))")==[old]
-                review.get_by_role("region",name="Saved provider directory comparison",exact=True).scroll_into_view_if_needed()
+                comparison=review.get_by_role("region",name="Saved provider directory comparison",exact=True)
+                comparison.scroll_into_view_if_needed()
+                card=comparison.get_by_role("article")
+                expect(card).to_have_count(1)
+                result_cell=card.get_by_text("Exact record; different edition and reported name",exact=True)
+                card_box=card.bounding_box()
+                result_box=result_cell.bounding_box()
+                assert card_box and result_box and card_box["x"] >= 0 and card_box["x"]+card_box["width"] <= width
+                assert result_box["y"] < card.locator("dl").bounding_box()["y"]
+                assert result_box["x"] >= card_box["x"] and result_box["x"]+result_box["width"] <= card_box["x"]+card_box["width"]+1
+                assert comparison.evaluate("(el)=>el.scrollWidth <= el.clientWidth")
+                assert card.locator("dl").evaluate("(el)=>el.scrollWidth <= el.clientWidth")
+                expect(card.locator("dt")).to_have_text(["Saved edition","Saved name","Verified edition","Current reported name"])
                 capture("portfolio-directory-review")
                 page.go_back();ready("portfolio")
                 assert page.url==scoped_url
