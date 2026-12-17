@@ -1,0 +1,37 @@
+name: Focused restored home-health provider tag qualification
+on:
+  push:
+    branches: [verify/hha-provider-tag-20261217]
+    paths:
+      - .github/workflows/hha-provider-tag-browser-qualification.yml
+      - scripts/verify_hha_provider_tag_browser.py
+permissions:
+  contents: read
+  actions: read
+jobs:
+  public-readback:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/verify/hha-provider-tag-20261217'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: '49941285432'
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/sealed-public-pages
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python -u scripts/verify_hha_provider_tag_browser.py "$RUNNER_TEMP/sealed-public-pages/artifact.tar" product/index.html product/product.js "$RUNNER_TEMP/provider-tag-receipt"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hha-provider-tag-browser-evidence
+          path: ${{ runner.temp }}/provider-tag-receipt
+          retention-days: 7
