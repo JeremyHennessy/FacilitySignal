@@ -216,3 +216,4 @@
 .evidence-breakdown>.table-scroll,#topic-states{margin-top:12px}
 #fiscal-periods td:first-child,#topic-states td:first-child{min-width:8em}
 .evidence-breakdown .table-scroll:focus-visible,#topic-states:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.panel>.evidence-breakdown,.evidence-breakdown>details{min-width:0}.evidence-breakdown>details{margin:12px 0;padding:10px;border-left:3px solid var(--line)}

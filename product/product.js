@@ -2025,6 +2025,51 @@ function waterTowerCoverage(towers){
  out.properties=pairs.size;
  return out
 }
+function towerInspectionBreakdown(d,rows,back){
+ const byPair=new Map(),groups=new Map(),family="FS-095";
+ for(const site of rows){
+  if(!site.bin_bbl||!site.records[family]?.length)continue;
+  if(!byPair.has(site.bin_bbl))byPair.set(site.bin_bbl,[]);
+  byPair.get(site.bin_bbl).push(site)
+ }
+ for(const [pair,sites] of byPair){
+  const site=sites[0],resolve=waterExactRecordResolver(d,site,{family,back},family);
+  for(const raw of site.records[family]){
+   const record=waterValues(raw,d.columns[family]),label=record.violation_type||"Type not reported";
+   if(!groups.has(label))groups.set(label,[]);
+   groups.get(label).push({pair,sites,raw,record,href:resolve(record.row)})
+  }
+ }
+ const box=add(node("details","evidence-breakdown"),node("summary",null,"Review inspection rows by reported violation type"));
+ box.append(node("p","small","The city may report multiple rows for one inspection. A missing type does not mean no violation. Shared building and lot pairs count once per type. Links open the source row through one matching city listing. Check all listings before attributing responsibility."));
+ for(const [label,items] of [...groups].sort(([a],[b])=>a.localeCompare(b))){
+  items.sort((a,b)=>String(b.record.inspection_date||"").localeCompare(String(a.record.inspection_date||""))||a.record.row.localeCompare(b.record.row));
+  const count=new Set(items.map(x=>x.pair)).size;
+  const part=lazyEvidence(label+" · "+n(items.length)+" rows · "+n(count)+" building/lot pairs",()=>{
+   const tab=node("div"),state=node("span","small");
+   state.setAttribute("aria-live","polite");
+   let start=0;
+   const prev=button("Previous records",()=>show(start-20),"secondary"),next=button("More records",()=>show(start+20),"secondary");
+   function show(index){
+    start=index;prev.disabled=start===0;next.disabled=start+20>=items.length;
+    state.textContent=n(start+1)+"–"+n(Math.min(start+20,items.length))+" of "+n(items.length);
+    const t=table(["Open inspection row","Violation code","System ID","Building / lot","Source row"],items.slice(start,start+20).map(({pair,record:r,href})=>[
+     href?link(r.inspection_date?.slice(0,10)||"Open record",href):"Unresolved",r.violation_code||"Not reported",r.system_id||"Missing",pair,r.row]));
+    t.tabIndex=0;t.setAttribute("role","region");t.setAttribute("aria-label",label+" inspection rows");
+    tab.replaceChildren(t)
+   }
+   show(0);
+   const source=d.sources[family];
+   return [button("Export these inspection rows",()=>csv("facilitysignal-tower-inspections.csv",[
+    ["building_lot","matching_site_keys",...d.columns[family],"dataset","edition","sha256","source_row_url","scope"],
+    ...items.map(({pair,sites,raw,href})=>[pair,sites.map(s=>s.row).join(" | "),...raw,source.dataset,source.rows_updated_utc,waterPin.sha,href?new URL(href,location.origin+location.pathname).href:"",waterBoundary])
+   ]),"secondary"),add(controls(),prev,state,next),tab]
+  });
+  box.append(part)
+ }
+ return box
+}
+
 function waterList(d,sites,p){
  const types=waterOptions(sites,"factype","All site types"),boroughs=waterOptions(sites,"boro","All boroughs");
  need((!p.family||Object.hasOwn(waterFamilies,p.family))&&(!p.boro||boroughs.some(x=>x[0]===p.boro))&&
@@ -2059,6 +2104,7 @@ function waterList(d,sites,p){
      ["building_lot","system_id","registration_rows","inspection_rows","review","registration_source_rows","inspection_source_rows","matching_city_site_rows","registration_dataset","registration_updated_utc","inspection_dataset","inspection_updated_utc","evidence_sha256","scope"],
      ...towers.map(row=>[...row,d.sources["FS-094"].dataset,d.sources["FS-094"].rows_updated_utc,d.sources["FS-095"].dataset,d.sources["FS-095"].rows_updated_utc,waterPin.sha,"Property evidence only. Counts are source rows. Verify current operation, responsibility and compliance independently."])
     ]),"secondary"))
+   if(c.inspectionRows)section.append(towerInspectionBreakdown(d,rows,back));
   }
   const columns=d.columns["FS-182"].filter(x=>x!=="address_candidates");
   section.append(button("Export matching sites CSV",()=>csv("FacilitySignal-city-sites.csv",[[...columns,"site_url","city_dataset","updated_utc","evidence_sha256","limits"],...rows.map(r=>[

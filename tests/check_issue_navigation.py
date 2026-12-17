@@ -124,3 +124,39 @@ with sync_playwright() as pw:
     go('#commercial?context=nursing-systems&topic=sprinkler&state=CA')
     d.locator('summary').click()
   print(w)
+ import json,collections
+ data=json.load(open(Path(__file__).resolve().parents[1]/'web/nyc-property-refresh/evidence.json'))
+ expected={r[0]:(pair,r) for pair,s in data['properties'].items() for r in s.get('FS-095',[])}
+ h='#commercial?context=building-water&family=FS-095'
+ for w in [390,768,1024,1440,1920,2560,3440]:
+  p.set_viewport_size(dict(width=w,height=940))
+  go(h)
+  d=p.locator("details").filter(has_text="Review inspection rows by reported violation type").first
+  d.locator(':scope > summary').click()
+  found=set()
+  for part in d.locator('details').all():
+   part.locator('summary').click()
+   part.locator('table').wait_for()
+   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+   if part.locator('summary').inner_text().startswith("Critical"):
+    part.evaluate('e=>e.scrollIntoView()')
+    first=part.locator('tbody a').first.get_attribute('href')
+    part.get_by_text('More records').click()
+    assert first!=part.locator('tbody a').first.get_attribute('href')
+    part.get_by_text('Previous records').click()
+    assert first==part.locator('tbody a').first.get_attribute('href')
+   with p.expect_download() as dl:part.get_by_text('Export these inspection rows').click()
+   items=list(csv.DictReader(open(dl.value.path(),encoding='utf-8-sig')))
+   for row in items:
+    pair,raw=expected[row['row']]
+    assert row['row'] not in found and pair==row['building_lot']
+    assert [row[k] for k in data['columns']['FS-095']]==[str(x or '') for x in raw]
+    from urllib.parse import unquote
+    assert 'record='+row['row'] in unquote(row['source_row_url']), (row['row'],row['source_row_url'])
+    found.add(row['row'])
+   part.locator('summary').click()
+  assert found==set(expected),len(found)
+  p.goto(url+first)
+  p.wait_for_function("()=>document.querySelector('main').dataset.ready==='commercial'")
+  print(w,len(found),first[:100],p.locator('main .error').count())
+  assert unquote(first).split('record=')[1].split('&')[0] in p.locator('main').inner_text()
