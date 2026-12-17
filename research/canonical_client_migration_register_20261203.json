@@ -4973,5 +4973,23 @@
       "deployed": false
     },
     "azure_writes": 0
+  },
+  "checkpoint_2026_12_17_0524_icf_restore": {
+    "pr": 756,
+    "status": "EXACT_RESTORED_BROWSER_IN_PROGRESS_NOT_DEPLOYED",
+    "head": "99137409eaa1509d1e3b66b4a73b4eecd2ccd0f7",
+    "run": 49983347996,
+    "job": 154069470989,
+    "previous_skipped_run": 49975033795,
+    "prior_browser_run": 49975033858,
+    "exact_basis": "b3fcd151f320076b6debbe14dfc9ea9dba56f209",
+    "public_input_artifact": 17081144673,
+    "public_tar_sha256": "4d87680fa3f7854b365bd5f15ce890d905ab0fd0868e0263039b221c36728a58",
+    "public_input_files": 3783,
+    "local_stage_valid": true,
+    "rejected_wrong_tar": true,
+    "rejected_altered_candidate_js": true,
+    "production_changed": false,
+    "preceding_release_lock": 49971564296
   }
 }
