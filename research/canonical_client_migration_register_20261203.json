@@ -1,4 +1,36 @@
 {
+  "checkpoint_2026_12_17_1320_combined_nyc_property_oracle": {
+    "checked_utc": "2026-12-17T13:21:58.813Z",
+    "main_commit": "f523e20805268d594c88c6d3a1dc9291f3ca1397",
+    "active_hosted_job": 154319375919,
+    "hosted_status": "in_progress",
+    "pr": 761,
+    "head": "6d67caf94bd8ab3d32d9d67e553846a64feb56bf",
+    "checkout": 50054482855,
+    "checkout_job": 154309039110,
+    "checkout_status": "success",
+    "checkout_artifact": 17120976082,
+    "checkout_artifact_sha256": "569e22986f80d77f13ac6e8ef8267b24e05a295697067947c1eabd3714339c26",
+    "checkout_report_sha256": "09d6d481c1290cd8225b7f576678f099f4e717b33f7aeb0a27c95fc2f15de3d7",
+    "checkout_layout": 3754,
+    "checkout_regulatory": 91,
+    "checkout_visual_count": 8,
+    "nyc": {
+      "oracle": "research/verification/2026-12-17-combined-nyc-property-source-oracle.cjs",
+      "sites": 239,
+      "property_pairs": 225,
+      "shared_pairs": 11,
+      "distinct_system_groups": 150,
+      "registration_rows": 93,
+      "inspection_rows": 2492,
+      "registered_groups": 58,
+      "also_inspection": 54,
+      "typed_provider_scopes": 127,
+      "hospital_briefs": 19,
+      "exact_property_links": 118
+    },
+    "production": "combined candidate not deployed; exact main hosting still in gate"
+  },
   "checkpoint_2026_12_17_1250_combined_financial_source_oracle": {
     "checked_utc": "2026-12-17T12:53:21.986Z",
     "main_commit": "f523e20805268d594c88c6d3a1dc9291f3ca1397",
