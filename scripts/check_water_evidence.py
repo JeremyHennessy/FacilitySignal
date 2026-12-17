@@ -118,6 +118,21 @@ def verify_browser(browser,base,width,utm,data,pin,out):
         records = finance.download(page,'Export matching sites CSV')
         require({s[0] for s in valid}=={r['row'] for r in records} and all(r['evidence_sha256']==pin for r in records),
                 'site export population')
+        review = finance.download(page,'Export cooling tower review CSV')
+        pairs = {site[-2] for site in valid}
+        expected = {}
+        for pair in pairs:
+            for index, code in enumerate(('FS-094','FS-095')):
+                for row in data['properties'][pair].get(code,[]):
+                    system = str(row[data['columns'][code].index('system_id')] or '').strip()
+                    expected.setdefault((pair,system),[0,0])[index] += 1
+        actual = {(entry['building_lot'],entry['system_id']):
+                  [int(entry['registration_rows']),int(entry['inspection_rows'])] for entry in review}
+        require(len(actual)==len(review) and actual==expected and all(
+            entry['evidence_sha256']==pin and
+            set(entry['matching_city_site_rows'].split(' | '))==
+            {site[0] for site in valid if site[-2]==entry['building_lot']}
+            for entry in review),'tower review preserves unique pairs, source counts and matching site rows')
         anchor = sites.locator('tbody tr').first.locator('a')
         href = anchor.get_attribute('href')
         selected_scope = parse_qs(page.evaluate('location.hash').partition('?')[2])

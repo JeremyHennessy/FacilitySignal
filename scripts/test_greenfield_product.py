@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urljoin, urlsplit
 from urllib.error import HTTPError
 from urllib.request import urlopen
-from hha_browser_fixture import read_hha_browser_fixture
+from hha_browser_fixture import national_qcor_request_failures, read_hha_browser_fixture
 from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser();parser.add_argument("--live",action="store_true");args=parser.parse_args()
@@ -1453,6 +1453,18 @@ try:
             readiness_failures=[]
             page.on("requestfailed",lambda req:readiness_failures.append({"path":req.url.split("?")[0],"failure":req.failure}))
             page.on("response",lambda resp:readiness_failures.append({"path":resp.url.split("?")[0],"status":resp.status}) if resp.status>=400 else None)
+            def national_qcor_failure(dataset, jurisdictions, start_failures, section):
+                outcomes=national_qcor_request_failures(readiness_failures[start_failures:],BASE,jurisdictions,dataset)
+                # Nonwaiting DOM read only; do not echo the URL, page text, or exception.
+                try:
+                    states=page.locator(section).evaluate_all("(els) => els.map(el => el.getAttribute('data-ready'))")
+                    state=states[0] if len(states)==1 and states[0] in {"true","error","invalid","loading"} else "unknown"
+                except Exception:
+                    state="unknown"
+                receipt={"dataset":dataset,"width":width,"admitted_shards":len(jurisdictions),
+                         "section_state":state,"public_request_failures":outcomes}
+                print("NATIONAL_QCOR_READINESS_FAILURE",json.dumps(receipt,sort_keys=True),flush=True)
+                (OUT/f"{width}-{dataset}-national-request-failure.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
             def ready(view):
                 try:
                     page.locator(f'main[data-ready="{view}"]').wait_for(timeout=30000)
@@ -1584,8 +1596,14 @@ try:
                     page.goto(BASE+"#hospice-regulatory?state="+hospice_state);page.reload();ready("hospice-regulatory")
                     assert page.locator("#hospice-regulatory-history").get_attribute("data-ready")=="error"
                     page.unroute("**/web/cms-qcor-hospice/shards/"+hospice_state+".json?*")
-                    page.goto(BASE+"#hospice-regulatory?state=all");ready("hospice-regulatory")
-                    assert page.locator("#hospice-results").get_attribute("data-rows")=="78509"
+                    start_failures=len(readiness_failures)
+                    try:
+                        page.goto(BASE+"#hospice-regulatory?state=all");ready("hospice-regulatory")
+                        assert page.locator("#hospice-regulatory-history").get_attribute("data-ready")=="true", "National hospice did not verify all admitted sources"
+                        assert page.locator("#hospice-results").get_attribute("data-rows")=="78509"
+                    except Exception:
+                        national_qcor_failure("hospice",hm["shards"],start_failures,"#hospice-regulatory-history")
+                        raise
                     capture("hospice-national")
             else:
                 page.goto(BASE+"#hospice-regulatory?state=AL");ready("hospice-regulatory")
@@ -1720,12 +1738,17 @@ try:
                     page.locator("#hha-results").scroll_into_view_if_needed()
                     capture("hha-verification-recovered")
                 if width==1440:
-                    page.goto(BASE+"#hha-regulatory?state=all")
+                    start_failures=len(readiness_failures)
                     national_scope='#hha-regulatory-history[data-jurisdiction="all"]'
-                    page.locator(national_scope+'[data-ready="true"], '+national_scope+'[data-ready="error"]').wait_for(timeout=120000)
-                    assert page.locator(national_scope).get_attribute("data-ready")=="true","National HHA returned an explicit source verification error"
-                    ready("hha-regulatory")
-                    assert page.locator("#hha-results").get_attribute("data-rows")=="134770"
+                    try:
+                        page.goto(BASE+"#hha-regulatory?state=all")
+                        page.locator(national_scope+'[data-ready="true"], '+national_scope+'[data-ready="error"]').wait_for(timeout=120000)
+                        assert page.locator(national_scope).get_attribute("data-ready")=="true","National HHA returned an explicit source verification error"
+                        ready("hha-regulatory")
+                        assert page.locator("#hha-results").get_attribute("data-rows")=="134770"
+                    except Exception:
+                        national_qcor_failure("hha",hha_m["shards"],start_failures,national_scope)
+                        raise
                     capture("hha-national")
             else:
                 page.goto(BASE+"#hha-regulatory?state=AL");ready("hha-regulatory")
@@ -5120,6 +5143,28 @@ try:
             # An original ordinal within the exact provider/event/date/edition is shareable on its own.
             page.goto(url);ready("additional-regulatory")
             group=page.locator("#extension-qcor-history[data-ready=true]")
+            if width in (390,1440):
+                with page.expect_download() as link_download:
+                    group.get_by_role("button",name="Export ICF-IID group with source links",exact=True).click()
+                with open(link_download.value.path(),newline="",encoding="utf-8") as file:
+                    linked_export=list(csv.DictReader(file))
+                public_product="https://jeremyhennessy.github.io/FacilitySignal/product/"
+                assert link_download.value.suggested_filename=="facilitysignal-FS-031-10G087-2025-07-30-row-61928-linked-survey.csv"
+                assert [int(r["source_ordinal"]) for r in linked_export]==[61928,61929,61930]
+                assert [r["row_kind"] for r in linked_export]==["memo","nonmemo_tag","nonmemo_tag"]
+                assert all(r["source_state"]=="" and r["exact_group_url"]==public_product+"#additional-regulatory?"+urlencode(valid) for r in linked_export)
+                for exported_row in linked_export:
+                    row=exported_row["source_ordinal"]
+                    actual=group.get_by_role("link",name=f"Open ICF-IID source observation {row}",exact=True).get_attribute("href")
+                    assert exported_row["exact_observation_url"]==public_product+actual
+                # Round-trip the exported exact row in the QA runtime without leaving this environment.
+                exported_href=urlsplit(linked_export[-1]["exact_observation_url"]).fragment
+                page.goto(BASE+"#"+exported_href);ready("additional-regulatory")
+                expect(page.locator("#extension-qcor-history tbody tr")).to_have_count(1)
+                expect(page.locator("#extension-qcor-history tbody tr")).to_contain_text("61930")
+                page.go_back();ready("additional-regulatory")
+                expect(group.get_by_role("heading",name="Exact historical ICF-IID survey group")).to_be_visible()
+                group.scroll_into_view_if_needed();capture("icf-reduced-linked-export")
             first=group.get_by_role("link",name="Open ICF-IID source observation 61928",exact=True)
             expect(first).to_have_attribute("href","#additional-regulatory?"+urlencode({**valid,"observation":"61928"}))
             first.press("Enter");ready("additional-regulatory")
