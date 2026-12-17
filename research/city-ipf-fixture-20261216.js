@@ -6152,8 +6152,21 @@ async function fillFacilitySummary(sec,r,p,signal,epoch,hhaRows=null){
 
 
 /* Read-only nursing due diligence brief. Reuses three pinned evidence loaders and one exact provider identity. */
-const nursingBriefStates={exact_historical_group:"Exact retained survey group",exact_historical_row:"Exact retained notice row",exact_historical_registry_observation:"Exact retained registry row",jurisdiction_absent:"Jurisdiction not present in retained source",no_record:"No matching retained observations",no_exact_group:"No qualified exact survey group",no_match:"No matched row in this retained edition",registry_unverified:"Notice association could not be verified",unverified:"No qualified single same-state registry match",association_unresolved:"Ambiguous or unresolved source association",reported:"Reported",reported_zero:"Reported zero",retained:"Retained source evidence",no_retained_rows:"No rows in the retained edition",date_not_reported:"No usable calendar date",not_reported:"Not reported",no_report_in_published_cohort:"No exact report in the published cohort",not_assigned_in_edition:"No assignment in the published edition",source_unavailable:"Source unavailable or not verified"};
+const nursingBriefStates={split_category:"Withheld · split category",exact_historical_group:"Exact retained survey group",exact_historical_row:"Exact retained notice row",exact_historical_registry_observation:"Exact retained registry row",jurisdiction_absent:"Jurisdiction not present in retained source",no_record:"No matching retained observations",no_exact_group:"No qualified exact survey group",no_match:"No matched row in this retained edition",registry_unverified:"Notice association could not be verified",unverified:"No qualified single same-state registry match",association_unresolved:"Ambiguous or unresolved source association",reported:"Reported",reported_zero:"Reported zero",retained:"Retained source evidence",no_retained_rows:"No rows in the retained edition",date_not_reported:"No usable calendar date",not_reported:"Not reported",no_report_in_published_cohort:"No exact report in the published cohort",not_assigned_in_edition:"No assignment in the published edition",source_unavailable:"Source unavailable or not verified"};
 function nursingBriefHref(r,view,p={}){return route(view,{source:r.source,state:r.state,ccn:r.ccn,...p})}
+function nursingExpenseBriefRows(r,reports,data){
+ if(!snfPublic()||!reports?.length)return [];
+ const pin=nursingStatementPin,meta=pin.header,section="Nursing costs and charges (USD)";
+ return reports.flatMap(x=>{
+  const base={section,period:x.period_begin+" to "+x.period_end,reference:x.report_key,href:nursingBriefHref(r,"historical-report",{report:x.report_key}),unit:"USD",sha:pin.sha,association:nursingStatementNote+" "+nursingCostReason};
+  if(!data)return [{...base,source:meta.form,metric:"Cost statement",value:null,state:"source_unavailable"}];
+  const a=nursingCostRow(data,{provider:r,report:x});
+  return meta.labels.map((metric,i)=>{
+   const status=nursingCostState(a,i);
+   return {...base,metric,value:status==="split"?null:a.values[i],state:status==="split"?"split_category":status==="missing"?"not_reported":status==="zero"?"reported_zero":"reported",source:meta.form+" · "+meta.coordinates[i].join("/")}
+  })
+ })
+}
 function nursingBriefRows(r,reg,affiliation,reports,cycle,financial,includePrivateFinancial=true){
  need(r.source==="nursing"&&r.release===sourcePins.nursing[1],"Unqualified nursing brief identity");
  const rows=[],put=(section,metric,value,unit,state,period,source,sha,association,reference,href)=>rows.push({section,metric,value,unit,state,period,source,sha,association,reference,href});
@@ -6206,18 +6219,20 @@ async function nursingFacilityBrief(p,signal,epoch){
  const reportBack=reportReturns.length===1?publicEvidenceBriefReturn(r,reportReturns[0]):null;
  app.append(reportBack?link("Back to combined evidence report",reportBack):link("Back to provider dossier",nursingBriefHref(r,"facility")),pagehead("Discover / due diligence","Nursing facility evidence brief",r.name+" · "+r.state+" · CMS "+r.ccn));
  const loading=node("p","loading","Checking exact CMS regulatory, cycle 1, affiliation and capacity evidence…");app.append(loading);
- const [reg,affiliation,reports,cycle,financial]=await Promise.allSettled([
+ const [reg,affiliation,reports,cycle,financial,statement]=await Promise.allSettled([
   loadNursingRegulatory(r,signal),
   chains(signal).then(c=>{const k=evidenceKey(r);need(c.membership.has(k),"Exact affiliation record unavailable");const id=c.membership.get(k);return id===null?null:c.groups.get(id)}),
   historicalReports("nursing",signal).then(by=>reportRows(by,r)),
-  cycleEvidence(signal).then(by=>{const k=evidenceKey(r);need(by.has(k),"Exact cycle 1 source record unavailable");return by.get(k)}),snfFinancialReports(signal)
+  cycleEvidence(signal).then(by=>{const k=evidenceKey(r);need(by.has(k),"Exact cycle 1 source record unavailable");return by.get(k)}),snfFinancialReports(signal),snfPublic()?nursingStatement(signal):undefined
  ]);
  if(epoch!==serial||signal.aborted)return;
  const rows=nursingBriefRows(r,reg.value,affiliation.value,reports.value,cycle.value,financial.value);
+ rows.push(...nursingExpenseBriefRows(r,reports.value,statement.value));
  loading.remove();
  const notice=panel("Evidence and export",node("p","small","Historical CMS rows are not distinct inspections, current violations or verified remediation. Cycle 1 is the newest cycle in the retained edition; its processing date is not the inspection date. Do not combine that count with historical citation rows. A group is a reported affiliation, not ownership. Directory beds and fiscal-period capacity are different measures; do not add them. No score or current compliance is inferred."),add(controls(),button("Download evidence brief CSV",()=>csv("facilitysignal-nursing-brief-"+r.state+"-"+r.ccn+".csv",nursingBriefExportRows(r,rows,location.href)),"secondary")));
  notice.append(node("p","small","Opening in Excel? Import using Data → From Text/CSV and set directory_ccn and source_reference to Text before loading. That keeps IDs like 035070 intact."),provenance("Microsoft Excel import help","https://support.microsoft.com/en-us/excel/keeping-leading-zeros-and-large-numbers"));
  if(snfPublic())notice.append(node("p","small",snfFinancialPin.limit));
+ if(snfPublic()&&reports.value?.length)notice.append(node("p","small",nursingStatementNote+" "+nursingCostReason));
  notice.id="nursing-brief-export";app.append(notice);
  for(const section of [...new Set(rows.map(x=>x.section))]){
   const displayRows=rows.filter(x=>x.section===section).map(x=>[x.metric,x.value===null?nursingBriefStates[x.state]:typeof x.value==="number"?n(x.value):x.value,nursingBriefStates[x.state],x.period,x.source,link(x.reference===null?"Open evidence":"Open "+x.reference,x.href)]);
@@ -6732,14 +6747,17 @@ async function portfolioNursingBrief(p,details,signal,epoch,mixed=false,shared=f
  if(mixed)notice.append(node("p","small","Hospital QCOR and EMTALA overlap: do not add their counts. Memo rows are not citations. Price transparency rows are historical actions, not distinct fines or current compliance. Legal notices and rescissions do not establish effective termination or current certification. CMS quality stars and reported ownership classifications are source literals, not property risk or legal title. This is a scoped evidence brief, not a complete regulatory or financial statement."));
  if(includesHomeCare)notice.append(node("p","small","Home-health and hospice surveys, notices and registry entries are independent historical observations. A shared provider or reported date does not link a notice to an inspection or establish present-day certification or compliance."));
  const loading=node("p","loading","Checking exact regulatory, affiliation and historical capacity evidence…");app.append(notice,loading);
- const [aff,history,cycles,financial]=details.some(x=>x.saved.source==="nursing")?await Promise.allSettled([chains(signal),historicalReports("nursing",signal),cycleEvidence(signal),shared&&!snfPublic()?undefined:snfFinancialReports(signal)]):[];
- if(snfPublic()&&details.some(x=>x.saved.source==="nursing"))notice.append(node("p","small",snfFinancialPin.limit));
+ const [aff,history,cycles,financial,statement]=details.some(x=>x.saved.source==="nursing")?await Promise.allSettled([chains(signal),historicalReports("nursing",signal),cycleEvidence(signal),shared&&!snfPublic()?undefined:snfFinancialReports(signal),snfPublic()?nursingStatement(signal):undefined]):[];
+ if(snfPublic()&&details.some(x=>x.saved.source==="nursing"))notice.append(node("p","small",snfFinancialPin.limit),node("p","small",nursingStatementNote+" "+nursingCostReason));
  const sections=[];
  for(const x of details){
   signal.throwIfAborted();const r=x.record;
   if(!r){sections.push({x,rows:null});continue}
   need(key(r)===key(x.saved)&&r.release===sourcePins[r.source][1],"Combined report identity mismatch");
-  if(r.source==="hospital"){sections.push({x,rows:await loadHospitalBrief(r,signal)});continue}
+  if(r.source==="hospital"){
+   const [brief,property]=await Promise.all([loadHospitalBrief(r,signal),loadHospitalPropertyRows(r,signal)]);
+   sections.push({x,rows:[...brief,...property]});continue
+  }
   if(homeCareEvidenceKinds.includes(r.source)){
    const evidence=await homeCareEvidenceInputs(r,signal);
    sections.push({x,rows:homeCareRowsForCombinedReport(r,homeCareEvidenceRows(r,evidence))});continue
@@ -6749,7 +6767,7 @@ async function portfolioNursingBrief(p,details,signal,epoch,mixed=false,shared=f
   try{const c=aff.value,k=evidenceKey(r);need(c?.membership.has(k),"Exact affiliation unavailable");const id=c.membership.get(k);affiliation=id===null?null:c.groups.get(id);need(affiliation!==undefined,"Reported group unavailable")}catch(e){affiliation=undefined}
   try{if(history.status==="fulfilled")reports=reportRows(history.value,r)}catch(e){reports=undefined}
   if(cycles.status==="fulfilled"&&cycles.value.has(evidenceKey(r)))cycle=cycles.value.get(evidenceKey(r));
-  sections.push({x,rows:nursingBriefRows(r,reg,affiliation,reports,cycle,financial?.value,!shared||snfPublic())});
+  sections.push({x,rows:[...nursingBriefRows(r,reg,affiliation,reports,cycle,financial?.value,!shared||snfPublic()),...nursingExpenseBriefRows(r,reports,statement?.value)]});
  }
  if(epoch!==serial||signal.aborted)return;loading.remove();
  const [header]=nursingBriefExportRows(null,[],location.href);

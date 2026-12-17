@@ -55,4 +55,17 @@ with sync_playwright() as pw:
   p.goto(matrix[0]['report_url'])
   p.locator('main[data-ready=historical-report]').wait_for()
   p.get_by_role('button',name='Export all 38 financial measures CSV',exact=True).wait_for()
+  p.goto(base+'#facility-brief?source=nursing&state=VA&ccn=495096')
+  individual=download("Download evidence brief CSV","nursing")
+  def snfrows(rows):
+   return [r for r in rows if r['evidence_section']=='Nursing costs and charges (USD)' and r['source_reference']=='1404701']
+  amounts=snfrows(individual)
+  assert len(amounts)==10 and amounts[0]['value']=='14846029' and amounts[1]['value']==amounts[2]['value']=='' and amounts[1]['evidence_state']=='not_reported' and amounts[2]['evidence_state']=='split_category',amounts
+  p.get_by_role('heading',name='Nursing costs and charges (USD)',exact=True).evaluate("e=>e.scrollIntoView({block:'center'})")
+  p.screenshot(path=f'review/{w}-nursing.png')
+  p.goto(base+'#compare?providers=nursing%3AVA%3A495096%3A36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce%7Chospital%3ANY%3A330204%3A222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a')
+  combined=download("Download combined evidence CSV","combined")
+  assert [{k:r[k] for k in amounts[0]} for r in snfrows(combined)]==amounts
+  assert [r['value'] for r in combined if r['evidence_section']=='NYC address candidates']==vals
+  print("BRIEF",w,len(amounts),flush=True)
   p.close()
