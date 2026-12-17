@@ -1513,19 +1513,20 @@ function nursingPeriodPanel(records,r,x,back){
  return sec
 }
 async function appendReportFindings(r,x,signal,epoch,back){
- const sec=panel("Infection control and infrastructure findings during this fiscal period");
+ const sec=panel("Infrastructure findings during this fiscal period");
  try{
   const {records}=await loadNursingRegulatory(r,signal);
   if(epoch!==serial||signal.aborted)return;
   const citations=nursingPeriodPanel(records,r,x,back);
   const found=[];
   for(const topic of Object.keys(systemTopics)){
+   if(topic==="infection_control")continue; // F0880 is separate from the 69 infrastructure tags.
    const filters={topic,from:x.period_begin,to:x.period_end};
    const hits=systemMatches(records,filters);
    if(hits.length)found.push([link(systemTopics[topic][0],route("commercial",{context:"nursing-systems",state:r.state,q:r.ccn,...filters})),n(hits.length),hits[0].row[0],[...new Set(hits.map(h=>h.row[2]))].sort().join(", ")]);
   }
-  sec.append(node("p","small","CMS nursing home citations · October 28, 2026 · 70 selected tags in 18 topics. F0880 is a broad infection-control tag and does not establish a water issue. "+periodLimits),
-   found.length?namedTable("period-finding-topics","Selected findings in this report period",["Open matching findings","Citation rows","Latest survey","Tags"],found):
+  sec.append(node("p","small","CMS nursing home citations · October 28, 2026 · 69 selected tags in 17 topics. "+periodLimits),
+   found.length?namedTable("period-finding-topics","Infrastructure findings in this report period",["Open matching findings","Citation rows","Latest survey","Tags"],found):
    node("p","notice","No selected citations during this period. This does not establish compliance."));
   app.append(sec,citations,originalCitationView(r,records,signal,{report:x}));return
  }catch(e){if(epoch!==serial||signal.aborted)return;sec.append(node("p","notice","Infrastructure and citation coverage unavailable. No finding count inferred."))}
