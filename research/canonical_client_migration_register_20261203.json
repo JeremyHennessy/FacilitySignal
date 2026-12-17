@@ -1,4 +1,48 @@
 {
+  "checkpoint_2026_12_17_0850_icf_full_acceptance": {
+    "pr": 756,
+    "release_commit": "c0958263ce7055a020d2be81de1c5295cb0fcea7",
+    "main": "d923c8e68852782ce9a6af034034c3b3a0a99ef4",
+    "main_since_release": "documentation and registers only (#755)",
+    "run": 49988484512,
+    "job": 154149081997,
+    "status": "FULL_ACTUAL_ACCEPTANCE_VERIFIED",
+    "main_lock": false,
+    "prior_accepted": "b3fcd151f320076b6debbe14dfc9ea9dba56f209",
+    "hosted_artifact": 17096587273,
+    "hosted_zip_sha256": "9afe5b869e22b9732751a12f3fa3383ea029e1b809d3076367f8ce3ae1fb833c",
+    "prepared_artifact": 17087134206,
+    "pages_artifact": 17086944817,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 3873,
+    "regulatory_checks": 91,
+    "legacy_core_captures": 264,
+    "targeted_icf_pairs_equal": 4,
+    "product_matched": [
+      2438,
+      2474
+    ],
+    "legacy_matched": [
+      740,
+      756
+    ],
+    "exact_csv_sha256": "8782c47d21e15b594a74d803e887af69e6faba9606eb3c91f643638f9b4f9a0b",
+    "registry_recovery_candidate": {
+      "pr": 758,
+      "checkout": 50009364932,
+      "standard": 50009365372,
+      "restored": "skipped"
+    },
+    "historical_runner_failure_cause": "not established"
+  },
   "checkpoint_2026_12_17_0720_hha_guarded": {
     "main": "c0958263ce7055a020d2be81de1c5295cb0fcea7",
     "icf_pr": 756,
