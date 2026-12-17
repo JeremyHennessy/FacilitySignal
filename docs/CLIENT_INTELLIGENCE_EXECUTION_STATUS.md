@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 17, 23:22 UTC — Portfolio candidate passed seven widths
+
+[Exact candidate evidence](../research/saved_portfolio_directory_exact_readback_20261217.md) verifies mobile and desktop review cards, unchanged pinned CSS, and 48,004 genuine directory records. The local candidate passed warm ordinary/UTM; public production is unchanged. An offline composition independently preserved all 137,541 exact regulatory property positions and the separate infection-control scope. Reconcile the lead-owned #771 production recovery before advancing #772.
+
 ## December 17, 22:51 UTC — Portfolio comparison preserves the private stylesheet pin
 
 [Exact regression and recovery](../research/saved_portfolio_directory_exact_readback_20261217.md): the superseded draft changed product.css, which the private fixture correctly refused. The revised draft uses existing card styles with byte-identical shared CSS; local pin and syntax checks pass, and [exact public browser qualification](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50177083143) is running. No guard change or publication.
