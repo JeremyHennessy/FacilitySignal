@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 17, 21:53 UTC — Saved portfolio directory comparison readback
+
+[Exact #772 data and comparison readback](../research/saved_portfolio_directory_exact_readback_20261217.md) loaded all 48,004 records from the seven pinned public editions, checked exact identity, raw leading zeros and six review outcomes, and refused seven corrupted shard controls. Independent Chrome checked the basic portfolio/dossier return on the unchanged live JS 53da047d54cb5b48; the new candidate is not live. Exact [candidate browser job](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50161041830) running at this checkpoint; reconcile #771 and full protected acceptance before promoting #772.
+
 ## 2026-12-17 · Exact clinical/property recovery candidate passed
 
 [Candidate #771](https://github.com/JeremyHennessy/FacilitySignal/pull/771) passed its seven-width browser candidate and the unmodified 137,541-position property export oracle. The old failure was reproduced on exact #769 with the same source inputs. Independent visual comparison found 1,873 of 1,904 frames unchanged byte for byte and no content-scale differences. Both evidence-return routes passed. Production still served #765 assets at this check. Next: existing lead promotes only through the exact guarded release and verifies actual hosted narrow and desktop routes; retain #761 as the accepted recovery anchor.

@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 17, 21:53 UTC — Saved portfolio directory comparison readback
+
+[Exact #772 data and comparison readback](../research/saved_portfolio_directory_exact_readback_20261217.md) loaded all 48,004 records from the seven pinned public editions, checked exact identity, raw leading zeros and six review outcomes, and refused seven corrupted shard controls. Independent Chrome checked the basic portfolio/dossier return on the unchanged live JS 53da047d54cb5b48; the new candidate is not live. Exact [candidate browser job](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50161041830) running at this checkpoint; reconcile #771 and full protected acceptance before promoting #772.
+
 ## December 17, 19:24 UTC — fiscal infrastructure recovery
 
 #766 landed in main but [guard 50126713288](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50126713288) stopped before deployment on the renamed report evidence region. [Exact #769 replay](../research/fiscal_infrastructure_scope_readback_20261217.md) independently verifies 13,408 public report periods on 415 pinned shards: infrastructure scope matches the predecessor, while 6,219 F0880 report memberships remain in all-citation history. Guarded candidate/browser acceptance remains required.
