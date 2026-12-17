@@ -1,4 +1,62 @@
 {
+  "checkpoint_2026_12_17_1420_combined_customer_workflows": {
+    "observed_utc": "2026-12-17T14:27:25.301Z",
+    "pr": 761,
+    "main": "f4bc59c12181a548c30cb47f88a623b2c3e4ec36",
+    "actual_status": "DEPLOYED_SCOPED_LIVE_CUSTOMER_WORKFLOWS_VERIFIED_FULL_HOSTED_GATE_RUNNING",
+    "full_accepted": false,
+    "guard": {
+      "run": 50064772447,
+      "qualify": 154344524743,
+      "prepare": 154344853865,
+      "deploy": 154372041542,
+      "live": 154372491829
+    },
+    "prepared": {
+      "zip": 17124559252,
+      "sha256": "ffd661e1fce64d25f46c9c96439db068dd8af6e49cdf81341e4cde0a43dfc5c5",
+      "files": 3248,
+      "layout": 3885,
+      "regulatory": 91,
+      "registry_round_trips": 8,
+      "legacy_captures": 264,
+      "visually_reviewed": 8
+    },
+    "ordinary_live": {
+      "pages_zip": 17124439227,
+      "pages_zip_sha256": "030147e45cca87e29433eb152a00f34afea6032ca6cd989256f8bebc62ed47aa",
+      "script": "70e7434cc5617fd2",
+      "oracle": "research/verification/2026-12-17-combined-hosted-download-oracle.py",
+      "tower_groups_registrations_inspections": [
+        150,
+        93,
+        2492
+      ],
+      "bellevue_tower_groups_registrations_inspections": [
+        4,
+        10,
+        85
+      ],
+      "bellevue_links": 3,
+      "icf_rows": 1,
+      "hospital_measures": 38,
+      "nursing_measures": 10,
+      "combined_rows": 55,
+      "exact_bellevue_combined_links": 9,
+      "csv_sha256": [
+        "77b61ba296c00dddbe30a656ba02a36a7c00695824a32797a1cd7c4a35e07c74",
+        "a19c03ec74c964f065448f5531142ab65a00ae43925ecc300355e784c5cea942",
+        "8782c47d21e15b594a74d803e887af69e6faba9606eb3c91f643638f9b4f9a0b",
+        "6f781df0231137d4fd7c9471a442d40d7270417d06e5c080ddcb7f97eef5d068",
+        "54419783c815b4e81f82d1fc71d59846a34b0a2353242b5fb45d7fed9902e727",
+        "56a4c4e81d7c64d59eb6a513e6e7b0c45e84140007a110eff3fd063187ac7576",
+        "afd500e44e256fb90a39f401dcbfd2ca2e3c5a685b2c5b9a8c06f27b3da9f8d3"
+      ]
+    },
+    "recovery": "f523e20805268d594c88c6d3a1dc9291f3ca1397",
+    "new_public_admission": false,
+    "azure_writes": false
+  },
   "checkpoint_2026_12_17_1350_registry_acceptance_combined_main": {
     "checked_utc": "2026-12-17T13:51:40.700Z",
     "accepted": {
