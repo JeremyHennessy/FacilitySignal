@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+### December 17 — Independent infection-control dossier counts
+
+[Exact public-source replay](../research/infection_dossier_source_scope_20261217.md) verified F0880 in 53 jurisdictions and reconstructed the exact A0750 eligibility boundary: 415 of 640 historical source rows fit the proposed hospital dossier. The current #765 guard remains open; #766 is not admitted and #767 is a separate test-only draft.
+
 ### December 17 — Focused tower release passed; full QCOR gate is still blocked
 
 [Exact failure and recovery evidence](../research/qcor_guard_route_identity_20261217.md). Live water and source CSVs passed at seven sizes. The full run failed first on an Ohio IPF source HTTP 503 and then on a QCOR assertion without source-state diagnostics. Both QCOR fixtures currently render their exact pinned rows. The test-only identity/readiness replay passed all seven widths; keep main fixed pending the full guarded recovery.

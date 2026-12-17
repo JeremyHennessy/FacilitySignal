@@ -1,4 +1,42 @@
 {
+  "infection_dossier_readback_20261217": {
+    "checked_utc": "2026-12-17T17:51:42.156Z",
+    "candidate": "b4e4b233833eb05a90a961e343e4f19fdf2babf6",
+    "guard_head": "316ab1db12b862553b6cd546ab78215c145f8eff",
+    "guard": 50116239703,
+    "readback_source_artifact": 17140965821,
+    "browser_acceptance": false,
+    "source_only": true,
+    "receipt": "research/infection_dossier_source_scope_20261217.md",
+    "exact_examples": {
+      "hospital": [
+        [
+          174322,
+          "2026-05-14"
+        ]
+      ],
+      "nursing": [
+        [
+          "AK",
+          "025018",
+          4,
+          "2025-11-21"
+        ]
+      ]
+    },
+    "hospital_a0750_dossier_providers": 331,
+    "hospital_a0750_rows": 640,
+    "hospital_classification": {
+      "nonunique_or_other_directory": 44,
+      "other_reported_subtype": 181,
+      "qualified_dossier_rows": 415
+    },
+    "nursing_f0880_providers": 12011,
+    "nursing_f0880_rows": 24413,
+    "nursing_f0880_states": 53,
+    "nursing_shards": 415,
+    "qcor_shards": 420
+  },
   "qcor_exact_route_gate_20261217": {
     "release": "d76c7b00c58a4717679c449b86a2ee460cb29ad4",
     "guard": 50096141507,
