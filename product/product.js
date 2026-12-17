@@ -4587,6 +4587,14 @@ function hhaObservationRef(params){
  const state=params.get("state"),row=params.get("row"),edition=params.get("edition"),ordinal=Number(row);
  return /^[A-Z]{2}$/.test(state)&&/^[1-9][0-9]{0,5}$/.test(row)&&ordinal>=2&&ordinal<=134771&&edition===hhaSurveySource?{state,row,edition}:null
 }
+const hhaProviderTagKeys=["state","provider","tag","edition"];
+function hhaProviderTagRef(params){
+ if(!params.has("provider"))return undefined;
+ if(params.size!==hhaProviderTagKeys.length||hhaProviderTagKeys.some(k=>params.getAll(k).length!==1))return null;
+ const [state,provider,tag,edition]=hhaProviderTagKeys.map(k=>params.get(k));
+ return /^[A-Z]{2}$/.test(state)&&/^[0-9A-E][0-9][0-9]{4}$/.test(provider)&&/^[A-Z][0-9]{4}$/.test(tag)&&edition===hhaSurveySource?{state,provider,tag,edition}:null
+}
+function hhaProviderTagMatches(x,p){return x[1]===p.state&&x[4]===p.provider&&x[12]===p.tag&&x[24]==="nonmemo_tag"&&x[27]===true}
 function hhaObservationMatches(observation,ref){return observation[1]===ref.state&&observation[0]===Number(ref.row)}
 function renderHhaSurveyRows(sec,m,rows,{dossier=false,exactSurvey=false,exactObservation=false}={}){
  const detail=node("div","panel");detail.id="hha-results";detail.dataset.rows=String(rows.length);detail.setAttribute("aria-live","polite");
@@ -4620,11 +4628,22 @@ async function hhaSurveyResearch(p,signal,epoch){
   if(reload){sec.dataset.ready="loading";sec.replaceChildren(node("h2",null,hhaSurveyTitle),node("p","loading","Checking qualified historical home-health records…"))}
  try{
    const params=new URLSearchParams(location.hash.split("?").slice(1).join("?")),observation=hhaObservationRef(params);
-   const key=observation===undefined?hhaSurveyRef(params):undefined;
+   const providerTag=hhaProviderTagRef(params),key=observation===undefined&&providerTag===undefined?hhaSurveyRef(params):undefined;
    const invalidEvent=(name="survey group")=>{sec.replaceChildren(node("h2",null,hhaSurveyTitle),node("p","notice","This link does not identify a retained home health "+name+". No broader results or compliance status are inferred."),link("Search all home health observations",route("hha-regulatory"),"button secondary"));sec.dataset.ready="invalid"};
+   if(providerTag===null){invalidEvent("provider and deficiency tag");return}
    if(observation===null){invalidEvent("source observation");return}
    if(key===null){invalidEvent();return}
    const m=await hhaSurveyManifest(signal,reload);
+   if(providerTag){
+    if(!Object.hasOwn(m.shards,providerTag.state)){invalidEvent("provider and deficiency tag");return}
+    const rows=(await hhaSurveyShard(m,providerTag.state,signal,reload)).filter(x=>hhaProviderTagMatches(x,providerTag));
+    if(epoch!==serial||signal.aborted)return;
+    if(!rows.length){invalidEvent("provider and deficiency tag");return}
+    sec.replaceChildren(node("h2",null,"Exact home health provider deficiency tag"),hhaSurveyLimit(),
+     facts([["Qualified CCN",providerTag.provider],["Reported jurisdiction",providerTag.state],["Reported tag",providerTag.tag],["Source report period",m.source.report_period]]),
+     link("Return to home health dossier",route("facility",{source:"home-health",state:providerTag.state,ccn:providerTag.provider}),"button secondary"));
+    renderHhaSurveyRows(sec,m,rows,{dossier:true});sec.append(provenance("CMS QCOR published home-health structured survey workbook",m.source.report_url));sec.dataset.ready="true";return
+   }
    if(observation){
     if(epoch!==serial||signal.aborted)return;
     if(!Object.hasOwn(m.shards,observation.state)){invalidEvent("source observation");return}
@@ -6004,7 +6023,7 @@ async function fillFacilitySummary(sec,r,p,signal,epoch,hhaRows=null){
    tile("hha-ij-rows","Reported immediate jeopardy observations",n(hhaRows.filter(x=>String(x[16]).toLowerCase()==="yes").length),"Reported yes only; not unique surveys");
    tile("hha-latest-date","Most recent retained survey date",dates.at(-1)||"Not reported","Historical source date, not present compliance");
    const tags=new Map();for(const row of nonmemo){if(row[12])tags.set(row[12],(tags.get(row[12])||0)+1)}
-   if(tags.size)notes.append(add(node("section","client-summary-detail"),node("h3",null,"Most frequent retained home health deficiency tags"),table(["Reported tag","Historical source observations"],[...tags].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,5).map(([tag,count])=>[link(tag,route("hha-regulatory",{state:r.state,q:tag,kind:"nonmemo_tag"})),n(count)]))));
+   if(tags.size)notes.append(add(node("section","client-summary-detail"),node("h3",null,"Most frequent retained home health deficiency tags"),table(["Reported tag","Historical source observations"],[...tags].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,5).map(([tag,count])=>[link(tag,route("hha-regulatory",{state:r.state,provider:r.ccn,tag,edition:hhaSurveySource})),n(count)]))));
    notes.append(node("p","small","These historical records may overlap the earlier QCOR edition. No matched observations is not evidence of compliance. Inspect source rows and qualification states below."));
   }
  }
