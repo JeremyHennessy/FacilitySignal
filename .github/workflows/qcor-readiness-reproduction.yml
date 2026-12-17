@@ -1,0 +1,40 @@
+name: QCOR route identity readiness reproduction
+on:
+  push:
+    branches: ['verify/qcor-route-readiness-20261217']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: 50096141507
+          path: ${{ runner.temp }}/qcor-archive
+          github-token: ${{ github.token }}
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Verify exact deployed archive and exercise read-only Chromium replay
+        run: |
+          mkdir -p "$RUNNER_TEMP/restored"
+          echo "d7ec20b9e67f13d3905c4ddf08c58d846df195a7a24e9a4ed25de069f1ac24f1  $RUNNER_TEMP/qcor-archive/artifact.tar" | sha256sum -c -
+          tar -xf "$RUNNER_TEMP/qcor-archive/artifact.tar" -C "$RUNNER_TEMP/restored"
+          python -m http.server 8120 --bind 127.0.0.1 --directory "$RUNNER_TEMP/restored" > "$RUNNER_TEMP/qcor-http.log" 2>&1 &
+          trap 'kill $! || true' EXIT
+          for i in {1..12}; do curl -fsS http://127.0.0.1:8120/product/ -o /dev/null && break; sleep 1; done
+          python -m py_compile scripts/test_greenfield_product.py
+          python tests/check_qcor_same_view_readiness.py "$RUNNER_TEMP/restored" | tee "$RUNNER_TEMP/qcor-readiness-report.jsonl"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qcor-readiness-report
+          path: ${{ runner.temp }}/qcor-readiness-report.jsonl
+          retention-days: 7
