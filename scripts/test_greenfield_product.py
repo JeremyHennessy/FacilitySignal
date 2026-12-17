@@ -5678,6 +5678,42 @@ try:
             assert clsec.locator("#clia-results tbody tr").count()==min(25,len(expected))
             clia_export_matches(expected)
             clsec.scroll_into_view_if_needed();capture("clia-registry-dossier")
+            if width==390 and not args.live:
+                # Exercise real source verification and explicit recovery with no fault requests to production.
+                registry_bookmark=page.url
+                reg_bucket="clia-"+str(sum(map(ord,cliaknown[1]))%128).zfill(3)
+                pattern="**/web/cms-certification/shards/"+reg_bucket+".json?*"
+                checked=ctx.new_page()
+                try:
+                    fail_calls=[]
+                    def fail_registry(route):
+                        fail_calls.append("shard")
+                        route.fulfill(status=503,body="fixture")
+                    checked.route(pattern,fail_registry)
+                    checked.goto(registry_bookmark)
+                    checked.locator("#certification-history[data-ready=error]").wait_for(timeout=30000)
+                    assert fail_calls==["shard"], "No automatic registry retry"
+                    assert checked.get_by_role("button",name="Export exact registry record",exact=True).count()==0
+                    checked.unroute(pattern,fail_registry)
+                    checked.get_by_role("button",name="Retry registry verification",exact=True).click()
+                    checked.locator("#certification-history[data-ready=true]").wait_for(timeout=30000)
+                    assert checked.url==registry_bookmark
+                    with checked.expect_download() as reg_recovery_dl:
+                        checked.get_by_role("button",name="Export exact registry record",exact=True).click()
+                    with open(reg_recovery_dl.value.path(),newline="",encoding="utf-8") as f:
+                        recovered=list(csv.DictReader(f))
+                    assert len(recovered)==1
+                    assert (recovered[0]["registry"],recovered[0]["source_identifier"],
+                            recovered[0]["source_ordinal"],recovered[0]["reported_state"])==(
+                                "clia",cliaknown[1],str(cliaknown[9]),"AK")
+                    assert checked.get_by_role("button",name="Retry registry verification",exact=True).count()==0
+                    checked.route(pattern,lambda route:route.fulfill(status=200,body="{}"))
+                    checked.reload()
+                    checked.locator("#certification-history[data-ready=error]").wait_for(timeout=30000)
+                    assert checked.get_by_role("button",name="Retry registry verification",exact=True).count()==0
+                    assert checked.get_by_role("button",name="Export exact registry record",exact=True).count()==0
+                finally:
+                    checked.close()
             clsec.get_by_role("link",name="Search source CLIA observations",exact=True).click();ready("clia-regulatory")
             assert page.locator('#clia-history input[name=q]').input_value()==cliaknown[1]
             for sample in (cliaunmatched,cliamismatch):
