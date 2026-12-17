@@ -1,4 +1,52 @@
 {
+  "nyc_tower_coverage_restored_20261217": {
+    "candidate": "b7ff80dfe54c90b819c25fc95e89bf072b2f06d1",
+    "main_at_replay": "5f469e1f11aa30384acdab5e2b30bece72f4a05e",
+    "run": 50094182535,
+    "job": 154448167282,
+    "artifact": 17136540341,
+    "sha256": "bc4a652e8bcea0cae4d662f6218e0a6393a2051ae31856d4082cc704ed282a3d",
+    "harness": "09303d657d972935961674cbeac3c938068e69a6",
+    "prepared_only": true,
+    "production_unchanged": true,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "visual_captures_inspected": 16,
+    "registration_filter": {
+      "building_lot_pairs": 37,
+      "registered_groups": 58,
+      "also_inspected": 54,
+      "inspection_only_groups": 12,
+      "registration_rows": 93,
+      "inspection_rows": 1002,
+      "unlinked_rows": 0
+    },
+    "all_retained_sites": {
+      "building_lot_pairs_with_evidence": 96,
+      "registered_groups": 58,
+      "also_inspected": 54,
+      "inspection_only_groups": 92,
+      "registration_rows": 93,
+      "inspection_rows": 2492,
+      "unlinked_rows": 0
+    },
+    "bellevue": {
+      "building_lot_pairs": 1,
+      "registered_groups": 3,
+      "also_inspected": 3,
+      "inspection_only_groups": 1,
+      "registration_rows": 10,
+      "inspection_rows": 85,
+      "unlinked_rows": 0
+    }
+  },
   "checkpoint_2026_12_17_1520_full_761_and_coverage_candidate": {
     "observed_utc": "2026-12-17T15:25:20.613Z",
     "accepted": {
