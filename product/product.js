@@ -2010,6 +2010,19 @@ function waterTowerReview(d,sites){
  }
  return values
 }
+function waterTowerCoverage(towers){
+ const pairs=new Set(),out={properties:0,registered:0,registeredWithInspections:0,inspectionOnly:0,registrationRows:0,inspectionRows:0,unlinkedRows:0};
+ for(const [pair,id,reg,ins] of towers){
+  pairs.add(pair);
+  out.registrationRows+=reg;
+  out.inspectionRows+=ins;
+  if(!id){out.unlinkedRows+=reg+ins;continue}
+  if(reg){out.registered++;if(ins)out.registeredWithInspections++}
+  else if(ins)out.inspectionOnly++;
+ }
+ out.properties=pairs.size;
+ return out
+}
 function waterList(d,sites,p){
  const types=waterOptions(sites,"factype","All site types"),boroughs=waterOptions(sites,"boro","All boroughs");
  need((!p.family||Object.hasOwn(waterFamilies,p.family))&&(!p.boro||boroughs.some(x=>x[0]===p.boro))&&
@@ -2030,8 +2043,16 @@ function waterList(d,sites,p){
  if(rows.length){
   const towers=waterTowerReview(d,rows);
   if(towers.length){
-   const systems=towers.filter(row=>row[1]&&row[2]).length;
-   section.append(node("p","small",n(systems)+" registered building and system ID pairs across matching sites. Shared properties count once. Inspection rows may repeat a visit. Missing records do not establish compliance or equipment use."),
+   const c=waterTowerCoverage(towers);
+   section.append(node("h3",null,"Cooling tower evidence for matching sites"),
+    facts([["Building/lot pairs with tower evidence",n(c.properties)],
+     ["Registered building/lot + system ID groups",n(c.registered)],
+     ["Registered groups also in inspection source",n(c.registeredWithInspections)],
+     ["Inspection-only building/lot + system ID groups",n(c.inspectionOnly)],
+     ["Original registration rows",n(c.registrationRows)],
+     ["Original inspection rows",n(c.inspectionRows)],
+     ["Original rows without a linkable system ID",n(c.unlinkedRows)]]),
+    node("p","small","Counts cover the entire filtered result. Shared properties count once. An inspection row can repeat a visit; missing records do not establish compliance or equipment use."),
     button("Export cooling tower review CSV",()=>csv("FacilitySignal-tower-review.csv",[
      ["building_lot","system_id","registration_rows","inspection_rows","review","registration_source_rows","inspection_source_rows","matching_city_site_rows","registration_dataset","registration_updated_utc","inspection_dataset","inspection_updated_utc","evidence_sha256","scope"],
      ...towers.map(row=>[...row,d.sources["FS-094"].dataset,d.sources["FS-094"].rows_updated_utc,d.sources["FS-095"].dataset,d.sources["FS-095"].rows_updated_utc,waterPin.sha,"Property evidence only. Counts are source rows. Verify current operation, responsibility and compliance independently."])

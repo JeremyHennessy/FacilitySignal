@@ -2,6 +2,7 @@
 const test=require("node:test"),assert=require("node:assert/strict");
 const source=require("node:fs").readFileSync("product/product.js","utf8");
 const get=name=>source.match(new RegExp("function "+name+"\\([^]*?\\n}"))[0];
+const coverage=Function(get("waterTowerCoverage")+"\nreturn waterTowerCoverage")();
 const review=Function("need",get("waterValues")+"\n"+get("waterTowerReview")+"\nreturn waterTowerReview")(assert.ok);
 test("Shared sites, separate buildings, unmatched and missing identifiers",()=>{
  const cols=["row","system_id"],a="1086515/1009620100",b="1086516/1009620100";
@@ -16,6 +17,9 @@ test("Shared sites, separate buildings, unmatched and missing identifiers",()=>{
  assert.equal(review(d,sites.slice(0,1)).length,5);
  assert.deepEqual(review(d,[sites[2]]),[]);
  assert.match(result[3][4],/cannot be linked/);
+ assert.deepEqual(coverage(result),{properties:2,registered:4,registeredWithInspections:1,inspectionOnly:1,registrationRows:12,inspectionRows:4,unlinkedRows:2});
+ assert.deepEqual(coverage(review(d,sites.slice(0,2))),{properties:1,registered:3,registeredWithInspections:1,inspectionOnly:1,registrationRows:10,inspectionRows:4,unlinkedRows:1});
+ assert.deepEqual(coverage(review(d,[sites[2]])),{properties:0,registered:0,registeredWithInspections:0,inspectionOnly:0,registrationRows:0,inspectionRows:0,unlinkedRows:0});
 });
 test("Hospital brief retains distinct pairs and separates missing sources from unmatched addresses",()=>{
  const brief=Function("waterTowerReview","waterPin","waterFamilies","waterRoute",get("waterFilters")+"\n"+get("hospitalPropertyRows")+"\nreturn hospitalPropertyRows")(review,{sha:"abc"},{"FS-094":"Registrations"},JSON.stringify);
