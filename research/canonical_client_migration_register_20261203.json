@@ -1,4 +1,40 @@
 {
+  "checkpoint_2026_12_17_0950_registry_recovery": {
+    "checked_at_utc": "2026-12-17T09:53:59.014Z",
+    "production_commit": "c0958263ce7055a020d2be81de1c5295cb0fcea7",
+    "main_commit": "d923c8e68852782ce9a6af034034c3b3a0a99ef4",
+    "registry_recovery": {
+      "pr": 758,
+      "qualification_head": "418b0dac03b2f5fdc058b26cd935f0b2068cd12e",
+      "code_only_head": "c1e1e86191576b61d1e81db796f6a6663c9dce82",
+      "restored_run": 50015364218,
+      "checkout_run": 50015364248,
+      "restored_zip_sha256": "62e2b7a3153086ba421221bd8d921ea3ad5182ebf6e89b8e5985911685054322",
+      "checkout_zip_sha256": "208b48aef4ad651a1edbed0b88fde8a611b237577eca645bae5ae6761d50bb4a",
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "promotion_runs": [
+        50025215631,
+        50025215772
+      ],
+      "deployed": false
+    },
+    "icf_linked_export": {
+      "pr": 759,
+      "head": "1b114dee394e2e3db241b5c4550c7f8673c750bb",
+      "standard": "pass",
+      "checkout": "pass",
+      "full_restored": "not admitted",
+      "deployed": false
+    }
+  },
   "checkpoint_2026_12_17_0920_icf_portable_links": {
     "main": "d923c8e68852782ce9a6af034034c3b3a0a99ef4",
     "draft": 759,
