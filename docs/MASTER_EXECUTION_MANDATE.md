@@ -1,5 +1,21 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## 2026-12-16 — NYC property changes and exact regulatory evidence
+
+[FacilitySignal](https://jeremyhennessy.github.io/FacilitySignal/product/) now keeps the psychiatric quality search and sort order when returning from a provider. The clinical and financial release adds one recovery attempt for temporary service errors on the two selected clinical files and the two fiscal projections. It leaves source verification intact.
+
+[Open a changed city site](https://jeremyhennessy.github.io/FacilitySignal/product/#commercial?context=building-water&site=row-irzf.9xyj~vrbb) and choose **Review building changes**. The CSV opens each exact current or December 14 record. Among 239 retained site records, 36 at 31 building and lot pairs had changes. Five refreshed sources contain 93 cooling tower registrations, 577 industrial permit records, 1,585 elevator and device records, 6,356 boiler filings and 7,273 construction and service permits. Six tower groups changed reported sample dates. A date does not disclose a test result or indicate illness. The 66 current-only and 51 earlier-only rows include revisions. They do not count new installations or completed work. The other sources retain their prior editions.
+
+Private [delivery and readback](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49907920629) and the [public release](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49924965974) retain distinct scopes. Only the approved factual projection was added. The original archive and the limits on attribution to an owner or operator remain in effect.
+
+In **Home health survey research**, select a source row and choose **Open permanent observation link**. The [North Carolina example](https://jeremyhennessy.github.io/FacilitySignal/product/#hha-regulatory?state=NC&row=70314&edition=6595a4aaa3cafe026be88ec94979c8eabfeca8171911381e4e377c0da9940e56) opens 30 retained fields and exports one row. All 134,770 source keys across 55 jurisdictions passed the [key check](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49933933848). The [live check](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49949620087) tested one exact row, reload, export, stale edition, duplicate row parameter and incorrect state. A source observation is not a distinct survey or a determination of current compliance.
+
+The city source gives no street address, usable building and lot pair or CMS address candidate for North Central Bronx Hospital, Jamaica Hospital Medical Center and Flushing Hospital Medical Center. The city site view identifies the missing street, retains the reported borough and ZIP, and offers no building comparison for those unlinked records. The CSV keeps the underlying blanks. This limitation applies to this source and edition.
+
+The wider mandate remains open. Keep parcel title and operator identity separate, retain source-specific publication limits and preserve the MassDEP document hold. Do not count unacquired documents, private inputs or unverified property associations as customer coverage.
+
+Full #750 verification is pending. The provider-tag and hospice updates in #754 remain a candidate.
+
 ## 2026-12-16 — Hospital financial reports and CMS survey evidence
 
 The [canonical application](https://jeremyhennessy.github.io/FacilitySignal/product/) connects historical hospital cost reports to survey observations by CCN, jurisdiction and inclusive fiscal dates. The [released bundle](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49757658521) at `3cbdacd21473f71364bff0edfb5ca0873ed6e5a7` and [combined candidate #739](https://github.com/JeremyHennessy/FacilitySignal/pull/739) returned the same ordered source rows as the independent date comparison for all 3,561 reports. Of these, 1,587 reports for 1,579 provider records matched 5,755 tag rows and 3,665 memos. A further 1,831 reports had no observations within the period, 140 had no matching record and three were ambiguous. None of those outcomes establishes compliance or connects spending to a finding.
