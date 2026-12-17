@@ -1,5 +1,11 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 17, 18:51 UTC — hosted survey guard and six-family readback
+
+The #765 guard 50116239703 deployed but failed at the **initial historical survey search** in check_nursing_review.py:194 (expected one group; no rows after 45 seconds), distinct from the earlier QCOR hospital test. Artifact 17150540673 passed CRC and matched digest `5097dae56c9dcc8b36d12e2b6a59600f918fd4f29e5cd080ff4b885e58550bfb`. It contains first-group search/detail images at four widths, not the failing fixture or asset status. No underlying cause has been inferred. The hosted browser at 1363px, serving product.js version 53da047d54cb5b48, opened all six fixtures and checked 23 exact ordinals and scoped return links. Focused results only; #765 did not pass full live acceptance.
+
+[Test-only #768](https://github.com/JeremyHennessy/FacilitySignal/pull/768) at `252054ce6b8663dde3c143043fe13eaf5cef2d8a` adds allowlisted failure evidence without a retry or any change to the gate, private data, or app. Local synthetic failure preserved the original error. #766 merged `23f01ce425d393c5992bc5d1946750b4db1d85d4`; its independent guard 50126713288 was still running. Do not advance main or rerun #765 while the active guard proceeds. #767 remains separate.
+
 ### December 17 — #765 reaches production; focused browser acceptance
 
 [Independent hosted readback](../research/national_issues_fiscal_live_20261217.md) matched 49 Alaska sprinkler CMS rows, the exact saved-search round trip, 113 hospital maintenance cohorts, and the four inspection groups containing 2,492 historical tower rows. The prepared script repeated the full 48-measure arithmetic audit. Qualify, prepare and deploy passed; the full hosted gate remains open. Do not advance main while it runs.

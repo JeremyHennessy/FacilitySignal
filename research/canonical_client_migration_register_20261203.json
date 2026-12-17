@@ -1,4 +1,21 @@
 {
+  "survey_guard_readback_20261217": {
+    "deployment_guard": 50116239703,
+    "failed_gate": "check_nursing_review.py:194 initial historical survey search",
+    "failure_cause": "unknown",
+    "verified_artifact": 17150540673,
+    "artifact_sha256": "5097dae56c9dcc8b36d12e2b6a59600f918fd4f29e5cd080ff4b885e58550bfb",
+    "independent_desktop": {
+      "width": 1363,
+      "families": 6,
+      "exact_original_ordinals": 23,
+      "scoped_return": true
+    },
+    "diagnostic_pr": 768,
+    "diagnostic_head": "252054ce6b8663dde3c143043fe13eaf5cef2d8a",
+    "current_main_guard": 50126713288,
+    "new_public_admission": false
+  },
   "national_issues_fiscal_hosted_readback_20261217": {
     "checked_utc": "2026-12-17T18:26:21.786Z",
     "main": "316ab1db12b862553b6cd546ab78215c145f8eff",
