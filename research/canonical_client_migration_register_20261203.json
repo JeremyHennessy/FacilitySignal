@@ -5120,5 +5120,52 @@
     },
     "last_full_recovery": "b3fcd151f320076b6debbe14dfc9ea9dba56f209",
     "no_new_source_or_azure_write": true
+  },
+  "checkpoint_2026_12_17_0820_registry_guarded": {
+    "checked_utc": "2026-12-17T08:22:46.955Z",
+    "main": "c0958263ce7055a020d2be81de1c5295cb0fcea7",
+    "main_lock": true,
+    "guarded_run": 49988484512,
+    "known_failure": {
+      "job": 154133770692,
+      "time": "2026-12-17T07:53:52Z",
+      "scope": "CLIA AK certification registry readiness",
+      "cause": null
+    },
+    "latest_job": 154149081997,
+    "latest_status": "in_progress",
+    "partial_artifacts": [
+      {
+        "id": 17092867221,
+        "sha256": "8acff7be73665d25500d9788e823b09ae5237eb2159db6edebf9105879616aec"
+      },
+      {
+        "id": 17092773411,
+        "sha256": "1ef1a7924ece8bb9bc440f154439652df1158d7ac2ddee8824b5217fe859df18"
+      }
+    ],
+    "live_ordinary": {
+      "state": "AK",
+      "clia": "02D0640332",
+      "source_ordinal": 11441,
+      "associated_rows": 8,
+      "asset_stamp": "5bb5b5ed690884c3"
+    },
+    "candidate": {
+      "pr": 758,
+      "sha": "ef3a78385ef3a947c0fd7c3cf0d232a75cc08327",
+      "product_asset_sha256": "5831545ccc0f1923879a4688128481fff7dee15d30203e8d5157b9b4206cd554",
+      "checkout": 50009364932,
+      "standard": 50009365372,
+      "classification": "manual 503-only exact registry source recovery, not a diagnosis"
+    },
+    "separate_harness": {
+      "pr": 757,
+      "sha": "01bceb3ec01077917619c73c8e863f5588414d50",
+      "checkout": 50004582186,
+      "standard": 50004582205,
+      "full_restored": "skipped"
+    },
+    "last_full_recovery": "b3fcd151f320076b6debbe14dfc9ea9dba56f209"
   }
 }
