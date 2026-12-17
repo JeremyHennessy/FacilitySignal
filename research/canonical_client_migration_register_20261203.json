@@ -4659,7 +4659,7 @@
     "restored_browser": "pending",
     "live": true,
     "source_rights": "unchanged existing approved national home-health projection",
-    "full_acceptance": false,
+    "full_acceptance": true,
     "main": "6a8723d017f192894a9eeaa4e4bf85588f58a8e3",
     "guarded_run": 49941285432,
     "live_job": 153962734958,
@@ -4682,14 +4682,24 @@
       "stage": "HHA public fixture shard in hosted browser test setup",
       "specific_relative_path": "not recorded",
       "artifact": 17069064181
-    }
+    },
+    "live_artifact": 17072600859,
+    "live_sha256": "95ce284d53ee4736b4d12529a85a05292c82c1665d9d32ac8c7c1363307eaa2c",
+    "layout_checks": 3797,
+    "regulatory_checks": 91,
+    "legacy_screens": 264,
+    "product_shared_pngs": 1956,
+    "product_identical_pngs": 1922,
+    "legacy_shared_pngs": 756,
+    "legacy_identical_pngs": 726,
+    "recovery_revision": "6a8723d017f192894a9eeaa4e4bf85588f58a8e3"
   },
   "city_reported_street_missingness_20261217": {
     "pr": 750,
     "base": "6a8723d017f192894a9eeaa4e4bf85588f58a8e3",
     "candidate": "188eece45847fc5f1bd5260ec6188aee58ce0ad8",
     "pages_artifact": 17060396820,
-    "status": "DRAFT_QUALIFIED_EXACT_SEVEN_WIDTH_AND_STANDARD_AWAIT_749",
+    "status": "MERGED_EXACT_GUARD_PREPARING_NOT_LIVE",
     "editions": 2,
     "original_source_rows": 478,
     "missing_street_per_edition": 3,
@@ -4729,7 +4739,10 @@
       1920,
       2560,
       3440
-    ]
+    ],
+    "main": "136535874a3a12a8e7dc2dc8ad0cbd2fb57f4580",
+    "guarded_run": 49957212019,
+    "prepare_job": 153983545607
   },
   "hha_exact_hosted_fixture_20261217": {
     "pr": 751,
@@ -4751,5 +4764,29 @@
     "focused_passed": 7,
     "ci": 49954567195,
     "candidate": 49954567079
+  },
+  "hha_provider_tag_scope_20261217": {
+    "pr": 752,
+    "head": "3c768721966d2c2da882f1805032e9f63d44e9a6",
+    "base": "136535874a3a12a8e7dc2dc8ad0cbd2fb57f4580",
+    "status": "DRAFT_SOURCE_PARITY_PASSED_BROWSER_PENDING",
+    "current_live_defect": {
+      "state": "AL",
+      "provider": "017000",
+      "tag": "G0682",
+      "misleading_statewide_results": 95
+    },
+    "exact_ordinals": [
+      3,
+      4,
+      15
+    ],
+    "verified_population": 134770,
+    "verified_tag_scopes": 63159,
+    "source_rights_changed": false,
+    "ci": 49958886379,
+    "browser_run": 49958944722,
+    "comparison_standard_ci": 49950018697,
+    "last_recovery": "6a8723d017f192894a9eeaa4e4bf85588f58a8e3"
   }
 }
