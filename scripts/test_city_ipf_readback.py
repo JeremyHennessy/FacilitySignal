@@ -10,24 +10,27 @@ out.mkdir(exist_ok=True)
 
 with sync_playwright() as p,p.chromium.launch() as browser:
  request=browser.new_context().request
- prefix="https://jeremyhennessy.github.io/FacilitySignal/web/cms-qcor-hospice/"
- m=request.get(prefix+"manifest.json")
- assert hashlib.sha256(m.body()).hexdigest()=="2c68f65cd425f22763d4ac5c652e702a12869124d00ca57058ac480e1dd895d3"
- vi=m.json()['shards']['VI']
- r=request.get(prefix+"shards/VI.json?v="+vi['sha256'][:16])
- print("TARGET",r.status,vi['rows'],hashlib.sha256(r.body()).hexdigest())
- assert r.status==200 and hashlib.sha256(r.body()).hexdigest()==vi["sha256"]
- for w in [390,1440,768]:
-  page=browser.new_page(viewport=dict(width=w,height=940),service_workers='block')
-  page.on("response",lambda r: print("HTTP",r.status,urlsplit(r.url).path) if r.status>=400 else None)
-  page.on("requestfailed",lambda r:print("failed",urlsplit(r.url).path,r.failure))
-  with page.expect_response(lambda r:"/product/product.js?" in r.url) as response:page.goto(root+"#hospice-regulatory?state=AL")
+ source="https://jeremyhennessy.github.io/FacilitySignal/web/cms-qcor-clia/"
+ manifest=request.get(source+"manifest.json")
+ assert hashlib.sha256(manifest.body()).hexdigest()=="805a4ef4baaadb6c48335a22717ba8a5813ed4d6d30e41f9ae59a4d8ab8b3cfb"
+ raw=request.get(source+"shards/AK.json")
+ assert hashlib.sha256(raw.body()).hexdigest()==manifest.json()['shards']['AK']['sha256']
+ rows=raw.json()["rows"]
+ key=next(x[1] for x in rows if x[8]=="clia_registry_candidate" and x[5]=="nonmemo_tag")
+ expected=[x for x in rows if x[1]==key]
+ for width in [390,768,1024,1440,1920,2560,3440]:
+  page=browser.new_page(viewport=dict(width=width,height=900),service_workers="block")
+  page.on("response",lambda r:print("HTTP",r.status,urlsplit(r.url).path) if r.status>=400 else None)
+  with page.expect_response(lambda r:"/product/product.js?" in r.url) as response:page.goto(root+"#clia-regulatory?state=AK")
   assert hashlib.sha256(response.value.body()).hexdigest()=="5bb5b5ed690884c37ad5830d9c9167d7919e6689dbca9e60a80c698e427887d4"
-  page.locator("#hospice-results").wait_for()
-  page.goto(root+"#hospice-regulatory?state=all")
-  page.locator('main[data-ready=hospice-regulatory]').wait_for(timeout=90000)
-  page.screenshot(path=out/f"{w}-hospital-state.png")
-  assert page.locator("#hospice-results").get_attribute("data-rows")=="78509"
-  print('TARGET',w,'78509')
-  page.screenshot(path=out/f'{w}-hospice-national.png')
+  sec=page.locator("#clia-history[data-ready=true]")
+  sec.locator('input[name=q]').fill(key)
+  sec.get_by_role("button",name="Search CLIA surveys").click()
+  page.locator("#clia-results").get_by_role("link",name=key,exact=True).first.click()
+  page.locator('main[data-ready=certification-registry]').wait_for()
+  assert page.locator("#certification-history[data-ready=true]").count()==1
+  assert sec.locator("#clia-results tbody tr").count()==min(25,len(expected))
+  sec.get_by_role("link",name="Search source CLIA observations",exact=True).click()
+  expect(sec.locator("input[name=q]")).to_have_value(key)
+  print("TARGET",width,key,len(expected))
   page.close()
