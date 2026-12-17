@@ -1,4 +1,4 @@
-name: Check live exact record links and retained fields
+name: City edition and psychiatric catalog browser readback
 on:
   pull_request:
     paths:
@@ -8,7 +8,6 @@ on:
 permissions:
   contents: read
   actions: read
-  
 jobs:
   readback:
     if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'verify/city-and-ipf-20261216'
@@ -23,17 +22,28 @@ jobs:
           python-version: '3.12'
       - uses: actions/download-artifact@v4
         with:
-          artifact-ids: 17082310515
+          name: github-pages
           run-id: 49971564296
+          path: ${{ runner.temp }}/replay
           github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/prep
-          merge-multiple: true
-      - uses: actions/download-artifact@v4
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Check the exact memo and reject a different source identifier
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/replay"
+          echo '4d87680fa3f7854b365bd5f15ce890d905ab0fd0868e0263039b221c36728a58  artifact.tar' | sha256sum -c -
+          mkdir FacilitySignal
+          tar xf artifact.tar -C FacilitySignal ./web ./product
+          mkdir FacilitySignal/scripts
+          cp "$GITHUB_WORKSPACE/scripts/stamp_greenfield_assets.py" FacilitySignal/scripts/
+          cp "$GITHUB_WORKSPACE/research/city-ipf-fixture-20261216.js" FacilitySignal/product/product.js
+          python FacilitySignal/scripts/stamp_greenfield_assets.py --write
+          python "$GITHUB_WORKSPACE/scripts/test_city_ipf_readback.py"
+      - if: always()
+        uses: actions/upload-artifact@v4
         with:
-          artifact-ids: 17083663382
-          run-id: 49971564296
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/live
-          merge-multiple: true
-      - run: python -m pip install Pillow
-      - run: python -u -m scripts.test_city_ipf_readback
+          name: city-ipf-browser
+          path: ${{ runner.temp }}/replay/review
+          retention-days: 7
+          if-no-files-found: warn

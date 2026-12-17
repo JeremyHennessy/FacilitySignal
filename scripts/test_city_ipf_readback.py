@@ -1,42 +1,41 @@
-import json,hashlib,os,io,base64
+from playwright.sync_api import sync_playwright,expect
 from pathlib import Path
-from PIL import Image
-root=Path(os.environ['RUNNER_TEMP'])
-a=next((root/'prep').rglob('greenfield-product-evidence'))
-b=next((root/'live').rglob('greenfield-product-live'))
-def read(d):
- return json.loads((d/'report.json').read_bytes())
-def index(d):
- return {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in d.rglob('*.png')}
-x,y=index(a.parent),index(b.parent)
-print('COMPARE',len(x),len(y),sum(v==x.get(k) for k,v in y.items()))
-expected=read(a)['entry_checks'][0]['browser_asset_sha256']
-assert expected['product.js']=='97b923b3afc72f78fceb2189867f034f74cece94ddba5f73294fb259d4e5288a'
-widths=[390,768,1024,1440,1920,2560,3440]
-assert read(b)['widths']==widths
-visits=read(b)['entry_checks']
-assert {r['url'] for r in visits}=={'https://jeremyhennessy.github.io/FacilitySignal/product/'+q for q in ('','?utm_source=chatgpt.com')}
-assert all(r['warm_reload'] and r['browser_asset_sha256']==expected for r in visits)
-for mode,d in [('prepared',a.parent),('live',b)]:
- w=json.loads(next(d.rglob('water-review.json')).read_bytes())
- assert w['status']=='PASS' and w['mode']==mode and w['widths']==widths and w['water_sha256']=='02a8d34a68d6fda12e92fd944c34364440a45d00046897bb6b7f402742427c5b'
-targets=['water-changes','water-archived-tower','ipf-return-ordinary','ipf-return-utm']+['water-updated-FS-'+n for n in ('094','185','186','191','192')]
-for t in targets:
- names=[str(w)+'-'+t+'.png' for w in widths]
- assert all(n in x and n in y for n in names)
- print('TARGET',t,sum(x[n]==y[n] for n in names))
-names=sorted(k for k in y if 'water-changes' in k and y[k]!=x.get(k))
-from PIL import ImageChops
-board=Image.new('RGB',(900,975),'white')
-for i,n in enumerate(names):
- left=Image.open(a.parent/'water'/n).convert('RGB')
- right=Image.open(b/'water'/n).convert('RGB')
- print('TARGET',n,left.size,right.size,ImageChops.difference(left,right).getbbox())
- for j,im in enumerate([left,right]):
-  im.thumbnail((448,323))
-  board.paste(im,(450*j,325*i))
-buf=io.BytesIO()
-board.save(buf,format='JPEG',quality=78)
-data=base64.b64encode(buf.getvalue()).decode()
-for i in range(0,len(data),1900): print("SCREEN",data[i:i+1900])
-print("CHECKED",expected['product.js'],len(visits),len(data))
+import json,hashlib,csv,threading
+from urllib.parse import urlencode,parse_qs,urlsplit
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+class Local(SimpleHTTPRequestHandler):
+ def log_message(self,*args): pass
+server=ThreadingHTTPServer(('127.0.0.1',0),Local)
+threading.Thread(target=server.serve_forever,daemon=True).start()
+root=f'http://127.0.0.1:{server.server_port}/FacilitySignal/product/'
+out=Path("review")
+out.mkdir(exist_ok=True)
+
+pin="4522aff6cf8242a7315814d1629c58729c2a17971038b51a3e717780ca8e4dda"
+with sync_playwright() as p,p.chromium.launch() as browser:
+ for width in (390,768,1024,1440,1920,2560,3440):
+  for utm in ("","?utm_source=chatgpt.com"):
+   page=browser.new_page(viewport=dict(width=width,height=920),service_workers="block")
+   page.set_default_timeout(30000)
+   base=root+utm+'#additional-regulatory?'
+   params=dict(sid="FS-031",ccn="10G087",event="HWLQ11",date="2025-07-30",edition=pin)
+   with page.expect_response(lambda r:"/product/product.js?" in r.url) as response:page.goto(base+urlencode(params))
+   assert hashlib.sha256(response.value.body()).hexdigest()=="5bb5b5ed690884c37ad5830d9c9167d7919e6689dbca9e60a80c698e427887d4"
+   card=page.locator("#extension-qcor-history[data-ready=true]")
+   expect(card.locator("tbody tr")).to_have_count(3,timeout=25000)
+   card.get_by_role("link",name="Open ICF-IID source observation 61928",exact=True).press("Enter")
+   expect(card.locator("tbody tr")).to_have_count(1)
+   page.reload()
+   expect(card.locator("tbody tr")).to_contain_text("Memo (not a deficiency citation)",timeout=25000)
+   assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+   card.evaluate("e=>e.scrollIntoView({block:'start'})")
+   page.screenshot(path=out/f"{width}-icf-{bool(utm)}.png")
+   with page.expect_download() as dl:card.get_by_role("button",name="Export this exact ICF-IID observation",exact=True).click()
+   row,=list(csv.DictReader(dl.value.path().open(encoding="utf-8-sig")))
+   assert row['source_ccn']=='10G087' and row['source_sha256']==pin and row['source_state']=='' and list(row.values())[-4:]==['61928','HWLQ11','2025-07-30','memo']
+   card.get_by_role("link",name="Back to this exact survey group",exact=True).click()
+   expect(card.locator("tbody tr")).to_have_count(3)
+   page.goto(base+urlencode(dict(params,observation="61928",ccn="45H307")))
+   expect(page.locator("main")).to_contain_text("No other record was substituted.")
+   page.close()
+server.shutdown()
