@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 17, 20:23 UTC — clinical/property guard recovery
+
+#769 did not deploy: [guard 50140153775](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50140153775) stopped at the unchanged property-scope oracle. [Exact #771 replay](../research/clinical_property_scope_guard_readback_20261217.md) verified 137,541 property positions and 24,413 separate clinical positions across all 53 jurisdictions. The exact #770 return passed candidate browser journeys at seven widths and is already present in #771. Full guarded release/actual hosted acceptance remains required.
+
 ## December 17, 19:53 UTC — exact infection dossier return
 
 #769 merged at eeffe3b846d93abdf499d26bb8611025989f4524 with verified PR matrices; its guarded production run [50140153775](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50140153775) was preparing. Ordinary public Chrome still served the prior 53da047d54cb5b48 product JS at the checked hospital profile. No claim of profile-topic deployment yet.
