@@ -2,6 +2,7 @@
 from argparse import ArgumentParser
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -169,6 +170,42 @@ def unavailable(browser,base,financial,restore):
             ctx.close()
 
 
+def survey_request_key(url, base, sid):
+    """Return only the pinned public family asset, never a query string."""
+    public_path = url.split("?", 1)[0]
+    prefix = base + "web/cms-qcor-extension/"
+    if not public_path.startswith(prefix):
+        return None
+    path = public_path[len(prefix):]
+    if path == "manifest.json":
+        return path
+    if re.fullmatch(r"shards/" + re.escape(sid) + r"-(0[0-9]|[12][0-9]|3[01])\.json", path):
+        return path
+    return None
+
+
+def survey_failure(page, out, *, phase, sid, width, fixture, requests):
+    """Attach bounded public diagnostics to the existing failure, never pass it."""
+    messages = {
+        "unverified_family": "The complete survey family could not be verified. No partial results or exports are available.",
+        "unverified_group": "This survey group could not be verified. No substitute shown.",
+        "loading": "Verifying this survey family…",
+        "no_matching_group": "No survey groups match these filters. This does not establish compliance.",
+    }
+    state = "other"
+    try:
+        for label, message in messages.items():
+            if page.get_by_text(message, exact=True).count():
+                state = label
+                break
+    except Exception:
+        state = "page_unavailable"
+    evidence = dict(phase=phase, sid=sid, width=width, fixture=fixture,
+                    render_state=state, requests=requests[-80:])
+    (out/f"{width}-survey-{fixture}-{phase}-failure.json").write_text(
+        json.dumps(evidence, sort_keys=True)+"\n", encoding="utf-8")
+
+
 def surveys(browser,width,base,out):
     contexts = [
         ("FS-027","191856","34245B-H1","2026-08-26",279,3),
@@ -186,15 +223,29 @@ def surveys(browser,width,base,out):
         require(page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),"survey document width")
         table.evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
         page.screenshot(path=out/f"{width}-review-survey-{name}.png",animations="disabled")
+    requests=[]
+    def received(response):
+        if key := survey_request_key(response.url,base,sid):
+            requests.append(dict(path=key,status=response.status))
+    def failed(request):
+        if key := survey_request_key(request.url,base,sid):
+            requests.append(dict(path=key,status=None))
+    i, sid, phase = -1, "", "setup"
+    page.on("response",received)
+    page.on("requestfailed",failed)
     try:
         for i,(sid,ccn,event,day,start,count) in enumerate(contexts if width==1440 else contexts[:1]):
             params=f"sid={sid}&browse=surveys&contains={ccn}&from={day}&to={day}"
+            requests.clear()
+            phase="initial-search"
             page.goto(base+"product/#additional-regulatory?"+params,wait_until="domcontentloaded")
             table=page.locator("#survey-groups")
             expect(table.locator("tbody tr")).to_have_count(1,timeout=45000)
             if i==0:
                 shot("search",table)
+            phase="search-export"
             group=finance.download(page,"Export all matching survey rows (CSV)")
+            phase="exact-group"
             table.get_by_role("link",name=event,exact=True).click()
             rows=page.locator("#survey-row-list")
             expect(rows.locator("tbody tr")).to_have_count(count,timeout=45000)
@@ -205,14 +256,22 @@ def surveys(browser,width,base,out):
                     {int(row["source_ordinal"]) for row in group}==expected and all(
                     (row["source_id"],row["source_ccn"],row["survey_event_id"],row["survey_date"],row["source_state"])==
                     (sid,ccn,event,day,"") for row in group),"exact original source rows")
+            phase="return-search"
             page.get_by_role("link",name="Back to survey results").click()
             expect(table.locator("tbody tr")).to_have_count(1,timeout=45000)
             expect(page.get_by_role("searchbox",name="Identifier or event contains")).to_have_value(ccn)
         if width==390:
+            phase="wrong-pin"
             page.goto(base+"product/#additional-regulatory?"+params+"&survey_pin=wrong")
             expect(page.get_by_role("heading",name="Survey link unavailable")).to_be_visible()
             require(page.locator("#survey-groups,#survey-row-list").count()==0,"no substitute results")
         require(not bad,"survey script error")
+    except Exception:
+        try:
+            survey_failure(page, out, phase=phase, sid=sid, width=width, fixture=i, requests=requests)
+        except Exception as diagnostic_error:
+            print("Survey failure evidence could not be written:", type(diagnostic_error).__name__)
+        raise
     finally:
         ctx.close()
 
