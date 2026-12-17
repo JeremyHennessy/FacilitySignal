@@ -1,4 +1,20 @@
 {
+  "checkpoint_2026_12_17_0651_icf_hosted": {
+    "main": "c0958263ce7055a020d2be81de1c5295cb0fcea7",
+    "pr": 756,
+    "guarded_run": 49988484512,
+    "live_job": 154104869077,
+    "status": "DEPLOYED_SCOPED_BROWSER_VERIFIED_FULL_HOSTED_PENDING",
+    "scoped_url": "https://jeremyhennessy.github.io/FacilitySignal/product/#additional-regulatory?sid=FS-031&ccn=10G087&event=HWLQ11&date=2025-07-30&edition=4522aff6cf8242a7315814d1629c58729c2a17971038b51a3e717780ca8e4dda&observation=61928",
+    "last_full_recovery": "b3fcd151f320076b6debbe14dfc9ea9dba56f209",
+    "pages_artifact": 17086944817,
+    "preparation_artifact": 17087134206,
+    "actual_browser_csv_sha256": "8782c47d21e15b594a74d803e887af69e6faba9606eb3c91f643638f9b4f9a0b",
+    "archive_row_parity": true,
+    "history_round_trip": true,
+    "mismatched_provider_no_substitution": true,
+    "main_lock": true
+  },
   "national_cmp_dossier_parity_20261216": {
     "scope": "public historical source evidence only",
     "last_accepted_main": "a1e342d79c48d1a4837799a8970760068e742f07",
