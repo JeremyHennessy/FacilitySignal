@@ -1,4 +1,50 @@
 {
+  "financial_briefs_and_property_20261217": {
+    "canonical": "https://jeremyhennessy.github.io/FacilitySignal/product/",
+    "release": "f4bc59c12181a548c30cb47f88a623b2c3e4ec36",
+    "candidate": "6d67caf94bd8ab3d32d9d67e553846a64feb56bf",
+    "release_run": 50064772447,
+    "prepared": 17124559252,
+    "hosted": 17128994763,
+    "focused_live_run": 50072886938,
+    "focused_live_artifact": 17125228152,
+    "restored_replay": 50054528143,
+    "product_js_sha256": "70e7434cc5617fd27d4116370253fe139e90eef748e563d9946ca080b7a6964e",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "hospital_fy2024": {
+      "reports": 3561,
+      "measures": 38,
+      "reported": 105069
+    },
+    "nursing_fy2024": {
+      "reports": 13408,
+      "measures": 10,
+      "reported": 128160,
+      "missing": 5865,
+      "withheld_split": 55
+    },
+    "icf_replay": {
+      "identifiers": 6239,
+      "groups": 113034,
+      "observations": 385312
+    },
+    "nyc_registration_filter": {
+      "building_lot_pairs": 37,
+      "registered_id_pairs": 58,
+      "registration_rows": 93,
+      "inspection_rows": 1002,
+      "review_rows": 70
+    },
+    "scope": "Existing public projections. Street and ZIP matches are candidates only. No new public source admission. Private and restricted sources remain separate."
+  },
   "city_observation_release_20261216": {
     "canonical": "https://jeremyhennessy.github.io/FacilitySignal/product/",
     "widths": [
