@@ -1,7 +1,7 @@
 """Exercise exact provider profiles against a restored local Pages build."""
 import sys,json
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs,urlparse
 from playwright.sync_api import sync_playwright
 url=sys.argv[1]
 assert urlparse(url).hostname in ('127.0.0.1','localhost')
@@ -38,6 +38,19 @@ with sync_playwright() as pw:
      p.locator('#nursing-finding-water-guidance' if source=='nursing' else '#hospital-water-guidance').wait_for()
      p.go_back()
      pane.wait_for()
+     # The visible return link must work without relying on browser history.
+     finding=pane.locator('table a').first
+     exact=finding.get_attribute('href')
+     finding.click()
+     back=p.get_by_role('link',name='Back to water and infection control',exact=True)
+     back.wait_for()
+     expected='#facility?source='+source+'&state='+state+'&ccn='+ccn+'&section=water'
+     assert back.get_attribute('href')==expected
+     back.click()
+     pane.wait_for()
+     assert p.url.endswith(expected)
+     assert pane.locator('table a').first.get_attribute('href')==exact
+     assert parse_qs(p.url.split('?',1)[1])['ccn']==[ccn]
    tabs.last.press('ArrowRight')
    assert tabs.first.get_attribute('aria-selected')=='true'
    assert not errors, errors
