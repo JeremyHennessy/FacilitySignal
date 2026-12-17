@@ -68,4 +68,10 @@ with sync_playwright() as pw:
   assert [{k:r[k] for k in amounts[0]} for r in snfrows(combined)]==amounts
   assert [r['value'] for r in combined if r['evidence_section']=='NYC address candidates']==vals
   print("BRIEF",w,len(amounts),flush=True)
+  p.route('**/web/cms-snf-expenses/statement.json?*',lambda route:route.fulfill(status=200,body='{}'))
+  p.goto(base+'#facility-brief?source=nursing&state=VA&ccn=495096')
+  p.reload()
+  missing=download('Download evidence brief CSV','missing')
+  assert len(snfrows(missing))==1 and snfrows(missing)[0]['evidence_state']=='source_unavailable'
+  assert {r['unit'] for r in missing if r['source_dataset_or_form']=='CMS-2540-10' and r['source_reference']=='1404701'}=={'beds','bed days'}
   p.close()
