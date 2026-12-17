@@ -1,41 +1,37 @@
-import os,csv
+import json,hashlib,os,io,base64
 from pathlib import Path
-from urllib.parse import urlsplit,urlencode
-from playwright.sync_api import sync_playwright
-import hashlib
-BASE='https://jeremyhennessy.github.io/FacilitySignal/product/'
-out=Path(os.environ["RUNNER_TEMP"])/'public-check'
-out.mkdir()
-with sync_playwright() as p,p.chromium.launch() as browser:
- for width in (390,768,1024,1440,1920,2560,3440):
-  page=browser.new_page(viewport=dict(width=width,height=920),service_workers='block')
-  page.on("response",lambda r:print(r.status,urlsplit(r.url).path) if r.status>=400 else None)
-  page.on("requestfailed",lambda r:print("failed",urlsplit(r.url).path,r.failure))
-  def ready(k):page.locator("main[data-ready="+k+"]").wait_for()
-  with page.expect_response(lambda r:"/product/product.js?" in r.url) as response:page.goto(BASE)
-  assert hashlib.sha256(response.value.body()).hexdigest()=="cc9564492353981c83e614943b3286e3ea57a153a6f453bfe7a874b869919966"
-  expected_notice={"051331":[204,210,244],"748081":[42,51],"B31794":[64,65],"335148":[]}
-  nrkey="facilitysignal.public.portfolio.v1"
-  nrprev=page.evaluate("k=>localStorage.getItem(k)",nrkey)
-  selected_notices=[
-      {"source":"hospital","state":"CA","ccn":"051331","name":"Saved hospital notice fixture","release":"2026-11-12"},
-      {"source":"home-health","state":"TX","ccn":"748081","name":"Saved home health notice fixture","release":"2026-10-21"},
-      {"source":"hospice","state":"CA","ccn":"B31794","name":"Saved hospice notice fixture","release":"2026-11-20"},
-      {"source":"nursing","state":"NY","ccn":"335148","name":"Saved nursing no-match fixture","release":"2026-10-28"},
-  ]
-  page.evaluate("([k,rows])=>localStorage.setItem(k,JSON.stringify(rows))",[nrkey,selected_notices])
-  scid="|".join(":".join(r[k] for k in ("source","state","ccn")) for r in selected_notices)
-  nrcmp=BASE+"#compare?"+urlencode({"records":scid})
-  page.goto(nrcmp);ready("compare")
-  page.get_by_role("link",name="Review historical CMS notices",exact=True).press("Enter");ready("compare")
-  nrurl=page.url;review=page.locator("#saved-notice-review[data-ready=true]");review.wait_for()
-  assert review.locator(".saved-notice-card[data-state=qualified]").count()==3
-  assert review.locator(".saved-notice-card[data-state=no_match]").count()==1
-  assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-  with page.expect_download() as dl:review.get_by_role("button",name="Export historical notice review",exact=True).click()
-  with open(dl.value.path(),newline="",encoding="utf-8") as f:nrexport=list(csv.DictReader(f))
-  assert len(nrexport)==8 and {r["directory_ccn"] for r in nrexport}==set(expected_notice)
-  print("NOTICE",width,len(nrexport),flush=True)
-  review.scroll_into_view_if_needed()
-  page.screenshot(path=out/f'{width}-notices.png')
-  page.close()
+from PIL import Image
+root=Path(os.environ['RUNNER_TEMP'])
+a=next((root/'prep').rglob('greenfield-product-evidence'))
+b=next((root/'live').rglob('greenfield-product-live'))
+def read(d):
+ return json.loads((d/'report.json').read_bytes())
+def index(d):
+ return {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in d.rglob('*.png')}
+x,y=index(a.parent),index(b.parent)
+print('COMPARE',len(x),len(y),sum(v==x.get(k) for k,v in y.items()))
+expected=read(a)['entry_checks'][0]['browser_asset_sha256']
+assert expected['product.js']=='cc9564492353981c83e614943b3286e3ea57a153a6f453bfe7a874b869919966'
+widths=[390,768,1024,1440,1920,2560,3440]
+assert read(b)['widths']==widths
+visits=read(b)['entry_checks']
+assert {r['url'] for r in visits}=={'https://jeremyhennessy.github.io/FacilitySignal/product/'+q for q in ('','?utm_source=chatgpt.com')}
+assert all(r['warm_reload'] and r['browser_asset_sha256']==expected for r in visits)
+for mode,d in [('prepared',a.parent),('live',b)]:
+ w=json.loads(next(d.rglob('water-review.json')).read_bytes())
+ assert w['status']=='PASS' and w['mode']==mode and w['widths']==widths and w['water_sha256']=='02a8d34a68d6fda12e92fd944c34364440a45d00046897bb6b7f402742427c5b'
+targets=['water-changes','water-archived-tower','ipf-return-ordinary','ipf-return-utm']+['water-updated-FS-'+n for n in ('094','185','186','191','192')]
+for t in targets:
+ names=[str(w)+'-'+t+'.png' for w in widths]
+ assert all(n in x and n in y for n in names)
+ print('TARGET',t,sum(x[n]==y[n] for n in names))
+board=Image.new('RGB',(960,900),'white')
+for i,n in enumerate([str(w)+'-'+t+'.png' for t in ['water-changes','water-updated-FS-094'] for w in widths]):
+ im=Image.open(b/'water'/n).convert('RGB')
+ im.thumbnail((318,178))
+ board.paste(im,((i%3)*320,(i//3)*180))
+buf=io.BytesIO()
+board.save(buf,format='JPEG',quality=78)
+data=base64.b64encode(buf.getvalue()).decode()
+for i in range(0,len(data),1900): print("SCREEN",data[i:i+1900])
+print("CHECKED",expected['product.js'],len(visits),len(data))
