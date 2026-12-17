@@ -90,6 +90,31 @@ def hospital_water_oracle(root,manifest):
     return output
 
 
+def verify_infection_dossier_return(page,width,base,out):
+    """The visible return, unlike browser Back, must work on a shared deep link."""
+    for source,state,ccn,tag,view in (
+        ("hospital","NY","330204","A0750","hospital-finding"),
+        ("nursing","AL","015456","F0880","nursing-finding"),
+    ):
+        dossier="#facility?"+urlencode(dict(source=source,state=state,ccn=ccn,section="water"))
+        page.goto(base+dossier)
+        pane=page.locator("#answer-water")
+        first=pane.get_by_role("link",name=tag,exact=True).first
+        expect(first).to_be_visible(timeout=45000)
+        target=first.get_attribute("href")
+        first.click()
+        expect(page.locator(f'main[data-ready="{view}"]')).to_be_visible(timeout=30000)
+        back=page.get_by_role("link",name="Back to water and infection control",exact=True)
+        expect(back).to_have_attribute("href",dossier)
+        if width in (390,1440):
+            page.screenshot(path=str(out/f"{width}-{source}-infection-dossier-return.png"),animations="disabled")
+        back.click()
+        expect(pane).to_be_visible()
+        expect(first).to_have_attribute("href",target)
+        assert page.url.endswith(dossier)
+    return {"exact_infection_dossier_return":True,"return_families":["hospital","nursing"]}
+
+
 def verify_hospital_water_guidance(page,width,base,cases,fields,out):
     panel=page.locator("#hospital-water-guidance")
     detail=page.locator("#hospital-finding-record")
@@ -146,7 +171,8 @@ def verify_hospital_water_guidance(page,width,base,cases,fields,out):
         page.go_forward();matching(other)
         page.goto(direct(latest,"?utm_source=chatgpt.com"));matching(latest)
         page.reload();matching(latest)
-    return {"width":width,"exact_source_guard":True,"official_source_provenance":True,"fit":True,
+    dossier_return=verify_infection_dossier_return(page,width,base,out) if b"function infectionDossierReturn(" in (ROOT/"product/product.js").read_bytes() else {}
+    return {**dossier_return,"width":width,"exact_source_guard":True,"official_source_provenance":True,"fit":True,
             "separate_historical_scope":width in (390,1440),"no_false_tag_or_rehab_inference":width in (390,1440),
             "exact_unmodified_csv_and_history":width in (390,1440)}
 
