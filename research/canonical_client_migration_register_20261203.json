@@ -4649,5 +4649,23 @@
     "restored_browser": "pending",
     "live": false,
     "source_rights": "unchanged existing approved national home-health projection"
+  },
+  "city_reported_street_missingness_20261217": {
+    "pr": 750,
+    "base": "d658b23c89a5a47c95498921c817fddcce3ff38f",
+    "candidate": "188eece45847fc5f1bd5260ec6188aee58ce0ad8",
+    "pages_artifact": 17060396820,
+    "status": "DRAFT_LOCAL_PASS_BROWSER_PENDING",
+    "editions": 2,
+    "original_source_rows": 478,
+    "missing_street_per_edition": 3,
+    "affected_rows": [
+      "row-sknr-3873_pkvy",
+      "row-8z89~aafy.e6wk",
+      "row-2mrz~49ni.93bv"
+    ],
+    "source_export_unchanged": true,
+    "live_release": false,
+    "release_lock": 49924965974
   }
 }

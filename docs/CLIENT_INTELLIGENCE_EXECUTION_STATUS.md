@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+### December 17 UTC — Explicit missing NYC street address display
+
+Draft [#750](https://github.com/JeremyHennessy/FacilitySignal/pull/750) at `188eece45847fc5f1bd5260ec6188aee58ce0ad8` fixes a confirmed interpretation defect: North Central Bronx, Jamaica and Flushing each have one city site row with no reported street, building/lot key or linked CMS address candidate, in both exact editions. The comparison selector showed an opaque city identifier in the address position; the dossier and list now explicitly distinguish absent street from retained borough/ZIP in the candidate. All 478 public row presentations plus four edge fixtures and the actual comparison selector passed; raw source and site CSV fields are unchanged. Restored seven-width qualification and live verification are not complete. #748 full live gate remains active at latest check, #749 stays first in the candidate queue. No private data, Azure changes, source admission or deployment.
+
 ### December 16 UTC — NYC edition comparison verified in production
 
 [Guard #748](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49924965974) at exact main `d658b23c89a5a47c95498921c817fddcce3ff38f`: qualify, prepare and deploy passed; the latest full live job [153907203996](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49924965974/job/153907203996) passed ordinary URL provenance and manifest checks and was still running the broader browser suite at observation. Retain #746 as last full accepted recovery and hold #749 draft until that terminal gate closes.
