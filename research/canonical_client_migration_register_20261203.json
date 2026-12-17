@@ -9,10 +9,23 @@
     "focused_qcor_live_pass": true,
     "assertion_trigger_confirmed": false,
     "test_patch": "c8ff749a1ee290993c5b9269b9e02602740787fe",
-    "reproduction_harness": "36ecbedf8fb65759e4c8d931b16fc353db71846e",
-    "reproduction_run": 50113213969,
-    "checked_utc": "2026-12-17T17:24:48.757Z",
-    "receipt": "research/qcor_guard_route_identity_20261217.md"
+    "reproduction_harness": "5695d15c594b5897f998957b8f55ddf4e5bc3406",
+    "reproduction_run": 50113451351,
+    "checked_utc": "2026-12-17T17:26:35.770Z",
+    "receipt": "research/qcor_guard_route_identity_20261217.md",
+    "reproduction_status": "pass",
+    "reproduction_job": 154516251581,
+    "reproduction_artifact": 17144306927,
+    "report_sha256": "fcbca6ca19df851b5f6905d263a1b96f1a47f46cd661544d15c277ef5facd015",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ]
   },
   "nyc_tower_live_focused_20261217": {
     "base_release": "d76c7b00c58a4717679c449b86a2ee460cb29ad4",

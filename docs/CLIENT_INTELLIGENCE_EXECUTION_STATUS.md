@@ -2,7 +2,7 @@
 
 ### December 17 — Focused tower release passed; full QCOR gate is still blocked
 
-[Exact failure and recovery evidence](../research/qcor_guard_route_identity_20261217.md). Live water and source CSVs passed at seven sizes. The full run failed first on an Ohio IPF source HTTP 503 and then on a QCOR assertion without source-state diagnostics. Both QCOR fixtures currently render their exact pinned rows. A test-only identity/readiness candidate is in isolated replay; keep main fixed.
+[Exact failure and recovery evidence](../research/qcor_guard_route_identity_20261217.md). Live water and source CSVs passed at seven sizes. The full run failed first on an Ohio IPF source HTTP 503 and then on a QCOR assertion without source-state diagnostics. Both QCOR fixtures currently render their exact pinned rows. The test-only identity/readiness replay passed all seven widths; keep main fixed pending the full guarded recovery.
 
 ### December 17 — NYC tower counts verified on the live app
 
