@@ -1,6 +1,6 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
-## 2026-12-16 — NYC property changes and exact regulatory evidence
+## 2026-12-16 to 2026-12-17 — NYC property changes and exact regulatory evidence
 
 [FacilitySignal](https://jeremyhennessy.github.io/FacilitySignal/product/) now keeps the psychiatric quality search and sort order when returning from a provider. The clinical and financial release adds one recovery attempt for temporary service errors on the two selected clinical files and the two fiscal projections. It leaves source verification intact.
 
@@ -12,9 +12,11 @@ In **Home health survey research**, select a source row and choose **Open perman
 
 The city source gives no street address, usable building and lot pair or CMS address candidate for North Central Bronx Hospital, Jamaica Hospital Medical Center and Flushing Hospital Medical Center. The city site view identifies the missing street, retains the reported borough and ZIP, and offers no building comparison for those unlinked records. The CSV keeps the underlying blanks. This limitation applies to this source and edition.
 
-The wider mandate remains open. Keep parcel title and operator identity separate, retain source-specific publication limits and preserve the MassDEP document hold. Do not count unacquired documents, private inputs or unverified property associations as customer coverage.
+The [Alabama home health example](https://jeremyhennessy.github.io/FacilitySignal/product/#hha-regulatory?state=AL&provider=017000&tag=G0682&edition=6595a4aaa3cafe026be88ec94979c8eabfeca8171911381e4e377c0da9940e56) now opens three observations for provider 017000 under tag G0682. The former statewide result included 92 other rows. The two observations on the same date remain distinct. Use **Return to home health dossier** to continue with that provider.
 
-Full #750 verification is pending. The provider-tag and hospice updates in #754 remain a candidate.
+[North Carolina hospice observation 34479](https://jeremyhennessy.github.io/FacilitySignal/product/#hospice-regulatory?state=NC&row=34479&edition=a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6) links directly to 31 retained fields and a one-row export. A duplicate row parameter, incorrect state or stale edition produces no broader result. The [live checks](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/49978490994) cover both workflows. The Oklahoma behavioral catalog file has a single retry on HTTP 503 with the original hash requirement. The browser test selects the same three South Dakota home health records directly from the verified manifest and shard. National checks remain separate.
+
+The wider mandate remains open. Keep parcel title and operator identity separate, retain source-specific publication limits and preserve the MassDEP document hold. Do not count unacquired documents, private inputs or unverified property associations as customer coverage.
 
 ## 2026-12-16 — Hospital financial reports and CMS survey evidence
 
