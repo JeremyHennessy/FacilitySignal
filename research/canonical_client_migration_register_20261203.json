@@ -5022,5 +5022,33 @@
     "icf_exact_restored_run": 49983347996,
     "icf_production": false,
     "no_azure_writes_or_new_source_admission": true
+  },
+  "icf_exact_observation_20261217_merged_release": {
+    "at_utc": "2026-12-17T06:22:47.985Z",
+    "status": "MERGED_GUARDED_PREPARE_ACTIVE_NOT_VERIFIED_LIVE",
+    "pr": 756,
+    "head": "99137409eaa1509d1e3b66b4a73b4eecd2ccd0f7",
+    "main": "c0958263ce7055a020d2be81de1c5295cb0fcea7",
+    "candidate_standard": 49983348115,
+    "main_standard": 49988484384,
+    "checkout_run": 49983348011,
+    "checkout_artifact": 17085561616,
+    "checkout_zip_sha256": "c9c5e71914986b3556ce758805527fc3def180ade84b413370940cda6e327d1f",
+    "restored_run": 49983347996,
+    "restored_artifact": 17086715333,
+    "restored_zip_sha256": "35b504ad61f629a00e68f085fbdcbce6cbc79d2ad65ef77102a6d33a67f56b1d",
+    "restored_report_sha256": "c2b4263c72aa9fd596ebd11313469a45a79ac556a50b60489484458552d95b18",
+    "restored_layout_checks": 3881,
+    "restored_regulatory_checks": 91,
+    "seven_widths": true,
+    "ordinary_utm_http_304_exact": true,
+    "identical_visual_witness_widths": [
+      390,
+      1440
+    ],
+    "verified_main_blob_parity": 6,
+    "guarded_run": 49988484512,
+    "recovery_main": "b3fcd151f320076b6debbe14dfc9ea9dba56f209",
+    "no_new_source_or_azure_write": true
   }
 }
