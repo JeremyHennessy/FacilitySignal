@@ -743,7 +743,11 @@ def check_system_research(browser,width,regroot,regmanifest):
         def select(k,v):form.locator(f"select[name={k}]").select_option(v)
         def fill(k,v):form.locator(f"input[name={k}]").fill(v)
         select("state","AZ")
+        if form.locator('select[name=topic] option[value=infection_control]').count():
+            select("topic","infection_control")
+            assert form.locator("select[name=tag] option").evaluate_all("items=>items.map(x=>x.value)") == ["","F0880"]
         select("topic","heating_and_ventilation")
+        assert not form.locator('select[name=tag] option[value=F0880]').count()
         select("tag","K0521")
         fill("q","035070")
         fill("city","Tucson")

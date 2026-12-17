@@ -7,7 +7,8 @@ app = Path("product/product.js")
 js = app.read_text()
 pin = re.search(r'const nursingRegulatoryPin="(\w+)"', js)[1]
 topics = {name: json.loads(tags) for name, tags in re.findall(
-    r'^ (\w+):\["[^"]+",\s*(\[.*?\])\]', js.split("const systemTopics={")[1].split("};")[0], re.M)}
+    r'^ (\w+):\["[^"]+",\s*(\[.*?\])\]', "\n".join(
+        js.split("const "+group+"={")[1].split("};")[0] for group in ("clinicalTopics", "systemTopics")), re.M)}
 assert len(topics) == 18
 codes = {code: k for k, tags in topics.items() for code in tags}
 assert len(codes) == sum(map(len,topics.values()))
