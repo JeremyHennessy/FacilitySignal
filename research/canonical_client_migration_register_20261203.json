@@ -1,4 +1,18 @@
 {
+  "fiscal_infrastructure_scope_readback_20261217": {
+    "failed_main": "23f01ce425d393c5992bc5d1946750b4db1d85d4",
+    "failed_prepare": 154563168777,
+    "deploy": "skipped",
+    "candidate_pr": 769,
+    "candidate_head": "3a71858db0de39d0af99d61388e118a3d08b60b7",
+    "approximate": false,
+    "exact_public_report_periods": 13408,
+    "verified_public_shards": 415,
+    "infra_report_citation_memberships": 32107,
+    "infection_control_report_citation_memberships": 6219,
+    "published": false,
+    "evidence": "research/fiscal_infrastructure_scope_readback_20261217.md"
+  },
   "survey_guard_readback_20261217": {
     "deployment_guard": 50116239703,
     "failed_gate": "check_nursing_review.py:194 initial historical survey search",

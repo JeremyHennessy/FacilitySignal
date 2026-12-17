@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 17, 19:24 UTC — fiscal infrastructure recovery
+
+#766 landed in main but [guard 50126713288](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50126713288) stopped before deployment on the renamed report evidence region. [Exact #769 replay](../research/fiscal_infrastructure_scope_readback_20261217.md) independently verifies 13,408 public report periods on 415 pinned shards: infrastructure scope matches the predecessor, while 6,219 F0880 report memberships remain in all-citation history. Guarded candidate/browser acceptance remains required.
+
 ### December 17 15:20 UTC pass — Full #761 acceptance and a tested source-grain correction candidate
 
 [Exact #761 guarded run 50064772447](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50064772447) passed every job at `f4bc59c12181a548c30cb47f88a623b2c3e4ec36`. Independently checked final hosted ZIP 17128994763 (`f3523d7f49f648bec3c42a4bc6ca1504171fa4e525cec160b6ffc7fd3a81e375`), CRC across all 3,242 entries, exact 7 widths, 3,877 layouts, 91 regulatory, eight survey/registry round trips, and legacy 264 captures and eight profile checks. Ordinary and ChatGPT-tagged warm asset checks matched exact JS `70e7434cc5617fd2`. Checked nine real hosted images for City sites, an exact source row and the hospital water-guidance dossier at 390/1440/2560. The previously verified focused downloads supplement this result. Current main `5f469e1f11aa30384acdab5e2b30bece72f4a05e` is a documentation and evidence update only; standard checks passed, no new production asset deployment.

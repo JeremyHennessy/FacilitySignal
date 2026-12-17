@@ -1,0 +1,17 @@
+# Exact readback: restore fiscal infrastructure scope without hiding infection-control citations
+
+December 17, 2026 UTC. Candidate [#769](https://github.com/JeremyHennessy/FacilitySignal/pull/769), exact head `3a71858db0de39d0af99d61388e118a3d08b60b7`; checked against predecessor `316ab1db12b862553b6cd546ab78215c145f8eff` and broken `23f01ce425d393c5992bc5d1946750b4db1d85d4`. This is a separate exact data-and-mapping replay, not a deployment or browser result.
+
+The #766 guard [50126713288](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50126713288) qualified, then failed in prepare/restored runtime at `scripts/check_nursing_review.py:79`: the accessible region “Infrastructure findings in this report period” was absent. Deploy and live were skipped. Exact JS confirms both the region rename and inappropriate addition of F0880 to the infrastructure-only summary. This is not evidence of missing K0521 raw data or an infection case. #769 restores the accessible region and exact old scope while keeping the broad infection-prevention tag available in the all-citation history and separate discovery. No private data, pins, test thresholds or publication gate changed. Test-only remedies from #767 and #768 are present in the exact candidate; their separate unmerged status is not a second product fix.
+
+The public #765 guarded Pages archive is [17150465168](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50116239703/artifacts/17150465168). ZIP SHA-256 `05e63f9274683f75f9a8c2d98f43992ea469585e9983054ca8688e1fa5298189`; enclosed tar `bca7099d97b8bfdc2b81f14f65ec9dbbbf9cc6e0570a2805f3a0b6cf606ea79f`. Read and independently hash all 415 October nursing shards (418,682 health + 200,387 fire citation rows). Join public financial projection `ce2d72f7e76a7a5d6543deeed4c440816d90d898b4b835a31691c1c851b49016` by exact state/CCN and original report key.
+
+All **13,408** public report periods joined. Execute the three exact production functions in a restricted rendering stub, independently reconstruct the date checks and all per-topic counts, most-recent dates, displayed tags, scoped links and full citation ordinals. The fixed infrastructure panels equal the exact predecessor throughout. **7,906** periods have 32,107 infrastructure citation-to-report memberships collectively; **5,427** periods contain 6,219 F0880 memberships which remain in full history. **4,307** periods had both classes. **2,186** periods had no in-period health/fire citations. These are report-scoped memberships, not unique deficiencies, visits or current compliance. Negative control on report 1390051 reproduces the scope leak on #766; exact Arizona 1421179 retains K0521 in infrastructure and the original $876,112 expense value in the admitted projection. Aborted render appends no output. No dollar amount is attributed to a finding.
+
+Reproduce: extract the specified ZIP/tar into a directory with `web/`, obtain the three exact `product/product.js` files (unmodified Git blobs; order above), then run:
+
+```
+node research/verify_fiscal_infrastructure_scope_20261217.mjs ROOT baseline.js broken.js candidate.js
+```
+
+Render and browser accessibility acceptance still belong to the guarded release. At this readback standard and narrow PR checks passed, while candidate greenfield run [50135057735](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50135057735) was pending. No active main change or guard bypass performed.

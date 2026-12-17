@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 17, 19:24 UTC — fiscal infrastructure recovery
+
+#766 landed in main but [guard 50126713288](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50126713288) stopped before deployment on the renamed report evidence region. [Exact #769 replay](../research/fiscal_infrastructure_scope_readback_20261217.md) independently verifies 13,408 public report periods on 415 pinned shards: infrastructure scope matches the predecessor, while 6,219 F0880 report memberships remain in all-citation history. Guarded candidate/browser acceptance remains required.
+
 ## December 17, 18:51 UTC — hosted survey guard and six-family readback
 
 The #765 guard 50116239703 deployed but failed at the **initial historical survey search** in check_nursing_review.py:194 (expected one group; no rows after 45 seconds), distinct from the earlier QCOR hospital test. Artifact 17150540673 passed CRC and matched digest `5097dae56c9dcc8b36d12e2b6a59600f918fd4f29e5cd080ff4b885e58550bfb`. It contains first-group search/detail images at four widths, not the failing fixture or asset status. No underlying cause has been inferred. The hosted browser at 1363px, serving product.js version 53da047d54cb5b48, opened all six fixtures and checked 23 exact ordinals and scoped return links. Focused results only; #765 did not pass full live acceptance.
