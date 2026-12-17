@@ -15,8 +15,8 @@ from urllib.parse import quote
 from playwright.sync_api import expect, sync_playwright
 
 TAR = "abe0cb7fa109e64631b6c68061b2e7d6f41855f4403fd20c712bdf0d47fe4951"
-JS = "7f75f20724b0fdfa1cc0773f5652082146e06dc7ad057915ee2b870efbfcec39"
-HTML = "658a477382042d84bb2a2e8aac137ef9e6a43984"
+JS = "e10a673eeb4f0ff7a2776153fd0eb67bdb99b93cb0c5118a09054a318a900f41"
+HTML = "7cc1bbb281ac3e0c8e52bce542698c910b1e4fdf"
 WATER = "02a8d34a68d6fda12e92fd944c34364440a45d00046897bb6b7f402742427c5b"
 OLD = "2044e2a4d1ee3f8fb16d92f728cde8b181ab28859f40c80e11efae6903bdc6fc"
 WIDTHS = (390,768,1024,1440,1920,2560,3440)
@@ -87,6 +87,8 @@ def main():
                             expect(page.get_by_text(LABEL,exact=True)).to_be_visible()
                             expect(page.get_by_text(UID,exact=True)).to_be_visible()
                             expect(page.get_by_text("A usable building and lot pair was unavailable. No equipment has been assigned.",exact=True)).to_be_visible()
+                            expect(page.get_by_text("This city site record has no usable building and tax lot pair. No equipment or inspection records can be linked by that identifier. Property title remains unverified.",exact=True)).to_be_visible()
+                            expect(page.get_by_text("The city reports these records for the same building and tax lot.",exact=False)).to_have_count(0)
                             assert page.evaluate("document.documentElement.scrollWidth===innerWidth")
                             page.screenshot(path=a.evidence/f"{width}-dossier.png",full_page=True)
                             page.go_back()
@@ -95,6 +97,7 @@ def main():
                             expect(page.get_by_text(LABEL,exact=True)).to_be_visible()
                             page.goto(root+"?utm_source=chatgpt.com"+FRAG+"&site="+LEN_ID)
                             expect(page.get_by_text("100 EAST 77 STREET, MANHATTAN, 10075",exact=True)).to_be_visible()
+                            expect(page.get_by_text("The city reports these records for the same building and tax lot.",exact=False)).to_be_visible()
                             combo=page.get_by_role("combobox",name="Compare with another city site")
                             expect(combo.locator(f'option[value="{FLUSH_ID}"]')).to_have_text(FLUSH+" · "+LABEL)
                             combo.select_option(FLUSH_ID)
@@ -110,7 +113,7 @@ def main():
                         finally:
                             ctx.close()
                         reports.append({"width":width,"list":True,"raw_csv":True,"dossier":True,"back_forward":True,"comparison":True,
-                                        "source_row":FLUSH_ID,"street_missing":True})
+                                        "source_row":FLUSH_ID,"street_missing":True,"unmatched_scope":True,"matched_scope":True})
             finally:
                 srv.shutdown();thread.join()
     (a.evidence/"report.json").write_text(json.dumps({"status":"PASS","product_js":JS,"public_tar":TAR,

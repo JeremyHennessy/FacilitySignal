@@ -1962,6 +1962,9 @@ function waterSiteLocation(r){
  const street=r.address||"Street address not reported";
  return tail?street+(r.address?", ":" · ")+tail:street
 }
+function waterSiteBoundary(pair){
+ return (pair?waterBoundary:"This city site record has no usable building and tax lot pair. No equipment or inspection records can be linked by that identifier.")+" Property title remains unverified."
+}
 function waterFilters(sites,p){
  const text=(p.q||"").trim().toUpperCase();
  return sites.filter(r=>(!p.type||r.factype===p.type)&&(!p.boro||r.boro===p.boro)&&
@@ -2134,7 +2137,7 @@ function waterSite(d,sites,p,signal){
   facts([["Reported site type",r.factype],["Building and tax lot check",r.records["FS-188"]?"Confirmed in city building and parcel records":k?"Site record only. Independent match unresolved.":"Identifiers missing or incomplete"],["Reported address",waterSiteLocation(r)],["Building ID (BIN)",bin||"Unresolved"],["Tax lot (BBL)",bbl||"Unresolved"],
    ["Reported institutional operator",r.reported_organization||"Unknown or withheld"],["Operator type",r.optype],["Oversight",r.overagency],
    ["Reported capacity",r.capacity],["Capacity unit",r.captype],["City facility ID",r.uid],["Source agency record",r.datasource],["Source row",r.row]]),
-  node("p","notice",waterBoundary+" Property title remains unverified."),waterSource(d,"FS-182"));
+  node("p","notice",waterSiteBoundary(k)),waterSource(d,"FS-182"));
  if(k&&waterPin.sha!==originalWaterPin.sha)drill.append(cityChanges(d,r,signal));
  app.append(drill,waterComparison(d,sites,r,p));
  const others=k?sites.filter(x=>x.row!==r.row&&x.bin_bbl===k):[];
