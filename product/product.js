@@ -4367,9 +4367,30 @@ async function appendExactCliaRegistry(sec,ref,m,rows,signal,epoch){
   loading.remove();box.append(node("p","small","The pinned registry is unavailable. The exact survey group and its export remain available."));box.dataset.ready="error"
  }
 }
+function certificationRetryAllowed(error,registry,key){
+ if(error?.status!==503)return false;
+ const path=error.sourcePath;
+ return path==="cms-certification/manifest.json"||
+  (!!key&&path==="cms-certification/shards/"+certificationBucket(registry,key)+".json");
+}
+function certificationResearchUnavailable(sec,error,registry,key,retry){
+ sec.replaceChildren(node("h2",null,"Historical CMS certification & registry evidence"),node("p","notice","Verified registry observations unavailable. No certification or compliance status inferred."));
+ if(certificationRetryAllowed(error,registry,key))sec.append(button("Retry registry verification",retry,"secondary"));
+ sec.dataset.ready="error";
+}
 async function certificationResearch(p,signal,epoch){
  const registry=p.registry||"iqies",key=String(p.key||"").trim().toUpperCase();need(Object.hasOwn(certificationSources,registry)&&(!key||certificationKey(key)),"Invalid exact registry key");
- const m=await certificationManifest(signal);if(epoch!==serial)return;
+ const bookmark=location.hash;
+ const retry=()=>{if(epoch===serial&&!signal.aborted&&location.hash===bookmark)location.reload()};
+ let m;
+ try{m=await certificationManifest(signal)}
+ catch(error){
+  if(epoch!==serial||signal.aborted)return;
+  if(!certificationRetryAllowed(error,registry,key))throw error;
+  const sec=panel("Historical CMS certification & registry evidence");sec.id="certification-history";app.append(sec);
+  certificationResearchUnavailable(sec,error,registry,key,retry);return;
+ }
+ if(epoch!==serial||signal.aborted)return;
  app.append(pagehead("Discover / registry evidence","CMS certification registry research","Exact source-specific identifiers in the qualified Q3 2026 Provider of Services projections. Source records, not current operational or compliance determinations."));
  const form=add(node("form","filterbar"),field("Registry source","registry",registry,Object.entries(certificationSources).map(([k,v])=>[k,v[0]])),field("Exact source identifier","key",key),node("button",null,"Find registry record"));form.addEventListener("submit",e=>{e.preventDefault();set("certification-registry",Object.fromEntries(new FormData(form)))});
  app.append(panel("Source-native lookup",form,link("Back to additional QCOR research",route("additional-regulatory")),link("Research CMS legal notices",route("public-notices"),"button secondary"),link("Research OPO surveys",route("opo-regulatory"),"button secondary"),link("Research CLIA laboratory surveys",route("clia-regulatory"),"button secondary")));
@@ -4409,7 +4430,7 @@ async function certificationResearch(p,signal,epoch){
   await appendRegistryOpo(registry,key,item,signal,epoch,p.return);await appendRegistryClia(registry,key,item,signal,epoch);
   await appendSurveyRegistryReturn(sec,registry,key,item,p.return,signal,epoch);
   await appendRegistryCliaNotices(registry,key,item,source,signal,epoch)
- }}catch(e){if(epoch!==serial||signal.aborted)return;sec.replaceChildren(node("h2",null,"Historical CMS certification & registry evidence"),node("p","notice","Verified registry observations unavailable. No certification or compliance status inferred."));sec.dataset.ready="error"}
+ }}catch(e){if(epoch!==serial||signal.aborted)return;certificationResearchUnavailable(sec,e,registry,key,retry)}
 }
 
 
