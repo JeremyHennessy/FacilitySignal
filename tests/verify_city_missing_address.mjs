@@ -29,9 +29,12 @@ if(root){
  }
  assert.equal(unknown,6);
 }
+assert(dossier.includes('waterSiteBoundary(k)'),"Boundary uses the reported building pair");
 const fields=[];
 const c=vm.createContext({field:(...args)=>(fields.push(args),args),waterForm:()=>null,panel:()=>({}),fields});
-vm.runInContext(location+compare,c);
+vm.runInContext('const waterBoundary="PAIR MATCH NOTICE";'+location+compare,c);
+assert.equal(c.waterSiteBoundary(""),"This city site record has no usable building and tax lot pair. No equipment or inspection records can be linked by that identifier. Property title remains unverified.");
+assert.equal(c.waterSiteBoundary("1082185/1014110001"),"PAIR MATCH NOTICE Property title remains unverified.");
 for(const r of cases)assert.equal(c.waterSiteLocation(r),r.expect);
 const subject={row:"row-current"},peer={row:"row-missing",facname:"FLUSHING HOSPITAL MEDICAL CENTER",uid:"b3939c6f4a4940039117bc7c49e997a9",address:null,boro:"QUEENS",zipcode:"11355"};
 const proper={row:"row-present",facname:"LENOX HILL HOSPITAL",...cases[0]};
