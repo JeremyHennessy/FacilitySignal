@@ -1,4 +1,32 @@
 {
+  "checkpoint_2026_12_17_1350_registry_acceptance_combined_main": {
+    "checked_utc": "2026-12-17T13:51:40.700Z",
+    "accepted": {
+      "revision": "f523e20805268d594c88c6d3a1dc9291f3ca1397",
+      "guard": 50035462401,
+      "live_job": 154319375919,
+      "artifact": 17120854408,
+      "artifact_sha256": "d14eeee25b5a8c6da643d132fc85cd23d5d4e93e61f458890a67f0dfdb069c4e",
+      "report_sha256": "8f414d96d2909104ce66167d3747448f0a5cd995af49ad8ed737853f25495916",
+      "layout": 3873,
+      "regulatory": 91,
+      "legacy": 264,
+      "registry_round_trips": 8,
+      "visually_reviewed": 8,
+      "clia_row": 11441,
+      "clia_observations": 8,
+      "download_sha256": "db9bfa907cc0151a0da6454a1140942bb60573659b4dd61e5be53a17e012b49e"
+    },
+    "next": {
+      "pr": 761,
+      "main": "f4bc59c12181a548c30cb47f88a623b2c3e4ec36",
+      "guard": 50064772447,
+      "admission_job": 154344524743,
+      "prepare_job": 154344853865,
+      "prepare": "in_progress",
+      "accepted": false
+    }
+  },
   "checkpoint_2026_12_17_1320_combined_nyc_property_oracle": {
     "checked_utc": "2026-12-17T13:21:58.813Z",
     "main_commit": "f523e20805268d594c88c6d3a1dc9291f3ca1397",
