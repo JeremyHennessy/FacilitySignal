@@ -6159,7 +6159,7 @@ function nursingExpenseBriefRows(r,reports,data){
  const pin=nursingStatementPin,meta=pin.header,section="Nursing costs and charges (USD)";
  return reports.flatMap(x=>{
   const base={section,period:x.period_begin+" to "+x.period_end,reference:x.report_key,href:nursingBriefHref(r,"historical-report",{report:x.report_key}),unit:"USD",sha:pin.sha,association:nursingStatementNote+" "+nursingCostReason};
-  if(!data)return [{...base,source:meta.form,metric:"Cost statement",value:null,state:"source_unavailable"}];
+  if(!data)return [{...base,source:meta.form+" · Cost statement",metric:"Cost statement",value:null,state:"source_unavailable"}];
   const a=nursingCostRow(data,{provider:r,report:x});
   return meta.labels.map((metric,i)=>{
    const status=nursingCostState(a,i);

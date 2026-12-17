@@ -5,7 +5,10 @@ const brief=Function('snfPublic','need',cut('function route(', '\n')+cut('functi
 const sample={source:'nursing',state:'VA',ccn:'495096'};
 const test={state:'VA',ccn:'495096',report_key:'1404701',period_begin:'2023-10-01',period_end:'2024-09-30'};
 assert.deepEqual(brief(sample,[],null),[]);
-assert.equal(brief(sample,[test],null)[0].state,'source_unavailable');
+const unavailable=brief(sample,[test],null)[0];
+assert.equal(unavailable.state,'source_unavailable');
+assert.equal(unavailable.source,'CMS-2540-10 · Cost statement');
+assert.equal(unavailable.value,null);
 assert.throws(()=>brief(sample,[test],new Map()),/exact nursing/);
 if(process.argv[2]){
  const read=file=>JSON.parse(fs.readFileSync(path.join(process.argv[2],file)));
