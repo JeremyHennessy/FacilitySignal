@@ -8,7 +8,7 @@ js = app.read_text()
 pin = re.search(r'const nursingRegulatoryPin="(\w+)"', js)[1]
 topics = {name: json.loads(tags) for name, tags in re.findall(
     r'^ (\w+):\["[^"]+",\s*(\[.*?\])\]', js.split("const systemTopics={")[1].split("};")[0], re.M)}
-assert len(topics) == 17
+assert len(topics) == 18
 codes = {code: k for k, tags in topics.items() for code in tags}
 assert len(codes) == sum(map(len,topics.values()))
 
@@ -36,6 +36,8 @@ for bucket, meta in sorted(manifest["shards"].items()):
             totals[family] += len(records[family])
             for row in records[family]:
                 code = row[2]
+                if code == "F0880":
+                    assert row[3:5] == ["Infection Control Deficiencies", "Provide and implement an infection prevention and control program."]
                 if code in codes:
                     assert (family == "health_citations") == code.startswith("F")
                     dates[codes[code]].append(row[0])

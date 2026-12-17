@@ -1,5 +1,13 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-17 · Facility profile topics and infection control
+
+#765 merged at 316ab1db12b862553b6cd546ab78215c145f8eff after checks 50109913199 and 50109913326 passed. Protected deployment 50116239703 must finish before any further main change. #764 served the cooling-tower work and passed focused seven-width checks. Its full live jobs stopped on an Ohio 503, then on an unmatched or ambiguous hospital row-count assertion. Focused public Ohio and hospital checks passed separately. The second failure's cause is unknown. Preserve the accepted #761 recovery point.
+
+Next isolated candidate adds nine keyboard-accessible profile topics with exact links, retaining original sections and exports. The nursing issue index now selects 161,954 of 619,069 historical citation rows in 18 groups using 70 distinct CMS tags. F0880 contributes 24,413 infection prevention and control rows across 12,011 provider keys and 53 jurisdictions (2018-01-04 through 2026-09-17). Local exports reconciled by provider, family, ordinal, survey date, tag and description. Hospital profile links use the existing unique hospital association and A0750 short-term standard-tag scope. Neither code establishes contamination or Legionella. Keep direct water evidence separate.
+
+Require protected checks, rendered live screenshots and exact evidence links before acceptance. Next work includes additional regulatory histories, verified property relationships, permitted multi-year reports and saved-portfolio change detection. All existing private source holds continue.
+
 ## December 17 — Equipment refresh and issue comparison
 
 [Private equipment refresh](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50100773282) screened 171,734 Minnesota boiler and pressure vessel rows and 52,083 elevator rows. Independent restore verified 11 and 6 candidate rows respectively. These are new editions of existing sources. Do not add their counts to prior editions. Zero confirmed property links. Reuse pending. The [second metadata inventory](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50102591422) matched both new receipt identities and payload sizes and retained all earlier editions. Current scope is 2,024 objects and 212 source editions. This does not verify every payload or authorize publication.

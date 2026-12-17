@@ -217,3 +217,10 @@
 #fiscal-periods td:first-child,#topic-states td:first-child{min-width:8em}
 .evidence-breakdown .table-scroll:focus-visible,#topic-states:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .panel>.evidence-breakdown,.evidence-breakdown>details{min-width:0}.evidence-breakdown>details{margin:12px 0;padding:10px;border-left:3px solid var(--line)}
+.dossier-topics{display:flex;flex-wrap:wrap;gap:6px;margin-block:12px}
+.dossier-topics button{font-size:.88rem;text-align:left;min-height:44px}
+.dossier-topics button[aria-selected=true]{background:var(--dark);color:white;border-color:var(--dark)}
+.dossier-answer[hidden]{display:none}
+.dossier-answer:not([hidden]){display:grid;gap:14px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.dossier-answer>div{min-width:0}
+.dossier-answer:focus-visible,.dossier-topics button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
