@@ -4909,8 +4909,7 @@
     "compiled_sha256": "5bb5b5ed690884c37ad5830d9c9167d7919e6689dbca9e60a80c698e427887d4",
     "source_state_inferred": false,
     "no_new_source_or_private_admission": true
-  }
-,
+  },
   "checkpoint_2026_12_17_0422": {
     "checked_at": "2026-12-17T04:22:23.643Z",
     "main": "b3fcd151f320076b6debbe14dfc9ea9dba56f209",
@@ -4938,8 +4937,7 @@
       "deployed": false
     },
     "azure_writes": 0
-  }
-,
+  },
   "checkpoint_2026_12_17_0452": {
     "checked_at": "2026-12-17T04:52:13.093Z",
     "main": "b3fcd151f320076b6debbe14dfc9ea9dba56f209",
@@ -4991,5 +4989,38 @@
     "rejected_altered_candidate_js": true,
     "production_changed": false,
     "preceding_release_lock": 49971564296
+  },
+  "checkpoint_2026_12_17_055x_home_care_full_hosted": {
+    "accepted_at_utc": "2026-12-17T05:51:32.192Z",
+    "status": "FULL_ORDINARY_HOSTED_ACCEPTED",
+    "release_pr": 754,
+    "main": "b3fcd151f320076b6debbe14dfc9ea9dba56f209",
+    "guarded_run": 49971564296,
+    "hosted_job": 154053180412,
+    "hosted_artifact": 17083663382,
+    "hosted_zip_sha256": "998991c154d540c8516105bd2f30889c61426a56ba6f99bb1756a9e35ae9efc2",
+    "hosted_product_report_sha256": "e64d2483df9f34fc7a80004c1c52d6c36e92bf612cb7bb5ed658f9b3236dd54b",
+    "hosted_legacy_report_sha256": "9c05b012f6d80c45e1b739c28bf71b37a0b2a547a1c389007c2bd2bdd3b2ddc9",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "hosted_layout_checks": 3797,
+    "hosted_regulatory_checks": 91,
+    "hosted_legacy_screens": 264,
+    "pixel_identical_selected_product_screens": 14,
+    "checksum_equal_ordinary_utm_at_warm_reload": true,
+    "exact_release_lock_cleared": true,
+    "icf_candidate": "99137409eaa1509d1e3b66b4a73b4eecd2ccd0f7",
+    "icf_standard_run": 49983348115,
+    "icf_exact_checkout_run": 49983348011,
+    "icf_exact_restored_run": 49983347996,
+    "icf_production": false,
+    "no_azure_writes_or_new_source_admission": true
   }
 }
