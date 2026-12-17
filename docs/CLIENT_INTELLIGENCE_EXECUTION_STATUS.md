@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+### December 17 — Fiscal period comparison replay
+
+[Public-source calculation readback](../research/fiscal_period_comparison_readback_20261217.md) verified 9,592 period rows across 48 hospital and nursing amounts in #765. Missing and split amounts remained blank, negative and half-dollar medians retained numeric values, and drill-down links retained the exact dates and active scope. This is separate from the ongoing hosted guard; no new financial data was admitted.
+
 ### December 17 — Independent infection-control dossier counts
 
 [Exact public-source replay](../research/infection_dossier_source_scope_20261217.md) verified F0880 in 53 jurisdictions and reconstructed the exact A0750 eligibility boundary: 415 of 640 historical source rows fit the proposed hospital dossier. The current #765 guard remains open; #766 is not admitted and #767 is a separate test-only draft.

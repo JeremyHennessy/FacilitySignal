@@ -1,4 +1,25 @@
 {
+  "fiscal_comparison_readback_20261217": {
+    "checked_utc": "2026-12-17T18:23:28.550Z",
+    "candidate": "316ab1db12b862553b6cd546ab78215c145f8eff",
+    "guard": 50116239703,
+    "restored_source_artifact": 17140965821,
+    "verified_projections": 3,
+    "production_acceptance": false,
+    "source_admission": false,
+    "scope": "Function-level exact accounting with exact earlier public Pages inputs and one synthetic control",
+    "hospital_reports": 3561,
+    "hospital_measures": 38,
+    "nursing_reports": 13408,
+    "nursing_measures": 10,
+    "withheld_split_values": 55,
+    "measure_scope_cases": 150,
+    "checked_fiscal_period_rows": 9592,
+    "unmeasurable_cases": 6958,
+    "negative_medians": 9,
+    "half_dollar_medians": 745,
+    "receipt": "research/fiscal_period_comparison_readback_20261217.md"
+  },
   "infection_dossier_readback_20261217": {
     "checked_utc": "2026-12-17T17:51:42.156Z",
     "candidate": "b4e4b233833eb05a90a961e343e4f19fdf2babf6",
