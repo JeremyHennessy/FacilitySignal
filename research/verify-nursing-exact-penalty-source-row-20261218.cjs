@@ -8,7 +8,7 @@ const vmc=vm.runInNewContext(a+";({nursingPenaltyQuery,exactNursingPenaltyRow,nu
  URLSearchParams,sourcePins:{nursing:[null,m.release]},nursingRegulatoryPin:pin,regulatoryCell:(k,v)=>k==="reported_fine_usd"?new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(v):String(v), route:(v,p)=>"#"+v+"?"+new URLSearchParams(Object.fromEntries(Object.entries(p).filter(([,v])=>v!==undefined&&v!==null&&v!=="")))
 });
 let nodes=0,ord=0,denial=0,fines=0,refused=0;const all=new Set();
-for(const bucket of ["AZ-3","AZ-7","IL-0","IL-3"]){
+for(const bucket of ["AZ-3","AZ-7","IL-0","IL-3","IL-4","TX-4","TX-3","IL-1"]){
  const b=fs.readFileSync(root+bucket+".json");assert.equal(ss(b),m.shards[bucket].sha256);assert.equal(b.length,m.shards[bucket].bytes);const d=JSON.parse(b);
  for(const [ccn,{penalties:rows}] of Object.entries(d.records)){
   nodes++;for(const x of rows){

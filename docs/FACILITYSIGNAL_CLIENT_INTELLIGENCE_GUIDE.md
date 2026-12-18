@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 18, 13:50 UTC cycle: Expanded exact nursing penalty qualification
+
+[Sealed source and compatibility replay](../research/nursing_exact_penalty_source_row_candidate_20261218.md#december-18-1350-utc--combined-compatibility-and-expanded-sealed-replay). The merged-in-memory candidate from current drafts #771–#777 passed JavaScript and Python syntax; eight sealed CMS nursing shards reproduced 1,603 exact penalty records (1,288 fines, 315 payment denials) and 24,045 refusals. Two new browser helpers share one insertion point but have independent names; resolving this with both definitions required no production-code overlap. Exact #777 standard verification passed; candidate Chromium is pending. Main and production remain unchanged.
+
 ## December 18, 13:20 UTC cycle: Exact historical nursing penalty evidence
 
 [Draft #777 and sealed-source checks](../research/nursing_exact_penalty_source_row_candidate_20261218.md) turn a row in the existing nursing penalty dossier into a shareable exact record, one-row CSV and return to the applied filter. Four source shards reproduced 580 original observations, including 139 payment denial rows. Candidate browser verification is not complete. No new source data or production change.
