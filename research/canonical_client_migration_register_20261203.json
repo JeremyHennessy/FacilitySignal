@@ -1,5 +1,29 @@
 
 {
+  "clia_candidate_browser_budget_repair_20261218_0050": {
+    "pr": 773,
+    "head": "a97c42da801cf7ff2fafab6792c57caa6b9592aa",
+    "previous_exact_head": "528f8faaffc012b4bf6620a32ceb50fdb92551d1",
+    "retained_run": 50187196896,
+    "retained_run_conclusion": "cancelled",
+    "report_status": "PASS",
+    "layout_checks": 3762,
+    "regulatory_checks": 91,
+    "artifact_id": 17181405335,
+    "artifact_members_crc_verified": 1903,
+    "artifact_sha256": "a40264dac3484a8de8528d07890c94db7f63fc45274ff9a7252da3e3ee10be35",
+    "visual_inspection_widths": [
+      390,
+      1440
+    ],
+    "timeout_minutes": {
+      "pr": 50,
+      "main_and_manual": 40
+    },
+    "new_browser_run": 50196175460,
+    "release_blocked_by": 771,
+    "live": false
+  },
   "clia_prior_tag_independent_compositions_20261218_0020": {
     "candidate_standard": "success",
     "candidate_browser": "in_progress",
