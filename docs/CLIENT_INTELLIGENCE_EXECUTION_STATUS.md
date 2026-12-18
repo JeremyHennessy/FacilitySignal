@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-18 20:50 UTC · mobile chronology fit verified; keyboard return candidate
+
+[Draft #781](https://github.com/JeremyHennessy/FacilitySignal/pull/781) passed seven-width Chromium. Independent screenshots confirm the full label is visible and the exact CMS wording remains in the rows. [Draft #782](https://github.com/JeremyHennessy/FacilitySignal/pull/782) restores keyboard focus on explicit return to the same source action; national route and focus-token replay passed, Chromium pending. No release or lead-branch changes. [Evidence](../research/nursing_chronology_keyboard_return_candidate_20261218.md).
+
 ## 2026-12-18 20:20 UTC · offline replay of all changed files in the candidate queue
 
 Reconstructed 93 hunks from exact parents and heads for #771–781 and combined all 14 changed paths locally. Both overlapping Python helpers are preserved; the two PR-only timeout proposals conflict and need one choice at integration. The offline replay retained 50 minutes for PR candidates and the original 40 otherwise. Asset, syntax and the 120,056-action national replay passed. [Evidence](../research/client_intelligence_full_changed_file_composition_20261218.md). No production or branch queue change; #781 Chromium still running.

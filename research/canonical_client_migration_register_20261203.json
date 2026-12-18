@@ -1,4 +1,37 @@
 {
+  "nursing_chronology_keyboard_return_candidate_20261218_2050": {
+    "checked_utc": "2026-12-18T20:54:57.775Z",
+    "status": "PARENT_MOBILE_BROWSER_ACCEPTED_EXACT_KEYBOARD_RETURN_CANDIDATE",
+    "pr": 782,
+    "head": "2e69773d2bbfc2658e1ddf62f9d65d0bfa77e15f",
+    "browser": 50386365335,
+    "standard": 50386365509,
+    "parent": {
+      "pr": 781,
+      "head": "d7308539b2631e15d20a64dbf043eb77fa3a3682",
+      "browser": 50375952182,
+      "standard": 50375952211,
+      "artifact": 17264580744,
+      "zip_sha256": "548eeb8d8edd685c7481d81de5902c3cbbc7e7a2a019d5206f5cba0915426aa8",
+      "artifact_members": 1907,
+      "report_sha256": "3818f72adc3dbcdc8d702005289ebdf784b73bfed0b26354907fb56400380508",
+      "seven_widths": true,
+      "layout": 3758,
+      "regulatory": 91
+    },
+    "static_focus_cases": 7,
+    "validated_focus_returns": 90042,
+    "refusals": 60028,
+    "exact_penalties": 15007,
+    "shards": 415,
+    "fixture_sha256": "d4809a36cb449f9825f0e982c6de4ecb3552192be462773660fbc2cfb4b1832f",
+    "js_sha256": "85eae50de35fcd437533245a821451f7bb1bd4407ad605f29df14f07d4ca4048",
+    "py_sha256": "ea1cc9977a240fd08d5a97faddea88fd6aaeaad8165da93e382de51d6abff4d6",
+    "main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "live_js": "53da047d54cb5b48",
+    "live_css": "5fd3b54cd3187902",
+    "deployed": false
+  },
   "full_changed_file_composition_20261218_2020": {
     "checked_utc": "2026-12-18T20:24:25.541Z",
     "status": "OFFLINE_ALL_CHANGED_FILES_COMPATIBLE_WITH_EXPLICIT_PR_TIMEOUT_CONFLICT",
