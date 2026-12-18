@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 18, 01:20 UTC — Three-candidate reconciliation and laboratory export boundary
+
+[Exact dry joint replay](../research/regulatory_candidate_joint_replay_20261218.md) composed #771, #772 and #773 in all six hunk orders with the protected CSS unchanged. Property scope still excludes F0880; six saved-directory states and the 56-shard laboratory replay pass. In 165 actual anchor groups the earlier-tag evidence exceeds the 12-row display, up to 51 observations for one exact Louisiana survey; the composed export builder retains every ordinal. Current hosted survey still uses the preceding script. Lead-owned #771 holds promotion; #773 exact standard verification passed while its new seven-width job was still running. No live expansion or combined browser claim.
+
 ## December 18, 00:50 UTC — Laboratory candidate browser evidence and timeout correction
 
 Draft #773's [40-minute run](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50187196896) produced a complete passing browser report (3,762 layout observations, seven widths, 91 regulated cases, local ordinary/UTM warm reads), but the enclosing step was cancelled. Validated archive SHA/CRC and inspected exact matching-tag screenshots at 390/1440. The focused report branches finished after empty-state, exact two-row export, earlier-link and Back assertions. No hosted claim. [Exact draft correction](https://github.com/JeremyHennessy/FacilitySignal/commit/a97c42da801cf7ff2fafab6792c57caa6b9592aa) preserves the 40-minute budget on main/manual and gives only PR qualification 50 minutes; test contents and protected release are unchanged. New exact candidate browser run 50196175460 is in_progress. Hold #773 and #772 behind lead-owned #771. No change to main, product bytes, data admission, or live deployment.
