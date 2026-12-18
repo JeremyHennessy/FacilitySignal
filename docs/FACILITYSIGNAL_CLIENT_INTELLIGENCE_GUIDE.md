@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 18, 13:20 UTC cycle: Exact historical nursing penalty evidence
+
+[Draft #777 and sealed-source checks](../research/nursing_exact_penalty_source_row_candidate_20261218.md) turn a row in the existing nursing penalty dossier into a shareable exact record, one-row CSV and return to the applied filter. Four source shards reproduced 580 original observations, including 139 payment denial rows. Candidate browser verification is not complete. No new source data or production change.
+
 ## December 18, 12:50 UTC cycle: Hospital tag history passes candidate browser tests
 
 [Exact #776 browser readback](../research/hospital_qcor_earlier_matching_tag_candidate_20261218.md#1250-utc-exact-seven-width-candidate-readback) confirms the A0701 source and CSV round trip, mobile fit, empty state and memo exclusion across seven widths. The 390px and 1440px screenshots were inspected. The six active draft JS/spec patches compose identically in all 720 orders. Full restored-runtime was skipped and production still serves the earlier asset; #771 remains lead-owned.
