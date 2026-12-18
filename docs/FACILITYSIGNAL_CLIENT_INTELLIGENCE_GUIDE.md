@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 18, 11:20 UTC cycle: Exact CMS enforcement return passes browser qualification
+
+[Verified #775 readback](../research/cmp_scoped_enforcement_return_candidate_20261218.md#1120-utc-cycle-exact-seven-width-candidate-verified) shows action 5767 returning to exact CMP notice 22.1 and its original filtered list at all seven Chromium widths. Only the candidate passed; full restored-runtime and hosted checks were skipped. The five active JS/spec changes compose identically in all 120 orders and pass the sealed CMP checks offline. Lead-owned #771 and the production gate are unchanged.
+
 ## December 18, 10:50 UTC cycle: CMS enforcement mobile evidence and browser fixture repair
 
 [Exact #775 readback](../research/cmp_scoped_enforcement_return_candidate_20261218.md#1050-utc-cycle-mobile-checkpoint-and-qualification-fixture-fix) verified the 390 px scoped return from action 5767 to notice 22.1. Full qualification stopped on a later test variable shadowing an existing helper. The repaired draft changes three lines in the browser spec only; no product bytes, data or assertions changed. [New browser run](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50279778430) has not passed. No new deployment.

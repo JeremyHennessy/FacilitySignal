@@ -1,4 +1,66 @@
 {
+  "cmp_scoped_enforcement_return_full_candidate_readback_20261218_1120": {
+    "utc": "2026-12-18T11:21:54.237Z",
+    "exact_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "pr": 775,
+    "candidate_head": "fd36fddfca93a93ace0f074e5614f3b0b606f864",
+    "tested_merge": "ddda50b",
+    "browser_job": 155082826389,
+    "runs": {
+      "FacilitySignal canonical directory full restored runtime candidate": {
+        "id": 50279778437,
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      "FacilitySignal verification": {
+        "id": 50279778438,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      "FacilitySignal greenfield product candidate": {
+        "id": 50279778430,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    },
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "cold_warm_ordinary_utm": true,
+    "layout_checks": 3796,
+    "regulatory_checks": 91,
+    "artifact_id": 17220049725,
+    "artifact_entries_crc_verified": 1908,
+    "artifact_sha256": "32247d3a6bf35fda9c7afac2088a5a4ae1feb15550daffeb1de177fb138ce478",
+    "report_sha256": "bb5ab13a593b8ca7db2a7081c6f97d7c1aacf4a1ac6771a4c77d962ecb30d79f",
+    "verification": {
+      "tested_action": 5767,
+      "tested_notice": "22.1",
+      "scoped_screenshots": 7,
+      "visually_inspected_widths": [
+        390,
+        1440
+      ],
+      "original_links": 17,
+      "scoped_offline": 51,
+      "negative_offline": 408,
+      "unlinked_preserved": 12
+    },
+    "compositions": 120,
+    "composed_js_sha256": "984e3a6b0de8313236ae8fa706479e6bc22277c7753df14047166f331059c74f",
+    "composed_python_sha256": "71ce33693a2d929dac4817c2f7d63cd7b712c488fea9f829e35c99193adf2ec9",
+    "composed_browser_verified": false,
+    "production_changed": false,
+    "last_independent_live_browser_asset": "53da047d54cb5b48",
+    "guard": 50140153775,
+    "recovery_pr": 771
+  },
   "cmp_scoped_enforcement_return_fixture_fix_20261218_1050": {
     "utc": "2026-12-18T10:50:43.811Z",
     "exact_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
