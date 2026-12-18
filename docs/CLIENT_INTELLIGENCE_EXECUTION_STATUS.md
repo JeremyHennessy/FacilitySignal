@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 18, 06:50 UTC cycle — Check the current candidate combination
+
+[Exact composition receipt](../research/clia_first_view_combined_exact_20261218.md): all 17 standalone paths matched their candidate bytes; recovery #771, saved-directory #772 and observation-first #773 composed in all six possible orders with identical JS, HTML and browser tests. Syntax, stamps and focused fixtures passed. Exact #773 Chromium was still running. This is not a merge, rendered combined qualification or deployment. The lead-owned recovery and live release gate remain untouched.
+
 ## December 18, 06:20 UTC cycle — Lead with the exact laboratory observation
 
 [Rendered predecessor and focus correction](../research/clia_exact_observation_first_view_20261218.md): seven Chromium widths passed for the exact-row draft, but inspected 390 and 1440 screenshots showed the requested evidence below the initial viewport. The successor now puts the source card ahead of context and lands keyboard/viewport focus on its heading only after exact verification. Five isolated route/focus cases and asset tests passed; exact successor Chromium is running. Production is still the earlier survey-group view; no changes to source access, #771 or main.
