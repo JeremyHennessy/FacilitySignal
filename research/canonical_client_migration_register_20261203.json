@@ -1,4 +1,24 @@
 {
+  "nursing_penalty_chronology_candidate_20261218_1620": {
+    "checked_utc": "2026-12-18T16:23:35.575Z",
+    "status": "CANDIDATE_BROWSER_PENDING",
+    "pr": 779,
+    "sha": "b2de62529904a7439bbc2f773a83a39f881230f1",
+    "base": "b602fbdb3b22bcb78d450e68da72967b210384c9",
+    "candidate_browser": 50337239551,
+    "standard": 50337239717,
+    "verified_parent": {
+      "pr": 778,
+      "browser": 50331100343,
+      "standard": 50331100192,
+      "artifact": 17244327287,
+      "zip_sha256": "df9f22b49a6c0355f15067d47acff0b9e7319a780a4e8a556ed3d9f65538f579",
+      "report_sha256": "8fdcfac0c73ba5d4ebfb7292b0bd05a2db277d14e172fd4a007332bf28737692",
+      "layout_checks": 3758,
+      "regulatory_checks": 91
+    },
+    "deployed": false
+  },
   "nursing_penalty_date_context_fixture_retest_20261218_1550": {
     "checked_utc": "2026-12-18T15:51:07.183Z",
     "status": "CANDIDATE_RETEST_PENDING",
