@@ -1,4 +1,45 @@
 {
+  "clia_history_navigation_candidate_20261218_0350": {
+    "utc": "2026-12-18T03:53:17.414Z",
+    "pr": 773,
+    "head": "6518f80eecfdf2fd6c4ffcf7902d7a2708b0863e",
+    "previous_head": "74b828b326185d53c2da952911fd012f8b96723b",
+    "parent_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "stage": "exact_source_fixture_pass_chromium_pending",
+    "runs": [
+      {
+        "id": 50220473647,
+        "name": "FacilitySignal canonical directory full restored runtime candidate",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 50220473590,
+        "name": "FacilitySignal greenfield product candidate",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 50220473619,
+        "name": "FacilitySignal verification",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "public_source_artifact": 17150465168,
+    "older_match_fixture_count": 51,
+    "scope_key": [
+      "state",
+      "clia",
+      "event",
+      "date",
+      "edition"
+    ],
+    "no_source_or_css_changes": true,
+    "production_changed": false,
+    "recovery_pr": 771,
+    "receipt": "research/clia_older_history_navigation_20261218.md"
+  },
   "clia_older_history_rendered_acceptance_20261218_0320": {
     "utc": "2026-12-18T03:21:34.935Z",
     "pr": 773,

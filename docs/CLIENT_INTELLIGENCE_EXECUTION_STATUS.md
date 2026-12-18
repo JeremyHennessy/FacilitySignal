@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 18, 03:50 UTC cycle — Restore exact laboratory evidence position
+
+[Navigation candidate](../research/clia_older_history_navigation_20261218.md) preserves the opened history and older row when a reader returns from an exact survey. The sealed 51-row fixture passed, including scope isolation and disabled history writes. New Chromium Back/Forward checks are pending at the exact #773 head; older acceptance does not apply to the new head. Keep behind lead-owned #771; no production action.
+
 ## December 18, 03:20 UTC cycle — Longest laboratory history verified in Chromium
 
 [Rendered acceptance evidence](../research/clia_older_history_rendered_acceptance_20261218.md): exact #773 passed all seven candidate browser widths. On the 51-row Louisiana case, keyboard batches, focus, exact older evidence links, complete CSV and Back passed at 390 and 1440 px. Verified archive and inspected both screenshot captures. Not deployed: #771 still owns protected recovery, and Pages serves the previous asset. Next: reconcile and qualify against the verified recovery baseline, then verify actual hosted behavior.
