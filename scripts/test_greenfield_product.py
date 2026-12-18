@@ -241,6 +241,43 @@ def verify_nursing_penalty_row(page, width, base, sample, source_rows, manifest,
     return {"width":width,"ccn":ccn,"state":state,"ordinal":ordinal,"type":raw[2],"retained_csv_exact":True,"filtered_dossier_return":True}
 
 
+def verify_nursing_penalty_date_context(page, width, base):
+    cases=[("AZ","035092","99","penalty_date","2025-11-06"),
+           ("IL","145024","2396","reported_payment_denial_start","2026-04-02"),
+           ("AZ","035092","99","reported_payment_denial_start","undated")]
+    for state,ccn,ordinal,field,reference in cases:
+        params=dict(source="nursing",state=state,ccn=ccn,nursing_date_context="1",
+                    nursing_context_date=reference,nursing_context_axis="penalties:"+field,
+                    regulatory_focus="1")
+        if field=="reported_payment_denial_start":
+            params["nursing_context_denials"]="1"
+        page.goto(base+"#facility?"+urlencode(params))
+        sec=page.locator("#nursing-date-context")
+        expect(sec).to_have_attribute("data-ready","true",timeout=30000)
+        entry=sec.get_by_role("link",name="Open exact penalty source row "+ordinal,exact=True)
+        expect(entry).to_be_visible()
+        href=entry.get_attribute("href")
+        q=parse_qs(urlsplit(href[1:]).query)
+        assert q["date_field"]==[field] and q["date_ref"]==[reference] and q["ordinal"]==[ordinal]
+        entry.press("Enter")
+        pane=page.locator("#nursing-penalty-source")
+        expect(pane.get_by_text(ordinal,exact=True)).to_be_visible()
+        page.reload()
+        expect(pane).to_be_visible()
+        page.get_by_role("link",name="Back to penalty date context",exact=True).click()
+        expect(entry).to_be_visible()
+        expect(sec.locator('[name=nursing_context_date]')).to_have_value(reference)
+        expect(sec.locator('[name=nursing_context_axis]')).to_have_value("penalties:"+field)
+        page.go_back()
+        expect(pane).to_be_visible()
+        if width==390:
+            wrong=href.replace("date_ref="+reference,"date_ref=1999-01-01")
+            page.goto(base+wrong)
+            expect(page.locator("main[data-ready=error]")).to_contain_text("does not match the requested date reference")
+            expect(pane).to_have_count(0)
+    print("EXACT_NURSING_PENALTY_DATE_CONTEXT",json.dumps({"width":width,"cases":len(cases),"qualified":True}),flush=True)
+
+
 OPO_TIMELINE_HEADERS = [
     "source_id", "source_sha256", "source_capture", "reported_state", "reported_ccn",
     "reported_event_id", "reported_survey_date", "source_observation_count",
@@ -2574,6 +2611,8 @@ try:
                     page.goto(BASE+"#facility?"+urlencode(dict(source="nursing",state=ds,ccn=dc,regulatory_source="penalties")));ready("facility")
                     verified_denial=verify_nursing_penalty_row(page,width,BASE,{"ccn":dc,"reported_state":ds},dr,regmanifest,OUT,"Payment Denial")
                     print("EXACT_NURSING_PENALTY",json.dumps(verified_denial),flush=True)
+                    if b"function nursingPenaltyDateContextLink" in (ROOT/"product/product.js").read_bytes():
+                        verify_nursing_penalty_date_context(page,width,BASE)
                     page.goto(original_penalty_dossier);ready("facility")
             page.get_by_role("link",name="Back to research",exact=True).click();ready("portfolio-evidence")
             assert en_panel.get_attribute("data-ready")=="true"
