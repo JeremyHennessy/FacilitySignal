@@ -3721,7 +3721,13 @@ try:
                     return
                 assert nd_current.locator("#nursing-date-context-records").get_attribute("role")=="region"
                 assert nd_current.locator("#nursing-date-context-records").get_attribute("tabindex")=="0"
-                assert nd_current.locator("#nursing-date-context-records tbody tr").first.locator("td").first.inner_text()==str(nd_expected[0][0])
+                nd_first=nd_current.locator("#nursing-date-context-records tbody tr").first.locator("td").first
+                nd_pos,nd_row=nd_expected[0]
+                if family=="penalties" and b"function nursingPenaltyEvidenceAction" in (ROOT/"product/product.js").read_bytes():
+                    expect(nd_first.get_by_role("link",name=f"View penalty, exact CMS source row {nd_row[0]}",exact=True)).to_have_text("View penalty")
+                    expect(nd_first.get_by_text(f"Position {nd_pos}",exact=True)).to_be_visible()
+                else:
+                    assert nd_first.inner_text()==str(nd_pos)
                 with page.expect_download() as nd_dl:nd_button.click()
                 assert nd_dl.value.suggested_filename=="facilitysignal-nursing-date-context.csv"
                 with open(nd_dl.value.path(),newline="",encoding="utf-8") as nd_file:nd_export=list(csv.DictReader(nd_file))
