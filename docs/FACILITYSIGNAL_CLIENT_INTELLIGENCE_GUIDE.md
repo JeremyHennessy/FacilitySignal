@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 18, 10:50 UTC cycle: CMS enforcement mobile evidence and browser fixture repair
+
+[Exact #775 readback](../research/cmp_scoped_enforcement_return_candidate_20261218.md#1050-utc-cycle-mobile-checkpoint-and-qualification-fixture-fix) verified the 390 px scoped return from action 5767 to notice 22.1. Full qualification stopped on a later test variable shadowing an existing helper. The repaired draft changes three lines in the browser spec only; no product bytes, data or assertions changed. [New browser run](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50279778430) has not passed. No new deployment.
+
 ## December 18, 10:20 UTC cycle: Fixed draft #775 asset stamp
 
 [Recorded the exact qualification defect and repair](../research/cmp_scoped_enforcement_return_candidate_20261218.md#1020-utc-cycle-exact-candidate-footprint): the original candidate stopped before Chromium because its generated asset token had one extra digit. The new draft head `96d84feb79e618be90d0d4156d35cfc3c69c907c` is HTML-only; the repository stamp check and sealed CMP navigation oracle pass. The new exact browser run is [50275308664](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50275308664), pending. Production still serves the verified prior asset; lead-owned #771 and the deployment lock are unchanged.

@@ -1,4 +1,55 @@
 {
+  "cmp_scoped_enforcement_return_fixture_fix_20261218_1050": {
+    "utc": "2026-12-18T10:50:43.811Z",
+    "exact_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "pr": 775,
+    "candidate_head": "fd36fddfca93a93ace0f074e5614f3b0b606f864",
+    "prior_candidate": "96d84feb79e618be90d0d4156d35cfc3c69c907c",
+    "prior_candidate_ci": {
+      "browser_run": 50275308664,
+      "job": 155067596368,
+      "passed_asset_stamp": true,
+      "failed_stage": "Later undated-action browser case called the route helper after the new fixture shadowed its name",
+      "standard_run": 50275308577
+    },
+    "partial_browser": {
+      "width": 390,
+      "prior_head_only": true,
+      "action": 5767,
+      "notice": "22.1",
+      "screenshot_sha256": "5e9ff487a742d819f48c1127292072b5b2a609cbed22f8fbf1324e08833a4941",
+      "artifact_id": 17217740981,
+      "artifact_sha256": "dd3028cb09d24c812df223465ae4819311739bfe46fb5c8e5fd64ce4984f8e42"
+    },
+    "changed_paths": [
+      "scripts/test_greenfield_product.py"
+    ],
+    "fixed_spec_sha256": "7c5034386ad098d8c8b12cf2033dca0d2811caf51fca2369c268d2428160a964",
+    "candidate_runs": [
+      {
+        "id": 50279778437,
+        "name": "FacilitySignal canonical directory full restored runtime candidate",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 50279778430,
+        "name": "FacilitySignal greenfield product candidate",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 50279778438,
+        "name": "FacilitySignal verification",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "seven_width_browser_verified": false,
+    "production_changed": false,
+    "guard": 50140153775,
+    "recovery_pr": 771
+  },
   "cmp_scoped_enforcement_return_stamp_fix_20261218_1020": {
     "utc": "2026-12-18T10:23:11.166Z",
     "exact_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
