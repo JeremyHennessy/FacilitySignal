@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-18 20:20 UTC · offline replay of all changed files in the candidate queue
+
+Reconstructed 93 hunks from exact parents and heads for #771–781 and combined all 14 changed paths locally. Both overlapping Python helpers are preserved; the two PR-only timeout proposals conflict and need one choice at integration. The offline replay retained 50 minutes for PR candidates and the original 40 otherwise. Asset, syntax and the 120,056-action national replay passed. [Evidence](../research/client_intelligence_full_changed_file_composition_20261218.md). No production or branch queue change; #781 Chromium still running.
+
 ## 2026-12-18 19:50 UTC · exact penalty browser acceptance and mobile filter fix
 
 #780 passed all seven candidate browser widths, including the exact mobile page-18 round trip; candidate artifact and two screen captures independently verified. [Draft #781](https://github.com/JeremyHennessy/FacilitySignal/pull/781) addresses the visibly clipped long date-filter label, preserving the exact source fields and result wording. [Evidence](../research/nursing_chronology_mobile_label_candidate_20261218.md). Production and the lead-owned release recovery are unchanged.
