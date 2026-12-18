@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 18, 08:20 UTC cycle: OPO exact-row Chromium and combined release preparation
+
+[Seven-width candidate and integration evidence](../research/opo_exact_observation_rendered_combined_20261218.md): exact #774 Chromium verified the pinned CMS OPO row, heading focus in view, unchanged CSV and Back/Forward/reload at all seven widths. The 390 and 1440 px timeline renders were visually inspected. Four current candidate diffs compose to identical bytes in 24 orders; OPO, CLIA and saved-directory fixtures passed on the combined source. Candidate public preview/warm-cache, full restored runtime and combined Chromium are not established. Do not advance main while #771 recovery remains lead-owned.
+
 ## December 18, 07:50 UTC cycle: Exact OPO source observation candidate
 
 [Draft #774](https://github.com/JeremyHennessy/FacilitySignal/pull/774) adds separately shareable links to original OPO CMS source rows without replacing the survey timeline or its full export. Independently replayed all 917 sealed observations and registry returns; 1,842 bad-route checks failed closed. Exact Chromium candidate tests were added and await hosted CI; local Chromium executable is absent. Live remains on the prior survey-group view, where the Florida survey-to-registry-and-back path passed. No new source admission, release, or change to lead-owned #771.
