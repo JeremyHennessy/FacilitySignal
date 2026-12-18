@@ -1,4 +1,64 @@
 {
+  "clia_older_history_rendered_acceptance_20261218_0320": {
+    "utc": "2026-12-18T03:21:34.935Z",
+    "pr": 773,
+    "head": "74b828b326185d53c2da952911fd012f8b96723b",
+    "status": "exact_candidate_browser_pass_not_hosted",
+    "standard_run": 50208981001,
+    "browser_run": 50208980996,
+    "browser_job": 154848477241,
+    "artifact": 17190370902,
+    "artifact_sha256": "49eff0c5509b962786e10594be68b2dbf9c2f36bb6e0add6dc1fc8a155d3ba50",
+    "report_sha256": "21d2ec4bb3b3ddc0b0af84cb1d803e56a0406f31a80062801ba069b7191188c9",
+    "crc_members": 1905,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 3768,
+    "regulatory_checks": 91,
+    "largest_case": {
+      "state": "LA",
+      "clia": "19D0461975",
+      "event": "6P0Y11",
+      "date": "2024-10-11",
+      "desktop_mobile": [
+        390,
+        1440
+      ],
+      "batches": [
+        12,
+        24,
+        36,
+        48,
+        51
+      ],
+      "csv_rows": 51
+    },
+    "screenshots_sha256": {
+      "390": "2a21fb24978413c0d8bce49a8304cec7c8af63332e8b9a836d44902275c7bfcb",
+      "1440": "ebc2f39adb439d061cfa02a9368296be7d65bd8de38325a1d8f240081711186f"
+    },
+    "main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "lead_recovery": 771,
+    "combined_browser_verified": false,
+    "hosted_candidate_verified": false,
+    "prior_hosted_property": {
+      "script_stamp": "53da047d54cb5b48",
+      "topic": "essential_equipment",
+      "tag": "F0908",
+      "citations": 1934,
+      "providers": 1660,
+      "denominator": 14686,
+      "source_edition": "2026-10-28"
+    },
+    "receipt": "research/clia_older_history_rendered_acceptance_20261218.md"
+  },
   "regulatory_candidates_full_history_replay_20261218_0250": {
     "base": "eeffe3b846d93abdf499d26bb8611025989f4524",
     "heads": {

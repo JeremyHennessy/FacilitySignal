@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 18, 03:20 UTC cycle — Longest laboratory history verified in Chromium
+
+[Rendered acceptance evidence](../research/clia_older_history_rendered_acceptance_20261218.md): exact #773 passed all seven candidate browser widths. On the 51-row Louisiana case, keyboard batches, focus, exact older evidence links, complete CSV and Back passed at 390 and 1440 px. Verified archive and inspected both screenshot captures. Not deployed: #771 still owns protected recovery, and Pages serves the previous asset. Next: reconcile and qualify against the verified recovery baseline, then verify actual hosted behavior.
+
 ## December 18, 02:50 UTC cycle — Full laboratory history and release integration replay
 
 [Exact integration evidence](../research/regulatory_candidate_full_history_replay_20261218.md): the newest #773 candidate composes cleanly with lead-owned #771 and saved-directory #772 in all six patch orders. On that local runtime, tested every one of the 165 earlier-tag histories over twelve rows: all 3,123 exact evidence links and 198 load-more actions passed. The complete 51-row export was preserved. #773 standard CI passed, new seven-width browser job was still running, and production remains on the prior release. No change to #771, main or deployment.
