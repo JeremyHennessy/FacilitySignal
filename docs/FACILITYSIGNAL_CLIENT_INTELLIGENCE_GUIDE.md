@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 18, 09:50 UTC cycle: Preserve filtered CMS enforcement follow-up
+
+[Draft #775 and test evidence](../research/cmp_scoped_enforcement_return_candidate_20261218.md) keeps the applied notice scope when reading its exact linked CMS action and returning. The sealed-data oracle passed all 17 original links, 51 scoped trips and 408 refusal checks. The five draft source patches compose in 120 orders. Candidate Chromium is pending; production recovery remains lead-owned.
+
 ## December 18, 09:20 UTC cycle: OPO single-observation Chromium and integration
 
 [Exact #774 verification](../research/opo_exact_observation_full_candidate_readback_20261218.md): one-row and group CSVs, focus, browser history and exact iQIES return pass at all seven Chromium widths. 390/1440 first views were inspected. Four candidate diffs still compose in all 24 orders and the combined sealed OPO oracle passes. Combined Chromium and hosted candidate acceptance remain open; lead-owned #771 and production are unchanged.
