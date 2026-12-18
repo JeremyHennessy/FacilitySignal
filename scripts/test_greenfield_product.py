@@ -5896,12 +5896,47 @@ try:
                 assert page.url==exact_prior_url and page.locator("#clia-results tbody").get_by_text("4856",exact=True).count()==1
                 page.go_back();ready("clia-regulatory")
                 assert page.url==earlier_url
+                # The longest retained history must be fully navigable without
+                # requiring a spreadsheet or silently omitting older evidence.
+                large={**earlier_anchor,"state":"LA","clia":"19D0461975","event":"6P0Y11","date":"2024-10-11"}
+                large_url=BASE+"#clia-regulatory?"+urlencode(large)
+                anchor_tags={x[4] for x in cliarows["LA"] if (x[1],x[2],x[3])==(large["clia"],large["event"],large["date"]) and x[5]=="nonmemo_tag" and x[4]}
+                expected=[x for x in cliarows["LA"] if x[1]==large["clia"] and x[3]<large["date"] and x[5]=="nonmemo_tag"
+                          and x[4] in anchor_tags and x[6]=="LA" and x[7]=="qualified_postal_code" and x[2]]
+                expected.sort(key=lambda x:x[0])
+                expected.sort(key=lambda x:x[3],reverse=True)
+                assert len(expected)==51
+                page.goto(large_url);ready("clia-regulatory")
+                history=page.locator("#clia-earlier-tags")
+                history.locator("summary").press("Enter")
+                read_more=history.get_by_role("button",name="Show older matching observations",exact=True)
+                links=history.get_by_role("link",name=re.compile(r"^Open earlier survey "))
+                expect(links).to_have_count(12)
+                for shown in (24,36,48,51):
+                    read_more.press("Enter")
+                    expect(links).to_have_count(shown)
+                    expect(history.get_by_role("status")).to_have_text(f"Showing {shown} of 51 matching observations.")
+                    expect(links.nth(shown-((shown-1)%12+1))).to_be_focused()
+                assert read_more.count()==0 and history.evaluate("(el)=>el.scrollWidth <= el.clientWidth")
+                assert [x.rsplit(" ",1)[-1] for x in links.evaluate_all("(ls)=>ls.map(a=>a.getAttribute('aria-label'))")]==[str(x[0]) for x in expected]
+                capture("clia-older-history-last-batch")
+                with page.expect_download() as large_dl:
+                    history.get_by_role("button",name="Export earlier matching CLIA tags",exact=True).click()
+                with open(large_dl.value.path(),newline="",encoding="utf-8") as f:
+                    all_earlier=list(csv.DictReader(f))
+                assert [(x["source_ordinal"],x["survey_event"],x["survey_date"],x["deficiency_tag"]) for x in all_earlier]==[(str(x[0]),x[2],x[3],x[4]) for x in expected]
+                assert all(x["source_sha256"]==large["edition"] and x["reported_state"]=="LA" and x["anchor_survey_event"]==large["event"] for x in all_earlier)
+                last=expected[-1]
+                links.last.click();ready("clia-regulatory")
+                assert page.url==BASE+"#clia-regulatory?"+urlencode({**large,"event":last[2],"date":last[3]})
+                page.go_back();ready("clia-regulatory")
+                assert page.url==large_url
                 exact_group_checked=True
                 exact_group_contract={"state":group_state,"clia":group_clia,"event":group_event,"reported_date":group_date,
                     "edition":cliam["source"]["source_sha256"],"export_ordinals":[x[0] for x in group_rows],
                     "memo_rows":sum(x[5]=="memo" for x in group_rows),"page_row_counts":[25,22],
                     "excluded_other_state":"MO","history_and_reload":True,"invalid_key_refusal":True,"visible_rows_and_export":True,
-                    "exact_registry_round_trip":True,"registry_source_ordinal":274628}
+                    "exact_registry_round_trip":True,"registry_source_ordinal":274628,"older_tag_browser_row_counts":[12,24,36,48,51]}
             page.goto(BASE+"#clia-regulatory?"+urlencode({"state":"AK","q":"no-such-clia-829"}));ready("clia-regulatory")
             assert page.locator("#clia-results tbody tr").count()==0
             assert page.get_by_role("button",name="Export matching CLIA observations").is_disabled()

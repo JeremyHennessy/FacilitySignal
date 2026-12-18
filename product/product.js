@@ -4973,14 +4973,25 @@ function cliaEarlierTagPanel(m,anchor,anchorRows,stateRows){
  const groups=new Set(rows.map(cliaSurveyEvent));
  box.append(facts([["Earlier matching source observations",n(rows.length)],["Earlier source-scoped event keys",n(groups.size)]]),
   button("Export earlier matching CLIA tags",()=>csv("facilitysignal-clia-earlier-matching-tags.csv",cliaEarlierTagExport(m,anchor,rows)),"secondary"));
- const details=node("details");details.append(node("summary",null,rows.length>12?"Open the 12 most recent matching observations":"Open earlier matching observations"));
+ const details=node("details");details.append(node("summary",null,"Open earlier matching observations"));
  const list=node("div","dossier-grid");
- for(const x of rows.slice(0,12)){
-  const p=cliaExactRowRef(x),a=link("Open earlier survey "+p.event,route("clia-regulatory",p));
-  a.setAttribute("aria-label","Open earlier survey "+p.event+" dated "+p.date+", source row "+x[0]);
-  list.append(add(node("article","panel"),node("strong",null,"Reported tag "+x[4]),facts([["Survey date",x[3]],["Source row",x[0]]]),a));
+ const progress=node("p","small");progress.setAttribute("role","status");
+ let shown=0;
+ const more=button("Show older matching observations",()=>draw(true),"secondary");
+ function draw(fromClick=false){
+  let firstLink;
+  for(const x of rows.slice(shown,shown+12)){
+   const p=cliaExactRowRef(x),a=link("Open earlier survey "+p.event,route("clia-regulatory",p));
+   a.setAttribute("aria-label","Open earlier survey "+p.event+" dated "+p.date+", source row "+x[0]);
+   firstLink??=a;
+   list.append(add(node("article","panel"),node("strong",null,"Reported tag "+x[4]),facts([["Survey date",x[3]],["Source row",x[0]]]),a));
+  }
+  shown=Math.min(shown+12,rows.length);
+  progress.textContent="Showing "+n(shown)+" of "+n(rows.length)+" matching observations.";
+  if(fromClick)firstLink?.focus();
+  if(shown===rows.length)more.remove();
  }
- details.append(list);box.append(details);return box
+ details.append(list,progress,more);draw();box.append(details);return box
 }
 function cliaSurveyUnavailable(sec){sec.replaceChildren(node("h2",null,cliaSurveyTitle),node("p","notice","Verified historical CLIA observations unavailable. No certification, compliance or facility association inferred."));sec.dataset.ready="error"}
 function cliaExactUnavailable(sec){
