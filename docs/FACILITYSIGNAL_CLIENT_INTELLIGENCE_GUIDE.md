@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 18, 14:50 UTC cycle: National exact nursing penalty replay
+
+[All 15,007 retained penalty rows](../research/nursing_penalty_full_public_pack_exact_readback_20261218.md) reproduced the exact candidate’s identity, export payload and return scope against all 415 public shards. This expands data qualification only; no live change.
+
 ## December 18, 14:20 UTC cycle: Exact nursing penalty browser verification
 
 [Exact #777 candidate acceptance](../research/nursing_exact_penalty_full_candidate_readback_20261218.md) passed seven widths and exact fine/payment-denial CSV, return and missingness. The candidate is not live; lead-owned release recovery and full restored qualification remain separate.

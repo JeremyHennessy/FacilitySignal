@@ -1,4 +1,40 @@
 {
+  "nursing_exact_penalty_public_pack_replay_20261218_1450": {
+    "utc": "2026-12-18T14:49:42.468462+00:00",
+    "pr": 777,
+    "head": "1f0e850450ca9e1f35b73b87a5e96a47721c749d",
+    "main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "candidate_js_blob": "c392cbf97769d6b8a839c5f391711fa3553530b1",
+    "candidate_js_sha256": "d357a128c4fccf16d442396ce2a3b9e4493d0b1f7a7095b878bbeeb201fa7870",
+    "accepted_pages_artifact": 17124439227,
+    "artifact_sha256": "030147e45cca87e29433eb152a00f34afea6032ca6cd989256f8bebc62ed47aa",
+    "shards": 415,
+    "total": 15007,
+    "providers": 14686,
+    "providersWithPenalties": 6725,
+    "jurisdictionsWithPenalties": 53,
+    "types": {
+      "Fine": 12638,
+      "Payment Denial": 2369
+    },
+    "missing": [
+      0,
+      0,
+      0,
+      2369,
+      2369,
+      12638,
+      12638,
+      0
+    ],
+    "refusals": 150070,
+    "pageBeyond1": 0,
+    "unfilteredBeyond1": 0,
+    "resetTests": 6725,
+    "production_changed": false,
+    "scope": "Read-only exact JavaScript handler/CSV payload replay over approved retained public data, node harness not browser",
+    "evidence": "research/nursing_penalty_full_public_pack_exact_readback_20261218.md"
+  },
   "nursing_exact_penalty_browser_readback_20261218_1420": {
     "utc": "2026-12-18T14:19:37.685675+00:00",
     "status": "candidate_browser_pass_not_deployed",
