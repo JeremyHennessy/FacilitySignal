@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-18 18:20 UTC · exact chronology qualification and visible penalty actions
+
+#779 passed exact seven-width candidate Chromium and standard checks. [Draft #780](https://github.com/JeremyHennessy/FacilitySignal/pull/780) makes source links say **View penalty**, preserves the retained position and adds a real page-18 mobile return test. Full qualification of this separate draft and the guarded release remain pending. [Evidence](../research/nursing_penalty_visible_action_candidate_20261218.md).
+
 ## 2026-12-18 17:50 UTC · chronology browser timing and focused candidate evidence
 
 [Draft #779](https://github.com/JeremyHennessy/FacilitySignal/pull/779) passed the three new chronology journeys on both mobile and desktop before the broad candidate job reached its 40-minute ceiling. Exact new head `a23a2866bd30f1fb0e3fcf240cfd06402c8733a1` changes only the read-only pull-request candidate ceiling to 48 minutes; main/other events remain at 40 and the guarded release is unchanged. [Retest](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50353859581) in progress. [Evidence](../research/nursing_penalty_chronology_browser_timeout_20261218.md).

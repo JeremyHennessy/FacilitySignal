@@ -1,4 +1,30 @@
 {
+  "nursing_penalty_visible_action_candidate_20261218_1820": {
+    "checked_utc": "2026-12-18T18:23:57.595Z",
+    "status": "PARENT_QUALIFIED_VISIBLE_ACTION_BROWSER_PENDING",
+    "pr": 780,
+    "head": "41085b5914a7f404df057bcb8f36bbc3375122a6",
+    "parent": {
+      "pr": 779,
+      "sha": "a23a2866bd30f1fb0e3fcf240cfd06402c8733a1",
+      "standard": 50353859728,
+      "greenfield": 50353859581,
+      "artifact": 17255805134,
+      "zip_sha256": "3042fec5c038b7545536678280151e9221c1eabee4bc7febd404b7c036110310",
+      "report_sha256": "c3b59b2cc123b83fb7985827a1d99becec34eea2fa6692f0a4c9597085a4940a",
+      "layout": 3758,
+      "regulatory": 91
+    },
+    "candidate_browser": 50359765307,
+    "standard": 50359765269,
+    "fixture": {
+      "state": "CA",
+      "ccn": "055293",
+      "ordinal": 380,
+      "chronology_page": 18
+    },
+    "deployed": false
+  },
   "nursing_chronology_candidate_timeout_20261218_1750": {
     "checked_utc": "2026-12-18T17:52:12.107Z",
     "status": "FOCUSED_CHROMIUM_PASS_FULL_JOB_TIMEOUT_RETEST",
