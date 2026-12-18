@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 18, 11:50 UTC cycle: Earlier matching hospital CMS deficiency tags
+
+[Draft #776 and sealed-source verification](../research/hospital_qcor_earlier_matching_tag_candidate_20261218.md) adds exact earlier history for the reported provider key, tag, tag type and subtype, with links and original-field export. The authenticated Arkansas shard oracle passed 315 eligible anchors and 52 earlier-row links. The candidate composes with recovery #771 in both orders. Seven-width candidate run 50289755988 is pending; no change to production or source admission.
+
 ## December 18, 11:20 UTC cycle: Exact CMS enforcement return passes browser qualification
 
 [Verified #775 readback](../research/cmp_scoped_enforcement_return_candidate_20261218.md#1120-utc-cycle-exact-seven-width-candidate-verified) shows action 5767 returning to exact CMP notice 22.1 and its original filtered list at all seven Chromium widths. Only the candidate passed; full restored-runtime and hosted checks were skipped. The five active JS/spec changes compose identically in all 120 orders and pass the sealed CMP checks offline. Lead-owned #771 and the production gate are unchanged.

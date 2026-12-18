@@ -1,4 +1,51 @@
 {
+  "hospital_earlier_matching_tag_candidate_20261218_1150": {
+    "utc": "2026-12-18T11:54:06.371Z",
+    "exact_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "pr": 776,
+    "candidate_head": "8545d07a21585bda60b1468d326d622ff531b2f3",
+    "live_asset": "53da047d54cb5b48",
+    "verified_publisher_source": "FS-020",
+    "sealed_shard": "AR-4",
+    "sealed_shard_sha256": "1ef86e19c8125b833ef8c492773de7c692cc80f942730746e81a0527ae06cbde",
+    "provider_keys_tested": 19,
+    "eligible_anchors": 315,
+    "earlier_links": 52,
+    "excluded_rows": 221,
+    "fixture": {
+      "state": "AR",
+      "ccn": "040071",
+      "tag": "A0701",
+      "later": 12824,
+      "earlier": 12831
+    },
+    "candidate_ci": [
+      {
+        "id": 50289755988,
+        "name": "FacilitySignal greenfield product candidate",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 50289755891,
+        "name": "FacilitySignal verification",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 50289755892,
+        "name": "FacilitySignal canonical directory full restored runtime candidate",
+        "status": "completed",
+        "conclusion": "skipped"
+      }
+    ],
+    "protected_lock_run": 50140153775,
+    "reserved_recovery_pr": 771,
+    "production_changed": false,
+    "local_browser_candidate_verified": false,
+    "alternative_compositions_tested": 2,
+    "combined_js_sha256": "e47570635c07efffd7600b8450dab236ccd75f188bf87e8e411eb244a5cb4715"
+  },
   "cmp_scoped_enforcement_return_full_candidate_readback_20261218_1120": {
     "utc": "2026-12-18T11:21:54.237Z",
     "exact_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
