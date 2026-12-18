@@ -2806,6 +2806,7 @@ function nursingPenaltyDateContext(raw,row,field,reference){
 function nursingPenaltyEvidenceAction(r,item,manifest,origin,scope){
  const open=link("View penalty",nursingPenaltyPath(r,item.row,manifest,"",origin,scope));
  open.setAttribute("aria-label","View penalty, exact CMS source row "+item.row[0]);
+ if(scope.chronology==="1")open.setAttribute("data-nursing-penalty-focus",item.row[0]+":"+scope.date_field);
  return add(node("div"),open,node("div","small","Position "+item.position));
 }
 function nursingPenaltyDateContextLink(r,manifest,axis,item,date,initial){
@@ -2820,7 +2821,7 @@ function nursingPenaltyChronologyReturn(records,row,p){
  const rows=nursingChronologySelection(records,filter).rows;
  const pos=rows.findIndex(x=>x.row===row&&x.axis[0]==="penalties"&&x.axis[1]===p.date_field&&(x.date||"undated")===p.date_ref);
  if(pos<0)return null;
- return {nursing_chronology:"1",nc_axis:filter.axis,nc_from:filter.from,nc_to:filter.to,nc_mode:filter.mode,nc_page:Math.floor(pos/25)+1};
+ return {nursing_chronology:"1",nc_axis:filter.axis,nc_from:filter.from,nc_to:filter.to,nc_mode:filter.mode,nc_page:Math.floor(pos/25)+1,nc_focus:row[0]+":"+p.date_field};
 }
 async function nursingPenaltyDetail(signal,epoch,routeHash){
  const p=nursingPenaltyQuery(new URLSearchParams(routeHash.slice(1).split("?").slice(1).join("?")));
@@ -2984,7 +2985,7 @@ function nursingChronologyPanel(r,records,manifest,initial){
  // Shared form display rules can override hidden. Remove inapplicable inputs from layout and FormData.
  const mode=form.elements.namedItem("nc_mode"),sync=()=>{for(const el of dateControls){if(mode.value==="undated")el.remove();else form.insertBefore(el,form.lastElementChild)}};
  sync();mode.addEventListener("change",sync);
- const here=()=>({...parse().p,nursing_chronology:"1",regulatory_focus:1});
+ const here=()=>({...parse().p,nursing_chronology:"1",regulatory_focus:1,nc_focus:""});
  form.addEventListener("submit",e=>{e.preventDefault();set("facility",{...here(),nc_from:"",nc_to:"",...Object.fromEntries(new FormData(form)),nc_page:""})});sec.append(form);
  if(!filter){sec.append(node("p","notice","Invalid chronology filter. Choose an available reference type and a valid date range, or show missing dates without a range."));return sec}
  const {rows,missing}=nursingChronologySelection(records,filter),pages=Math.max(1,Math.ceil(rows.length/25)),page=Math.min(filter.page,pages);
@@ -6721,8 +6722,20 @@ async function facility(p,signal,epoch){need(keys.includes(p.source)&&baseline.m
  if(epoch!==serial||signal.aborted)return;
  await fillFacilitySummary(snapshot,r,p,signal,epoch,hhaRows);
  if(epoch===serial&&!signal.aborted&&r.source==="nursing"&&p.cycle1_focus==="1")document.getElementById("nursing-cycle1-fire-summary")?.scrollIntoView();
- else if(epoch===serial&&!signal.aborted&&r.source==="nursing"&&p.regulatory_focus==="1")document.getElementById(p.nursing_chronology==="1"?"nursing-chronology":"nursing-regulatory-history")?.scrollIntoView();
+ else if(epoch===serial&&!signal.aborted&&r.source==="nursing"&&p.regulatory_focus==="1"){
+  const chron=p.nursing_chronology==="1",section=document.getElementById(chron?"nursing-chronology":"nursing-regulatory-history");
+  if(!chron||!restoreNursingPenaltyChronologyFocus(section,p.nc_focus))section?.scrollIntoView();
+ }
  if(epoch===serial&&!signal.aborted&&p.timeline_focus==="1")document.getElementById("hospital-observation-timeline")?.scrollIntoView();
+}
+function restoreNursingPenaltyChronologyFocus(section,token){
+ if(!section||!/^[1-9][0-9]{0,7}:(?:penalty_date|reported_payment_denial_start)$/.test(token||""))return false;
+ const doc=section.ownerDocument;
+ if(doc.activeElement&&doc.activeElement!==doc.body&&doc.activeElement!==doc.documentElement)return false;
+ const links=[...section.querySelectorAll("a[data-nursing-penalty-focus]")].filter(link=>link.dataset.nursingPenaltyFocus===token);
+ if(links.length!==1)return false;
+ links[0].focus({preventScroll:true});links[0].scrollIntoView({block:"nearest",inline:"nearest"});
+ return true;
 }
 function portfolioScope(p){
  const source=p.source||"",state=p.state||"";
