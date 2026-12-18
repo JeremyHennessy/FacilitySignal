@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-18 · exact keyboard return candidate verified in Chromium
+
+[Draft #782](https://github.com/JeremyHennessy/FacilitySignal/pull/782) passed standard CI and all seven candidate widths. At 390 px the real CA 055293 penalty on chronology page 18 regained focus on the original link; a wrong date-axis token did not and filtering cleared the token. Restored artifact digest, report, mobile and desktop evidence verified. The canonical app still serves the last accepted production assets. Release recovery #771 remains lead-owned. [Evidence](../research/nursing_chronology_keyboard_return_rendered_20261218.md).
+
 ## 2026-12-18 · exact keyboard return integrates with the qualified product queue
 
 Offline integration of [#782](https://github.com/JeremyHennessy/FacilitySignal/pull/782) with #771–781 reconstructed 48 original patch files and 99 hunks against their pinned GitHub blobs. The composed product passed asset stamping and 90,042 national chronology focus/return checks. Candidate standard CI passed; its seven-width Chromium job was running when checked. No production or lead-branch change. [Evidence](../research/client_intelligence_queue_keyboard_integration_20261218.md).

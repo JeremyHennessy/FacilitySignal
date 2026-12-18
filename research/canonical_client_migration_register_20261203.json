@@ -1,4 +1,43 @@
 {
+  "nursing_chronology_keyboard_return_rendered_20261218": {
+    "checked_utc": "2026-12-18T21:52:41.756Z",
+    "status": "CANDIDATE_CHROMIUM_ACCEPTED_NOT_DEPLOYED",
+    "pr": 782,
+    "head": "2e69773d2bbfc2658e1ddf62f9d65d0bfa77e15f",
+    "standard": 50386365509,
+    "browser": 50386365335,
+    "artifact": 17268566109,
+    "zip_sha256": "160302b89ea19eb83da7bfb4223c4cb3c0d459e06955b7d4fd3573b2390a94d0",
+    "report_sha256": "d7537b488ceb731f4c6e83e700e879cada1525ed32d065698811a6627c384a2c",
+    "members_crc_verified": 1907,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 3758,
+    "regulatory_checks": 91,
+    "exact_source": {
+      "state": "CA",
+      "ccn": "055293",
+      "ordinal": 380,
+      "date_axis": "penalty_date",
+      "page": 18,
+      "keyboard_return": true,
+      "wrong_axis_refused": true,
+      "apply_filter_clears": true
+    },
+    "main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "served_js": "53da047d54cb5b48",
+    "served_css": "5fd3b54cd3187902",
+    "release_owner_pr": 771,
+    "production_changed": false,
+    "evidence": "research/nursing_chronology_keyboard_return_rendered_20261218.md"
+  },
   "client_intelligence_queue_keyboard_integration_20261218": {
     "checked_utc": "2026-12-18T21:23:16.494Z",
     "status": "CHANGED_FILES_COMPOSED_NATIONAL_SOURCE_REPLAY_PASS_BROWSER_PENDING",
