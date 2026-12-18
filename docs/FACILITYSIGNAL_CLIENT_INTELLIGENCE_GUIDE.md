@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-18 19:50 UTC · exact penalty browser acceptance and mobile filter fix
+
+#780 passed all seven candidate browser widths, including the exact mobile page-18 round trip; candidate artifact and two screen captures independently verified. [Draft #781](https://github.com/JeremyHennessy/FacilitySignal/pull/781) addresses the visibly clipped long date-filter label, preserving the exact source fields and result wording. [Evidence](../research/nursing_chronology_mobile_label_candidate_20261218.md). Production and the lead-owned release recovery are unchanged.
+
 ## 2026-12-18 19:20 UTC · nationwide penalty action verification
 
 Replayed **120,056 rendered penalty actions** against all 415 admitted CMS shards, checking exact emitted link parameters, accessible labels, retained positions and validated return pages. The exact #780 candidate and its shared-file queue composition matched. [Standard CI passed](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50365107099); [full candidate Chromium](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50365107096) still running at the check. No release or source changes. [Evidence](../research/nursing_penalty_visible_action_national_replay_20261218.md).

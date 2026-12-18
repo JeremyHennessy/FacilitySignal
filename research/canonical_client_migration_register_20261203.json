@@ -1,4 +1,41 @@
 {
+  "nursing_chronology_mobile_label_candidate_20261218_1950": {
+    "checked_utc": "2026-12-18T19:53:18.109Z",
+    "status": "PARENT_ALL_BROWSER_PASS_MOBILE_LABEL_CANDIDATE_PENDING",
+    "pr": 781,
+    "head": "d7308539b2631e15d20a64dbf043eb77fa3a3682",
+    "browser": 50375952182,
+    "standard": 50375952211,
+    "parent": {
+      "pr": 780,
+      "head": "58d30ec3282338cd980feea684a68fef92035576",
+      "synthetic_merge": "58faf3ee2f32bad2fdb068b47d9cac7870ac9203",
+      "browser": 50365107096,
+      "standard": 50365107099,
+      "artifact": 17260329197,
+      "artifact_zip_sha256": "eb55fbba66e15834be0b27a2a047931aec5b33b40d49610cd36d9239edb1d57d",
+      "report_sha256": "d79e786a67dd99c69bad7a259f21a47ba2ce65bcb054a0d787ad5d99b5031cfa",
+      "artifact_crc_members": 1907,
+      "widths": [
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "layout": 3758,
+      "regulatory": 91,
+      "mobile_page18": true
+    },
+    "candidate_js_sha256": "2bfbcb95c22721463e22b2acbc2a07426caa14bbadd08300afddc1bc8fa2cfd6",
+    "candidate_test_sha256": "f68ec013d70714a455465f709b5858c44b1624863aa9df29e5215a9973434673",
+    "main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "live_js": "53da047d54cb5b48",
+    "live_css": "5fd3b54cd3187902",
+    "deployed": false
+  },
   "nursing_penalty_visible_action_national_replay_20261218_1920": {
     "checked_utc": "2026-12-18T19:24:04.146Z",
     "status": "NATIONAL_EMITTED_ACTION_PARITY_PASS_HOSTED_QA_RUNNING",
