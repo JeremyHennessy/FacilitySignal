@@ -1,4 +1,25 @@
 {
+  "nursing_penalty_chronology_national_replay_20261218_1650": {
+    "checked_utc": "2026-12-18T16:52:31.972Z",
+    "status": "NATIONAL_REPLAY_PASS_BROWSER_PENDING",
+    "pr": 779,
+    "sha": "8ada5e40e7d7c6f03585ef9390d46bf80f149299",
+    "prior_failed_browser": 50337239551,
+    "exact_standard_pass": 50342540622,
+    "exact_browser": 50342540636,
+    "shards": 415,
+    "exact_penalties": 15007,
+    "accepted_returns": 90042,
+    "refusals": 60028,
+    "past_first_page": 14352,
+    "max_observed_page": 18,
+    "witness": {
+      "state": "CA",
+      "ccn": "055293",
+      "ordinal": 380
+    },
+    "deployed": false
+  },
   "nursing_penalty_chronology_candidate_20261218_1620": {
     "checked_utc": "2026-12-18T16:23:35.575Z",
     "status": "CANDIDATE_BROWSER_PENDING",
