@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 18 · Exact combined candidate passes browser qualification
+
+#783 passed standard and actual candidate Chromium on the unchanged #771 test base after the asset stamp repair: seven widths, 3,836 layout checks and 91 regulatory checks. Exact keyboard return and wrong-axis refusal verified. [Acceptance evidence](../research/combined_client_queue_rendered_acceptance_20261218.md) distinguishes candidate coverage, existing public FY2024 reports and the held deployment. Warm-hosted and legacy release qualification are not established; main and the lead reservation are unchanged.
+
 ## 2026-12-18 · repaired combined candidate asset preflight
 
 [Draft #783](https://github.com/JeremyHennessy/FacilitySignal/pull/783) first stopped at the unmodified stamper, before Chromium, on a 17-digit stylesheet URL. Reproduced that exact stop and regenerated the 16-digit stamp from the checked assets. The fix changed one HTML byte, matching the earlier verified integrated HTML. Exact branch and synthetic merge trees agree. Fresh candidate CI is running; no active release, data or production changes. [Evidence](../research/combined_client_queue_asset_stamp_repair_20261218.md).
