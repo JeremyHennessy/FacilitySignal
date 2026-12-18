@@ -6,7 +6,7 @@ assert.ok(base,'Supply sealed FacilitySignal runtime root');
 const J='product/product.js', root='web/cms-qcor-clia';
 const read=p=>fs.readFileSync(base+'/'+p);
 const code=read(J), hash=b=>crypto.createHash('sha256').update(b).digest('hex');
-assert.equal(hash(code),'f7133166236e34b0d0fd24afeb70da470aebb6ba5bc2617321631c5bfd6186fb');
+assert.equal(hash(code),'745cee43a80dcac9c2bb3a4e6bbb3ca0f3e8026bb07423e489219794e21e72cd');
 const m=JSON.parse(read(root+'/manifest.json')), shard=read(root+'/shards/LA.json');
 assert.equal(hash(shard),m.shards.LA.sha256);
 const rows=JSON.parse(shard).rows;
@@ -25,7 +25,7 @@ const doc={getElementById:()=>null,createElement:fake,body:fake('body')};
 const urls={createObjectURL(b){blob=b;return 'blob:sealed-test'},revokeObjectURL(){}};
 const history={state:{other:'preserved'},replaceState(state,title){assert.equal(title,'');this.state=state}};
 const location={hash:'#clia-regulatory?state=LA'};
-const hooks=new Function('document','URL','setTimeout','history','location',code.toString().split('window.addEventListener("hashchange"')[0]+';return {cliaEarlierTagPanel};')(doc,urls,()=>{},history,location);
+const hooks=new Function('document','URL','setTimeout','history','location',code.toString().split('window.addEventListener("hashchange"')[0]+';return {cliaEarlierTagPanel,cliaExactRouteRef,cliaExactObservation,cliaExactObservationPanel};')(doc,urls,()=>{},history,location);
 const panel=hooks.cliaEarlierTagPanel(m,ref,group,rows);
 function all(n,tag){if(n.removed)return [];return [ ...(n.tagName===tag?[n]:[]),...n.kids.flatMap(x=>all(x,tag))];}
 assert.equal(all(panel,'summary')[0].textContent,'Open earlier matching observations');
@@ -47,7 +47,9 @@ assert.equal(all(panel,'button').length,1);
 for(const [i,a] of links.entries()){
  const r=expect[i], [route,q]=a.href.split('?');
  assert.equal(route,'#clia-regulatory');
- assert.deepEqual(Object.fromEntries(new URLSearchParams(q)),{...ref,event:r[2],date:r[3]});
+ assert.deepEqual(Object.fromEntries(new URLSearchParams(q)),{...ref,event:r[2],date:r[3],source_row:String(r[0])});
+ const entered=hooks.cliaExactRouteRef(new URLSearchParams(q));
+ assert.equal(hooks.cliaExactObservation(rows,entered.group,entered.ordinal),r);
 }
 const button=all(panel,'button')[0];assert.equal(button.textContent,'Export earlier matching CLIA tags');
 button.clickHandler();
@@ -86,3 +88,21 @@ assert.equal(history.state.facilitySignalCliaEarlierTags.open,false);
 const closed=hooks.cliaEarlierTagPanel(m,ref,group,rows);
 assert.equal(all(closed,'a').length,51);assert.equal(all(closed,'details')[0].open,false);
 console.log('PASS: exact history restores disclosure, count, and focused source; invalid scope, count, detached DOM, modifier click, failed history writes and unrelated state tested');
+
+const last=expect.at(-1), url=new URLSearchParams(links.at(-1).href.split('?')[1]);
+assert.equal(hooks.cliaExactRouteRef(new URLSearchParams(ref)).ordinal,null);
+assert.equal(hooks.cliaExactRouteRef(new URLSearchParams({state:'LA',q:'65267'})).group,undefined);
+for(const bad of [p=>p.append('source_row',String(last[0])),p=>p.delete('event'),p=>p.append('event',last[2]),p=>p.set('edition','wrong'),
+  ...['0','1','018','187645','-2','1e4','65267.0',' 65267'].map(bad=>p=>p.set('source_row',bad))]){
+ const p=new URLSearchParams(url);bad(p);assert.equal(hooks.cliaExactRouteRef(p),null);
+}
+const valid=hooks.cliaExactRouteRef(url), anchorOrdinal=group[0][0];
+assert.equal(hooks.cliaExactObservation(rows,valid.group,anchorOrdinal),null);
+assert.equal(hooks.cliaExactObservation(rows,{...valid.group,state:'MO'},valid.ordinal),null);
+assert.equal(hooks.cliaExactObservation([...rows,last],valid.group,valid.ordinal),null);
+const proof=hooks.cliaExactObservationPanel(last);
+const result=all(proof,'dd').map(x=>x.textContent);
+assert.deepEqual(result.slice(0,2),[String(last[0]),last[4]]);
+assert.deepEqual(result.slice(3),[last[3],last[2],last[1]]);
+assert.deepEqual([last[0],last[4],last[2]],[65267,'D6054','EFXF11']);
+console.log('PASS: source row is bound to a unique survey and edition; no broad substitute or duplicate accepted.');

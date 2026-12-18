@@ -5892,7 +5892,7 @@ try:
                 assert all(x["source_sha256"]==earlier_anchor["edition"] and x["row_kind"]=="nonmemo_tag" and x["reported_state"]=="AK" for x in got)
                 old.get_by_role("link",name="Open earlier survey UE8311 dated 2020-09-09, source row 4856",exact=True).click()
                 ready("clia-regulatory")
-                exact_prior_url=BASE+"#clia-regulatory?"+urlencode({**earlier_anchor,"event":"UE8311","date":"2020-09-09"})
+                exact_prior_url=BASE+"#clia-regulatory?"+urlencode({**earlier_anchor,"event":"UE8311","date":"2020-09-09","source_row":4856})
                 assert page.url==exact_prior_url and page.locator("#clia-results tbody").get_by_text("4856",exact=True).count()==1
                 page.go_back();ready("clia-regulatory")
                 assert page.url==earlier_url
@@ -5928,9 +5928,15 @@ try:
                 assert all(x["source_sha256"]==large["edition"] and x["reported_state"]=="LA" and x["anchor_survey_event"]==large["event"] for x in all_earlier)
                 last=expected[-1]
                 page.evaluate("history.replaceState({...history.state,cliaUnrelatedTest:'preserved'}, '')")
-                exact_last=BASE+"#clia-regulatory?"+urlencode({**large,"event":last[2],"date":last[3]})
+                exact_last=BASE+"#clia-regulatory?"+urlencode({**large,"event":last[2],"date":last[3],"source_row":last[0]})
                 links.last.press("Enter");ready("clia-regulatory")
                 assert page.url==exact_last
+                observation=page.locator("#clia-exact-source-observation")
+                expect(observation).to_contain_text(str(last[0]))
+                expect(observation).to_contain_text(last[4])
+                expect(observation).to_contain_text(last[2])
+                expect(page.get_by_role("button",name="Export matching CLIA observations",exact=True)).to_be_enabled()
+                capture("clia-exact-requested-source-observation")
                 page.go_back();ready("clia-regulatory")
                 assert page.url==large_url
                 expect(history.locator("details")).to_have_attribute("open","")
@@ -5941,6 +5947,9 @@ try:
                 page.go_forward();ready("clia-regulatory")
                 assert page.url==exact_last
                 assert not page.evaluate("Boolean(history.state?.facilitySignalCliaEarlierTags?.open)")
+                expect(observation).to_contain_text(str(last[0]))
+                page.reload();ready("clia-regulatory")
+                expect(observation).to_contain_text(str(last[0]))
                 page.go_back();ready("clia-regulatory")
                 assert page.url==large_url
                 expect(links).to_have_count(51)
@@ -5950,7 +5959,15 @@ try:
                     "edition":cliam["source"]["source_sha256"],"export_ordinals":[x[0] for x in group_rows],
                     "memo_rows":sum(x[5]=="memo" for x in group_rows),"page_row_counts":[25,22],
                     "excluded_other_state":"MO","history_and_reload":True,"invalid_key_refusal":True,"visible_rows_and_export":True,
-                    "exact_registry_round_trip":True,"registry_source_ordinal":274628,"older_tag_browser_row_counts":[12,24,36,48,51],"older_tag_back_forward_preserved":True}
+                    "exact_registry_round_trip":True,"registry_source_ordinal":274628,"older_tag_browser_row_counts":[12,24,36,48,51],"older_tag_back_forward_preserved":True,
+                    "direct_source_observation":last[0],"source_observation_survives_reload":True}
+                page.goto(exact_last.replace("source_row="+str(last[0]),"source_row="+str(last[0])+"&source_row="+str(last[0])))
+                expect(page.locator("#clia-history[data-ready=invalid]")).to_be_visible()
+                expect(observation).to_have_count(0)
+                # The anchor ordinal is real, but belongs to another event/date.
+                page.goto(exact_last.replace("source_row="+str(last[0]),"source_row="+str(next(x[0] for x in cliarows["LA"] if (x[1],x[2],x[3])==(large["clia"],large["event"],large["date"])))))
+                expect(page.locator("#clia-history[data-ready=invalid]")).to_be_visible()
+                expect(observation).to_have_count(0)
             page.goto(BASE+"#clia-regulatory?"+urlencode({"state":"AK","q":"no-such-clia-829"}));ready("clia-regulatory")
             assert page.locator("#clia-results tbody tr").count()==0
             assert page.get_by_role("button",name="Export matching CLIA observations").is_disabled()
