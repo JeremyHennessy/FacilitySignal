@@ -1,4 +1,35 @@
 {
+  "nursing_penalty_visible_action_browser_correction_20261218_1850": {
+    "checked_utc": "2026-12-18T18:53:12.627Z",
+    "status": "FOCUSED_MOBILE_PASS_OBSOLETE_FIXTURE_CORRECTED_EXACT_RETEST",
+    "pr": 780,
+    "head": "58d30ec3282338cd980feea684a68fef92035576",
+    "prior_head": "41085b5914a7f404df057bcb8f36bbc3375122a6",
+    "prior_standard": 50359765269,
+    "prior_browser": 50359765307,
+    "failure_job": 155358475000,
+    "first_failure": "Whole first cell asserted numeric-only in payment-denial date context, after focused exact journey passes.",
+    "partial_artifact": 17255697757,
+    "partial_zip_sha256": "02e46f148d43686d7b815080b4c42726fe29f85104a2006916ff46e37d722c24",
+    "artifact_crc_members": 92,
+    "focused_mobile": {
+      "ccn": "055293",
+      "ordinal": 380,
+      "page": 18
+    },
+    "test_sha256": "df85fc3a577ce3ef3416edde265f5f564c52bc3ee900281849f20ee2442c4897",
+    "isolated_fixture_cases": 7,
+    "composition": {
+      "js_hunks": 2,
+      "python_hunks": 5,
+      "syntax_pass": true
+    },
+    "candidate_browser": 50365107096,
+    "standard": 50365107099,
+    "live_js": "53da047d54cb5b48",
+    "live_css": "5fd3b54cd3187902",
+    "deployed": false
+  },
   "nursing_penalty_visible_action_candidate_20261218_1820": {
     "checked_utc": "2026-12-18T18:23:57.595Z",
     "status": "PARENT_QUALIFIED_VISIBLE_ACTION_BROWSER_PENDING",
