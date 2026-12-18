@@ -4982,8 +4982,8 @@ try:
             expect(exact_screen).to_be_visible()
             page.reload(wait_until="domcontentloaded")
             hop=exact_screen.get_by_role("link",name="Open historical CMS action row 5767",exact=True)
-            exact_hpt=cmp_exact[5767]
-            scoped_hpt=exact_hpt+"&"+urlencode({"notice":scoped_ref})
+            unscoped_hpt_href=cmp_exact[5767]
+            scoped_hpt=unscoped_hpt_href+"&"+urlencode({"notice":scoped_ref})
             expect(hop).to_have_attribute("href",scoped_hpt)
             hop.press("Enter")
             ready("hpt-enforcement")
@@ -4996,7 +4996,7 @@ try:
             # Malformed or cross-reference context cannot replace the real association.
             bad_note=scoped_ref.replace("row=22", "row=4")
             for rejected in [bad_note,scoped_ref+"&q=duplicate","https://example.invalid/"]:
-                page.goto(BASE+exact_hpt+"&"+urlencode({"notice":rejected}))
+                page.goto(BASE+unscoped_hpt_href+"&"+urlencode({"notice":rejected}))
                 ready("hpt-enforcement")
                 expect(scoped_back).to_have_count(0)
                 ordinary=reciprocal.get_by_role("link",name="Open CMP notice reference 22.1",exact=True)
