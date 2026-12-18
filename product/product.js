@@ -2803,13 +2803,15 @@ function nursingPenaltyDateContext(raw,row,field,reference){
  if(pos<0)return null;
  return {nursing_date_context:"1",nursing_context_denials:field==="reported_payment_denial_start"?"1":"",nursing_context_axis:"penalties:"+field,nursing_context_date:reference,nursing_context_page:Math.floor(pos/25)+1};
 }
+function nursingPenaltyEvidenceAction(r,item,manifest,origin,scope){
+ const open=link("View penalty",nursingPenaltyPath(r,item.row,manifest,"",origin,scope));
+ open.setAttribute("aria-label","View penalty, exact CMS source row "+item.row[0]);
+ return add(node("div"),open,node("div","small","Position "+item.position));
+}
 function nursingPenaltyDateContextLink(r,manifest,axis,item,date,initial){
  const [family,field]=axis;
  if(family!=="penalties"||!Number.isSafeInteger(item.row[0])||item.row[0]<=0||!nursingPenaltyDateContext([item.row],item.row,field,date))return null;
- const ordinal=item.row[0];
- const entry=link(String(item.position),nursingPenaltyPath(r,item.row,manifest,"",initial.return,{date_field:field,date_ref:date}));
- entry.setAttribute("aria-label","Open exact penalty source row "+ordinal);
- return entry;
+ return nursingPenaltyEvidenceAction(r,item,manifest,initial.return,{date_field:field,date_ref:date});
 }
 function nursingPenaltyChronologyReturn(records,row,p){
  if(p.chronology!=="1")return null;
@@ -2982,9 +2984,7 @@ function nursingChronologyPanel(r,records,manifest,initial){
  const orig=x=>{
   const [family,key]=x.axis,date=x.date||"undated";
   if(family==="penalties"&&Number.isSafeInteger(x.row[0])&&x.row[0]>0&&nursingPenaltyDateContext([x.row],x.row,key,date)){
-   const entry=link(String(x.position),nursingPenaltyPath(r,x.row,manifest,"",initial.return,{date_field:key,date_ref:date,chronology:"1",nc_axis:filter.axis,nc_from:filter.from,nc_to:filter.to,nc_mode:filter.mode}));
-   entry.setAttribute("aria-label","Open exact penalty source row "+x.row[0]);
-   return entry;
+   return nursingPenaltyEvidenceAction(r,x,manifest,initial.return,{date_field:key,date_ref:date,chronology:"1",nc_axis:filter.axis,nc_from:filter.from,nc_to:filter.to,nc_mode:filter.mode});
   }
   const exact=nursingDateContextFindingLink(r,manifest,x.axis,x,date,x.contextPage,initial);
   if(typeof exact!=="number")return exact;

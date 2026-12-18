@@ -254,7 +254,7 @@ def verify_nursing_penalty_date_context(page, width, base):
         page.goto(base+"#facility?"+urlencode(params))
         sec=page.locator("#nursing-date-context")
         expect(sec).to_have_attribute("data-ready","true",timeout=30000)
-        entry=sec.get_by_role("link",name="Open exact penalty source row "+ordinal,exact=True)
+        entry=sec.get_by_role("link",name="View penalty, exact CMS source row "+ordinal,exact=True)
         expect(entry).to_be_visible()
         href=entry.get_attribute("href")
         q=parse_qs(urlsplit(href[1:]).query)
@@ -287,7 +287,7 @@ def verify_nursing_penalty_chronology(page,width,base,output):
         route=base+"#facility?"+urlencode(dict(source="nursing",state=state,ccn=ccn,nursing_chronology="1",regulatory_focus="1",**scope))
         page.goto(route)
         chrono=page.locator("#nursing-chronology")
-        entry=chrono.get_by_role("link",name="Open exact penalty source row "+ordinal,exact=True)
+        entry=chrono.get_by_role("link",name="View penalty, exact CMS source row "+ordinal,exact=True)
         expect(entry).to_be_visible(timeout=30000)
         href=entry.get_attribute("href")
         q=parse_qs(urlsplit(href[1:]).query)
@@ -312,6 +312,23 @@ def verify_nursing_penalty_chronology(page,width,base,output):
             page.goto(base+wrong)
             expect(page.locator("main[data-ready=error]")).to_contain_text("Penalty row is outside the requested chronology scope")
             expect(pane).to_have_count(0)
+    if b"function nursingPenaltyEvidenceAction" in (ROOT/"product/product.js").read_bytes() and width==390:
+        page.goto(base+"#facility?source=nursing&state=CA&ccn=055293&nursing_chronology=1&regulatory_focus=1&nc_page=18")
+        chrono=page.locator("#nursing-chronology")
+        entry=chrono.get_by_role("link",name="View penalty, exact CMS source row 380",exact=True)
+        expect(entry).to_have_text("View penalty",timeout=30000)
+        expect(entry.locator("xpath=..")).to_contain_text("Position ")
+        assert entry.evaluate("""a => {
+            const r=a.getBoundingClientRect(),s=a.closest('.table-scroll').getBoundingClientRect();
+            return r.width>0&&r.left>=s.left-1&&r.right<=s.right+1;
+        }"""), "explicit source action must be visible without horizontal scrolling"
+        entry.press("Enter")
+        expect(page.locator("#nursing-penalty-source").get_by_text("380",exact=True)).to_be_visible()
+        page.get_by_role("link",name="Back to regulatory chronology",exact=True).click()
+        expect(chrono.get_by_text("Chronology page 18",exact=False)).to_be_visible()
+        expect(entry).to_be_visible()
+        assert parse_qs(urlsplit(page.url.split("#",1)[1]).query)["nc_page"]==["18"]
+        print("NURSING_CHRONOLOGY_REAL_PAGE_18",json.dumps({"width":width,"ccn":"055293","ordinal":"380"}),flush=True)
     print("EXACT_NURSING_PENALTY_CHRONOLOGY",json.dumps({"width":width,"cases":len(cases)}),flush=True)
 
 
@@ -3787,7 +3804,7 @@ try:
                     newest_date_index=newest_source["fields"].index("penalty_date")
                     newest_ordinal,=map(lambda row:str(row[0]),(row for row in newest_rows if row[newest_date_index]=="2026-05-19"))
                     expect(newest_links).to_have_count(1)
-                    newest_link=newest.get_by_role("link",name="Open exact penalty source row "+newest_ordinal,exact=True)
+                    newest_link=newest.get_by_role("link",name="View penalty, exact CMS source row "+newest_ordinal,exact=True)
                     expect(newest_link).to_be_visible()
                     newest_href=newest_link.get_attribute("href")
                     assert newest_href.startswith("#nursing-penalty?")
