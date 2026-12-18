@@ -6711,12 +6711,35 @@ async function loadPortfolioEnforcement(nursing,signal){
  await Promise.all(Array.from({length:Math.min(4,work.length)},()=>worker()));
  signal.throwIfAborted();return entries;
 }
+function portfolioPenaltyWindow(p){
+ const from=p.enf_from??"",through=p.enf_through??"",mode=p.enf_dates??"";
+ if(!["","undated"].includes(mode)||from!==""&&!fiscalDate(from)||through!==""&&!fiscalDate(through)||from&&through&&from>through||mode&&(from||through))return null;
+ return {from,through,mode,active:Boolean(from||through||mode)};
+}
+function portfolioPenaltyScope(entry,window){
+ if(entry.rows===null||!window.active||entry.rows.length===0)return {...entry,undated:entry.rows?.filter(r=>!fiscalDate(r[1])).length??null};
+ const undated=entry.rows.filter(r=>!fiscalDate(r[1])).length;
+ const rows=entry.rows.filter(r=>window.mode==="undated"?!fiscalDate(r[1]):fiscalDate(r[1])&&(!window.from||r[1]>=window.from)&&(!window.through||r[1]<=window.through));
+ return {...entry,rows,undated,scope:rows.length?"Matched source rows in selected date scope":"Historical rows exist; none in selected date scope"};
+}
 async function appendPortfolioEnforcement(nursing,p,signal,epoch){
  const context={source:p.source||"",state:p.state||"",portfolio_source:p.portfolio_source||"",portfolio_state:p.portfolio_state||"",enforcement:1};
  const title="Historical nursing enforcement";
  const limits=node("p","small","CMS nursing penalty source edition October 28, 2026. Counts describe source rows, not distinct events, outstanding fines, served denial periods or current compliance. A missing match does not establish that there was no enforcement.");
  const sec=panel(title,limits);sec.id="portfolio-nursing-enforcement";app.append(sec);
  if(p.enforcement!=="1"){sec.append(link("Review saved nursing enforcement",route("portfolio-evidence",context),"button secondary"));return}
+ const window=portfolioPenaltyWindow(p);
+ const dates=[field("Reported penalty date from","enf_from",window?.from||""),field("Reported penalty date through","enf_through",window?.through||"")];
+ for(const f of dates)f.querySelector("input").type="date";
+ const modeField=field("Date interpretation","enf_dates",window?.mode||"",[["","All rows, or enter date bounds"],["undated","Missing or unparseable dates only"]]);
+ const apply=node("button",null,"Apply penalty date scope"),form=add(node("form","filterbar"),modeField,...dates,apply);
+ const mode=modeField.querySelector("select"),sync=()=>{for(const f of dates)if(mode.value==="undated")f.remove();else form.insertBefore(f,apply)};
+ sync();mode.addEventListener("change",sync);
+ form.addEventListener("submit",e=>{e.preventDefault();set("portfolio-evidence",{...context,...Object.fromEntries(new FormData(form))})});
+ sec.append(form,node("p","small","Bounds include both selected days and use the reported penalty date, not the survey, payment or publication date. An absent or uninterpreted date falls outside a bounded window. Those records remain available under the separate date filter."));
+ if(!window){sec.append(node("p","notice","Invalid penalty date scope. Enter valid inclusive dates in order, or select missing dates without bounds."));sec.dataset.ready="invalid";return}
+ const dateParams={enf_from:window.from,enf_through:window.through,enf_dates:window.mode};
+ if(window.active)sec.append(link("Clear penalty date scope",route("portfolio-evidence",context),"button secondary"));
  const status=node("p","loading","Verifying enforcement records for the saved nursing facilities…");sec.append(status);
  let entries;
  try{entries=await loadPortfolioEnforcement(nursing,signal)}catch(e){
@@ -6724,12 +6747,14 @@ async function appendPortfolioEnforcement(nursing,p,signal,epoch){
   status.replaceWith(node("p","notice","Nursing enforcement evidence could not be verified. No counts were inferred."));sec.dataset.ready="unavailable";return;
  }
  if(epoch!==serial||signal.aborted)return;
- const matched=entries.filter(e=>e.rows?.length),unavailable=entries.filter(e=>e.rows===null),reportBack=route("portfolio-evidence",context);
- status.replaceWith(node("p","notice",n(matched.length)+" of "+n(entries.length)+" saved nursing records have matching historical penalty rows; "+n(unavailable.length)+" could not be checked."));
+ const scoped=entries.map(e=>portfolioPenaltyScope(e,window)),matched=scoped.filter(e=>e.rows?.length),unavailable=scoped.filter(e=>e.rows===null),reportBack=route("portfolio-evidence",{...context,...dateParams});
+ const undated=scoped.reduce((total,e)=>total+(e.undated??0),0);
+ const countMessage=n(matched.length)+" of "+n(scoped.length)+" saved nursing records have matching historical penalty rows"+(window.active?" in this date scope":"")+"; "+n(unavailable.length)+" could not be checked.";
+ status.replaceWith(node("p","notice",countMessage+(window.active&&!window.mode?" "+n(undated)+" matched historical rows were excluded because their date was missing or unparseable.":"")));
  const source=nursingRegulatorySources.penalties,edition="2026-10-28",grain="exact_ccn_state";
- const meta=["ccn","reported_state","provider_name","coverage_status","source_edition","dataset_id","source_sha256","pack_manifest_sha256","association"];
- const base=e=>[e.saved.ccn,e.saved.state,e.record?.name||e.saved.name,e.scope,edition,source[0],source[1],nursingRegulatoryPin,grain];
- const details=entries.map(e=>({...e,summary:e.rows?.length?nursingEnforcementCounts(e.rows):null}));
+ const meta=["ccn","reported_state","provider_name","coverage_status","source_edition","dataset_id","source_sha256","pack_manifest_sha256","association",...(window.active?["reported_penalty_date_from","reported_penalty_date_through","reported_penalty_date_filter"]:[])];
+ const base=e=>[e.saved.ccn,e.saved.state,e.record?.name||e.saved.name,e.scope,edition,source[0],source[1],nursingRegulatoryPin,grain,...(window.active?[window.from,window.through,window.mode||"inclusive_bounds"]:[])];
+ const details=scoped.map(e=>({...e,summary:e.rows===null||(!e.rows.length&&(!window.active||e.scope==="No matching historical rows"))?null:nursingEnforcementCounts(e.rows)}));
  const summary=[meta.concat(["fine_source_rows","payment_denial_source_rows","other_source_rows","latest_reported_penalty_date"]),...details.map(e=>[...base(e),e.summary?.fine,e.summary?.denial,e.summary?.other,e.summary?.latest])];
  const raw=[meta.concat(source[4]),...matched.flatMap(e=>e.rows.map(row=>[...base(e),...row]))];
  const downloads=add(controls(),button("Export nursing enforcement summary",()=>csv("facilitysignal-portfolio-nursing-enforcement.csv",summary),"secondary"));
