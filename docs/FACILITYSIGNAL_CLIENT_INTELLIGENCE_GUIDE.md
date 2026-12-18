@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 18, 10:20 UTC cycle: Fixed draft #775 asset stamp
+
+[Recorded the exact qualification defect and repair](../research/cmp_scoped_enforcement_return_candidate_20261218.md#1020-utc-cycle-exact-candidate-footprint): the original candidate stopped before Chromium because its generated asset token had one extra digit. The new draft head `96d84feb79e618be90d0d4156d35cfc3c69c907c` is HTML-only; the repository stamp check and sealed CMP navigation oracle pass. The new exact browser run is [50275308664](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50275308664), pending. Production still serves the verified prior asset; lead-owned #771 and the deployment lock are unchanged.
+
 ## December 18, 09:50 UTC cycle: Preserve filtered CMS enforcement follow-up
 
 [Draft #775 and test evidence](../research/cmp_scoped_enforcement_return_candidate_20261218.md) keeps the applied notice scope when reading its exact linked CMS action and returning. The sealed-data oracle passed all 17 original links, 51 scoped trips and 408 refusal checks. The five draft source patches compose in 120 orders. Candidate Chromium is pending; production recovery remains lead-owned.

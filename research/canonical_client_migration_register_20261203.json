@@ -1,4 +1,50 @@
 {
+  "cmp_scoped_enforcement_return_stamp_fix_20261218_1020": {
+    "utc": "2026-12-18T10:23:11.166Z",
+    "exact_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "pr": 775,
+    "candidate_head": "96d84feb79e618be90d0d4156d35cfc3c69c907c",
+    "prior_candidate": "0f123d32da3a3c9cccc9d4600049d5241ad9eff9",
+    "prior_candidate_ci": {
+      "run": 50270396504,
+      "job": 155050994627,
+      "failed_stage": "Asset-stamp preflight, before Playwright",
+      "preserved_standard_ci": 50270396505
+    },
+    "changed_paths": [
+      "product/index.html"
+    ],
+    "asset_stamp": "c8e5fe71a0888353",
+    "candidate_html_sha256": "c9e4d04c29d2a72f7eb8241f74d950a21735e336627bf5811b79c4d624f620ad",
+    "candidate_runs": [
+      {
+        "id": 50275308577,
+        "state": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 50275308683,
+        "state": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 50275308664,
+        "state": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "offline_sealed": {
+      "original_links": 17,
+      "scoped": 51,
+      "refused": 408,
+      "unlinked_preserved": 12
+    },
+    "browser_verified": false,
+    "production_changed": false,
+    "observed_production": "53da047d54cb5b48",
+    "guard": 50140153775,
+    "recovery_pr": 771
+  },
   "cmp_scoped_enforcement_return_candidate_20261218_0950": {
     "utc": "2026-12-18T09:53:12.746Z",
     "exact_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
