@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 18, 04:50 UTC cycle — Laboratory reading-position candidate verified in Chromium
+
+[Candidate acceptance evidence](../research/clia_older_history_return_rendered_20261218.md): seven widths passed on exact #773. Both 390 and 1440 px rendered Back/Forward/Back to the original 51-row history and restored the last source-link focus; ZIP and browser asset hashes verified. Local warm reloads passed, not hosted warmth. Live directory still serves the previous runtime. Recovery #771 stays lead-owned; combined hosted acceptance and publication remain pending.
+
 ## December 18, 04:20 UTC cycle — Exact composition with laboratory reading-position fix
 
 [Combined offline evidence](../research/clia_older_history_release_composition_20261218.md): all six assembly orders still agree after #773's reading-position change. The combined source fixture restores all 51 exact links and focus, with the 69 property codes and six directory-review states intact. The standalone #773 standard checks passed; Chromium still running. No release or data admission.

@@ -1,4 +1,40 @@
 {
+  "clia_history_return_rendered_20261218_0450": {
+    "utc": "2026-12-18T04:51:01.685Z",
+    "pr": 773,
+    "main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "head": "6518f80eecfdf2fd6c4ffcf7902d7a2708b0863e",
+    "browser_run": 50220473590,
+    "job": 154886519796,
+    "artifact": 17195306794,
+    "crc_members": 1907,
+    "archive_sha256": "eb89e6487480c77fa187e93df9267567f94016a4c719caaf30c2deb811636db8",
+    "report_sha256": "5ba48e1a164fbec1fc1a30d5dbf7c4ca5f2cc0950367bb545e15159fe2856358",
+    "status": "PASS",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 3772,
+    "regulatory_checks": 91,
+    "rendered_return_widths": [
+      390,
+      1440
+    ],
+    "focused_source_row": 65267,
+    "local_warm_plain_and_utm": true,
+    "hosted_candidate": false,
+    "combined_browser": false,
+    "publication": false,
+    "live_baseline_script": "product.js?v=53da047d54cb5b48",
+    "release_recovery_pr": 771,
+    "receipt": "research/clia_older_history_return_rendered_20261218.md"
+  },
   "clia_reading_position_combined_20261218_0420": {
     "utc": "2026-12-18T04:23:24.280Z",
     "base": "eeffe3b846d93abdf499d26bb8611025989f4524",
