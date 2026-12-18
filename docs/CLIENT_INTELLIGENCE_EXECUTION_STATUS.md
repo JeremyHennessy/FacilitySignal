@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 18, 04:20 UTC cycle — Exact composition with laboratory reading-position fix
+
+[Combined offline evidence](../research/clia_older_history_release_composition_20261218.md): all six assembly orders still agree after #773's reading-position change. The combined source fixture restores all 51 exact links and focus, with the 69 property codes and six directory-review states intact. The standalone #773 standard checks passed; Chromium still running. No release or data admission.
+
 ## December 18, 03:50 UTC cycle — Restore exact laboratory evidence position
 
 [Navigation candidate](../research/clia_older_history_navigation_20261218.md) preserves the opened history and older row when a reader returns from an exact survey. The sealed 51-row fixture passed, including scope isolation and disabled history writes. New Chromium Back/Forward checks are pending at the exact #773 head; older acceptance does not apply to the new head. Keep behind lead-owned #771; no production action.
