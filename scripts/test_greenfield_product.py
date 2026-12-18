@@ -3735,7 +3735,27 @@ try:
                 expect(newest.locator('select[name=nursing_context_date]')).to_have_value("2026-05-19")
                 expect(newest.locator('select[name=nursing_context_axis]')).to_have_value("penalties:penalty_date")
                 assert newest.locator("#nursing-date-context-records tbody tr").count()==1
-                assert newest.locator("#nursing-date-context-records tbody a").count()==0
+                newest_links=newest.locator("#nursing-date-context-records tbody a")
+                if b"function nursingPenaltyDateContextLink" in (ROOT/"product/product.js").read_bytes():
+                    newest_ccn,newest_state="405034","PR"
+                    newest_bucket=newest_state+"-"+str(sum(map(ord,newest_ccn))%8)
+                    newest_pin=regmanifest["shards"][newest_bucket]
+                    newest_raw=(regroot/"shards"/(newest_bucket+".json")).read_bytes()
+                    assert len(newest_raw)==newest_pin["bytes"] and hashlib.sha256(newest_raw).hexdigest()==newest_pin["sha256"]
+                    newest_source=regmanifest["sources"]["penalties"]
+                    newest_rows=json.loads(newest_raw)["records"][newest_ccn]["penalties"]
+                    newest_date_index=newest_source["fields"].index("penalty_date")
+                    newest_ordinal,=map(lambda row:str(row[0]),(row for row in newest_rows if row[newest_date_index]=="2026-05-19"))
+                    expect(newest_links).to_have_count(1)
+                    newest_link=newest.get_by_role("link",name="Open exact penalty source row "+newest_ordinal,exact=True)
+                    expect(newest_link).to_be_visible()
+                    newest_href=newest_link.get_attribute("href")
+                    assert newest_href.startswith("#nursing-penalty?")
+                    newest_q=parse_qs(urlsplit(newest_href[1:]).query)
+                    for name,value in dict(state=newest_state,ccn=newest_ccn,ordinal=newest_ordinal,date_field="penalty_date",date_ref="2026-05-19").items():
+                        assert newest_q[name]==[value]
+                else:
+                    expect(newest_links).to_have_count(0)
                 capture("nursing-date-context-newest-available-source")
                 page.goto(route+"&nursing_context_date=2026-05-19&nursing_context_axis=survey_dates:survey_date");ready("facility")
                 newest.wait_for()
