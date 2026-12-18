@@ -1,4 +1,30 @@
 {
+  "nursing_penalty_date_context_fixture_retest_20261218_1550": {
+    "checked_utc": "2026-12-18T15:51:07.183Z",
+    "status": "CANDIDATE_RETEST_PENDING",
+    "pr": 778,
+    "prior_head": "dc5cfb49b3428c660c12a28d6e28a2809de3eb0f",
+    "exact_candidate": "b602fbdb3b22bcb78d450e68da72967b210384c9",
+    "browser_failure": {
+      "run": 50325432129,
+      "job": 155238973848,
+      "scope": "Obsolete no-link assertion after three successful new mobile journeys"
+    },
+    "source_check": {
+      "ccn": "405034",
+      "state": "PR",
+      "ordinal": 10851,
+      "penalty_date": "2026-05-19",
+      "shard_sha256": "86aa3b5f9d432a95464e4224bbe452814d3abffe12315f628085cd65d45400c3"
+    },
+    "candidate_browser": 50331100343,
+    "standard_ci": 50331100192,
+    "python_sha256": "8201cd6e964a43e70ea9f65692c3ca13d602906dd54d7606ec252e5cb324ae88",
+    "main_unchanged": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "production_js": "53da047d54cb5b48",
+    "production_css": "5fd3b54cd3187902",
+    "deployed": false
+  },
   "nursing_penalty_date_context_candidate_20261218_1520": {
     "utc": "2026-12-18T15:18:46.143840+00:00",
     "pr": 778,

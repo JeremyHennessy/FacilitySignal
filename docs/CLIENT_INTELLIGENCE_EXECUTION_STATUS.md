@@ -1,5 +1,10 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-18 15:50 UTC · nursing penalty date-context candidate retest
+
+[Candidate #778](https://github.com/JeremyHennessy/FacilitySignal/pull/778) at `b602fbdb3b22bcb78d450e68da72967b210384c9` fixes only the candidate browser fixture. [Original browser run](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50325432129) passed all three new 390-pixel date-context journeys, then failed because the older Puerto Rico regression asserted the newly linked penalty had no anchor. The replacement verifies exactly one link against CMS provider PR 405034, penalty 10851, date 2026-05-19, using SHA-256 checked shard PR-0. It preserves the separate empty-survey and disabled-export checks, and the no-anchor expectation when the new feature is absent. Python compilation and independent source-row check passed. [Exact Chromium retest](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50331100343) and [standard CI](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50331100192) pending at observation. No product/data change in this correction, no merge or deploy. Production HTML still referenced JS `53da047d54cb5b48` and CSS `5fd3b54cd3187902`; #771 release reservation unchanged.
+
+
 ## December 18, 15:20 UTC cycle: Exact penalty date-context drill-down
 
 [Stacked draft #778](../research/nursing_penalty_date_context_candidate_20261218.md) opens exact CMS rows from the provider date table and returns to the same reported date reference or undated state. Replayed all 30,014 applicable date references against the approved public pack. Browser qualification pending; nothing deployed.
