@@ -220,6 +220,223 @@ def verify_hospital_earlier_water(page,width,base,root,manifest,fields,out):
     return {"width":width,"source_ordinals":[focal[0],prior[0]],"export_exact":True,"history_and_empty_state":True}
 
 
+
+def verify_hospital_earlier_tag(page,width,base,root,manifest,fields,out):
+    """Trace an actual physical-plant observation across two exact earlier-dated keys."""
+    from urllib.parse import parse_qsl
+    state,ccn,anchor,older="AR","040071",12824,12831
+    bucket=f"{state}-{sum(ccn.encode('ascii'))%8}"
+    pin=manifest["shards"][bucket]
+    payload=(root/"shards"/(bucket+".json")).read_bytes()
+    assert len(payload)==pin["bytes"] and hashlib.sha256(payload).hexdigest()==pin["sha256"]
+    rows=json.loads(payload)["records"][ccn]["rows"]
+    focal,=[r for r in rows if r[0]==anchor]
+    prior,=[r for r in rows if r[0]==older]
+    assert focal[1:3]==["K0VJ11","2024-09-13"] and prior[1:3]==["Z51L11","2024-09-12"]
+    assert [focal[k] for k in (4,6,7,8)]==[prior[k] for k in (4,6,7,8)]==["A0701","Standard","tag","Short Term"]
+    url=base+"#hospital-finding?"+urlencode(dict(state=state,ccn=ccn,ordinal=anchor))
+    page.goto(url)
+    h=page.locator("#hospital-earlier-tag-history")
+    expect(h).to_be_visible(timeout=30000)
+    expect(h).to_contain_text("not inspection counts, evidence of a continuing problem, or current compliance")
+    expect(page.locator("#hospital-earlier-water-history")).to_have_count(0)
+    tab=h.locator("#hospital-earlier-tag-rows tbody tr")
+    expect(tab).to_have_count(1)
+    assert [x.strip() for x in tab.locator("td").all_text_contents()]==[prior[2],prior[1],f"Open source row {older}"]
+    dimensions=h.evaluate("""box => { const region=box.querySelector("#hospital-earlier-tag-rows"); const pane=box.getBoundingClientRect(); return {viewport:document.documentElement.scrollWidth, left:pane.left, right:pane.right, table:region.scrollWidth, tableClient:region.clientWidth}; }""")
+    assert dimensions["left"]>=-1 and dimensions["right"]<=width+1 and dimensions["viewport"]<=width+1 and dimensions["table"]<=dimensions["tableClient"]+1, dimensions
+    link=h.get_by_role("link",name=f"Open source row {older}",exact=True)
+    assert dict(parse_qsl(urlsplit(link.get_attribute("href").replace("#","/")).query))==dict(ccn=ccn,state=state,kind="all",page="1",ordinal=str(older))
+    export=h.get_by_role("button",name="Export earlier matching tag rows (CSV)",exact=True)
+    with page.expect_download() as dl:
+        export.click()
+    with open(dl.value.path(),newline="",encoding="utf-8") as stream:
+        row,=list(csv.DictReader(stream))
+    assert [row[k] for k in fields]==[str(v) if v is not None else "" for v in prior]
+    assert [row[k] for k in ("reported_state","reported_ccn","anchor_source_ordinal","anchor_survey_date","source_sha256")]==[state,ccn,str(anchor),focal[2],manifest["source"]["source_sha256"]]
+    if width in (390,1440):
+        h.screenshot(path=str(out/f"{width}-hospital-earlier-tag-history.png"),animations="disabled")
+    link.press("Enter")
+    expect(page.locator("#hospital-finding-record")).to_contain_text(prior[1])
+    expect(h).to_contain_text("No earlier dated matching row is retained")
+    expect(export).to_have_count(0)
+    page.go_back()
+    expect(link).to_be_visible()
+    page.reload()
+    expect(link).to_be_visible()
+    page.goto(url.replace(str(anchor),"12819"))
+    expect(page.locator("#hospital-finding-record")).to_contain_text("Memo — not a deficiency citation")
+    expect(h).to_have_count(0)
+    return {"width":width,"tag":"A0701","source_ordinals":[anchor,older],"export_exact":True,"history_empty_state_and_memo":True}
+
+
+
+def verify_nursing_penalty_row(page, width, base, sample, source_rows, manifest, output, target_kind=None):
+    """Browse from an authenticated portfolio member through the filtered dossier to an exact penalty."""
+    ccn,state=sample["ccn"],sample["reported_state"]
+    packpin=hashlib.sha256((ROOT/"web"/"cms-nursing-regulatory"/"manifest.json").read_bytes()).hexdigest()
+    source=manifest["sources"]["penalties"]
+    raw=next(v for v in source_rows if v[2]==target_kind) if target_kind else source_rows[0]
+    ordinal=str(raw[0])
+    kind=raw[2].lower()
+    history=page.locator("#nursing-regulatory-history")
+    expect(history).to_be_visible(timeout=30000)
+    history.get_by_label("Search selected regulatory records").fill(kind)
+    history.get_by_role("button",name="Apply filters",exact=True).click()
+    selected=history.get_by_role("link",name=f"Open penalty source row {ordinal}",exact=True)
+    expect(selected).to_be_visible()
+    original=page.url
+    href=selected.get_attribute("href")
+    q=parse_qs(urlsplit(href[1:]).query)
+    assert q["ccn"]==[ccn] and q["state"]==[state] and q["edition"]==[manifest["release"]] and q["pack"]==[packpin] and q["ordinal"]==[ordinal]
+    selected.press("Enter")
+    panel=page.locator("#nursing-penalty-source")
+    expect(panel).to_be_visible(timeout=30000)
+    expect(panel.get_by_text(ordinal,exact=True)).to_be_visible()
+    expect(panel).to_contain_text("not an outstanding balance")
+    assert panel.evaluate("e=>document.documentElement.scrollWidth<=innerWidth+1&&e.getBoundingClientRect().right<=innerWidth+1")
+    with page.expect_download() as dl:
+        panel.get_by_role("button",name="Export exact nursing penalty row (CSV)",exact=True).click()
+    with open(dl.value.path(),newline="",encoding="utf-8") as stream:
+        record,=list(csv.DictReader(stream))
+    assert [record[k] for k in source["fields"]]==[hha_csv(v) for v in raw]
+    assert (record["ccn"],record["reported_state"],record["dataset_id"],record["source_sha256"],record["pack_manifest_sha256"],record["association"])==(ccn,state,source["dataset"],source["source_sha256"],packpin,"exact_ccn_state")
+    if width in (390,1440):
+        panel.screenshot(path=str(output/f"{width}-nursing-exact-penalty-{ordinal}.png"),animations="disabled")
+    page.reload();expect(panel).to_be_visible()
+    page.get_by_role("link",name="Back to provider penalties",exact=True).click()
+    expect(selected).to_be_visible()
+    expect(history.get_by_label("Search selected regulatory records")).to_have_value(kind)
+    page.go_back();expect(panel).to_be_visible()
+    if width==390:
+        for bad in (href+"&ordinal="+ordinal,href.replace(packpin,"f"*64),href.replace("ordinal="+ordinal,"ordinal=99999999")):
+            page.goto(base+bad)
+            expect(page.locator("main[data-ready=error]")).to_be_visible(timeout=30000)
+            expect(panel).to_have_count(0)
+    page.goto(original);expect(selected).to_be_visible()
+    return {"width":width,"ccn":ccn,"state":state,"ordinal":ordinal,"type":raw[2],"retained_csv_exact":True,"filtered_dossier_return":True}
+
+
+def verify_nursing_penalty_date_context(page, width, base):
+    cases=[("AZ","035092","99","penalty_date","2025-11-06"),
+           ("IL","145024","2396","reported_payment_denial_start","2026-04-02"),
+           ("AZ","035092","99","reported_payment_denial_start","undated")]
+    for state,ccn,ordinal,field,reference in cases:
+        params=dict(source="nursing",state=state,ccn=ccn,nursing_date_context="1",
+                    nursing_context_date=reference,nursing_context_axis="penalties:"+field,
+                    regulatory_focus="1")
+        if field=="reported_payment_denial_start":
+            params["nursing_context_denials"]="1"
+        page.goto(base+"#facility?"+urlencode(params))
+        sec=page.locator("#nursing-date-context")
+        expect(sec).to_have_attribute("data-ready","true",timeout=30000)
+        entry=sec.get_by_role("link",name="View penalty, exact CMS source row "+ordinal,exact=True)
+        expect(entry).to_be_visible()
+        href=entry.get_attribute("href")
+        q=parse_qs(urlsplit(href[1:]).query)
+        assert q["date_field"]==[field] and q["date_ref"]==[reference] and q["ordinal"]==[ordinal]
+        entry.press("Enter")
+        pane=page.locator("#nursing-penalty-source")
+        expect(pane.get_by_text(ordinal,exact=True)).to_be_visible()
+        page.reload()
+        expect(pane).to_be_visible()
+        page.get_by_role("link",name="Back to penalty date context",exact=True).click()
+        expect(entry).to_be_visible()
+        expect(sec.locator('[name=nursing_context_date]')).to_have_value(reference)
+        expect(sec.locator('[name=nursing_context_axis]')).to_have_value("penalties:"+field)
+        page.go_back()
+        expect(pane).to_be_visible()
+        if width==390:
+            wrong=href.replace("date_ref="+reference,"date_ref=1999-01-01")
+            page.goto(base+wrong)
+            expect(page.locator("main[data-ready=error]")).to_contain_text("does not match the requested date reference")
+            expect(pane).to_have_count(0)
+    print("EXACT_NURSING_PENALTY_DATE_CONTEXT",json.dumps({"width":width,"cases":len(cases),"qualified":True}),flush=True)
+
+def verify_nursing_penalty_chronology(page,width,base,output):
+    cases=[("PR","405034","10851","penalty_date","2026-05-19"),
+           ("IL","145024","2396","reported_payment_denial_start","2026-04-02"),
+           ("AZ","035092","99","reported_payment_denial_start","undated")]
+    for state,ccn,ordinal,field,ref in cases:
+        axis="penalties:"+field
+        scope=dict(nc_axis=axis,nc_mode="undated") if ref=="undated" else dict(nc_axis=axis,nc_from=ref,nc_to=ref)
+        route=base+"#facility?"+urlencode(dict(source="nursing",state=state,ccn=ccn,nursing_chronology="1",regulatory_focus="1",**scope))
+        page.goto(route)
+        chrono=page.locator("#nursing-chronology")
+        entry=chrono.get_by_role("link",name="View penalty, exact CMS source row "+ordinal,exact=True)
+        expect(entry).to_be_visible(timeout=30000)
+        href=entry.get_attribute("href")
+        q=parse_qs(urlsplit(href[1:]).query)
+        assert (q["chronology"],q["date_field"],q["date_ref"],q["ordinal"])==(["1"],[field],[ref],[ordinal])
+        assert "nc_page" not in q
+        for key,value in scope.items():
+            assert q[key]==[value]
+        if state=="IL":
+            if b"const chronologyFilterLabels=" in (ROOT/"product/product.js").read_bytes():
+                date_axis=chrono.get_by_role("combobox",name="Source date reference",exact=True)
+                expect(date_axis).to_have_value("penalties:reported_payment_denial_start")
+                expect(date_axis.locator("option:checked")).to_have_text("Payment denial start")
+                expect(chrono.locator("tbody td").get_by_text("Reported payment denial start dates",exact=True)).to_be_visible()
+                if width==390:
+                    assert date_axis.evaluate("""el => {
+                        const style=getComputedStyle(el),canvas=document.createElement('canvas');
+                        const ctx=canvas.getContext('2d');
+                        ctx.font=[style.fontWeight,style.fontSize,style.fontFamily].join(' ');
+                        const width=ctx.measureText(el.selectedOptions[0].textContent).width;
+                        return width+parseFloat(style.paddingLeft)+parseFloat(style.paddingRight)+24<=el.clientWidth;
+                    }"""), "selected date type needs room for the full label and native arrow"
+                    print("NURSING_CHRONOLOGY_MOBILE_LABEL_FITS",json.dumps({"width":width,"axis":axis}),flush=True)
+            chrono.screenshot(path=str(output/f"{width}-nursing-chronology-exact-penalty.png"),animations="disabled")
+        entry.press("Enter")
+        pane=page.locator("#nursing-penalty-source")
+        expect(pane.get_by_text(ordinal,exact=True)).to_be_visible()
+        page.reload();expect(pane).to_be_visible()
+        page.get_by_role("link",name="Back to regulatory chronology",exact=True).click()
+        expect(entry).to_be_visible()
+        for key,value in scope.items():
+            expect(chrono.locator('[name="'+key+'"]')).to_have_value(value)
+        page.go_back();expect(pane).to_be_visible()
+        if width==390:
+            wrong=href.replace("nc_axis="+urlencode({"x":axis}).split("=",1)[1],"nc_axis=fire_citations%3Asurvey_date")
+            assert wrong!=href
+            page.goto(base+wrong)
+            expect(page.locator("main[data-ready=error]")).to_contain_text("Penalty row is outside the requested chronology scope")
+            expect(pane).to_have_count(0)
+    if b"function nursingPenaltyEvidenceAction" in (ROOT/"product/product.js").read_bytes() and width==390:
+        page.goto(base+"#facility?source=nursing&state=CA&ccn=055293&nursing_chronology=1&regulatory_focus=1&nc_page=18")
+        chrono=page.locator("#nursing-chronology")
+        entry=chrono.get_by_role("link",name="View penalty, exact CMS source row 380",exact=True)
+        expect(entry).to_have_text("View penalty",timeout=30000)
+        expect(entry.locator("xpath=..")).to_contain_text("Position ")
+        assert entry.evaluate("""a => {
+            const r=a.getBoundingClientRect(),s=a.closest('.table-scroll').getBoundingClientRect();
+            return r.width>0&&r.left>=s.left-1&&r.right<=s.right+1;
+        }"""), "explicit source action must be visible without horizontal scrolling"
+        entry.press("Enter")
+        expect(page.locator("#nursing-penalty-source").get_by_text("380",exact=True)).to_be_visible()
+        page.get_by_role("link",name="Back to regulatory chronology",exact=True).click()
+        expect(chrono.get_by_text("Chronology page 18",exact=False)).to_be_visible()
+        expect(entry).to_be_visible()
+        back_query=parse_qs(urlsplit(page.url.split("#",1)[1]).query)
+        assert back_query["nc_page"]==["18"]
+        if b"function restoreNursingPenaltyChronologyFocus" in (ROOT/"product/product.js").read_bytes():
+            assert back_query["nc_focus"]==["380:penalty_date"]
+            expect(entry).to_be_focused()
+            wrong_url=page.url.replace("nc_focus=380%3Apenalty_date","nc_focus=380%3Areported_payment_denial_start")
+            assert wrong_url!=page.url
+            page.goto(wrong_url)
+            expect(page.locator("main[data-ready=facility]")).to_be_visible()
+            expect(entry).to_be_visible()
+            expect(entry).not_to_be_focused()
+            chrono.get_by_role("button",name="Apply chronology filters",exact=True).click()
+            expect(page.locator("main[data-ready=facility]")).to_be_visible()
+            expect(page).not_to_have_url(re.compile(r"[?&]nc_focus="))
+            print("NURSING_CHRONOLOGY_KEYBOARD_RETURN",json.dumps({"width":width,"ordinal":"380","wrong_axis_refused":True}),flush=True)
+        print("NURSING_CHRONOLOGY_REAL_PAGE_18",json.dumps({"width":width,"ccn":"055293","ordinal":"380"}),flush=True)
+    print("EXACT_NURSING_PENALTY_CHRONOLOGY",json.dumps({"width":width,"cases":len(cases)}),flush=True)
+
+
+
 OPO_TIMELINE_HEADERS = [
     "source_id", "source_sha256", "source_capture", "reported_state", "reported_ccn",
     "reported_event_id", "reported_survey_date", "source_observation_count",
@@ -319,13 +536,60 @@ def verify_opo_timeline(browser, width, base, root, output):
         expect(timeline.get_by_text(second[0] + " (current survey)", exact=True)).to_be_visible()
         page.reload()
         expect(timeline.get_by_text(second[0] + " (current survey)", exact=True)).to_be_visible()
-        for refused in [url(*first, state="FL"), url(*first, edition="0"*64), url(*first)+"&event=OTHER"]:
+        chosen = matches[second][0]
+        observation = normal.locator("#opo-exact-observation")
+        normal.get_by_role("link", name=f"Open OPO source observation {chosen[0]}", exact=True).press("Enter")
+        expect(observation).to_be_visible()
+        assert page.url == url(*second, row=chosen[0])
+        observed_heading = observation.get_by_role("heading", name="Requested OPO source observation")
+        expect(observed_heading).to_be_focused()
+        assert observed_heading.evaluate("el => { const r=el.getBoundingClientRect(); return r.top>=0 && r.bottom<=innerHeight; }")
+        page.screenshot(path=str(Path(output)/f"{width}-opo-exact-source-observation.png"), animations="disabled")
+        assert str(chosen[0]) in observation.locator("dd").all_text_contents()
+        assert (chosen[4] or "Not reported") in observation.locator("dd").all_text_contents()
+        assert normal.locator("#opo-results tbody td:first-child").all_text_contents() == [str(x[0]) for x in matches[second]]
+        with page.expect_download() as single_obs_dl:
+            observation.get_by_role("button", name="Export this OPO source observation", exact=True).click()
+        assert single_obs_dl.value.suggested_filename == "facilitysignal-opo-source-observation.csv"
+        exact_header = ["source_id", "source_sha256", "source_capture", *manifest["source"]["fields"]]
+        with open(single_obs_dl.value.path(), newline="", encoding="utf-8") as single_obs_file:
+            reader = csv.reader(single_obs_file)
+            assert next(reader) == exact_header
+            assert list(reader) == [["FS-021",version,capture,*[str(v) if v is not None else "" for v in chosen]]]
+        with page.expect_download() as exact_obs_dl:
+            normal.get_by_role("button", name="Export matching OPO observations", exact=True).click()
+        with open(exact_obs_dl.value.path(), newline="", encoding="utf-8") as obs_file:
+            reader = csv.reader(obs_file)
+            headers = next(reader)
+            assert headers[:3] == ["source_id", "source_sha256", "source_capture"]
+            assert list(reader) == [["FS-021",version,capture,*[str(v) if v is not None else "" for v in r]]
+                                   for r in matches[second]]
+        page.go_back()
+        expect(timeline).to_be_visible()
+        assert page.url == url(*second) and observation.count() == 0
+        page.go_forward()
+        expect(observation).to_be_visible()
+        page.reload()
+        expect(observation).to_be_visible()
+        with_row = url(*second, row=chosen[0])
+        normal.get_by_role("link", name="Open historical iQIES registry candidate", exact=True).click()
+        return_to_row = page.get_by_role("link", name="Back to exact OPO survey", exact=True)
+        expect(return_to_row).to_be_visible(timeout=30000)
+        assert urlsplit(return_to_row.get_attribute("href")).fragment == urlsplit(with_row).fragment
+        return_to_row.click()
+        expect(observation).to_be_visible()
+        assert page.url == with_row
+        for refused in [url(*first, state="FL"), url(*first, edition="0"*64), url(*first)+"&event=OTHER",
+                        url(*first,row=chosen[0]), url(*second,row=chosen[0])+"&row=4",
+                        base+"#opo-regulatory?row=4"]:
             page.goto(refused)
             expect(page.locator("#opo-history[data-ready=invalid]")).to_be_visible()
-            assert page.locator("#opo-exact-timeline").count() == 0
+            assert page.locator("#opo-exact-timeline").count() == 0 and observation.count() == 0
         assert not errors, errors
         return {"width": width, "rows": len(rows), "groups": len(order), "csv_parity": True,
-                "exact_back_forward_reload": True, "closure_refusals": 3, "narrow_timeline_fits": narrow_fit,
+                "exact_back_forward_reload": True, "exact_observation_verified": True,
+                "single_observation_csv_parity": True, "exact_observation_registry_roundtrip": True,
+                "closure_refusals": 6, "narrow_timeline_fits": narrow_fit,
                 "phone_count_labels_visible": phone_counts}
     finally:
         ctx.close()
@@ -2543,6 +2807,25 @@ try:
             sample=next(r for r in penalty_summary if r["coverage_status"]=="Matched historical source rows")
             en_panel.get_by_role("link",name=sample["provider_name"],exact=True).click();ready("facility")
             assert page.locator('select[name=regulatory_source]').input_value()=="penalties"
+            if b'function nursingPenaltyDetail' in (ROOT/"product/product.js").read_bytes():
+                verified_penalty=verify_nursing_penalty_row(page,width,BASE,sample,expected_penalties[sample["reported_state"],sample["ccn"]],regmanifest,OUT)
+                print("EXACT_NURSING_PENALTY",json.dumps(verified_penalty),flush=True)
+                if width in (390,1440):
+                    original_penalty_dossier=page.url
+                    dc,ds="145024","IL"
+                    db=ds+"-"+str(sum(map(ord,dc))%8)
+                    db_raw=(regroot/"shards"/(db+".json")).read_bytes()
+                    assert hashlib.sha256(db_raw).hexdigest()==regmanifest["shards"][db]["sha256"]
+                    dr=json.loads(db_raw)["records"][dc]["penalties"]
+                    assert next(x for x in dr if x[2]=="Payment Denial")==[2396,"2026-03-04","Payment Denial",None,None,"2026-04-02",68,"2026-10-01"]
+                    page.goto(BASE+"#facility?"+urlencode(dict(source="nursing",state=ds,ccn=dc,regulatory_source="penalties")));ready("facility")
+                    verified_denial=verify_nursing_penalty_row(page,width,BASE,{"ccn":dc,"reported_state":ds},dr,regmanifest,OUT,"Payment Denial")
+                    print("EXACT_NURSING_PENALTY",json.dumps(verified_denial),flush=True)
+                    if b"function nursingPenaltyDateContextLink" in (ROOT/"product/product.js").read_bytes():
+                        verify_nursing_penalty_date_context(page,width,BASE)
+                    if b'function nursingPenaltyChronologyReturn' in (ROOT/'product/product.js').read_bytes():
+                        verify_nursing_penalty_chronology(page,width,BASE,OUT)
+                    page.goto(original_penalty_dossier);ready("facility")
             page.get_by_role("link",name="Back to research",exact=True).click();ready("portfolio-evidence")
             assert en_panel.get_attribute("data-ready")=="true"
             assert "enforcement=1" in page.url and "source=nursing" in page.url
@@ -2594,6 +2877,47 @@ try:
             with open(dl.value.path(),newline="",encoding="utf-8") as f:scoped_list=list(csv.DictReader(f))
             assert scoped_list==[{"source":r["source"],"state":r["state"],"ccn":r["ccn"],"reported_name":r["name"],"saved_release":r["release"]} for r in expected_saved]
             capture("portfolio-filtered")
+            # Directory review uses exact live source keys, not captured names or inferred closure.
+            if width in (390,1440):
+                old=dict(expected_saved[0],name="Previously saved display name",release="2026-01-01")
+                page.evaluate("(r)=>localStorage.setItem('facilitysignal.public.portfolio.v1',JSON.stringify([r]))",old)
+                page.reload();ready("portfolio")
+                scoped_url=page.url
+                portfolio.get_by_role("link",name="Review directory changes",exact=True).click();ready("portfolio")
+                review=page.locator("#portfolio-directory-review[data-ready='true']")
+                expect(review.get_by_text("Exact record; different edition and reported name",exact=True)).to_be_visible()
+                directory_url=page.url
+                with page.expect_download() as dl:
+                    review.get_by_role("button",name="Export directory comparison CSV",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:result=list(csv.DictReader(f))
+                assert result==[{"source":old["source"],"reported_state":old["state"],"source_identifier":old["ccn"],"saved_directory_edition":old["release"],"saved_reported_name":old["name"],"verified_directory_edition":"2026-11-12","verified_reported_name":expected_saved[0]["name"],"directory_status":"Exact record; different edition and reported name"}]
+                assert page.evaluate("JSON.parse(localStorage.getItem('facilitysignal.public.portfolio.v1'))")==[old]
+                comparison=review.get_by_role("region",name="Saved provider directory comparison",exact=True)
+                comparison.scroll_into_view_if_needed()
+                card=comparison.get_by_role("article")
+                expect(card).to_have_count(1)
+                result_cell=card.get_by_text("Exact record; different edition and reported name",exact=True)
+                card_box=card.bounding_box()
+                result_box=result_cell.bounding_box()
+                assert card_box and result_box and card_box["x"] >= 0 and card_box["x"]+card_box["width"] <= width
+                assert result_box["y"] < card.locator("dl").bounding_box()["y"]
+                assert result_box["x"] >= card_box["x"] and result_box["x"]+result_box["width"] <= card_box["x"]+card_box["width"]+1
+                assert comparison.evaluate("(el)=>el.scrollWidth <= el.clientWidth")
+                assert card.locator("dl").evaluate("(el)=>el.scrollWidth <= el.clientWidth")
+                expect(card.locator("dt")).to_have_text(["Saved edition","Saved name","Verified edition","Current reported name"])
+                capture("portfolio-directory-review")
+                page.go_back();ready("portfolio")
+                assert page.url==scoped_url
+                page.go_forward();ready("portfolio")
+                assert page.url==directory_url
+                review.get_by_role("link",name=expected_saved[0]["name"],exact=True).click();ready("facility")
+                page.get_by_role("link",name="Back to research",exact=True).click();ready("portfolio")
+                assert page.url==directory_url
+                review.get_by_role("link",name="Back to saved portfolio",exact=True).click();ready("portfolio")
+                assert page.url==scoped_url
+                page.evaluate("(r)=>localStorage.setItem('facilitysignal.public.portfolio.v1',r)",original_storage)
+                page.reload();ready("portfolio")
+                assert portfolio.locator("tbody tr").count()==1
             portfolio.get_by_role("link",name="Investigate portfolio evidence",exact=True).click();ready("portfolio-evidence")
             assert page.get_by_text("1 of 1 exact published source records resolved",exact=False).count()==1
             page.get_by_role("link",name="Back to saved portfolio",exact=True).click();ready("portfolio")
@@ -3593,7 +3917,13 @@ try:
                     return
                 assert nd_current.locator("#nursing-date-context-records").get_attribute("role")=="region"
                 assert nd_current.locator("#nursing-date-context-records").get_attribute("tabindex")=="0"
-                assert nd_current.locator("#nursing-date-context-records tbody tr").first.locator("td").first.inner_text()==str(nd_expected[0][0])
+                nd_first=nd_current.locator("#nursing-date-context-records tbody tr").first.locator("td").first
+                nd_pos,nd_row=nd_expected[0]
+                if family=="penalties" and b"function nursingPenaltyEvidenceAction" in (ROOT/"product/product.js").read_bytes():
+                    expect(nd_first.get_by_role("link",name=f"View penalty, exact CMS source row {nd_row[0]}",exact=True)).to_have_text("View penalty")
+                    expect(nd_first.get_by_text(f"Position {nd_pos}",exact=True)).to_be_visible()
+                else:
+                    assert nd_first.inner_text()==str(nd_pos)
                 with page.expect_download() as nd_dl:nd_button.click()
                 assert nd_dl.value.suggested_filename=="facilitysignal-nursing-date-context.csv"
                 with open(nd_dl.value.path(),newline="",encoding="utf-8") as nd_file:nd_export=list(csv.DictReader(nd_file))
@@ -3664,7 +3994,27 @@ try:
                 expect(newest.locator('select[name=nursing_context_date]')).to_have_value("2026-05-19")
                 expect(newest.locator('select[name=nursing_context_axis]')).to_have_value("penalties:penalty_date")
                 assert newest.locator("#nursing-date-context-records tbody tr").count()==1
-                assert newest.locator("#nursing-date-context-records tbody a").count()==0
+                newest_links=newest.locator("#nursing-date-context-records tbody a")
+                if b"function nursingPenaltyDateContextLink" in (ROOT/"product/product.js").read_bytes():
+                    newest_ccn,newest_state="405034","PR"
+                    newest_bucket=newest_state+"-"+str(sum(map(ord,newest_ccn))%8)
+                    newest_pin=regmanifest["shards"][newest_bucket]
+                    newest_raw=(regroot/"shards"/(newest_bucket+".json")).read_bytes()
+                    assert len(newest_raw)==newest_pin["bytes"] and hashlib.sha256(newest_raw).hexdigest()==newest_pin["sha256"]
+                    newest_source=regmanifest["sources"]["penalties"]
+                    newest_rows=json.loads(newest_raw)["records"][newest_ccn]["penalties"]
+                    newest_date_index=newest_source["fields"].index("penalty_date")
+                    newest_ordinal,=map(lambda row:str(row[0]),(row for row in newest_rows if row[newest_date_index]=="2026-05-19"))
+                    expect(newest_links).to_have_count(1)
+                    newest_link=newest.get_by_role("link",name="View penalty, exact CMS source row "+newest_ordinal,exact=True)
+                    expect(newest_link).to_be_visible()
+                    newest_href=newest_link.get_attribute("href")
+                    assert newest_href.startswith("#nursing-penalty?")
+                    newest_q=parse_qs(urlsplit(newest_href[1:]).query)
+                    for name,value in dict(state=newest_state,ccn=newest_ccn,ordinal=newest_ordinal,date_field="penalty_date",date_ref="2026-05-19").items():
+                        assert newest_q[name]==[value]
+                else:
+                    expect(newest_links).to_have_count(0)
                 capture("nursing-date-context-newest-available-source")
                 page.goto(route+"&nursing_context_date=2026-05-19&nursing_context_axis=survey_dates:survey_date");ready("facility")
                 newest.wait_for()
@@ -4580,6 +4930,8 @@ try:
                 water_guidance_checks.append(verify_hospital_water_guidance(page,width,BASE,water_guidance_cases,qcorfields,OUT))
                 if b'out.id="hospital-earlier-water-history"' in (ROOT/"product/product.js").read_bytes():
                     water_guidance_checks[-1]["earlier_water_history"]=verify_hospital_earlier_water(page,width,BASE,qcorroot,qcormanifest,qcorfields,OUT)
+            if b'hospital-earlier-tag-history' in (ROOT/"product/product.js").read_bytes():
+                hospital_qcor_checks[-1]["earlier_matching_tag"]=verify_hospital_earlier_tag(page,width,BASE,qcorroot,qcormanifest,qcorfields,OUT)
             if WOODHULL_CARD_PRESENT:
                 woodhull_procurement_checks.append(verify_woodhull_procurement(page,width,BASE,OUT))
             # Native EMTALA uses the separately retained exact source pack, not a
@@ -5011,6 +5363,29 @@ try:
             page.go_forward(wait_until="domcontentloaded")
             expect(exact_screen).to_be_visible()
             page.reload(wait_until="domcontentloaded")
+            hop=exact_screen.get_by_role("link",name="Open historical CMS action row 5767",exact=True)
+            unscoped_hpt_href=cmp_exact[5767]
+            scoped_hpt=unscoped_hpt_href+"&"+urlencode({"notice":scoped_ref})
+            expect(hop).to_have_attribute("href",scoped_hpt)
+            hop.press("Enter")
+            ready("hpt-enforcement")
+            reciprocal=page.locator("#hpt-cmp-exact-reference")
+            scoped_back=reciprocal.get_by_role("link",name="Return to CMP notice reference 22.1",exact=True)
+            expect(scoped_back).to_have_attribute("href",scoped_ref)
+            page.reload(wait_until="domcontentloaded")
+            expect(scoped_back).to_have_attribute("href",scoped_ref)
+            scoped_back.scroll_into_view_if_needed();capture("cmp-hpt-scoped-return")
+            # Malformed or cross-reference context cannot replace the real association.
+            bad_note=scoped_ref.replace("row=22", "row=4")
+            for rejected in [bad_note,scoped_ref+"&q=duplicate","https://example.invalid/"]:
+                page.goto(BASE+unscoped_hpt_href+"&"+urlencode({"notice":rejected}))
+                ready("hpt-enforcement")
+                expect(scoped_back).to_have_count(0)
+                ordinary=reciprocal.get_by_role("link",name="Open CMP notice reference 22.1",exact=True)
+                expect(ordinary).to_have_attribute("href",scoped_ref.split("&q=",1)[0])
+            page.goto(BASE+scoped_hpt);ready("hpt-enforcement")
+            scoped_back.click();ready("cmp-notice")
+            expect(exact_screen).to_be_visible()
             return_to_scope=page.get_by_role("link",name="Return to filtered historical CMP references",exact=True)
             expect(return_to_scope).to_have_attribute("href",scoped)
             return_to_scope.click()
@@ -5898,12 +6273,114 @@ try:
                     page.goto(bad);ready("clia-regulatory")
                     assert page.locator("#clia-history[data-ready=invalid]").count()==1
                     assert page.locator("#clia-results").count()==0
+                page.goto(exact_url);ready("clia-regulatory")
+                empty_prior=page.locator("#clia-earlier-tags")
+                expect(empty_prior.get_by_text("No strictly earlier matching tags in the retained observations. This is not evidence of compliance.",exact=True)).to_be_visible()
+                assert empty_prior.get_by_role("button",name="Export earlier matching CLIA tags",exact=True).count()==0
+                earlier_anchor={"state":"AK","clia":"02D0663791","event":"WFWY11","date":"2021-11-07","edition":cliam["source"]["source_sha256"]}
+                earlier_url=BASE+"#clia-regulatory?"+urlencode(earlier_anchor)
+                page.goto(earlier_url);ready("clia-regulatory")
+                old=page.locator("#clia-earlier-tags")
+                old.locator("summary").click()
+                expect(old.get_by_text("Reported tag D2016",exact=True)).to_have_count(2)
+                assert old.evaluate("(el)=>el.scrollWidth <= el.clientWidth")
+                old.get_by_role("heading",name="Earlier matching CLIA tags",exact=True).scroll_into_view_if_needed()
+                capture("clia-earlier-matching-tags")
+                with page.expect_download() as dl:
+                    old.get_by_role("button",name="Export earlier matching CLIA tags",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:
+                    got=list(csv.DictReader(f))
+                assert [(x["source_ordinal"],x["reported_clia_id"],x["survey_event"],x["survey_date"],x["deficiency_tag"],x["anchor_survey_date"]) for x in got]==[
+                    ("4856","02D0663791","UE8311","2020-09-09","D2016","2021-11-07"),
+                    ("4859","02D0663791","3FWM11","2018-05-22","D2016","2021-11-07"),
+                ]
+                assert all(x["source_sha256"]==earlier_anchor["edition"] and x["row_kind"]=="nonmemo_tag" and x["reported_state"]=="AK" for x in got)
+                old.get_by_role("link",name="Open earlier survey UE8311 dated 2020-09-09, source row 4856",exact=True).click()
+                ready("clia-regulatory")
+                exact_prior_url=BASE+"#clia-regulatory?"+urlencode({**earlier_anchor,"event":"UE8311","date":"2020-09-09","source_row":4856})
+                assert page.url==exact_prior_url and page.locator("#clia-results tbody").get_by_text("4856",exact=True).count()==1
+                page.go_back();ready("clia-regulatory")
+                assert page.url==earlier_url
+                # The longest retained history must be fully navigable without
+                # requiring a spreadsheet or silently omitting older evidence.
+                large={**earlier_anchor,"state":"LA","clia":"19D0461975","event":"6P0Y11","date":"2024-10-11"}
+                large_url=BASE+"#clia-regulatory?"+urlencode(large)
+                anchor_tags={x[4] for x in cliarows["LA"] if (x[1],x[2],x[3])==(large["clia"],large["event"],large["date"]) and x[5]=="nonmemo_tag" and x[4]}
+                expected=[x for x in cliarows["LA"] if x[1]==large["clia"] and x[3]<large["date"] and x[5]=="nonmemo_tag"
+                          and x[4] in anchor_tags and x[6]=="LA" and x[7]=="qualified_postal_code" and x[2]]
+                expected.sort(key=lambda x:x[0])
+                expected.sort(key=lambda x:x[3],reverse=True)
+                assert len(expected)==51
+                page.goto(large_url);ready("clia-regulatory")
+                history=page.locator("#clia-earlier-tags")
+                history.locator("summary").press("Enter")
+                read_more=history.get_by_role("button",name="Show older matching observations",exact=True)
+                links=history.get_by_role("link",name=re.compile(r"^Open earlier survey "))
+                expect(links).to_have_count(12)
+                for shown in (24,36,48,51):
+                    read_more.press("Enter")
+                    expect(links).to_have_count(shown)
+                    expect(history.get_by_role("status")).to_have_text(f"Showing {shown} of 51 matching observations.")
+                    expect(links.nth(shown-((shown-1)%12+1))).to_be_focused()
+                assert read_more.count()==0 and history.evaluate("(el)=>el.scrollWidth <= el.clientWidth")
+                assert [x.rsplit(" ",1)[-1] for x in links.evaluate_all("(ls)=>ls.map(a=>a.getAttribute('aria-label'))")]==[str(x[0]) for x in expected]
+                capture("clia-older-history-last-batch")
+                with page.expect_download() as large_dl:
+                    history.get_by_role("button",name="Export earlier matching CLIA tags",exact=True).click()
+                with open(large_dl.value.path(),newline="",encoding="utf-8") as f:
+                    all_earlier=list(csv.DictReader(f))
+                assert [(x["source_ordinal"],x["survey_event"],x["survey_date"],x["deficiency_tag"]) for x in all_earlier]==[(str(x[0]),x[2],x[3],x[4]) for x in expected]
+                assert all(x["source_sha256"]==large["edition"] and x["reported_state"]=="LA" and x["anchor_survey_event"]==large["event"] for x in all_earlier)
+                last=expected[-1]
+                page.evaluate("history.replaceState({...history.state,cliaUnrelatedTest:'preserved'}, '')")
+                exact_last=BASE+"#clia-regulatory?"+urlencode({**large,"event":last[2],"date":last[3],"source_row":last[0]})
+                links.last.press("Enter");ready("clia-regulatory")
+                assert page.url==exact_last
+                observation=page.locator("#clia-exact-source-observation")
+                observation_heading=observation.get_by_role("heading",name="Requested CLIA source observation",exact=True)
+                expect(observation_heading).to_be_focused()
+                expect(observation_heading).to_be_in_viewport(ratio=1)
+                assert observation.evaluate("(el)=>Boolean(el.compareDocumentPosition(document.querySelector(\'#clia-history\')) & Node.DOCUMENT_POSITION_FOLLOWING)")
+                expect(observation).to_contain_text(str(last[0]))
+                expect(observation).to_contain_text(last[4])
+                expect(observation).to_contain_text(last[2])
+                expect(page.get_by_role("button",name="Export matching CLIA observations",exact=True)).to_be_enabled()
+                capture("clia-exact-requested-source-observation")
+                page.go_back();ready("clia-regulatory")
+                assert page.url==large_url
+                expect(history.locator("details")).to_have_attribute("open","")
+                expect(links).to_have_count(51)
+                expect(links.last).to_be_focused()
+                assert page.evaluate("history.state.cliaUnrelatedTest")=="preserved"
+                capture("clia-older-history-restored-back")
+                page.go_forward();ready("clia-regulatory")
+                assert page.url==exact_last
+                assert not page.evaluate("Boolean(history.state?.facilitySignalCliaEarlierTags?.open)")
+                expect(observation).to_contain_text(str(last[0]))
+                expect(observation_heading).to_be_focused()
+                expect(observation_heading).to_be_in_viewport(ratio=1)
+                page.reload();ready("clia-regulatory")
+                expect(observation_heading).to_be_focused()
+                expect(observation_heading).to_be_in_viewport(ratio=1)
+                expect(observation).to_contain_text(str(last[0]))
+                page.go_back();ready("clia-regulatory")
+                assert page.url==large_url
+                expect(links).to_have_count(51)
+                expect(links.last).to_be_focused()
                 exact_group_checked=True
                 exact_group_contract={"state":group_state,"clia":group_clia,"event":group_event,"reported_date":group_date,
                     "edition":cliam["source"]["source_sha256"],"export_ordinals":[x[0] for x in group_rows],
                     "memo_rows":sum(x[5]=="memo" for x in group_rows),"page_row_counts":[25,22],
                     "excluded_other_state":"MO","history_and_reload":True,"invalid_key_refusal":True,"visible_rows_and_export":True,
-                    "exact_registry_round_trip":True,"registry_source_ordinal":274628}
+                    "exact_registry_round_trip":True,"registry_source_ordinal":274628,"older_tag_browser_row_counts":[12,24,36,48,51],"older_tag_back_forward_preserved":True,
+                    "direct_source_observation":last[0],"source_observation_survives_reload":True,"requested_heading_focused_in_viewport":True}
+                page.goto(exact_last.replace("source_row="+str(last[0]),"source_row="+str(last[0])+"&source_row="+str(last[0])))
+                expect(page.locator("#clia-history[data-ready=invalid]")).to_be_visible()
+                expect(observation).to_have_count(0)
+                # The anchor ordinal is real, but belongs to another event/date.
+                page.goto(exact_last.replace("source_row="+str(last[0]),"source_row="+str(next(x[0] for x in cliarows["LA"] if (x[1],x[2],x[3])==(large["clia"],large["event"],large["date"])))))
+                expect(page.locator("#clia-history[data-ready=invalid]")).to_be_visible()
+                expect(observation).to_have_count(0)
             page.goto(BASE+"#clia-regulatory?"+urlencode({"state":"AK","q":"no-such-clia-829"}));ready("clia-regulatory")
             assert page.locator("#clia-results tbody tr").count()==0
             assert page.get_by_role("button",name="Export matching CLIA observations").is_disabled()
