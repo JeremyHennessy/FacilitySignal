@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 18, 12:20 UTC cycle: Hospital tag history mobile fit
+
+[Draft #776 layout repair and all-Arkansas source replay](../research/hospital_qcor_earlier_matching_tag_candidate_20261218.md#1220-utc-mobile-fit-and-arkansas-readback). Chromium at 390px found the new table pushed the page to 595px; the approved A0750 table fit. Only the public client layout selectors and their exact cache stamp changed. All eight Arkansas shards independently reproduce 619 earlier-row associations across 122 source-native keys. Standard verification passed; new seven-width browser candidate 50294029716 remains pending. No live change.
+
 ## December 18, 11:50 UTC cycle: Earlier matching hospital CMS deficiency tags
 
 [Draft #776 and sealed-source verification](../research/hospital_qcor_earlier_matching_tag_candidate_20261218.md) adds exact earlier history for the reported provider key, tag, tag type and subtype, with links and original-field export. The authenticated Arkansas shard oracle passed 315 eligible anchors and 52 earlier-row links. The candidate composes with recovery #771 in both orders. Seven-width candidate run 50289755988 is pending; no change to production or source admission.

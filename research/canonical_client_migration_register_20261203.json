@@ -1,4 +1,36 @@
 {
+  "hospital_earlier_matching_tag_mobile_repair_20261218_1220": {
+    "utc": "2026-12-18T12:21:48.937Z",
+    "exact_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "pr": 776,
+    "old_head": "8545d07a21585bda60b1468d326d622ff531b2f3",
+    "candidate_head": "d6098c342710300c6250195b2b7e6a802579781c",
+    "failed_run": 50289755988,
+    "failed_job": 155116642885,
+    "failed_mobile_width": [
+      390,
+      595
+    ],
+    "failed_artifact": 17223987256,
+    "failed_artifact_sha256": "59b5c17125affff843c31c47db7782feaa72c3303a0035cd67bdeb98f38f4cc5",
+    "crc_entries": 128,
+    "standard_run": 50294029647,
+    "standard_result": "success",
+    "new_browser_run": 50294029716,
+    "new_browser_result": "pending",
+    "arkansas": {
+      "shards": 8,
+      "provider_keys": 122,
+      "rows": 4012,
+      "eligible_anchors": 2621,
+      "with_earlier": 444,
+      "earlier_pairs": 619
+    },
+    "protected_shared_css_unchanged": true,
+    "production_changed": false,
+    "guard_run": 50140153775,
+    "reserved_recovery_pr": 771
+  },
   "hospital_earlier_matching_tag_candidate_20261218_1150": {
     "utc": "2026-12-18T11:54:06.371Z",
     "exact_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
