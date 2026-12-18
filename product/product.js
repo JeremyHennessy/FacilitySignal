@@ -3542,12 +3542,12 @@ function hptExactActionSelection(fragment){
  if(!fragment.startsWith("#hpt-enforcement?"))return null;
  const q=new URLSearchParams(fragment.slice("#hpt-enforcement?".length));
  if(!q.has("ordinal")&&!q.has("edition"))return null;
- const fields=["state","case","ordinal","edition"];
- need(q.size===fields.length&&fields.every(k=>q.getAll(k).length===1),"Invalid exact price-transparency action link. No broader lookup was substituted.");
+ const fields=["state","case","ordinal","edition"],hasNotice=q.has("notice");
+ need(q.size===fields.length+Number(hasNotice)&&fields.every(k=>q.getAll(k).length===1)&&(!hasNotice||q.getAll("notice").length===1),"Invalid exact price-transparency action link. No broader lookup was substituted.");
  const state=q.get("state"),caseId=q.get("case"),raw=q.get("ordinal"),edition=q.get("edition"),ordinal=Number(raw);
  need(baseline.manifest.jurisdictions.includes(state)&&/^\d{1,4}$/.test(caseId)&&/^[1-9]\d{0,4}$/.test(raw)&&ordinal<=13355&&/^[a-f0-9]{64}$/.test(edition),"Invalid exact price-transparency action link. No broader lookup was substituted.");
  need(edition===hptSource,"This exact price-transparency action belongs to a different source edition. No broader lookup was substituted.");
- return {state,caseId,ordinal,edition};
+ return {state,caseId,ordinal,edition,notice:q.get("notice")};
 }
 function hptExactActionHref(row){
  return route("hpt-enforcement",{state:row[6].trim().toUpperCase(),case:row[2],ordinal:row[0],edition:hptSource});
@@ -3631,7 +3631,7 @@ async function hptResearch(p,signal,epoch){
    const found=hptExactActionRow(rows,target);
    if(!found){sec.replaceChildren(node("h2",null,"Exact price-transparency action unavailable"),node("p","notice","No published CMS action matches this edition, jurisdiction, investigation and source row. No broader lookup was substituted."));sec.dataset.ready="invalid";return;}
    renderHptRows(sec,[found],m,state,null,0,{exactAction:target});
-   void appendExactCmpReturn(sec,found,signal,epoch);
+   void appendExactCmpReturn(sec,found,signal,epoch,target.notice);
   }else{
    const scoped=caseId?rows.filter(r=>r[2]===caseId):rows;
    renderHptRows(sec,scoped,m,state,null,0,{...hptListFilters(p),list:{caseId}});
@@ -3664,11 +3664,13 @@ const cmpActionPointers=Object.freeze({
  5777:["LA","2692","2025-05-13"],
  5778:["LA","2757","2025-03-17"]
 });
-function cmpExactHptHref(ref){
+function cmpExactHptHref(ref,scope={}){
  if(ref.actions.length!==1||!Number.isSafeInteger(ref.actions[0])||!Object.hasOwn(cmpActionPointers,ref.actions[0]))return "";
  const ordinal=ref.actions[0],[state,caseId,day]=cmpActionPointers[ordinal];
  if(ref.day!==day||!baseline.manifest.jurisdictions.includes(state))return "";
- return route("hpt-enforcement",{state,case:caseId,ordinal,edition:hptSource});
+ const context=cmpNoticeScope(scope);
+ return route("hpt-enforcement",{state,case:caseId,ordinal,edition:hptSource,
+  notice:Object.values(context).some(Boolean)?cmpReferencePath(ref,context):null});
 }
 function cmpActionCell(ref){
  const href=cmpExactHptHref(ref);
@@ -3791,16 +3793,25 @@ async function appendHptCaseCmpEvidence(parent,actions,state,caseId,signal,epoch
   sec.dataset.ready="unavailable"
  }
 }
-async function appendExactCmpReturn(sec,action,signal,epoch){
+function cmpScopedNoticeReturn(ref,notice){
+ if(typeof notice!=="string"||notice.length>2048||!notice.startsWith("#cmp-notice?"))return "";
+ const parsed=cmpReferenceRequest(notice);
+ if(!parsed||parsed.row!==ref.ordinal||parsed.ref!==ref.reference||!Object.values(parsed.scope).some(Boolean))return "";
+ const canonical=cmpReferencePath(ref,parsed.scope);
+ return notice===canonical?canonical:"";
+}
+async function appendExactCmpReturn(sec,action,signal,epoch,notice=null){
  if(action[9]!=="CMP Notice"||!Object.hasOwn(cmpActionPointers,action[0]))return;
  try{
   const {refs}=await cmpIndex(signal);
   if(epoch!==serial||signal.aborted)return;
   const ref=cmpReferenceForExactAction(action,refs);
   if(!ref)return;
+  const scoped=cmpScopedNoticeReturn(ref,notice);
   const related=panel("Related historical CMS notice reference",
    node("p","small","Exact reported name and action-date association across the retained editions; not a confirmed case or property identity."),
-   link("Open CMP notice reference "+ref.ordinal+"."+ref.reference,cmpReferencePath(ref),"button secondary"));
+   link((scoped?"Return to CMP notice reference ":"Open CMP notice reference ")+ref.ordinal+"."+ref.reference,
+    scoped||cmpReferencePath(ref),"button secondary"));
   related.id="hpt-cmp-exact-reference";sec.append(related)
  }catch{ /* Keep the independently loaded action visible; no substitute notice. */ }
 }
@@ -3823,7 +3834,7 @@ function cmpExactUnavailable(sec){
 function renderCmpExact(sec,ref,refs,m,scope){
  const result=add(node("section","panel"),node("h3",null,ref.label),facts([["Source row / reference",ref.ordinal+" / "+ref.reference],["Reported effective date",ref.effective],["Action date",ref.day],["Publisher review marker",ref.review?"Literal under-review marker":"No under-review marker"],["Document reference",cmpRefStates[ref.state]],["Historical action candidate row",ref.actions.length?ref.actions.join(", "):"No exact action candidate"],["Source edition",m.source.publisher_page_modified]]),button("Export this exact notice reference",()=>csv("facilitysignal-cmp-notice-"+ref.ordinal+"-"+ref.reference+".csv",cmpReferenceCsv([ref])),"secondary"));
  result.id="cmp-exact-reference";
- const actionHref=cmpExactHptHref(ref);
+ const actionHref=cmpExactHptHref(ref,scope);
  if(actionHref)result.append(link("Open historical CMS action row "+ref.actions[0],actionHref,"button secondary"));
  const others=refs.filter(x=>x.ordinal===ref.ordinal&&x.reference!==ref.reference);
  if(others.length)result.append(add(controls(),...others.map(x=>link("Other reference: "+x.day,cmpReferencePath(x,scope),"button secondary"))));
