@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 18 — Saved nursing portfolio penalty-date review candidate
+
+[#784](https://github.com/JeremyHennessy/FacilitySignal/pull/784) adds an inclusive reported-penalty window and a separate missing-date view using already-admitted CMS rows. Counts and both exports preserve the exact cohort and distinguish unavailable evidence from no matches. [Exact verification record](../research/portfolio_penalty_date_scope_candidate_20261218.md). Local tests passed; standard and seven-width browser candidate checks pending. No production release, source expansion or change to the #771 reservation.
+
 ## December 18 · Exact combined candidate passes browser qualification
 
 #783 passed standard and actual candidate Chromium on the unchanged #771 test base after the asset stamp repair: seven widths, 3,836 layout checks and 91 regulatory checks. Exact keyboard return and wrong-axis refusal verified. [Acceptance evidence](../research/combined_client_queue_rendered_acceptance_20261218.md) distinguishes candidate coverage, existing public FY2024 reports and the held deployment. Warm-hosted and legacy release qualification are not established; main and the lead reservation are unchanged.

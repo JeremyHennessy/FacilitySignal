@@ -1,4 +1,36 @@
 {
+  "portfolio_penalty_date_scope_candidate_20261218": {
+    "main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "pr": 784,
+    "candidate": "f8583af389d73637c2e329ea69fbb1b32c3b2a77",
+    "lead_reservation": 771,
+    "published": false,
+    "reuse_changed": false,
+    "checkpoint": "candidate_local_verified",
+    "underlying_observations": "Existing admitted October 28 CMS nursing penalties, exact state and CCN",
+    "verification": [
+      {
+        "id": 50413746737,
+        "name": "FacilitySignal canonical directory full restored runtime candidate",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 50413746702,
+        "name": "FacilitySignal verification",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 50413746704,
+        "name": "FacilitySignal greenfield product candidate",
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "next": "Verify exact standard and seven-width browser results with scoped restored CSV and return path; do not merge during recovery reservation.",
+    "evidence": "research/portfolio_penalty_date_scope_candidate_20261218.md"
+  },
   "combined_client_queue_rendered_acceptance_20261218": {
     "checked_utc": "2026-12-18T23:21:22.667Z",
     "status": "EXACT_COMBINED_CANDIDATE_CHROMIUM_ACCEPTED_NOT_DEPLOYED",
