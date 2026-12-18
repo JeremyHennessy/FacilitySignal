@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 18, 05:50 UTC cycle — All earlier laboratory links reconciled to their exact rows
+
+[National exact-link replay](../research/clia_exact_observation_national_replay_20261218.md): 18,400 historical links resolved to 13,684 individual CLIA observations; the same 18,400 out-of-event row requests were refused. All 6,239 CSV rowsets matched and reading-position reset/recovery passed across 165 long histories. These are offline checks of the exact candidate and previously public bytes, not hosted acceptance. Standard CI passed. Browser qualification and lead-owned #771 recovery are separate gates.
+
 ## December 18, 05:20 UTC cycle — Share the exact laboratory observation
 
 [Candidate evidence](../research/clia_older_history_exact_observation_20261218.md): the earlier-history link now opens the exact retained tag row rather than just its survey group. A sealed-source replay verified all 51 links, the exact requested observation, wrong-row refusal and unchanged full CSV. Rendered candidate acceptance is pending; no new data or deployment. Preserve the qualified predecessor and #771 recovery.

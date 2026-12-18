@@ -1,4 +1,26 @@
 {
+  "clia_exact_observation_national_20261218_0550": {
+    "utc": "2026-12-18T05:52:54.619Z",
+    "pr": 773,
+    "head": "2b3a5b8735000bdfe2bef26579bb536084c21791",
+    "standard_run": 50231589170,
+    "standard_result": "success",
+    "browser_run": 50231589149,
+    "source_artifact": 17150465168,
+    "jurisdictions": 56,
+    "retained_observations": 187643,
+    "source_event_groups": 82873,
+    "matching_groups": 6239,
+    "large_histories": 165,
+    "reveal_actions": 198,
+    "exact_links": 18400,
+    "distinct_linked_observations": 13684,
+    "cross_event_refusals": 18400,
+    "export_rowsets_reconciled": 6239,
+    "production_changed": false,
+    "recovery_pr": 771,
+    "receipt": "research/clia_exact_observation_national_replay_20261218.md"
+  },
   "clia_older_history_exact_observation_20261218_0520": {
     "utc": "2026-12-18T05:21:37.885Z",
     "pr": 773,
