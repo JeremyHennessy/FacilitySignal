@@ -1,4 +1,38 @@
 {
+  "clia_browser_qualification_and_serialization_20261218_0150": {
+    "draft_pr": 773,
+    "head": "a97c42da801cf7ff2fafab6792c57caa6b9592aa",
+    "standard_run": 50196175783,
+    "browser_run": 50196175460,
+    "browser_result": "success",
+    "artifact": 17183584683,
+    "artifact_sha256": "8c293aa706a5c626deb68eba0c2fcdd7f6af527ea6b8231280b4dcf2912c4707",
+    "crc_members": 1903,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 3762,
+    "regulatory_checks": 91,
+    "visually_inspected": [
+      390,
+      1440
+    ],
+    "large_case": {
+      "browser_verified": false,
+      "exact_candidate_panel_links": 12,
+      "serialized_rows": 51
+    },
+    "hosted_phase": "skipped",
+    "live": false,
+    "lead_recovery": 771,
+    "receipt": "research/clia_exact_browser_qualification_20261218.md"
+  },
   "regulatory_joint_candidate_replay_20261218_0120": {
     "base": "eeffe3b846d93abdf499d26bb8611025989f4524",
     "prs": {

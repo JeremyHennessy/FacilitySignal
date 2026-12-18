@@ -1,0 +1,45 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+const base=process.argv[2];
+assert.ok(base,'Supply sealed FacilitySignal runtime root');
+const J='product/product.js', root='web/cms-qcor-clia';
+const read=p=>fs.readFileSync(base+'/'+p);
+const code=read(J), hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+assert.equal(hash(code),'f61b5920dd0df7eb3a132226fb984b4d62e91a9b2fb220d32553c934166847ae');
+const m=JSON.parse(read(root+'/manifest.json')), shard=read(root+'/shards/LA.json');
+assert.equal(hash(shard),m.shards.LA.sha256);
+const rows=JSON.parse(shard).rows;
+const ref={state:'LA',clia:'19D0461975',event:'6P0Y11',date:'2024-10-11',edition:m.source.source_sha256};
+const group=rows.filter(x=>x[1]===ref.clia&&x[2]===ref.event&&x[3]===ref.date&&x[6]===ref.state&&x[7]==='qualified_postal_code');
+const tags=new Set(group.filter(x=>x[5]==='nonmemo_tag').map(x=>x[4]).filter(Boolean));
+const expect=rows.filter(x=>x[1]===ref.clia&&x[3]<ref.date&&x[6]===ref.state&&x[7]==='qualified_postal_code'&&x[5]==='nonmemo_tag'&&tags.has(x[4]))
+ .sort((a,b)=>b[3].localeCompare(a[3])||a[0]-b[0]);
+assert.equal(expect.length,51);
+let blob=null, downloaded=null;
+function fake(tagName){
+ return {tagName,attrs:{},kids:[],textContent:'',className:'',append(...kids){this.kids.push(...kids)},setAttribute(k,v){this.attrs[k]=v},
+ addEventListener(k,f){this[k+'Handler']=f},click(){downloaded=this.download},remove(){}};
+}
+const doc={getElementById:()=>null,createElement:fake,body:fake('body')};
+const urls={createObjectURL(b){blob=b;return 'blob:sealed-test'},revokeObjectURL(){}};
+const hooks=new Function('document','URL','setTimeout',code.toString().split('window.addEventListener("hashchange"')[0]+';return {cliaEarlierTagPanel};')(doc,urls,()=>{});
+const panel=hooks.cliaEarlierTagPanel(m,ref,group,rows);
+function all(n,tag){return [ ...(n.tagName===tag?[n]:[]),...n.kids.flatMap(x=>all(x,tag))];}
+assert.equal(all(panel,'summary')[0].textContent,'Open the 12 most recent matching observations');
+const links=all(panel,'a');
+assert.equal(links.length,12); 
+for(const [i,a] of links.entries()){
+ const r=expect[i], [route,q]=a.href.split('?');
+ assert.equal(route,'#clia-regulatory');
+ assert.deepEqual(Object.fromEntries(new URLSearchParams(q)),{...ref,event:r[2],date:r[3]});
+}
+const button=all(panel,'button')[0];assert.equal(button.textContent,'Export earlier matching CLIA tags');
+button.clickHandler();
+assert.equal(downloaded,'facilitysignal-clia-earlier-matching-tags.csv');
+const csv=await blob.text();
+const quote=v=>'"'+String(v??'').replace(/^(\s*[=+@-])/,"'$1").replace(/"/g,'""')+'"';
+const header=['source_id','source_sha256','source_capture','anchor_survey_event','anchor_survey_date',...m.source.fields];
+const trips=expect.map(r=>[m.source.source_id,ref.edition,m.source.source_capture,ref.event,ref.date,...r]);
+assert.equal(csv,[header,...trips].map(xs=>xs.map(quote).join(',')).join('\r\n')+'\r\n');
+console.log('PASS: exact candidate built 12 source links but serialized all 51 source rows, with identical order and provenance');

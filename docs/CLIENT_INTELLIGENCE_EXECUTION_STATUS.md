@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 18, 01:50 UTC — Laboratory seven-width candidate now passes
+
+[Exact candidate acceptance evidence](../research/clia_exact_browser_qualification_20261218.md): #773's standard and seven-width jobs both passed at the fixed head, with a validated 1,903-member artifact and visually inspected mobile/desktop evidence. On the largest public earlier-tag match, a separate exact panel and serializer test emitted all 51 records while showing 12 exact links; this large case was not browser-rendered. Nothing new is on Pages. Keep #773 and #772 behind lead-owned #771 recovery, then reconcile exact heads and verify live.
+
 ## December 18, 01:20 UTC — Three-candidate reconciliation and laboratory export boundary
 
 [Exact dry joint replay](../research/regulatory_candidate_joint_replay_20261218.md) composed #771, #772 and #773 in all six hunk orders with the protected CSS unchanged. Property scope still excludes F0880; six saved-directory states and the 56-shard laboratory replay pass. In 165 actual anchor groups the earlier-tag evidence exceeds the 12-row display, up to 51 observations for one exact Louisiana survey; the composed export builder retains every ordinal. Current hosted survey still uses the preceding script. Lead-owned #771 holds promotion; #773 exact standard verification passed while its new seven-width job was still running. No live expansion or combined browser claim.
