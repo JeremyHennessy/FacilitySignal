@@ -80,7 +80,9 @@ permissions:
 jobs:
   qualify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    # PR qualification can finish the full seven-width report near minute 40.
+    # Keep main and manual-run budgets unchanged, including all release gates.
+    timeout-minutes: ${{ github.event_name == 'pull_request' && 50 || 40 }}
     steps:
       - uses: actions/checkout@v4
         with:
