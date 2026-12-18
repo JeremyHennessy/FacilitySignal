@@ -277,6 +277,44 @@ def verify_nursing_penalty_date_context(page, width, base):
             expect(pane).to_have_count(0)
     print("EXACT_NURSING_PENALTY_DATE_CONTEXT",json.dumps({"width":width,"cases":len(cases),"qualified":True}),flush=True)
 
+def verify_nursing_penalty_chronology(page,width,base,output):
+    cases=[("PR","405034","10851","penalty_date","2026-05-19"),
+           ("IL","145024","2396","reported_payment_denial_start","2026-04-02"),
+           ("AZ","035092","99","reported_payment_denial_start","undated")]
+    for state,ccn,ordinal,field,ref in cases:
+        axis="penalties:"+field
+        scope=dict(nc_axis=axis,nc_mode="undated") if ref=="undated" else dict(nc_axis=axis,nc_from=ref,nc_to=ref)
+        route=base+"#facility?"+urlencode(dict(source="nursing",state=state,ccn=ccn,nursing_chronology="1",regulatory_focus="1",**scope))
+        page.goto(route)
+        chrono=page.locator("#nursing-chronology")
+        entry=chrono.get_by_role("link",name="Open exact penalty source row "+ordinal,exact=True)
+        expect(entry).to_be_visible(timeout=30000)
+        href=entry.get_attribute("href")
+        q=parse_qs(urlsplit(href[1:]).query)
+        assert (q["chronology"],q["date_field"],q["date_ref"],q["ordinal"])==(["1"],[field],[ref],[ordinal])
+        assert "nc_page" not in q
+        for key,value in scope.items():
+            assert q[key]==[value]
+        if state=="IL":
+            chrono.screenshot(path=str(output/f"{width}-nursing-chronology-exact-penalty.png"),animations="disabled")
+        entry.press("Enter")
+        pane=page.locator("#nursing-penalty-source")
+        expect(pane.get_by_text(ordinal,exact=True)).to_be_visible()
+        page.reload();expect(pane).to_be_visible()
+        page.get_by_role("link",name="Back to regulatory chronology",exact=True).click()
+        expect(entry).to_be_visible()
+        for key,value in scope.items():
+            expect(chrono.locator('[name="'+key+'"]')).to_have_value(value)
+        page.go_back();expect(pane).to_be_visible()
+        if width==390:
+            wrong=href.replace("nc_axis="+urlencode({"x":axis}).split("=",1)[1],"nc_axis=fire_citations%3Asurvey_date")
+            assert wrong!=href
+            page.goto(base+wrong)
+            expect(page.locator("main[data-ready=error]")).to_contain_text("Penalty row is outside the requested chronology scope")
+            expect(pane).to_have_count(0)
+    print("EXACT_NURSING_PENALTY_CHRONOLOGY",json.dumps({"width":width,"cases":len(cases)}),flush=True)
+
+
 
 OPO_TIMELINE_HEADERS = [
     "source_id", "source_sha256", "source_capture", "reported_state", "reported_ccn",
@@ -2613,6 +2651,8 @@ try:
                     print("EXACT_NURSING_PENALTY",json.dumps(verified_denial),flush=True)
                     if b"function nursingPenaltyDateContextLink" in (ROOT/"product/product.js").read_bytes():
                         verify_nursing_penalty_date_context(page,width,BASE)
+                    if b'function nursingPenaltyChronologyReturn' in (ROOT/'product/product.js').read_bytes():
+                        verify_nursing_penalty_chronology(page,width,BASE,OUT)
                     page.goto(original_penalty_dossier);ready("facility")
             page.get_by_role("link",name="Back to research",exact=True).click();ready("portfolio-evidence")
             assert en_panel.get_attribute("data-ready")=="true"
