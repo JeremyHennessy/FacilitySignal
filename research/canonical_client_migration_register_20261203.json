@@ -1,4 +1,37 @@
 {
+  "nursing_exact_penalty_browser_readback_20261218_1420": {
+    "utc": "2026-12-18T14:19:37.685675+00:00",
+    "status": "candidate_browser_pass_not_deployed",
+    "pr": 777,
+    "head": "1f0e850450ca9e1f35b73b87a5e96a47721c749d",
+    "main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "candidate_merge": "9faea7679137ff064bf6c3ea9441bd5d684998ab",
+    "standard": 50304654904,
+    "restored": "50304654808 skipped",
+    "browser_run": 50304655047,
+    "browser_job": 155167170497,
+    "artifact": 17232199014,
+    "artifact_bytes": 193022716,
+    "artifact_sha256": "6a1f73335fc582eb27487f83621c852be592779fd875d4decde3d663d61e78ad",
+    "archive_members_crc_ok": 1905,
+    "report_sha256": "1fa52958f352c1da21400a28c71d1e9a4129d4e6f6b2031b68286efbabb28143",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 3758,
+    "regulatory_checks": 91,
+    "fine_widths": 7,
+    "denial_widths": 2,
+    "served_js": "53da047d54cb5b48",
+    "served_client_css": "5fd3b54cd3187902",
+    "evidence": "research/nursing_exact_penalty_full_candidate_readback_20261218.md"
+  },
   "nursing_exact_penalty_joint_replay_20261218_1350": {
     "utc": "2026-12-18T13:50:06.357963+00:00",
     "exact_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
