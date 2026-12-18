@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 18, 06:20 UTC cycle — Lead with the exact laboratory observation
+
+[Rendered predecessor and focus correction](../research/clia_exact_observation_first_view_20261218.md): seven Chromium widths passed for the exact-row draft, but inspected 390 and 1440 screenshots showed the requested evidence below the initial viewport. The successor now puts the source card ahead of context and lands keyboard/viewport focus on its heading only after exact verification. Five isolated route/focus cases and asset tests passed; exact successor Chromium is running. Production is still the earlier survey-group view; no changes to source access, #771 or main.
+
 ## December 18, 05:50 UTC cycle — All earlier laboratory links reconciled to their exact rows
 
 [National exact-link replay](../research/clia_exact_observation_national_replay_20261218.md): 18,400 historical links resolved to 13,684 individual CLIA observations; the same 18,400 out-of-event row requests were refused. All 6,239 CSV rowsets matched and reading-position reset/recovery passed across 165 long histories. These are offline checks of the exact candidate and previously public bytes, not hosted acceptance. Standard CI passed. Browser qualification and lead-owned #771 recovery are separate gates.

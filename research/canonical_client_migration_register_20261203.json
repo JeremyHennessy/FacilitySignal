@@ -1,4 +1,38 @@
 {
+  "clia_exact_observation_first_view_20261218_0620": {
+    "utc": "2026-12-18T06:24:13.084Z",
+    "pr": 773,
+    "main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "qualified_predecessor": "2b3a5b8735000bdfe2bef26579bb536084c21791",
+    "predecessor_browser_run": 50231589149,
+    "predecessor_browser_job": 154922651107,
+    "predecessor_browser_artifact": 17199283664,
+    "archive_sha256": "59a215af59daeec92b70007661940a7299cbe9cab9a377019fd11aaf44e2f59c",
+    "crc_members": 1909,
+    "report_sha256": "19dc650212ef5546aac0ca32620e766c5f24e01fb901d8b8abc62bbc4480ff64",
+    "predecessor_status": "PASS",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 3774,
+    "regulatory_checks": 91,
+    "source_row_verified_in_browser": 65267,
+    "candidate_head": "29ea8ffcceac4b028c7703b5267ca1beceaee3a6",
+    "exact_focus_fixture_cases": 5,
+    "candidate_standard_run": 50239558293,
+    "candidate_browser_run": 50239558339,
+    "candidate_rendered": false,
+    "live_baseline_script": "product.js?v=53da047d54cb5b48",
+    "lead_recovery_pr": 771,
+    "production_changed": false,
+    "receipt": "research/clia_exact_observation_first_view_20261218.md"
+  },
   "clia_exact_observation_national_20261218_0550": {
     "utc": "2026-12-18T05:52:54.619Z",
     "pr": 773,
