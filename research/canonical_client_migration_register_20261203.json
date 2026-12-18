@@ -1,4 +1,58 @@
 {
+  "opo_exact_observation_full_candidate_readback_20261218_0920": {
+    "utc": "2026-12-18T09:21:32.262Z",
+    "exact_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "candidate_pr": 774,
+    "candidate_head": "58c1fe1837b9c63157b71de65462b76d57424950",
+    "lead_recovery_pr": 771,
+    "lead_recovery_head": "2cc9c9002f5f09d7ad3e4e1e8e9b836074a6e60e",
+    "main_release_guard": 50140153775,
+    "browser_run": 50260543602,
+    "browser_job": 155017832238,
+    "standard_run": 50260543504,
+    "restored_runtime_run": 50260543528,
+    "restored_runtime": "skipped",
+    "warm_preview": "skipped",
+    "archive_id": 17212876613,
+    "archive_sha256": "0e284683d62c5c0e3bb840e1d3cff3599560d9df5fdad48b3d547d1152a77ee1",
+    "archive_crc_members": 1908,
+    "report_sha256": "109e375712808a4488f786430fff8b2f3ccbc092147740adca9ae4bbe0b69fae",
+    "browser_widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "visual_widths": [
+      390,
+      1440
+    ],
+    "layout_checks": 3754,
+    "regulatory_checks": 91,
+    "browser_refusals": 42,
+    "exact_row_and_group_csv_each_width": true,
+    "registry_pin_roundtrip_each_width": true,
+    "composition_orders": 24,
+    "changed_path_replays": 21,
+    "candidate_heads": [
+      "2cc9c9002f5f09d7ad3e4e1e8e9b836074a6e60e",
+      "7970a1704091f7dbffcd31cb095961a7cc08b7d5",
+      "29ea8ffcceac4b028c7703b5267ca1beceaee3a6",
+      "58c1fe1837b9c63157b71de65462b76d57424950"
+    ],
+    "integrated_website_assets": {
+      "js_sha256": "5495e560eeb267dd3a4099929f2f3578f51155b233ecafba3be2863c4760b5c8",
+      "html_sha256": "8590049edfe2a4b5447fc71846a78d7c32889dda67a5ef923844c79bb0469bc6",
+      "tests_sha256": "7f7f8b7e615f7dd5d21dc92a3eba3636377d1541689863afa3ae736ad7ad4cb7"
+    },
+    "combined_chromium": false,
+    "live_asset_stamp": "53da047d54cb5b48",
+    "production_changed": false,
+    "report": "research/opo_exact_observation_full_candidate_readback_20261218.md"
+  },
   "opo_exact_observation_single_row_export_20261218_0850": {
     "utc": "2026-12-18T08:51:31.205Z",
     "exact_main": "eeffe3b846d93abdf499d26bb8611025989f4524",

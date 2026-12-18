@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 18, 09:20 UTC cycle: OPO single-observation Chromium and integration
+
+[Exact #774 verification](../research/opo_exact_observation_full_candidate_readback_20261218.md): one-row and group CSVs, focus, browser history and exact iQIES return pass at all seven Chromium widths. 390/1440 first views were inspected. Four candidate diffs still compose in all 24 orders and the combined sealed OPO oracle passes. Combined Chromium and hosted candidate acceptance remain open; lead-owned #771 and production are unchanged.
+
 ## December 18, 08:50 UTC cycle: OPO single-observation export
 
 [Candidate #774 adds a one-row evidence export](../research/opo_exact_observation_single_row_export_20261218.md) with the original CMS fields, capture time and source hash. All 917 exact rows and 917 full-group exports matched the sealed data offline; 1,842 invalid-route checks passed. The established earlier candidate passed seven Chromium widths. The new exact bytes require fresh browser results for the single-row CSV, focused view and complete iQIES return. No production or source change.
