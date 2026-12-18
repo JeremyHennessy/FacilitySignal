@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-18 17:50 UTC · chronology browser timing and focused candidate evidence
+
+[Draft #779](https://github.com/JeremyHennessy/FacilitySignal/pull/779) passed the three new chronology journeys on both mobile and desktop before the broad candidate job reached its 40-minute ceiling. Exact new head `a23a2866bd30f1fb0e3fcf240cfd06402c8733a1` changes only the read-only pull-request candidate ceiling to 48 minutes; main/other events remain at 40 and the guarded release is unchanged. [Retest](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50353859581) in progress. [Evidence](../research/nursing_penalty_chronology_browser_timeout_20261218.md).
+
 ## 2026-12-18 17:20 UTC · independent chronology queue composition
 
 The prior #771–#777 shared-file integration was extended with the exact #778 and #779 hunks. All 12 new JS/Python contexts were unique, composed JS and Python syntax passed, and 90,042 national chronology return checks passed on the composed JS. Exact #779 Chromium remains in progress; no release or branch queue was advanced. [Composition evidence](../research/nursing_penalty_chronology_queue_composition_20261218.md).

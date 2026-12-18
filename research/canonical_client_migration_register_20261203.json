@@ -1,4 +1,26 @@
 {
+  "nursing_chronology_candidate_timeout_20261218_1750": {
+    "checked_utc": "2026-12-18T17:52:12.107Z",
+    "status": "FOCUSED_CHROMIUM_PASS_FULL_JOB_TIMEOUT_RETEST",
+    "pr": 779,
+    "head": "a23a2866bd30f1fb0e3fcf240cfd06402c8733a1",
+    "prior_head": "8ada5e40e7d7c6f03585ef9390d46bf80f149299",
+    "prior_browser_run": 50342540636,
+    "failure_job": 155298614271,
+    "focused_widths": [
+      390,
+      1440
+    ],
+    "focused_cases_per_width": 3,
+    "artifact": 17249079323,
+    "artifact_sha256": "6b8708522aa9bb2999e797591a52eed7de60ddd09d893dd9a09e107f764bfe5f",
+    "artifact_members": 1889,
+    "full_report_present": false,
+    "retimed_candidate_run": 50353859581,
+    "standard_run": 50353859728,
+    "prod_guard_unchanged": true,
+    "deployed": false
+  },
   "nursing_chronology_queue_composition_20261218_1720": {
     "checked_utc": "2026-12-18T17:23:46.102Z",
     "status": "SHARED_FILE_COMPOSITION_AND_NATIONAL_REPLAY_PASS",
