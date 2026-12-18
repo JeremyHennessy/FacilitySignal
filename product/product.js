@@ -4976,22 +4976,46 @@ function cliaEarlierTagPanel(m,anchor,anchorRows,stateRows){
  const details=node("details");details.append(node("summary",null,"Open earlier matching observations"));
  const list=node("div","dossier-grid");
  const progress=node("p","small");progress.setAttribute("role","status");
- let shown=0;
- const more=button("Show older matching observations",()=>draw(true),"secondary");
- function draw(fromClick=false){
+ // Keep reading position on this exact browser entry, never in the shareable source URL.
+ const scope=JSON.stringify(cliaExactKeys.map(k=>anchor[k])),hrefAtRender=location.hash;
+ const historyKey="facilitySignalCliaEarlierTags",cache=history.state?.[historyKey];
+ const saved=cache?.scope===scope&&Number.isSafeInteger(cache.shown)&&cache.shown>=1&&cache.shown<=rows.length
+  &&(cache.shown===rows.length||cache.shown%12===0)?cache:null;
+ details.open=saved?.open===true;
+ let shown=0,selected=details.open&&Number.isSafeInteger(saved?.ordinal)?saved.ordinal:null,restoreLink=null;
+ function remember(){
+  if(!box.isConnected||location.hash!==hrefAtRender)return;
+  const prior=history.state;
+  const preserved=prior&&typeof prior==="object"&&!Array.isArray(prior)?prior:{};
+  try{history.replaceState({...preserved,[historyKey]:{scope,shown,open:details.open,ordinal:selected}},"")}
+  catch(_){/* A blocked history write must not block reading or opening the source. */}
+ }
+ const more=button("Show older matching observations",()=>{
+  selected=null;draw(shown+12)?.focus();remember();
+ },"secondary");
+ function draw(limit){
   let firstLink;
-  for(const x of rows.slice(shown,shown+12)){
+  const end=Math.min(limit,rows.length);
+  for(const x of rows.slice(shown,end)){
    const p=cliaExactRowRef(x),a=link("Open earlier survey "+p.event,route("clia-regulatory",p));
    a.setAttribute("aria-label","Open earlier survey "+p.event+" dated "+p.date+", source row "+x[0]);
+   a.addEventListener("click",event=>{
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    selected=x[0];remember()
+   });
+   if(x[0]===selected)restoreLink=a;
    firstLink??=a;
    list.append(add(node("article","panel"),node("strong",null,"Reported tag "+x[4]),facts([["Survey date",x[3]],["Source row",x[0]]]),a));
   }
-  shown=Math.min(shown+12,rows.length);
+  shown=end;
   progress.textContent="Showing "+n(shown)+" of "+n(rows.length)+" matching observations.";
-  if(fromClick)firstLink?.focus();
   if(shown===rows.length)more.remove();
+  return firstLink
  }
- details.append(list,progress,more);draw();box.append(details);return box
+ details.addEventListener("toggle",()=>{if(!details.open)selected=null;remember()});
+ details.append(list,progress,more);draw(saved?.shown??12);box.append(details);
+ if(restoreLink)queueMicrotask(()=>{if(box.isConnected&&location.hash===hrefAtRender&&details.open)restoreLink.focus()});
+ return box
 }
 function cliaSurveyUnavailable(sec){sec.replaceChildren(node("h2",null,cliaSurveyTitle),node("p","notice","Verified historical CLIA observations unavailable. No certification, compliance or facility association inferred."));sec.dataset.ready="error"}
 function cliaExactUnavailable(sec){

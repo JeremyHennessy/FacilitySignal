@@ -6,7 +6,7 @@ assert.ok(base,'Supply sealed FacilitySignal runtime root');
 const J='product/product.js', root='web/cms-qcor-clia';
 const read=p=>fs.readFileSync(base+'/'+p);
 const code=read(J), hash=b=>crypto.createHash('sha256').update(b).digest('hex');
-assert.equal(hash(code),'74bda28040814f24f7823a90f89804b287d0ebe30c3c738ccb0c8ef1c0634a57');
+assert.equal(hash(code),'f7133166236e34b0d0fd24afeb70da470aebb6ba5bc2617321631c5bfd6186fb');
 const m=JSON.parse(read(root+'/manifest.json')), shard=read(root+'/shards/LA.json');
 assert.equal(hash(shard),m.shards.LA.sha256);
 const rows=JSON.parse(shard).rows;
@@ -18,18 +18,21 @@ const expect=rows.filter(x=>x[1]===ref.clia&&x[3]<ref.date&&x[6]===ref.state&&x[
 assert.equal(expect.length,51);
 let blob=null, downloaded=null, focused=null;
 function fake(tagName){
- return {tagName,attrs:{},kids:[],textContent:'',className:'',append(...kids){this.kids.push(...kids)},setAttribute(k,v){this.attrs[k]=v},
+ return {tagName,isConnected:true,open:false,attrs:{},kids:[],textContent:'',className:'',append(...kids){this.kids.push(...kids)},setAttribute(k,v){this.attrs[k]=v},
  addEventListener(k,f){this[k+'Handler']=f},click(){downloaded=this.download},remove(){this.removed=true},focus(){focused=this}};
 }
 const doc={getElementById:()=>null,createElement:fake,body:fake('body')};
 const urls={createObjectURL(b){blob=b;return 'blob:sealed-test'},revokeObjectURL(){}};
-const hooks=new Function('document','URL','setTimeout',code.toString().split('window.addEventListener("hashchange"')[0]+';return {cliaEarlierTagPanel};')(doc,urls,()=>{});
+const history={state:{other:'preserved'},replaceState(state,title){assert.equal(title,'');this.state=state}};
+const location={hash:'#clia-regulatory?state=LA'};
+const hooks=new Function('document','URL','setTimeout','history','location',code.toString().split('window.addEventListener("hashchange"')[0]+';return {cliaEarlierTagPanel};')(doc,urls,()=>{},history,location);
 const panel=hooks.cliaEarlierTagPanel(m,ref,group,rows);
 function all(n,tag){if(n.removed)return [];return [ ...(n.tagName===tag?[n]:[]),...n.kids.flatMap(x=>all(x,tag))];}
 assert.equal(all(panel,'summary')[0].textContent,'Open earlier matching observations');
 assert.equal(all(panel,'a').length,12);
 const more=all(panel,'button').find(x=>x.textContent==='Show older matching observations');
 const status=all(panel,'p').find(x=>x.attrs.role==='status');
+all(panel,'details')[0].open=true;
 let prior=12;
 for(const count of [24,36,48,51]){
  more.clickHandler();
@@ -55,3 +58,31 @@ const header=['source_id','source_sha256','source_capture','anchor_survey_event'
 const trips=expect.map(r=>[m.source.source_id,ref.edition,m.source.source_capture,ref.event,ref.date,...r]);
 assert.equal(csv,[header,...trips].map(xs=>xs.map(quote).join(',')).join('\r\n')+'\r\n');
 console.log('PASS: exact candidate built all 51 source links in five batches and serialized all 51 source rows, with identical order and provenance');
+
+links.at(-1).clickHandler({button:0,ctrlKey:true});
+assert.equal(history.state.facilitySignalCliaEarlierTags.ordinal,null);
+links.at(-1).clickHandler({button:0});
+assert.equal(history.state.other,'preserved');
+assert.equal(history.state.facilitySignalCliaEarlierTags.ordinal,expect.at(-1)[0]);
+const scoped=structuredClone(history.state);
+for(const mutate of [state=>state.facilitySignalCliaEarlierTags.scope+='!',state=>state.facilitySignalCliaEarlierTags.shown=1001,state=>state.facilitySignalCliaEarlierTags.shown=13]){
+ history.state=structuredClone(scoped);mutate(history.state);focused=null;
+ const wrong=hooks.cliaEarlierTagPanel(m,ref,group,rows);await Promise.resolve();
+ assert.equal(all(wrong,'a').length,12);assert.equal(all(wrong,'details')[0].open,false);assert.equal(focused,null);
+}
+history.state=structuredClone(scoped);
+const restored=hooks.cliaEarlierTagPanel(m,ref,group,rows);await Promise.resolve();
+assert.equal(all(restored,'details')[0].open,true);
+assert.equal(all(restored,'a').length,51);
+assert.equal(focused,all(restored,'a').at(-1));
+focused=null;
+const detached=hooks.cliaEarlierTagPanel(m,ref,group,rows);detached.isConnected=false;await Promise.resolve();
+assert.equal(focused,null);
+const failWrite=history.replaceState;history.replaceState=()=>{throw Error('history unavailable')};
+assert.doesNotThrow(()=>all(restored,'a').at(-1).clickHandler({button:0}));
+history.replaceState=failWrite;
+all(restored,'details')[0].open=false;all(restored,'details')[0].toggleHandler();
+assert.equal(history.state.facilitySignalCliaEarlierTags.open,false);
+const closed=hooks.cliaEarlierTagPanel(m,ref,group,rows);
+assert.equal(all(closed,'a').length,51);assert.equal(all(closed,'details')[0].open,false);
+console.log('PASS: exact history restores disclosure, count, and focused source; invalid scope, count, detached DOM, modifier click, failed history writes and unrelated state tested');

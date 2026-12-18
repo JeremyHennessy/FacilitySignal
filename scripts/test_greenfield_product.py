@@ -5927,16 +5927,30 @@ try:
                 assert [(x["source_ordinal"],x["survey_event"],x["survey_date"],x["deficiency_tag"]) for x in all_earlier]==[(str(x[0]),x[2],x[3],x[4]) for x in expected]
                 assert all(x["source_sha256"]==large["edition"] and x["reported_state"]=="LA" and x["anchor_survey_event"]==large["event"] for x in all_earlier)
                 last=expected[-1]
-                links.last.click();ready("clia-regulatory")
-                assert page.url==BASE+"#clia-regulatory?"+urlencode({**large,"event":last[2],"date":last[3]})
+                page.evaluate("history.replaceState({...history.state,cliaUnrelatedTest:'preserved'}, '')")
+                exact_last=BASE+"#clia-regulatory?"+urlencode({**large,"event":last[2],"date":last[3]})
+                links.last.press("Enter");ready("clia-regulatory")
+                assert page.url==exact_last
                 page.go_back();ready("clia-regulatory")
                 assert page.url==large_url
+                expect(history.locator("details")).to_have_attribute("open","")
+                expect(links).to_have_count(51)
+                expect(links.last).to_be_focused()
+                assert page.evaluate("history.state.cliaUnrelatedTest")=="preserved"
+                capture("clia-older-history-restored-back")
+                page.go_forward();ready("clia-regulatory")
+                assert page.url==exact_last
+                assert not page.evaluate("Boolean(history.state?.facilitySignalCliaEarlierTags?.open)")
+                page.go_back();ready("clia-regulatory")
+                assert page.url==large_url
+                expect(links).to_have_count(51)
+                expect(links.last).to_be_focused()
                 exact_group_checked=True
                 exact_group_contract={"state":group_state,"clia":group_clia,"event":group_event,"reported_date":group_date,
                     "edition":cliam["source"]["source_sha256"],"export_ordinals":[x[0] for x in group_rows],
                     "memo_rows":sum(x[5]=="memo" for x in group_rows),"page_row_counts":[25,22],
                     "excluded_other_state":"MO","history_and_reload":True,"invalid_key_refusal":True,"visible_rows_and_export":True,
-                    "exact_registry_round_trip":True,"registry_source_ordinal":274628,"older_tag_browser_row_counts":[12,24,36,48,51]}
+                    "exact_registry_round_trip":True,"registry_source_ordinal":274628,"older_tag_browser_row_counts":[12,24,36,48,51],"older_tag_back_forward_preserved":True}
             page.goto(BASE+"#clia-regulatory?"+urlencode({"state":"AK","q":"no-such-clia-829"}));ready("clia-regulatory")
             assert page.locator("#clia-results tbody tr").count()==0
             assert page.get_by_role("button",name="Export matching CLIA observations").is_disabled()
