@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-18 · exact keyboard return integrates with the qualified product queue
+
+Offline integration of [#782](https://github.com/JeremyHennessy/FacilitySignal/pull/782) with #771–781 reconstructed 48 original patch files and 99 hunks against their pinned GitHub blobs. The composed product passed asset stamping and 90,042 national chronology focus/return checks. Candidate standard CI passed; its seven-width Chromium job was running when checked. No production or lead-branch change. [Evidence](../research/client_intelligence_queue_keyboard_integration_20261218.md).
+
 ## 2026-12-18 20:50 UTC · mobile chronology fit verified; keyboard return candidate
 
 [Draft #781](https://github.com/JeremyHennessy/FacilitySignal/pull/781) passed seven-width Chromium. Independent screenshots confirm the full label is visible and the exact CMS wording remains in the rows. [Draft #782](https://github.com/JeremyHennessy/FacilitySignal/pull/782) restores keyboard focus on explicit return to the same source action; national route and focus-token replay passed, Chromium pending. No release or lead-branch changes. [Evidence](../research/nursing_chronology_keyboard_return_candidate_20261218.md).

@@ -1,4 +1,27 @@
 {
+  "client_intelligence_queue_keyboard_integration_20261218": {
+    "checked_utc": "2026-12-18T21:23:16.494Z",
+    "status": "CHANGED_FILES_COMPOSED_NATIONAL_SOURCE_REPLAY_PASS_BROWSER_PENDING",
+    "pr": 782,
+    "head": "2e69773d2bbfc2658e1ddf62f9d65d0bfa77e15f",
+    "browser": 50386365335,
+    "standard": 50386365509,
+    "main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "exact_reconstructed_patches": 48,
+    "exact_hunks": 99,
+    "composed_paths": 14,
+    "composed_js_sha256": "6df05b359ea30bf5127a8745f69ecd68356a21efd3c3a53673a204c87ce2a46b",
+    "composed_html_sha256": "bdbcce2b7775356777597acd71a5b454cc4396566921cd10448e936b33cb5fd4",
+    "composed_browser_test_sha256": "9c38f3b69730cbb088c1620613d0a42f261bbc2bd385219107bb832e2a2226da",
+    "shards": 415,
+    "penalties": 15007,
+    "chronology_returns": 90042,
+    "wrong_scope_refusals": 60028,
+    "unchanged_date_actions": 30014,
+    "release_owner_pr": 771,
+    "production_changed": false,
+    "evidence": "research/client_intelligence_queue_keyboard_integration_20261218.md"
+  },
   "nursing_chronology_keyboard_return_candidate_20261218_2050": {
     "checked_utc": "2026-12-18T20:54:57.775Z",
     "status": "PARENT_MOBILE_BROWSER_ACCEPTED_EXACT_KEYBOARD_RETURN_CANDIDATE",
