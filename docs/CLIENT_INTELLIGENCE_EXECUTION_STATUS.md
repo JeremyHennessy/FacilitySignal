@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 18, 15:20 UTC cycle: Exact penalty date-context drill-down
+
+[Stacked draft #778](../research/nursing_penalty_date_context_candidate_20261218.md) opens exact CMS rows from the provider date table and returns to the same reported date reference or undated state. Replayed all 30,014 applicable date references against the approved public pack. Browser qualification pending; nothing deployed.
+
 ## December 18, 14:50 UTC cycle: National exact nursing penalty replay
 
 [All 15,007 retained penalty rows](../research/nursing_penalty_full_public_pack_exact_readback_20261218.md) reproduced the exact candidate’s identity, export payload and return scope against all 415 public shards. This expands data qualification only; no live change.
