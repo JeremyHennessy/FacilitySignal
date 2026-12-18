@@ -194,6 +194,53 @@ def verify_hospital_earlier_water(page,width,base,root,manifest,fields,out):
     return {"width":width,"source_ordinals":[focal[0],prior[0]],"export_exact":True,"history_and_empty_state":True}
 
 
+
+def verify_nursing_penalty_row(page, width, base, sample, source_rows, manifest, output, target_kind=None):
+    """Browse from an authenticated portfolio member through the filtered dossier to an exact penalty."""
+    ccn,state=sample["ccn"],sample["reported_state"]
+    packpin=hashlib.sha256((ROOT/"web"/"cms-nursing-regulatory"/"manifest.json").read_bytes()).hexdigest()
+    source=manifest["sources"]["penalties"]
+    raw=next(v for v in source_rows if v[2]==target_kind) if target_kind else source_rows[0]
+    ordinal=str(raw[0])
+    kind=raw[2].lower()
+    history=page.locator("#nursing-regulatory-history")
+    expect(history).to_be_visible(timeout=30000)
+    history.get_by_label("Search selected regulatory records").fill(kind)
+    history.get_by_role("button",name="Apply filters",exact=True).click()
+    selected=history.get_by_role("link",name=f"Open penalty source row {ordinal}",exact=True)
+    expect(selected).to_be_visible()
+    original=page.url
+    href=selected.get_attribute("href")
+    q=parse_qs(urlsplit(href[1:]).query)
+    assert q["ccn"]==[ccn] and q["state"]==[state] and q["edition"]==[manifest["release"]] and q["pack"]==[packpin] and q["ordinal"]==[ordinal]
+    selected.press("Enter")
+    panel=page.locator("#nursing-penalty-source")
+    expect(panel).to_be_visible(timeout=30000)
+    expect(panel.get_by_text(ordinal,exact=True)).to_be_visible()
+    expect(panel).to_contain_text("not an outstanding balance")
+    assert panel.evaluate("e=>document.documentElement.scrollWidth<=innerWidth+1&&e.getBoundingClientRect().right<=innerWidth+1")
+    with page.expect_download() as dl:
+        panel.get_by_role("button",name="Export exact nursing penalty row (CSV)",exact=True).click()
+    with open(dl.value.path(),newline="",encoding="utf-8") as stream:
+        record,=list(csv.DictReader(stream))
+    assert [record[k] for k in source["fields"]]==[hha_csv(v) for v in raw]
+    assert (record["ccn"],record["reported_state"],record["dataset_id"],record["source_sha256"],record["pack_manifest_sha256"],record["association"])==(ccn,state,source["dataset"],source["source_sha256"],packpin,"exact_ccn_state")
+    if width in (390,1440):
+        panel.screenshot(path=str(output/f"{width}-nursing-exact-penalty-{ordinal}.png"),animations="disabled")
+    page.reload();expect(panel).to_be_visible()
+    page.get_by_role("link",name="Back to provider penalties",exact=True).click()
+    expect(selected).to_be_visible()
+    expect(history.get_by_label("Search selected regulatory records")).to_have_value(kind)
+    page.go_back();expect(panel).to_be_visible()
+    if width==390:
+        for bad in (href+"&ordinal="+ordinal,href.replace(packpin,"f"*64),href.replace("ordinal="+ordinal,"ordinal=99999999")):
+            page.goto(base+bad)
+            expect(page.locator("main[data-ready=error]")).to_be_visible(timeout=30000)
+            expect(panel).to_have_count(0)
+    page.goto(original);expect(selected).to_be_visible()
+    return {"width":width,"ccn":ccn,"state":state,"ordinal":ordinal,"type":raw[2],"retained_csv_exact":True,"filtered_dossier_return":True}
+
+
 OPO_TIMELINE_HEADERS = [
     "source_id", "source_sha256", "source_capture", "reported_state", "reported_ccn",
     "reported_event_id", "reported_survey_date", "source_observation_count",
@@ -2513,6 +2560,21 @@ try:
             sample=next(r for r in penalty_summary if r["coverage_status"]=="Matched historical source rows")
             en_panel.get_by_role("link",name=sample["provider_name"],exact=True).click();ready("facility")
             assert page.locator('select[name=regulatory_source]').input_value()=="penalties"
+            if b'function nursingPenaltyDetail' in (ROOT/"product/product.js").read_bytes():
+                verified_penalty=verify_nursing_penalty_row(page,width,BASE,sample,expected_penalties[sample["reported_state"],sample["ccn"]],regmanifest,OUT)
+                print("EXACT_NURSING_PENALTY",json.dumps(verified_penalty),flush=True)
+                if width in (390,1440):
+                    original_penalty_dossier=page.url
+                    dc,ds="145024","IL"
+                    db=ds+"-"+str(sum(map(ord,dc))%8)
+                    db_raw=(regroot/"shards"/(db+".json")).read_bytes()
+                    assert hashlib.sha256(db_raw).hexdigest()==regmanifest["shards"][db]["sha256"]
+                    dr=json.loads(db_raw)["records"][dc]["penalties"]
+                    assert next(x for x in dr if x[2]=="Payment Denial")==[2396,"2026-03-04","Payment Denial",None,None,"2026-04-02",68,"2026-10-01"]
+                    page.goto(BASE+"#facility?"+urlencode(dict(source="nursing",state=ds,ccn=dc,regulatory_source="penalties")));ready("facility")
+                    verified_denial=verify_nursing_penalty_row(page,width,BASE,{"ccn":dc,"reported_state":ds},dr,regmanifest,OUT,"Payment Denial")
+                    print("EXACT_NURSING_PENALTY",json.dumps(verified_denial),flush=True)
+                    page.goto(original_penalty_dossier);ready("facility")
             page.get_by_role("link",name="Back to research",exact=True).click();ready("portfolio-evidence")
             assert en_panel.get_attribute("data-ready")=="true"
             assert "enforcement=1" in page.url and "source=nursing" in page.url
