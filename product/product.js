@@ -4971,11 +4971,13 @@ function cliaExactObservation(rows,ref,ordinal){
  return hits.length===1?hits[0]:null
 }
 function cliaExactObservationPanel(row){
- const box=add(node("section","panel"),node("h3",null,"Requested CLIA source observation"),
+ const heading=node("h2",null,"Requested CLIA source observation");heading.tabIndex=-1;
+ heading.id="clia-exact-source-observation-title";
+ const box=add(node("section","panel"),heading,
   facts([["Source row",row[0]],["Reported tag",row[4]],["Record kind",cliaSurveyKinds[row[5]]],
    ["Reported survey date",row[3]],["Survey event ID",row[2]],["Reported CLIA identifier",row[1]]]),
   node("p","small","This is the exact retained observation requested by the link. The parent survey group and complete export are below."));
- box.id="clia-exact-source-observation";
+ box.id="clia-exact-source-observation";box.setAttribute("aria-labelledby",heading.id);
  return box
 }
 function cliaEarlierTagRows(stateRows,anchor,anchorRows){
@@ -5048,7 +5050,8 @@ function cliaExactUnavailable(sec,requestedSourceRow=false){
  sec.dataset.ready="invalid"
 }
 async function cliaSurveyResearch(p,signal,epoch){
- app.append(pagehead("Discover / historical regulatory evidence","CLIA laboratory survey research","Inspect qualified source-native laboratory surveys, reported tags and separately qualified registry associations."),panel("Related research",link("CMS certification registry research",route("certification-registry",{registry:"clia"}),"button secondary"),link("Additional QCOR research",route("additional-regulatory"),"button secondary")));
+ const related=panel("Related research",link("CMS certification registry research",route("certification-registry",{registry:"clia"}),"button secondary"),link("Additional QCOR research",route("additional-regulatory"),"button secondary"));
+ app.append(pagehead("Discover / historical regulatory evidence","CLIA laboratory survey research","Inspect qualified source-native laboratory surveys, reported tags and separately qualified registry associations."),related);
  const sec=panel(cliaSurveyTitle,node("p","loading","Checking qualified historical CLIA records…"));sec.id="clia-history";app.append(sec);
  const exactRequest=cliaExactRouteRef(new URLSearchParams(location.hash.slice(location.hash.indexOf("?")+1)));
  if(exactRequest===null){cliaExactUnavailable(sec);return}
@@ -5063,7 +5066,11 @@ async function cliaSurveyResearch(p,signal,epoch){
    const observation=cliaExactObservation(rows,exactGroup,ordinal);
    if(!rows.length||(ordinal!==null&&!observation)){cliaExactUnavailable(sec,ordinal!==null);return}
    sec.replaceChildren(node("h2",null,"Exact reported CLIA survey group"),cliaSurveyLimit(),facts([["Reported CLIA identifier",clia],["Reported jurisdiction",state],["Survey event ID",event],["Reported survey date",date],["Source capture",m.source.source_capture.slice(0,10)],["Historical registry period",m.source.certification_period]]),link("Search this laboratory's historical observations",route("clia-regulatory",{state,q:clia}),"button secondary"));
-   if(observation)sec.append(cliaExactObservationPanel(observation));
+   if(observation){
+    const card=cliaExactObservationPanel(observation);app.insertBefore(card,related);
+    const heading=card.firstElementChild;heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:"center",inline:"nearest"});
+   }
    renderCliaSurveyRows(sec,m,rows,{exactGroup:true});sec.append(cliaEarlierTagPanel(m,exactGroup,rows,stateRows),provenance("CMS QCOR CLIA 2567 structured workbook",m.source.source_url));sec.dataset.ready="true";
    await appendExactCliaRegistry(sec,exactGroup,m,rows,signal,epoch);return
   }

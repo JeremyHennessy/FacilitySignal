@@ -5932,6 +5932,10 @@ try:
                 links.last.press("Enter");ready("clia-regulatory")
                 assert page.url==exact_last
                 observation=page.locator("#clia-exact-source-observation")
+                observation_heading=observation.get_by_role("heading",name="Requested CLIA source observation",exact=True)
+                expect(observation_heading).to_be_focused()
+                expect(observation_heading).to_be_in_viewport(ratio=1)
+                assert observation.evaluate("(el)=>Boolean(el.compareDocumentPosition(document.querySelector(\'#clia-history\')) & Node.DOCUMENT_POSITION_FOLLOWING)")
                 expect(observation).to_contain_text(str(last[0]))
                 expect(observation).to_contain_text(last[4])
                 expect(observation).to_contain_text(last[2])
@@ -5948,7 +5952,11 @@ try:
                 assert page.url==exact_last
                 assert not page.evaluate("Boolean(history.state?.facilitySignalCliaEarlierTags?.open)")
                 expect(observation).to_contain_text(str(last[0]))
+                expect(observation_heading).to_be_focused()
+                expect(observation_heading).to_be_in_viewport(ratio=1)
                 page.reload();ready("clia-regulatory")
+                expect(observation_heading).to_be_focused()
+                expect(observation_heading).to_be_in_viewport(ratio=1)
                 expect(observation).to_contain_text(str(last[0]))
                 page.go_back();ready("clia-regulatory")
                 assert page.url==large_url
@@ -5960,7 +5968,7 @@ try:
                     "memo_rows":sum(x[5]=="memo" for x in group_rows),"page_row_counts":[25,22],
                     "excluded_other_state":"MO","history_and_reload":True,"invalid_key_refusal":True,"visible_rows_and_export":True,
                     "exact_registry_round_trip":True,"registry_source_ordinal":274628,"older_tag_browser_row_counts":[12,24,36,48,51],"older_tag_back_forward_preserved":True,
-                    "direct_source_observation":last[0],"source_observation_survives_reload":True}
+                    "direct_source_observation":last[0],"source_observation_survives_reload":True,"requested_heading_focused_in_viewport":True}
                 page.goto(exact_last.replace("source_row="+str(last[0]),"source_row="+str(last[0])+"&source_row="+str(last[0])))
                 expect(page.locator("#clia-history[data-ready=invalid]")).to_be_visible()
                 expect(observation).to_have_count(0)
