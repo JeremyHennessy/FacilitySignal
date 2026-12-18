@@ -2540,6 +2540,63 @@ try:
                     assert any((r["reported_state"]+"-"+str(sum(map(ord,r["ccn"]))%8))!=bad_bucket and r["coverage_status"]!="Source unavailable" for r in partial)
                 finally:
                     err_ctx.close()
+            if width in (390,1440):
+                from datetime import date as penalty_calendar_date
+                def valid_penalty_day(x):
+                    if not isinstance(x,str) or len(x)!=10:return False
+                    try:return penalty_calendar_date.fromisoformat(x).isoformat()==x
+                    except ValueError:return False
+                sample_dates=sorted({r[1] for group in expected_penalties.values() for r in group if valid_penalty_day(r[1])})
+                assert len(sample_dates)>1
+                day=sample_dates[len(sample_dates)//2]
+                cohort={k:[r for r in group if r[1]==day] for k,group in expected_penalties.items()}
+                all_dates=page.url
+                en_panel.get_by_label("Reported penalty date from",exact=True).fill(day)
+                en_panel.get_by_label("Reported penalty date through",exact=True).fill(day)
+                en_panel.get_by_role("button",name="Apply penalty date scope",exact=True).click();ready("portfolio-evidence")
+                en_panel.locator("table").wait_for()
+                assert en_panel.get_by_label("Reported penalty date from",exact=True).input_value()==day
+                assert en_panel.get_by_label("Reported penalty date through",exact=True).input_value()==day
+                assert f"enf_from={day}" in page.url and f"enf_through={day}" in page.url
+                with page.expect_download() as dl:
+                    en_panel.get_by_role("button",name="Export nursing enforcement summary",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:scoped_summary=list(csv.DictReader(f))
+                assert len(scoped_summary)==len(ids) and {(x["reported_state"],x["ccn"]) for x in scoped_summary}==ids
+                for x in scoped_summary:
+                    key=x["reported_state"],x["ccn"]
+                    row=cohort[key];original=expected_penalties[key]
+                    assert x["coverage_status"]==("Matched source rows in selected date scope" if row else "Historical rows exist; none in selected date scope" if original else "No matching historical rows")
+                    assert x["fine_source_rows"]==(str(sum(r[2]=="Fine" for r in row)) if original else "")
+                    assert x["payment_denial_source_rows"]==(str(sum(r[2]=="Payment Denial" for r in row)) if original else "")
+                    assert x["latest_reported_penalty_date"]==(day if row else "")
+                    assert x["reported_penalty_date_from"]==x["reported_penalty_date_through"]==day
+                    assert x["reported_penalty_date_filter"]=="inclusive_bounds"
+                with page.expect_download() as dl:
+                    en_panel.get_by_role("button",name="Export matched penalty source rows",exact=True).click()
+                with open(dl.value.path(),newline="",encoding="utf-8") as f:scoped_raw=list(csv.DictReader(f))
+                scope_ordinal={str(row[0]):(key,row) for key,items in cohort.items() for row in items}
+                assert len(scoped_raw)==len(scope_ordinal)>0
+                assert {r["source_ordinal"] for r in scoped_raw}==set(scope_ordinal)
+                for x in scoped_raw:
+                    ident,row=scope_ordinal[x["source_ordinal"]]
+                    assert (x["reported_state"],x["ccn"])==ident
+                    assert [x[k] for k in en_source["fields"]]==[hha_csv(v) for v in row]
+                    assert x["reported_penalty_date_from"]==x["reported_penalty_date_through"]==day
+                en_panel.scroll_into_view_if_needed();capture("portfolio-enforcement-date-scope")
+                ident,_=next(iter(scope_ordinal.values()))
+                en_panel.locator("tbody tr").filter(has_text=ident[1]).get_by_role("link").click();ready("facility")
+                page.get_by_role("link",name="Back to research",exact=True).click();ready("portfolio-evidence")
+                en_panel.locator("table").wait_for()
+                assert en_panel.get_by_label("Reported penalty date from",exact=True).input_value()==day
+                en_panel.get_by_label("Reported penalty date from",exact=True).fill(sample_dates[-1])
+                en_panel.get_by_label("Reported penalty date through",exact=True).fill(sample_dates[0])
+                en_panel.get_by_role("button",name="Apply penalty date scope",exact=True).click();ready("portfolio-evidence")
+                assert en_panel.get_attribute("data-ready")=="invalid"
+                assert en_panel.get_by_role("button",name="Export nursing enforcement summary",exact=True).count()==0
+                page.goto(all_dates);ready("portfolio-evidence")
+                en_panel.locator("table").wait_for()
+                assert en_panel.get_by_label("Reported penalty date from",exact=True).input_value()==""
+                print(f"PORTFOLIO_ENFORCEMENT_EXACT_INCLUSIVE_DATE_{width} {day} {len(scoped_raw)}")
             page.get_by_role("link",name="Back to saved portfolio",exact=True).click();ready("portfolio")
             page.locator('tbody input[type=checkbox]').nth(0).check()
             page.locator('tbody input[type=checkbox]').nth(1).check()
