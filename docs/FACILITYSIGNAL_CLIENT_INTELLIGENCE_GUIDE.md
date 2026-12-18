@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-18 · combined candidate browser qualification admitted
+
+[Draft #783](https://github.com/JeremyHennessy/FacilitySignal/pull/783) submits the exact already-replayed #771–782 tree to one Chromium/standard check. It targets the pinned recovery candidate only, not main. Do not merge; if the lead changes, invalidate the readback. No individual candidate or production change. [Evidence](../research/combined_client_queue_chromium_qualification_20261218.md).
+
 ## 2026-12-18 · exact keyboard return candidate verified in Chromium
 
 [Draft #782](https://github.com/JeremyHennessy/FacilitySignal/pull/782) passed standard CI and all seven candidate widths. At 390 px the real CA 055293 penalty on chronology page 18 regained focus on the original link; a wrong date-axis token did not and filtering cleared the token. Restored artifact digest, report, mobile and desktop evidence verified. The canonical app still serves the last accepted production assets. Release recovery #771 remains lead-owned. [Evidence](../research/nursing_chronology_keyboard_return_rendered_20261218.md).
