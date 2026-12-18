@@ -1,4 +1,21 @@
 {
+  "clia_older_history_exact_observation_20261218_0520": {
+    "utc": "2026-12-18T05:21:37.885Z",
+    "pr": 773,
+    "head": "2b3a5b8735000bdfe2bef26579bb536084c21791",
+    "previous_head": "6518f80eecfdf2fd6c4ffcf7902d7a2708b0863e",
+    "parent_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "source_artifact": 17150465168,
+    "verified_links": 51,
+    "fixture_last_ordinal": 65267,
+    "source_sha256_pin_preserved": true,
+    "csv_unchanged": true,
+    "scope_controls": true,
+    "rendered_candidate": false,
+    "production_changed": false,
+    "recovery_pr": 771,
+    "receipt": "research/clia_older_history_exact_observation_20261218.md"
+  },
   "clia_history_return_rendered_20261218_0450": {
     "utc": "2026-12-18T04:51:01.685Z",
     "pr": 773,

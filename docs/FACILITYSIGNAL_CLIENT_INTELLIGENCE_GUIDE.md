@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 18, 05:20 UTC cycle — Share the exact laboratory observation
+
+[Candidate evidence](../research/clia_older_history_exact_observation_20261218.md): the earlier-history link now opens the exact retained tag row rather than just its survey group. A sealed-source replay verified all 51 links, the exact requested observation, wrong-row refusal and unchanged full CSV. Rendered candidate acceptance is pending; no new data or deployment. Preserve the qualified predecessor and #771 recovery.
+
 ## December 18, 04:50 UTC cycle — Laboratory reading-position candidate verified in Chromium
 
 [Candidate acceptance evidence](../research/clia_older_history_return_rendered_20261218.md): seven widths passed on exact #773. Both 390 and 1440 px rendered Back/Forward/Back to the original 51-row history and restored the last source-link focus; ZIP and browser asset hashes verified. Local warm reloads passed, not hosted warmth. Live directory still serves the previous runtime. Recovery #771 stays lead-owned; combined hosted acceptance and publication remain pending.
