@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 18, 07:20 UTC cycle — Exact laboratory row now visible in Chromium
+
+[Rendered evidence](../research/clia_exact_observation_first_view_rendered_20261218.md): the exact #773 revision passed seven candidate widths; inspected phone and desktop renders show the focused requested source observation before related links. Verified archive and source-record route, with Back/Forward and reload. Public preview/warm-cache and restored-runtime steps skipped for these bytes. Live still serves the prior baseline; #771 remains lead-owned and no release or source change was made.
+
 ## December 18, 06:50 UTC cycle — Check the current candidate combination
 
 [Exact composition receipt](../research/clia_first_view_combined_exact_20261218.md): all 17 standalone paths matched their candidate bytes; recovery #771, saved-directory #772 and observation-first #773 composed in all six possible orders with identical JS, HTML and browser tests. Syntax, stamps and focused fixtures passed. Exact #773 Chromium was still running. This is not a merge, rendered combined qualification or deployment. The lead-owned recovery and live release gate remain untouched.

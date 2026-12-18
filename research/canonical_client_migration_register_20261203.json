@@ -1,4 +1,44 @@
 {
+  "clia_exact_observation_first_view_rendered_20261218_0720": {
+    "utc": "2026-12-18T07:22:11.650Z",
+    "main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "candidate_head": "29ea8ffcceac4b028c7703b5267ca1beceaee3a6",
+    "pr": 773,
+    "standard_run": 50239558293,
+    "browser_run": 50239558339,
+    "browser_job": 154948604509,
+    "artifact": 17202743094,
+    "archive_sha256": "63a4b42aef22c2abc49b1abd8d53ff918b21f1c35a294587294abc4f41f652a0",
+    "crc_members": 1909,
+    "report_sha256": "653053f6458a9adf18aa3a87b39f0fd4fdd876ca86b10556a3f604d1f90871f2",
+    "layout_checks": 3774,
+    "regulatory_checks": 91,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "visually_checked_widths": [
+      390,
+      1440
+    ],
+    "screenshot_sha256": {
+      "390": "811891130fad5015d94d09033c06f12e0a33d709fc7646b927fe6d5ce2a8393d",
+      "1440": "ef55edcba1433edf8f7c29cbe9ffb5820cdd15d740180e357ac3ed96d1a2a800"
+    },
+    "requested_source_row": 65267,
+    "requested_heading_focused_in_viewport": true,
+    "public_preview_warm_cache": "skipped",
+    "restored_runtime": "skipped",
+    "live_script": "product.js?v=53da047d54cb5b48",
+    "production_changed": false,
+    "lead_recovery_pr": 771,
+    "receipt": "research/clia_exact_observation_first_view_rendered_20261218.md"
+  },
   "clia_first_view_exact_combined_20261218_0650": {
     "utc": "2026-12-18T06:52:29.318Z",
     "main": "eeffe3b846d93abdf499d26bb8611025989f4524",
