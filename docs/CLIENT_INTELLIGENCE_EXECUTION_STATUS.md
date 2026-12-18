@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 18, 02:50 UTC cycle — Full laboratory history and release integration replay
+
+[Exact integration evidence](../research/regulatory_candidate_full_history_replay_20261218.md): the newest #773 candidate composes cleanly with lead-owned #771 and saved-directory #772 in all six patch orders. On that local runtime, tested every one of the 165 earlier-tag histories over twelve rows: all 3,123 exact evidence links and 198 load-more actions passed. The complete 51-row export was preserved. #773 standard CI passed, new seven-width browser job was still running, and production remains on the prior release. No change to #771, main or deployment.
+
 ## December 18, 02:20 UTC cycle — All earlier laboratory evidence links reachable in draft
 
 [Exact progression evidence](../research/clia_older_history_progressive_links_20261218.md): candidate [74b828b](https://github.com/JeremyHennessy/FacilitySignal/commit/74b828b326185d53c2da952911fd012f8b96723b) surfaces the older retained rows 12 at a time, retaining exact survey links and unchanged full export. On the source-verified Louisiana 51-row case, tested all link targets, batch counts, focus and exact CSV bytes locally. New desktop/mobile browser checks are running through the candidate gate; earlier browser pass belongs to the prior head. Live exact survey still lacks the panel and serves the original asset. Keep #773 and #772 behind lead-owned #771 recovery.

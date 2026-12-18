@@ -1,4 +1,39 @@
 {
+  "regulatory_candidates_full_history_replay_20261218_0250": {
+    "base": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "heads": {
+      "771": "2cc9c9002f5f09d7ad3e4e1e8e9b836074a6e60e",
+      "772": "7970a1704091f7dbffcd31cb095961a7cc08b7d5",
+      "773": "74b828b326185d53c2da952911fd012f8b96723b"
+    },
+    "scope": "local exact composition, not a release",
+    "orders": 6,
+    "js_sha256": "70a389f05de69e97487912fa7eeff8de55a2ec55299b7e17cee82125bf07ad7c",
+    "html_sha256": "77eec4caf5d8297d5bb62f3f6d1d2c94c56816890fc0eaf4dd598327def09c9c",
+    "source_artifact": 17150465168,
+    "clia": {
+      "shards": 56,
+      "exact_groups": 82873,
+      "previously_capped_anchors": 165,
+      "revealed_links": 3123,
+      "batch_activations": 198,
+      "max_earlier_observations": 51,
+      "largest_export_exact": true
+    },
+    "property": {
+      "groups": 17,
+      "tags": 69,
+      "F0880": "clinical only"
+    },
+    "portfolio_states": 6,
+    "standard_ci": 50208981001,
+    "standard_result": "success",
+    "candidate_browser": 50208980996,
+    "candidate_browser_status": "in_progress",
+    "combined_browser_verified": false,
+    "production_changed": false,
+    "receipt": "research/regulatory_candidate_full_history_replay_20261218.md"
+  },
   "clia_progressive_older_source_links_20261218_0220": {
     "head": "74b828b326185d53c2da952911fd012f8b96723b",
     "previous_qualified_head": "a97c42da801cf7ff2fafab6792c57caa6b9592aa",
