@@ -1,4 +1,22 @@
 {
+  "opo_exact_observation_single_row_export_20261218_0850": {
+    "utc": "2026-12-18T08:51:31.205Z",
+    "exact_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "candidate_pr": 774,
+    "qualified_predecessor": "0f00db30093d23984282a03f4f5954a32ffd6a3f",
+    "predecessor_browser_run": 50251636514,
+    "candidate_head": "58c1fe1837b9c63157b71de65462b76d57424950",
+    "single_row_exports": 917,
+    "full_group_exports": 917,
+    "exact_links": 917,
+    "registry_return_routes": 917,
+    "rejected_checks": 1842,
+    "candidate_browser_verified": false,
+    "production_changed": false,
+    "main_release_guard": 50140153775,
+    "lead_recovery_pr": 771,
+    "report": "research/opo_exact_observation_single_row_export_20261218.md"
+  },
   "opo_exact_observation_rendered_combined_20261218_0820": {
     "utc": "2026-12-18T08:25:12.641Z",
     "exact_main": "eeffe3b846d93abdf499d26bb8611025989f4524",

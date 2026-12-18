@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 18, 08:50 UTC cycle: OPO single-observation export
+
+[Candidate #774 adds a one-row evidence export](../research/opo_exact_observation_single_row_export_20261218.md) with the original CMS fields, capture time and source hash. All 917 exact rows and 917 full-group exports matched the sealed data offline; 1,842 invalid-route checks passed. The established earlier candidate passed seven Chromium widths. The new exact bytes require fresh browser results for the single-row CSV, focused view and complete iQIES return. No production or source change.
+
 ## December 18, 08:20 UTC cycle: OPO exact-row Chromium and combined release preparation
 
 [Seven-width candidate and integration evidence](../research/opo_exact_observation_rendered_combined_20261218.md): exact #774 Chromium verified the pinned CMS OPO row, heading focus in view, unchanged CSV and Back/Forward/reload at all seven widths. The 390 and 1440 px timeline renders were visually inspected. Four current candidate diffs compose to identical bytes in 24 orders; OPO, CLIA and saved-directory fixtures passed on the combined source. Candidate public preview/warm-cache, full restored runtime and combined Chromium are not established. Do not advance main while #771 recovery remains lead-owned.
