@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 18, 12:50 UTC cycle: Hospital tag history passes candidate browser tests
+
+[Exact #776 browser readback](../research/hospital_qcor_earlier_matching_tag_candidate_20261218.md#1250-utc-exact-seven-width-candidate-readback) confirms the A0701 source and CSV round trip, mobile fit, empty state and memo exclusion across seven widths. The 390px and 1440px screenshots were inspected. The six active draft JS/spec patches compose identically in all 720 orders. Full restored-runtime was skipped and production still serves the earlier asset; #771 remains lead-owned.
+
 ## December 18, 12:20 UTC cycle: Hospital tag history mobile fit
 
 [Draft #776 layout repair and all-Arkansas source replay](../research/hospital_qcor_earlier_matching_tag_candidate_20261218.md#1220-utc-mobile-fit-and-arkansas-readback). Chromium at 390px found the new table pushed the page to 595px; the approved A0750 table fit. Only the public client layout selectors and their exact cache stamp changed. All eight Arkansas shards independently reproduce 619 earlier-row associations across 122 source-native keys. Standard verification passed; new seven-width browser candidate 50294029716 remains pending. No live change.

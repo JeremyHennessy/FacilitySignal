@@ -1,4 +1,46 @@
 {
+  "hospital_earlier_matching_tag_seven_width_readback_20261218_1250": {
+    "utc": "2026-12-18T12:52:16.607Z",
+    "exact_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "pr": 776,
+    "candidate_head": "d6098c342710300c6250195b2b7e6a802579781c",
+    "tested_merge": "da5a5c4",
+    "standard_run": 50294029647,
+    "standard_result": "success",
+    "browser_run": 50294029716,
+    "browser_job": 155131081537,
+    "browser_result": "success",
+    "restored_runtime_run": 50294029594,
+    "restored_runtime_result": "skipped",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "layout_checks": 3754,
+    "regulatory_checks": 91,
+    "artifact": 17227366212,
+    "artifact_entries_crc_verified": 1903,
+    "artifact_size_bytes": 192933776,
+    "artifact_sha256": "35d0adca14b44a22f71e4b062f149d535395d1278a972bdb1dc38a47b4c51cf8",
+    "report_sha256": "738677d95fbb5898baffc075eec9c339728ef941457d150205643e4f1938f719",
+    "visually_inspected_widths": [
+      390,
+      1440
+    ],
+    "old_live_asset": "53da047d54cb5b48",
+    "guard_run": 50140153775,
+    "reserved_recovery_pr": 771,
+    "compositions": 720,
+    "combined_js_sha256": "84ec684f68baf43621e46c36e46689b4a1e081db951e66d8181fbe5271ff0454",
+    "combined_test_sha256": "5342cb52845b3428d7ebdaba854e615eb0c6a1f621f2789cda72186d121263cf",
+    "combined_browser_verified": false,
+    "production_changed": false
+  },
   "hospital_earlier_matching_tag_mobile_repair_20261218_1220": {
     "utc": "2026-12-18T12:21:48.937Z",
     "exact_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
