@@ -341,7 +341,21 @@ def verify_nursing_penalty_chronology(page,width,base,output):
         page.get_by_role("link",name="Back to regulatory chronology",exact=True).click()
         expect(chrono.get_by_text("Chronology page 18",exact=False)).to_be_visible()
         expect(entry).to_be_visible()
-        assert parse_qs(urlsplit(page.url.split("#",1)[1]).query)["nc_page"]==["18"]
+        back_query=parse_qs(urlsplit(page.url.split("#",1)[1]).query)
+        assert back_query["nc_page"]==["18"]
+        if b"function restoreNursingPenaltyChronologyFocus" in (ROOT/"product/product.js").read_bytes():
+            assert back_query["nc_focus"]==["380:penalty_date"]
+            expect(entry).to_be_focused()
+            wrong_url=page.url.replace("nc_focus=380%3Apenalty_date","nc_focus=380%3Areported_payment_denial_start")
+            assert wrong_url!=page.url
+            page.goto(wrong_url)
+            expect(page.locator("main[data-ready=facility]")).to_be_visible()
+            expect(entry).to_be_visible()
+            expect(entry).not_to_be_focused()
+            chrono.get_by_role("button",name="Apply chronology filters",exact=True).click()
+            expect(page.locator("main[data-ready=facility]")).to_be_visible()
+            expect(page).not_to_have_url(re.compile(r"[?&]nc_focus="))
+            print("NURSING_CHRONOLOGY_KEYBOARD_RETURN",json.dumps({"width":width,"ordinal":"380","wrong_axis_refused":True}),flush=True)
         print("NURSING_CHRONOLOGY_REAL_PAGE_18",json.dumps({"width":width,"ccn":"055293","ordinal":"380"}),flush=True)
     print("EXACT_NURSING_PENALTY_CHRONOLOGY",json.dumps({"width":width,"cases":len(cases)}),flush=True)
 
