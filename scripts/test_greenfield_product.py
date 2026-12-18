@@ -301,9 +301,18 @@ def verify_opo_timeline(browser, width, base, root, output):
         observed_heading = observation.get_by_role("heading", name="Requested OPO source observation")
         expect(observed_heading).to_be_focused()
         assert observed_heading.evaluate("el => { const r=el.getBoundingClientRect(); return r.top>=0 && r.bottom<=innerHeight; }")
+        page.screenshot(path=str(Path(output)/f"{width}-opo-exact-source-observation.png"), animations="disabled")
         assert str(chosen[0]) in observation.locator("dd").all_text_contents()
         assert (chosen[4] or "Not reported") in observation.locator("dd").all_text_contents()
         assert normal.locator("#opo-results tbody td:first-child").all_text_contents() == [str(x[0]) for x in matches[second]]
+        with page.expect_download() as single_obs_dl:
+            observation.get_by_role("button", name="Export this OPO source observation", exact=True).click()
+        assert single_obs_dl.value.suggested_filename == "facilitysignal-opo-source-observation.csv"
+        exact_header = ["source_id", "source_sha256", "source_capture", *manifest["source"]["fields"]]
+        with open(single_obs_dl.value.path(), newline="", encoding="utf-8") as single_obs_file:
+            reader = csv.reader(single_obs_file)
+            assert next(reader) == exact_header
+            assert list(reader) == [["FS-021",version,capture,*[str(v) if v is not None else "" for v in chosen]]]
         with page.expect_download() as exact_obs_dl:
             normal.get_by_role("button", name="Export matching OPO observations", exact=True).click()
         with open(exact_obs_dl.value.path(), newline="", encoding="utf-8") as obs_file:
@@ -319,6 +328,14 @@ def verify_opo_timeline(browser, width, base, root, output):
         expect(observation).to_be_visible()
         page.reload()
         expect(observation).to_be_visible()
+        with_row = url(*second, row=chosen[0])
+        normal.get_by_role("link", name="Open historical iQIES registry candidate", exact=True).click()
+        return_to_row = page.get_by_role("link", name="Back to exact OPO survey", exact=True)
+        expect(return_to_row).to_be_visible(timeout=30000)
+        assert urlsplit(return_to_row.get_attribute("href")).fragment == urlsplit(with_row).fragment
+        return_to_row.click()
+        expect(observation).to_be_visible()
+        assert page.url == with_row
         for refused in [url(*first, state="FL"), url(*first, edition="0"*64), url(*first)+"&event=OTHER",
                         url(*first,row=chosen[0]), url(*second,row=chosen[0])+"&row=4",
                         base+"#opo-regulatory?row=4"]:
@@ -328,6 +345,7 @@ def verify_opo_timeline(browser, width, base, root, output):
         assert not errors, errors
         return {"width": width, "rows": len(rows), "groups": len(order), "csv_parity": True,
                 "exact_back_forward_reload": True, "exact_observation_verified": True,
+                "single_observation_csv_parity": True, "exact_observation_registry_roundtrip": True,
                 "closure_refusals": 6, "narrow_timeline_fits": narrow_fit,
                 "phone_count_labels_visible": phone_counts}
     finally:

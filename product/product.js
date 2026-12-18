@@ -5120,6 +5120,9 @@ async function opoIndex(signal){
  need(a.observations===s.source_observations&&a.providers===s.distinct_provider_keys&&a.events===s.distinct_survey_event_keys&&a.tagged===s.events_with_nonmemo_tag&&a.untagged===s.events_without_nonmemo_tag&&a.memo===s.row_kinds.memo&&a.nonmemo===s.row_kinds.nonmemo_tag&&a.observations===917&&a.providers===58&&a.events===263&&a.tagged===154&&a.untagged===109&&a.memo===342&&a.nonmemo===575&&ordinals.size===58&&s.distinct_registry_candidate_ordinals===58&&exactObjectKeys(states,Object.keys(s.reported_state_counts))&&Object.keys(states).every(k=>states[k]===s.reported_state_counts[k])&&dates[0]===s.survey_date_min&&dates.at(-1)===s.survey_date_max&&s.confirmed_property_links===0&&s.names_addresses_narratives_retained===0,"OPO population mismatch");
  return {m,rows:sh.rows}
 }
+function opoObservationExport(rows,capture){
+ return [["source_id","source_sha256","source_capture",...opoFields],...rows.map(x=>["FS-021",opoSource,capture,...x])]
+}
 function renderOpo(sec,m,rows,p={}){
  const registry=!!p.registry,st=p.state||"all",survey=p.exactSurvey;
  const from=field("Survey date from","opo_from",""),to=field("Survey date through","opo_to","");from.querySelector("input").type="date";to.querySelector("input").type="date";
@@ -5129,7 +5132,7 @@ function renderOpo(sec,m,rows,p={}){
   const v=new FormData(f),q=String(v.get("opo_q")||"").trim().toUpperCase(),state=v.get("opo_state"),kind=v.get("opo_kind"),lo=v.get("opo_from"),hi=v.get("opo_to");
   if(lo&&hi&&lo>hi){detail.replaceChildren(node("p","notice","Start date must not follow end date."));return}
   const matches=rows.filter(x=>(!q||[String(x[0]),x[1],x[2],x[4]].includes(q))&&(state==="all"||x[6]===state)&&(kind==="all"||x[5]===kind)&&(!lo||x[3]>=lo)&&(!hi||x[3]<=hi));
-  const a=opoSummary(matches),out=button("Export matching OPO observations",()=>csv("facilitysignal-opo-surveys.csv",[["source_id","source_sha256","source_capture",...opoFields],...matches.map(x=>["FS-021",opoSource,m.source.source_capture,...x])]),"secondary");out.disabled=!matches.length;
+  const a=opoSummary(matches),out=button("Export matching OPO observations",()=>csv("facilitysignal-opo-surveys.csv",opoObservationExport(matches,m.source.source_capture)),"secondary");out.disabled=!matches.length;
   const max=Math.max(1,Math.ceil(matches.length/25));page=Math.max(1,Math.min(max,page));const pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+max));if(page>1)pager.append(button("Previous",()=>{page--;draw()},"secondary"));if(page<max)pager.append(button("Next",()=>{page++;draw()},"secondary"));
   const records=matches.slice((page-1)*25,page*25).map(x=>{
    const sourceRef=opoSurveyRowRef(x),key=survey?null:sourceRef,event=key?link(x[2],route("opo-regulatory",key)):x[2];
@@ -5147,6 +5150,7 @@ function renderOpo(sec,m,rows,p={}){
   if(observed){
    const record=panel("Requested OPO source observation",facts([["Source row",String(observed[0])],["Reported tag",observed[4]??"Not reported"],["Retained row kind",opoKinds[observed[5]]],["Reported event",survey.event],["Reported survey date",survey.date]]));
    record.id="opo-exact-observation";
+   record.append(add(controls(),button("Export this OPO source observation",()=>csv("facilitysignal-opo-source-observation.csv",opoObservationExport([observed],m.source.source_capture)),"secondary")));
    const heading=record.querySelector("h2");heading.tabIndex=-1;
    sec.append(record);
    requestAnimationFrame(()=>{if(heading.isConnected){heading.focus({preventScroll:true});heading.scrollIntoView({block:"start"})}})
