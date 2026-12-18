@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-18 19:20 UTC · nationwide penalty action verification
+
+Replayed **120,056 rendered penalty actions** against all 415 admitted CMS shards, checking exact emitted link parameters, accessible labels, retained positions and validated return pages. The exact #780 candidate and its shared-file queue composition matched. [Standard CI passed](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50365107099); [full candidate Chromium](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50365107096) still running at the check. No release or source changes. [Evidence](../research/nursing_penalty_visible_action_national_replay_20261218.md).
+
 ## 2026-12-18 18:50 UTC · corrected penalty-action browser assertion
 
 [Draft #780](https://github.com/JeremyHennessy/FacilitySignal/pull/780) passed the new real page-18 mobile journey before an older date-context test rejected the intended label. The new head `58d30ec3282338cd980feea684a68fef92035576` corrects only that assertion and still checks the exact CMS row and retained position. [Seven-width retest](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50365107096) pending. Main, published app and lead-owned recovery unchanged. [Failure and fix](../research/nursing_penalty_visible_action_candidate_20261218.md#1850-utc--first-browser-failure-and-exact-correction).

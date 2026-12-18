@@ -1,4 +1,34 @@
 {
+  "nursing_penalty_visible_action_national_replay_20261218_1920": {
+    "checked_utc": "2026-12-18T19:24:04.146Z",
+    "status": "NATIONAL_EMITTED_ACTION_PARITY_PASS_HOSTED_QA_RUNNING",
+    "pr": 780,
+    "head": "58d30ec3282338cd980feea684a68fef92035576",
+    "exact_standard": 50365107099,
+    "browser_candidate": 50365107096,
+    "accepted_pack_artifact": 17124439227,
+    "shard_count": 415,
+    "providers_with_penalties": 6725,
+    "penalty_records": 15007,
+    "retained_blank_date_references": 12638,
+    "chronology_actions": 90042,
+    "date_context_actions": 30014,
+    "wrong_axis_or_mode_refusals": 60028,
+    "wrong_date_link_refusals": 30014,
+    "deep_page_returns": 14352,
+    "deepest_page": {
+      "state": "CA",
+      "ccn": "055293",
+      "ordinal": 380,
+      "page": 18
+    },
+    "candidate_js_sha256": "c3a3be6ede39cce34bd2accd552be7cc6f2cdb97f8e7f8eb3f3d975703125008",
+    "composed_js_sha256": "1162b0214591d5ad432fb08a1e7bd2b5fbdfbcd73d90adeb6d7b01e92f20091e",
+    "oracle_sha256": "f3a1e08d54f66cae30be77b7de2a5bfb1ad12977946d6bd15df275ee1d8ec53c",
+    "live_js": "53da047d54cb5b48",
+    "live_css": "5fd3b54cd3187902",
+    "deployed": false
+  },
   "nursing_penalty_visible_action_browser_correction_20261218_1850": {
     "checked_utc": "2026-12-18T18:53:12.627Z",
     "status": "FOCUSED_MOBILE_PASS_OBSOLETE_FIXTURE_CORRECTED_EXACT_RETEST",
