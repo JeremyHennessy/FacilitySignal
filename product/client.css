@@ -127,13 +127,13 @@
 .water-record summary{cursor:pointer;color:var(--accent);font-weight:650}
 .water-record .facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 
-/* Keep the new three-column A0750 history from setting the dossier's minimum width. */
-#hospital-earlier-water-history > div{min-width:0}
-#hospital-earlier-water-rows{min-width:0;max-width:100%}
-#hospital-earlier-water-rows table{min-width:0;table-layout:fixed}
-#hospital-earlier-water-rows th,#hospital-earlier-water-rows td{white-space:normal;overflow-wrap:anywhere}
+/* Keep the three-column hospital tag histories within the dossier width. */
+:is(#hospital-earlier-water-history,#hospital-earlier-tag-history) > div{min-width:0}
+:is(#hospital-earlier-water-rows,#hospital-earlier-tag-rows){min-width:0;max-width:100%}
+:is(#hospital-earlier-water-rows,#hospital-earlier-tag-rows) table{min-width:0;table-layout:fixed}
+:is(#hospital-earlier-water-rows,#hospital-earlier-tag-rows) :is(th,td){white-space:normal;overflow-wrap:anywhere}
 @media(max-width:550px){
- #hospital-earlier-water-rows th,#hospital-earlier-water-rows td{padding:8px 5px}
+ :is(#hospital-earlier-water-rows,#hospital-earlier-tag-rows) :is(th,td){padding:8px 5px}
 }
 
 /* Keep both property columns visible in the same phone-width comparison. */
