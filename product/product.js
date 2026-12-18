@@ -2972,7 +2972,14 @@ function nursingChronologyPanel(r,records,manifest,initial){
  const dateControls=[field("Reported date from","nc_from",filter?.from||""),field("Reported date through","nc_to",filter?.to||"")];
  for(const el of dateControls)el.querySelector("input").type="date";
  const modes=[["","Reported calendar dates"],["undated","Missing or uninterpreted dates"]];
- const axes=[["","All date reference types"],...nursingChronologyAxes.map(a=>[nursingDateAxisKey(a),a[2]])];
+ const chronologyFilterLabels={
+  "health_citations:reported_correction_date":"Health correction date",
+  "fire_citations:reported_correction_date":"Fire correction date",
+  "penalties:reported_payment_denial_start":"Payment denial start"
+ };
+ const axes=[["","All date reference types"],...nursingChronologyAxes.map(a=>{
+  const key=nursingDateAxisKey(a);return [key,chronologyFilterLabels[key]??a[2]];
+ })];
  const form=add(node("form","filterbar"),field("Source date reference","nc_axis",filter?.axis||"",axes),field("Date qualification","nc_mode",filter?.mode||"",modes),dateControls,node("button",null,"Apply chronology filters"));
  // Shared form display rules can override hidden. Remove inapplicable inputs from layout and FormData.
  const mode=form.elements.namedItem("nc_mode"),sync=()=>{for(const el of dateControls){if(mode.value==="undated")el.remove();else form.insertBefore(el,form.lastElementChild)}};

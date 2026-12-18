@@ -296,6 +296,20 @@ def verify_nursing_penalty_chronology(page,width,base,output):
         for key,value in scope.items():
             assert q[key]==[value]
         if state=="IL":
+            if b"const chronologyFilterLabels=" in (ROOT/"product/product.js").read_bytes():
+                date_axis=chrono.get_by_role("combobox",name="Source date reference",exact=True)
+                expect(date_axis).to_have_value("penalties:reported_payment_denial_start")
+                expect(date_axis.locator("option:checked")).to_have_text("Payment denial start")
+                expect(chrono.locator("tbody td").get_by_text("Reported payment denial start dates",exact=True)).to_be_visible()
+                if width==390:
+                    assert date_axis.evaluate("""el => {
+                        const style=getComputedStyle(el),canvas=document.createElement('canvas');
+                        const ctx=canvas.getContext('2d');
+                        ctx.font=[style.fontWeight,style.fontSize,style.fontFamily].join(' ');
+                        const width=ctx.measureText(el.selectedOptions[0].textContent).width;
+                        return width+parseFloat(style.paddingLeft)+parseFloat(style.paddingRight)+24<=el.clientWidth;
+                    }"""), "selected date type needs room for the full label and native arrow"
+                    print("NURSING_CHRONOLOGY_MOBILE_LABEL_FITS",json.dumps({"width":width,"axis":axis}),flush=True)
             chrono.screenshot(path=str(output/f"{width}-nursing-chronology-exact-penalty.png"),animations="disabled")
         entry.press("Enter")
         pane=page.locator("#nursing-penalty-source")
