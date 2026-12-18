@@ -293,13 +293,42 @@ def verify_opo_timeline(browser, width, base, root, output):
         expect(timeline.get_by_text(second[0] + " (current survey)", exact=True)).to_be_visible()
         page.reload()
         expect(timeline.get_by_text(second[0] + " (current survey)", exact=True)).to_be_visible()
-        for refused in [url(*first, state="FL"), url(*first, edition="0"*64), url(*first)+"&event=OTHER"]:
+        chosen = matches[second][0]
+        observation = normal.locator("#opo-exact-observation")
+        normal.get_by_role("link", name=f"Open OPO source observation {chosen[0]}", exact=True).press("Enter")
+        expect(observation).to_be_visible()
+        assert page.url == url(*second, row=chosen[0])
+        observed_heading = observation.get_by_role("heading", name="Requested OPO source observation")
+        expect(observed_heading).to_be_focused()
+        assert observed_heading.evaluate("el => { const r=el.getBoundingClientRect(); return r.top>=0 && r.bottom<=innerHeight; }")
+        assert str(chosen[0]) in observation.locator("dd").all_text_contents()
+        assert (chosen[4] or "Not reported") in observation.locator("dd").all_text_contents()
+        assert normal.locator("#opo-results tbody td:first-child").all_text_contents() == [str(x[0]) for x in matches[second]]
+        with page.expect_download() as exact_obs_dl:
+            normal.get_by_role("button", name="Export matching OPO observations", exact=True).click()
+        with open(exact_obs_dl.value.path(), newline="", encoding="utf-8") as obs_file:
+            reader = csv.reader(obs_file)
+            headers = next(reader)
+            assert headers[:3] == ["source_id", "source_sha256", "source_capture"]
+            assert list(reader) == [["FS-021",version,capture,*[str(v) if v is not None else "" for v in r]]
+                                   for r in matches[second]]
+        page.go_back()
+        expect(timeline).to_be_visible()
+        assert page.url == url(*second) and observation.count() == 0
+        page.go_forward()
+        expect(observation).to_be_visible()
+        page.reload()
+        expect(observation).to_be_visible()
+        for refused in [url(*first, state="FL"), url(*first, edition="0"*64), url(*first)+"&event=OTHER",
+                        url(*first,row=chosen[0]), url(*second,row=chosen[0])+"&row=4",
+                        base+"#opo-regulatory?row=4"]:
             page.goto(refused)
             expect(page.locator("#opo-history[data-ready=invalid]")).to_be_visible()
-            assert page.locator("#opo-exact-timeline").count() == 0
+            assert page.locator("#opo-exact-timeline").count() == 0 and observation.count() == 0
         assert not errors, errors
         return {"width": width, "rows": len(rows), "groups": len(order), "csv_parity": True,
-                "exact_back_forward_reload": True, "closure_refusals": 3, "narrow_timeline_fits": narrow_fit,
+                "exact_back_forward_reload": True, "exact_observation_verified": True,
+                "closure_refusals": 6, "narrow_timeline_fits": narrow_fit,
                 "phone_count_labels_visible": phone_counts}
     finally:
         ctx.close()
