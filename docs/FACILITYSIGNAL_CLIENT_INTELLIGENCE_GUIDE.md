@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-18 · repaired combined candidate asset preflight
+
+[Draft #783](https://github.com/JeremyHennessy/FacilitySignal/pull/783) first stopped at the unmodified stamper, before Chromium, on a 17-digit stylesheet URL. Reproduced that exact stop and regenerated the 16-digit stamp from the checked assets. The fix changed one HTML byte, matching the earlier verified integrated HTML. Exact branch and synthetic merge trees agree. Fresh candidate CI is running; no active release, data or production changes. [Evidence](../research/combined_client_queue_asset_stamp_repair_20261218.md).
+
 ## 2026-12-18 · combined candidate browser qualification admitted
 
 [Draft #783](https://github.com/JeremyHennessy/FacilitySignal/pull/783) submits the exact already-replayed #771–782 tree to one Chromium/standard check. It targets the pinned recovery candidate only, not main. Do not merge; if the lead changes, invalidate the readback. No individual candidate or production change. [Evidence](../research/combined_client_queue_chromium_qualification_20261218.md).
