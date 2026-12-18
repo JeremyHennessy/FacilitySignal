@@ -5010,6 +5010,17 @@ function opoSurveyRef(params){
  const p=Object.fromEntries(params);
  return /^[A-Z]{2}$/.test(p.state)&&opoProvider(p.ccn)&&p.event.length<=32&&/^[A-Z0-9]+(?:-[A-Z0-9]+)*$/.test(p.event)&&fiscalDate(p.date)&&p.date>="2010-02-11"&&p.date<="2026-11-04"&&p.edition===opoSource?p:null
 }
+function opoRowRequest(params){
+ const row=params.getAll("row");
+ if(row.length>1||row.length===1&&!/^(?:[2-9]|[1-9][0-9]{1,2})$/.test(row[0]))return null;
+ const group=new URLSearchParams(params);group.delete("row");
+ const ref=opoSurveyRef(group);
+ if(ref===null||row.length&&!ref)return null;
+ return {ref,ordinal:row.length?Number(row[0]):null}
+}
+function opoRequestedObservation(rows,ordinal){
+ return ordinal===null?null:rows.find(x=>x[0]===ordinal)||null
+}
 function opoSurveyRowRef(x){
  if(x[7]!=="qualified_postal_code")return null;
  return opoSurveyRef(new URLSearchParams({state:x[6],ccn:x[1],event:x[2],date:x[3],edition:opoSource}))
@@ -5017,8 +5028,11 @@ function opoSurveyRowRef(x){
 function opoSurveyMatches(x,p){const q=opoSurveyRowRef(x);return !!q&&opoSurveyKeys.every(k=>q[k]===p[k])}
 function opoSurveyRegistryReturn(raw,key,state,matched){
  if(typeof raw!=="string"||raw.length>350||!raw.startsWith("#opo-regulatory?"))return null;
- const q=opoSurveyRef(new URLSearchParams(raw.slice("#opo-regulatory?".length)));
- return q&&q.ccn===key&&q.state===state&&matched.some(x=>opoSurveyMatches(x,q))?q:null
+ const p=opoRowRequest(new URLSearchParams(raw.slice("#opo-regulatory?".length))),q=p?.ref;
+ if(!q||q.ccn!==key||q.state!==state)return null;
+ const group=matched.filter(x=>opoSurveyMatches(x,q));
+ if(!group.length||p.ordinal!==null&&!opoRequestedObservation(group,p.ordinal))return null;
+ return p.ordinal===null?q:{...q,row:String(p.ordinal)}
 }
 const opoBookmarkStore="facilitysignal.product.qualified-opo-surveys.v1";
 const opoBookmarkLimit=50;
@@ -5106,6 +5120,9 @@ async function opoIndex(signal){
  need(a.observations===s.source_observations&&a.providers===s.distinct_provider_keys&&a.events===s.distinct_survey_event_keys&&a.tagged===s.events_with_nonmemo_tag&&a.untagged===s.events_without_nonmemo_tag&&a.memo===s.row_kinds.memo&&a.nonmemo===s.row_kinds.nonmemo_tag&&a.observations===917&&a.providers===58&&a.events===263&&a.tagged===154&&a.untagged===109&&a.memo===342&&a.nonmemo===575&&ordinals.size===58&&s.distinct_registry_candidate_ordinals===58&&exactObjectKeys(states,Object.keys(s.reported_state_counts))&&Object.keys(states).every(k=>states[k]===s.reported_state_counts[k])&&dates[0]===s.survey_date_min&&dates.at(-1)===s.survey_date_max&&s.confirmed_property_links===0&&s.names_addresses_narratives_retained===0,"OPO population mismatch");
  return {m,rows:sh.rows}
 }
+function opoObservationExport(rows,capture){
+ return [["source_id","source_sha256","source_capture",...opoFields],...rows.map(x=>["FS-021",opoSource,capture,...x])]
+}
 function renderOpo(sec,m,rows,p={}){
  const registry=!!p.registry,st=p.state||"all",survey=p.exactSurvey;
  const from=field("Survey date from","opo_from",""),to=field("Survey date through","opo_to","");from.querySelector("input").type="date";to.querySelector("input").type="date";
@@ -5115,19 +5132,30 @@ function renderOpo(sec,m,rows,p={}){
   const v=new FormData(f),q=String(v.get("opo_q")||"").trim().toUpperCase(),state=v.get("opo_state"),kind=v.get("opo_kind"),lo=v.get("opo_from"),hi=v.get("opo_to");
   if(lo&&hi&&lo>hi){detail.replaceChildren(node("p","notice","Start date must not follow end date."));return}
   const matches=rows.filter(x=>(!q||[String(x[0]),x[1],x[2],x[4]].includes(q))&&(state==="all"||x[6]===state)&&(kind==="all"||x[5]===kind)&&(!lo||x[3]>=lo)&&(!hi||x[3]<=hi));
-  const a=opoSummary(matches),out=button("Export matching OPO observations",()=>csv("facilitysignal-opo-surveys.csv",[["source_id","source_sha256","source_capture",...opoFields],...matches.map(x=>["FS-021",opoSource,m.source.source_capture,...x])]),"secondary");out.disabled=!matches.length;
+  const a=opoSummary(matches),out=button("Export matching OPO observations",()=>csv("facilitysignal-opo-surveys.csv",opoObservationExport(matches,m.source.source_capture)),"secondary");out.disabled=!matches.length;
   const max=Math.max(1,Math.ceil(matches.length/25));page=Math.max(1,Math.min(max,page));const pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+max));if(page>1)pager.append(button("Previous",()=>{page--;draw()},"secondary"));if(page<max)pager.append(button("Next",()=>{page++;draw()},"secondary"));
   const records=matches.slice((page-1)*25,page*25).map(x=>{
-   const key=survey?null:opoSurveyRowRef(x),event=key?link(x[2],route("opo-regulatory",key)):x[2];
+   const sourceRef=opoSurveyRowRef(x),key=survey?null:sourceRef,event=key?link(x[2],route("opo-regulatory",key)):x[2];
    if(key)event.setAttribute("aria-label","Open reported OPO survey "+key.event+" dated "+key.date);
-   return [x[0],survey?x[1]:link(x[1],route("certification-registry",{registry:"iqies",key:x[1]})),x[6],event,x[3],x[4]??"Not reported",opoKinds[x[5]],x[8]]
+   const ordinal=sourceRef?link(String(x[0]),route("opo-regulatory",{...sourceRef,row:String(x[0])})):x[0];
+   if(sourceRef)ordinal.setAttribute("aria-label","Open OPO source observation "+x[0]);
+   return [ordinal,survey?x[1]:link(x[1],route("certification-registry",{registry:"iqies",key:x[1]})),x[6],event,x[3],x[4]??"Not reported",opoKinds[x[5]],x[8]]
   });
   detail.replaceChildren(node("p","notice",n(a.observations)+" matching historical OPO observations."),facts([["Source CCNs",n(a.providers)],["Source-scoped survey event keys",n(a.events)],["Event keys with non-memo tags in filtered rows",n(a.tagged)],["Other event keys in filtered rows",n(a.untagged)],["Memo rows",n(a.memo)],["Non-memo tag rows",n(a.nonmemo)]]),add(controls(),out),records.length?table(["Source row","Historical iQIES candidate","Reported state","Survey event ID","Survey date","Reported tag","Row kind","Registry source row"],records):node("p","notice","No retained OPO observations match this scope; not evidence of compliance."),pager)
  }
  f.addEventListener("submit",e=>{e.preventDefault();page=1;draw()});
  sec.replaceChildren(node("h2",null,survey?"Exact reported OPO survey":opoTitle),opoLimit(),facts([["Source capture",m.source.source_capture.slice(0,10)],["Publisher edition date","Not reported"],["Retained observations in this scope",n(rows.length)],["Historical registry edition",m.source.certification_period]]));
  if(survey){
-  sec.append(facts([["Reported OPO CCN",survey.ccn],["Reported jurisdiction",survey.state],["Survey event ID",survey.event],["Reported survey date",survey.date]]),add(controls(),link("Open historical iQIES registry candidate",route("certification-registry",{registry:"iqies",key:survey.ccn,return:route("opo-regulatory",survey)}),"button secondary"),link("Search this OPO’s historical observations",route("opo-regulatory",{state:survey.state,ccn:survey.ccn}),"button secondary")),opoBookmarkActions(survey,rows))
+  const observed=p.exactObservation,returnRef=observed?{...survey,row:String(observed[0])}:survey;
+  if(observed){
+   const record=panel("Requested OPO source observation",facts([["Source row",String(observed[0])],["Reported tag",observed[4]??"Not reported"],["Retained row kind",opoKinds[observed[5]]],["Reported event",survey.event],["Reported survey date",survey.date]]));
+   record.id="opo-exact-observation";
+   record.append(add(controls(),button("Export this OPO source observation",()=>csv("facilitysignal-opo-source-observation.csv",opoObservationExport([observed],m.source.source_capture)),"secondary")));
+   const heading=record.querySelector("h2");heading.tabIndex=-1;
+   sec.append(record);
+   requestAnimationFrame(()=>{if(heading.isConnected){heading.focus({preventScroll:true});heading.scrollIntoView({block:"start"})}})
+  }
+  sec.append(facts([["Reported OPO CCN",survey.ccn],["Reported jurisdiction",survey.state],["Survey event ID",survey.event],["Reported survey date",survey.date]]),add(controls(),link("Open historical iQIES registry candidate",route("certification-registry",{registry:"iqies",key:survey.ccn,return:route("opo-regulatory",returnRef)}),"button secondary"),link("Search this OPO’s historical observations",route("opo-regulatory",{state:survey.state,ccn:survey.ccn}),"button secondary")),opoBookmarkActions(survey,rows))
  }else{
   if(registry){
    const recent=rows.reduce((a,x)=>!a||x[3]>a[3]?x:a,null),ref=recent&&opoSurveyRowRef(recent);
@@ -5185,14 +5213,16 @@ function opoSurveyInvalid(sec){sec.replaceChildren(node("h2",null,"Exact OPO sur
 async function opoResearch(p,signal,epoch){
  app.append(pagehead("Discover / historical regulatory evidence","OPO survey research","Inspect qualified CMS organ procurement organization survey observations and navigate to source-native historical iQIES registry evidence."),panel("Related research",link("CMS certification registry research",route("certification-registry"),"button secondary"),link("Additional QCOR research",route("additional-regulatory"),"button secondary")));
  const sec=panel(opoTitle,node("p","loading","Checking qualified historical OPO records…"));sec.id="opo-history";app.append(sec);
- const exactSurvey=opoSurveyRef(new URLSearchParams(location.hash.slice(location.hash.indexOf("?")+1)));
- if(exactSurvey===null){opoSurveyInvalid(sec);return}
+ const request=opoRowRequest(new URLSearchParams(location.hash.slice(location.hash.indexOf("?")+1)));
+ if(!request){opoSurveyInvalid(sec);return}
+ const exactSurvey=request.ref;
  try{
   const {m,rows}=await opoIndex(signal);if(epoch!==serial||signal.aborted)return;
   if(exactSurvey){
    const group=rows.filter(x=>opoSurveyMatches(x,exactSurvey));
-   if(!group.length){opoSurveyInvalid(sec);return}
-   renderOpo(sec,m,group,{exactSurvey,editionRows:rows});return
+   const exactObservation=opoRequestedObservation(group,request.ordinal);
+   if(!group.length||request.ordinal!==null&&!exactObservation){opoSurveyInvalid(sec);return}
+   renderOpo(sec,m,group,{exactSurvey,exactObservation,editionRows:rows});return
   }
   need(!p.state||Object.hasOwn(m.summary.reported_state_counts,p.state),"Invalid OPO jurisdiction");need(!p.ccn||opoProvider(p.ccn),"Invalid OPO source CCN");renderOpo(sec,m,rows,p)
  }catch(e){if(epoch===serial&&!signal.aborted)opoUnavailable(sec)}
