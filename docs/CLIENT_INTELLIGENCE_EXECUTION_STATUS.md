@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 18, 02:20 UTC cycle — All earlier laboratory evidence links reachable in draft
+
+[Exact progression evidence](../research/clia_older_history_progressive_links_20261218.md): candidate [74b828b](https://github.com/JeremyHennessy/FacilitySignal/commit/74b828b326185d53c2da952911fd012f8b96723b) surfaces the older retained rows 12 at a time, retaining exact survey links and unchanged full export. On the source-verified Louisiana 51-row case, tested all link targets, batch counts, focus and exact CSV bytes locally. New desktop/mobile browser checks are running through the candidate gate; earlier browser pass belongs to the prior head. Live exact survey still lacks the panel and serves the original asset. Keep #773 and #772 behind lead-owned #771 recovery.
+
 ## December 18, 01:50 UTC — Laboratory seven-width candidate now passes
 
 [Exact candidate acceptance evidence](../research/clia_exact_browser_qualification_20261218.md): #773's standard and seven-width jobs both passed at the fixed head, with a validated 1,903-member artifact and visually inspected mobile/desktop evidence. On the largest public earlier-tag match, a separate exact panel and serializer test emitted all 51 records while showing 12 exact links; this large case was not browser-rendered. Nothing new is on Pages. Keep #773 and #772 behind lead-owned #771 recovery, then reconcile exact heads and verify live.

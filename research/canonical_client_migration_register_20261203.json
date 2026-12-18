@@ -1,4 +1,34 @@
 {
+  "clia_progressive_older_source_links_20261218_0220": {
+    "head": "74b828b326185d53c2da952911fd012f8b96723b",
+    "previous_qualified_head": "a97c42da801cf7ff2fafab6792c57caa6b9592aa",
+    "pr": 773,
+    "verified_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "prior_live_script": "53da047d54cb5b48",
+    "affected_retained_anchors": 165,
+    "case": {
+      "state": "LA",
+      "clia": "19D0461975",
+      "survey_event": "6P0Y11",
+      "survey_date": "2024-10-11",
+      "batches": [
+        12,
+        24,
+        36,
+        48,
+        51
+      ],
+      "full_source_csv_rows": 51
+    },
+    "source_artifact": 17150465168,
+    "exact_js_sha256": "74bda28040814f24f7823a90f89804b287d0ebe30c3c738ccb0c8ef1c0634a57",
+    "standard_run": 50208981001,
+    "browser_candidate_run": 50208980996,
+    "candidate_browser_verified": false,
+    "production_changed": false,
+    "held_behind": 771,
+    "receipt": "research/clia_older_history_progressive_links_20261218.md"
+  },
   "clia_browser_qualification_and_serialization_20261218_0150": {
     "draft_pr": 773,
     "head": "a97c42da801cf7ff2fafab6792c57caa6b9592aa",
