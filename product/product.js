@@ -2779,18 +2779,35 @@ function nursingRegulatoryRowMatches(row,fields,q){
  return !q||row.some((value,i)=>value!==null&&[String(value),regulatoryCell(fields[i],value)].some(v=>v.toLocaleLowerCase("en-US").includes(q)));
 }
 function nursingPenaltyQuery(query){
- const identity=["ccn","state","ordinal","edition","pack"],optional=["q","origin"];
+ const identity=["ccn","state","ordinal","edition","pack"],optional=["q","origin","date_field","date_ref"];
  if([...query.keys()].some(k=>!identity.includes(k)&&!optional.includes(k))||identity.some(k=>query.getAll(k).length!==1)||optional.some(k=>query.getAll(k).length>1))return null;
  const p=Object.fromEntries(query);
  if(!/^[A-Z0-9]{6}$/.test(p.ccn)||!/^[A-Z]{2}$/.test(p.state)||!/^[1-9][0-9]{0,7}$/.test(p.ordinal)||p.edition!==sourcePins.nursing[1]||p.pack!==nursingRegulatoryPin||p.q?.length>100||p.origin?.length>1000)return null;
+ if(Object.hasOwn(p,"date_field")!==Object.hasOwn(p,"date_ref")||(p.date_field&&(!["penalty_date","reported_payment_denial_start"].includes(p.date_field)||!(p.date_ref==="undated"||fiscalDate(p.date_ref))))||(Object.hasOwn(p,"date_field")&&!p.date_field))return null;
  return p;
 }
 function exactNursingPenaltyRow(rows,ordinal){
  const matches=rows.filter(x=>Number.isSafeInteger(x[0])&&x[0]===Number(ordinal));
  return matches.length===1?matches[0]:null;
 }
-function nursingPenaltyPath(r,row,manifest,q,origin){
- return route("nursing-penalty",{state:r.state,ccn:r.ccn,ordinal:row[0],edition:manifest.release,pack:nursingRegulatoryPin,q,origin});
+function nursingPenaltyPath(r,row,manifest,q,origin,dateContext){
+ return route("nursing-penalty",{state:r.state,ccn:r.ccn,ordinal:row[0],edition:manifest.release,pack:nursingRegulatoryPin,q,origin,...(dateContext||{})});
+}
+function nursingPenaltyDateContext(raw,row,field,reference){
+ if(!["penalty_date","reported_payment_denial_start"].includes(field))return null;
+ const idx=nursingRegulatorySources.penalties[4].indexOf(field),literal=v=>fiscalDate(v[idx])?v[idx]:"undated";
+ if(idx<0||literal(row)!==reference)return null;
+ const pos=raw.filter(x=>literal(x)===reference).indexOf(row);
+ if(pos<0)return null;
+ return {nursing_date_context:"1",nursing_context_denials:field==="reported_payment_denial_start"?"1":"",nursing_context_axis:"penalties:"+field,nursing_context_date:reference,nursing_context_page:Math.floor(pos/25)+1};
+}
+function nursingPenaltyDateContextLink(r,manifest,axis,item,date,initial){
+ const [family,field]=axis;
+ if(family!=="penalties"||!Number.isSafeInteger(item.row[0])||item.row[0]<=0||!nursingPenaltyDateContext([item.row],item.row,field,date))return null;
+ const ordinal=item.row[0];
+ const entry=link(String(item.position),nursingPenaltyPath(r,item.row,manifest,"",initial.return,{date_field:field,date_ref:date}));
+ entry.setAttribute("aria-label","Open exact penalty source row "+ordinal);
+ return entry;
 }
 async function nursingPenaltyDetail(signal,epoch,routeHash){
  const p=nursingPenaltyQuery(new URLSearchParams(routeHash.slice(1).split("?").slice(1).join("?")));
@@ -2799,18 +2816,20 @@ async function nursingPenaltyDetail(signal,epoch,routeHash){
  if(epoch!==serial||signal.aborted)return;
  const raw=records.penalties,row=exactNursingPenaltyRow(raw,ordinal);
  need(row,"No unique penalty observation for this provider and source ordinal.");
+ const dateContext=p.date_field?nursingPenaltyDateContext(raw,row,p.date_field,p.date_ref):null;
+ need(!p.date_field||dateContext,"Penalty row does not match the requested date reference. No different record was substituted.");
  const [dataset,sha,association,,fields]=nursingRegulatorySources.penalties;
  let q=String(p.q||"").trim().toLocaleLowerCase("en-US");
  if(!nursingRegulatoryRowMatches(row,fields,q))q="";
  const matching=raw.filter(x=>nursingRegulatoryRowMatches(x,fields,q));
- const back=route("facility",{source:"nursing",state,ccn,regulatory_source:"penalties",regulatory_q:q,regulatory_page:Math.floor(matching.indexOf(row)/25)+1,regulatory_focus:1,return:p.origin?.startsWith("#")?p.origin:""});
+ const back=route("facility",{source:"nursing",state,ccn,regulatory_source:"penalties",regulatory_q:q,regulatory_page:Math.floor(matching.indexOf(row)/25)+1,regulatory_focus:1,...(dateContext||{}),return:p.origin?.startsWith("#")?p.origin:""});
  const exportRows=[["dataset_id","source_sha256","source_edition","pack_manifest_sha256","reported_state","ccn","association",...fields],
   [dataset,sha,manifest.release,nursingRegulatoryPin,state,ccn,association,...row]];
  const safeNotice="Historical CMS source observation. A reported fine is not an outstanding balance. A reported payment denial start or days do not establish the period actually served, a current sanction or current compliance.";
  const out=panel("Exact CMS penalty source row",facts([["CMS certification number",ccn],["Reported state",state],...fields.map((k,i)=>[nursingRegulatoryFields[k]||k,regulatoryCell(k,row[i])])]),
   node("p","small",safeNotice),add(controls(),button("Export exact nursing penalty row (CSV)",()=>csv("facilitysignal-nursing-penalty-"+state+"-"+ccn+"-"+ordinal+".csv",exportRows),"secondary")));
  out.id="nursing-penalty-source";
- app.append(pagehead("Regulatory / CMS nursing enforcement","Historical nursing penalty evidence","One exact source row in the retained provider edition."),link("Back to provider penalties",back,"button secondary"),out,
+ app.append(pagehead("Regulatory / CMS nursing enforcement","Historical nursing penalty evidence","One exact source row in the retained provider edition."),link(dateContext?"Back to penalty date context":"Back to provider penalties",back,"button secondary"),out,
   panel("Source and coverage",facts([["CMS dataset",dataset],["Source edition",manifest.release],["Publisher source SHA-256",sha],["Verified association",nursingRegulatoryLinks[association]]]),
   provenance("CMS nursing penalties source","https://data.cms.gov/provider-data/dataset/"+dataset)));
 }
@@ -2897,7 +2916,7 @@ function nursingDateContextPanel(r,records,manifest,initial){
  const items=nursingDateReferences(context,axisKey,selected),fields=nursingRegulatorySources[axis[0]][4],page=Math.max(1,Math.min(Math.ceil(items.length/25)||1,/^[1-9][0-9]{0,7}$/.test(initial.nursing_context_page||"")?Number(initial.nursing_context_page):1)),rows=items.slice((page-1)*25,page*25);
  const exp=button("Export selected date-context records",()=>csv("facilitysignal-nursing-date-context.csv",nursingDateContextExportRows(r,manifest,axis,selected,items)),"secondary");exp.disabled=!items.length;
  sec.append(node("h3",null,axis[2]),node("p","notice",n(items.length)+" matching source references in this selection."),node("p","small","Retained position is one-based in the pinned provider/source array, not a CMS event identifier. Summary fields remain as reported. Missing date values are shown as missing or uninterpreted, not reassigned."),exp);
- if(rows.length)sec.append(namedTable("nursing-date-context-records","Original retained date-context records",["Retained position",...fields.map(f=>nursingRegulatoryFields[f]||f)],rows.map(x=>[nursingDateContextFindingLink(r,manifest,axis,x,selected,page,initial),...x.row.map((v,i)=>regulatoryCell(fields[i],v))])));else sec.append(node("p","notice","No matching source references for this date and type; this does not establish absence of an inspection or finding."));
+ if(rows.length)sec.append(namedTable("nursing-date-context-records","Original retained date-context records",["Retained position",...fields.map(f=>nursingRegulatoryFields[f]||f)],rows.map(x=>[nursingPenaltyDateContextLink(r,manifest,axis,x,selected,initial)||nursingDateContextFindingLink(r,manifest,axis,x,selected,page,initial),...x.row.map((v,i)=>regulatoryCell(fields[i],v))])));else sec.append(node("p","notice","No matching source references for this date and type; this does not establish absence of an inspection or finding."));
  const pager=add(node("div","pager"),node("span","page-count","Date-context page "+page+" of "+Math.max(1,Math.ceil(items.length/25))));const pageTo=p=>set("facility",{...parse().p,nursing_date_context:"1",nursing_context_date:selected,nursing_context_axis:axisKey,nursing_context_page:p,regulatory_focus:1});if(page>1)pager.append(button("Previous date-context records",()=>pageTo(page-1),"secondary"));if(page*25<items.length)pager.append(button("Next date-context records",()=>pageTo(page+1),"secondary"));sec.append(pager);sec.dataset.ready="true";return sec;
 }
 // Cross-source chronology indexes literal date fields, not inferred inspection events.
