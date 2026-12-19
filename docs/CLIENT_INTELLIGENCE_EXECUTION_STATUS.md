@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 19 UTC — National replay for the reserved property and infection-control recovery
+
+[Exact offline replay](../research/nursing_property_recovery_national_replay_20261219.md) matched 427 public files to the original failed build seal, then passed the unchanged national property oracle for 137,541 source rows. A separate check matched 24,413 exact clinical F0880 rows without including them in the property export map. The #771 reservation is unchanged; this is not hosted or full guarded acceptance. No release promotion while the reservation is active.
+
 ## December 18 — Saved nursing portfolio penalty-date review candidate
 
 [#784](https://github.com/JeremyHennessy/FacilitySignal/pull/784) adds an inclusive reported-penalty window and a separate missing-date view using already-admitted CMS rows. Counts and both exports preserve the exact cohort and distinguish unavailable evidence from no matches. [Exact verification record](../research/portfolio_penalty_date_scope_candidate_20261218.md). Local, standard and seven-width browser candidate checks passed. No production release, source expansion or change to the #771 reservation.

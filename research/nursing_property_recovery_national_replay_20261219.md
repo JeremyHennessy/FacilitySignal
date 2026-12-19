@@ -1,0 +1,28 @@
+# Independent national export replay for the reserved property and clinical correction
+
+2026-12-19T01:23:56.169Z · **Offline exact-candidate recovery evidence, not deployed.** Main `eeffe3b846d93abdf499d26bb8611025989f4524`; existing [#771](https://github.com/JeremyHennessy/FacilitySignal/pull/771) reservation unchanged at `2cc9c9002f5f09d7ad3e4e1e8e9b836074a6e60e`. No changes to its branch, CI, guarded workflow, main, Azure, or source admission.
+
+## Cleared one missing technical check without taking over the reservation
+
+The original guarded release [50140153775](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50140153775/job/154610544879) failed because the independent property oracle encountered clinical F0880 in the property map. Deploy and live verification were skipped. The ordinary candidate run is not the gated full restored release; separate [50148797391](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50148797391) was skipped. An earlier custodian record proved the candidate's literal map matches the pre-regression grouping, but had not replayed the export oracle against the full pinned population. This pass closes that specific offline verification gap using the **unchanged** oracle and exact reserved product JS.
+
+- Downloaded the original failed preparation [artifact 17160646528](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50140153775/artifacts/17160646528), matched ZIP SHA-256 `e24ca09a1c372bab9198ffd5c8f1e1fb3080f67fc312a9519b1646d005af9ccc`, and checked all 3,270 members' CRC. Its seal lists the intended release file digests but contains no public runtime payload.
+- Reused only public nursing regulatory data, public directory data and the public nursing report calendar from the last fully accepted Pages payload [artifact 17124439227](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50064772447/artifacts/17124439227), ZIP SHA-256 `030147e45cca87e29433eb152a00f34afea6032ca6cd989256f8bebc62ed47aa`. Every one of 427 examined public file sizes and digests matches the **failed prepare's exact allowlisted seal**, including all 415 citation shards, the directory and reporting calendar. The legacy package was used as a verified byte source, not as evidence that the failed release ever went live.
+- Exact product Git blob `59095aa580b22ecdb82c3e7b0f5967fa0404ed5a`, SHA-256 `69ec0d4bf1b1b31368381ba4a9461d1d41b457b642de1d028c1ae41d9b5449a2`. Original property oracle at candidate exact blob `978ab78d44ebf2b36b4f163793c5529ba9fd6a5f`, SHA-256 `6d7b947a3131302fcc3895912e8274341bbfdf6878b9dc8b4097a318cb6d0227`; used without modifications.
+
+## Actual results
+
+The independent Python reconstruction examined all **619,069** published CMS citations. The exact candidate JS passed the original export oracle at **137,541** original property rows and source positions, **13,676** providers, **53** directory jurisdictions, **69** tags and **17** topics, dated January 9, 2017 through September 23, 2026. The fiscal calendar matched **14,526** prior-scope rows unchanged and **17,581** expanded rows, across **7,906** report keys; no ambiguous period links. This does not infer fiscal causation.
+
+The separate independent clinical replay checked **24,413** original F0880 rows in **53** jurisdictions. The clinical CSV used the clinical heading and retained its exact state, CCN, family, provider-family ordinal and pack for each route, with every original row array read back; not one F0880 appeared in the property-tag map. These are historical CMS observations, not verified present compliance, equipment condition, or a license to add any data.
+
+- Expected property source reconstruction SHA-256 `6f1755073b8bebac3bfcd3fd8c52b59898066b6d518aa823562171ac9f736747`.
+- Python result SHA-256 `5f27a7f1481af07aa78246d417fb239871f07e6f70afbb0e15ba8e49732e2ab9`.
+- Unchanged property oracle result SHA-256 `5ff9525789d9e904b64b4c695ad97a2fd2d973e47ede8047810a756140e860bf`.
+- Separate clinical oracle result SHA-256 `010c68ad865fb6b215609ffd51acfbd238d32379442cadf1a1c9fb326e806854`.
+
+## Reproduce and release boundary
+
+Place the two original ZIPs under a disposable directory as `original.zip` and `lastaccepted.zip`. Extract only `./web/cms-nursing-regulatory`, `./web/public-directory` and `./web/hcris-capacity/snf.json` from the second ZIP's `artifact.tar` to `runtime/`. Copy the exact #771 `product/product.js` to `candidate.js` and `scripts/check_system_research.mjs` unchanged. Form `base.json` as `{"base": <research/product_data_utilization_20261201.json → nursing_infrastructure_and_operating_periods_20261214 → evidence → public_tag_review>, "additions": <literal ADDITIONS from scripts/verify_property_topics.py>}`. Run [reconstruct_nursing_property_recovery_20261219.py](reconstruct_nursing_property_recovery_20261219.py) with the directory path, then `node check_system_research.mjs candidate.js runtime/web national-expected.json` and [verify_nursing_clinical_recovery_20261219.mjs](verify_nursing_clinical_recovery_20261219.mjs) with `candidate.js runtime/web`.
+
+Only these pinned public inputs and client functions were tested. This is not a rerun of the original CMS publisher ZIP, candidate Pages hosting, independent visual application acceptance, or a new full release. The last fresh public browser check retained the earlier product bundle; current main still has no successful guarded deployment after its failed prepare. The release owner still owns #771. Preserve that reservation and require the actual restored full gate, exact-current main qualification, seven-width hosted cold/plain/UTM/warm and four-width legacy visual verification; no parallel dispatch, branch changes or weakened screening.
