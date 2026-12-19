@@ -13,14 +13,14 @@ const oldAddress=cut(old,"function addressKey(","async function addressResearch"
 const globals=`const key=r=>r.source+":"+r.state+":"+r.ccn;
 const need=(condition,message)=>{if(!condition)throw Error(message)};
 const addressLimit="association limit fixture";
-const location={href:"https://example.invalid/FacilitySignal/product/"};
+const location={href:"https://example.invalid/FacilitySignal/product/",hash:""};
 const node=(tag)=>({tag,children:[]});
 const link=(text,href)=>({text,href,attrs:{},setAttribute(k,v){this.attrs[k]=v}});
 const providerLink=(record,origin)=>({record,origin,children:[]});
 const add=(element,...kids)=>{element.children.push(...kids);return element};
 const sourceLabel=k=>sourcePins[k][0];`;
 const context=s=>vm.runInNewContext(constants+route+globals+s+
-"\n({sourcePins,reportedAddressGroups,addressMatches,addressExport,href:typeof addressInspectionHref==='undefined'?null:addressInspectionHref,node:typeof addressProviderEvidence==='undefined'?null:addressProviderEvidence})",{URL,URLSearchParams});
+"\n({sourcePins,reportedAddressGroups,addressMatches,addressExport,href:typeof addressInspectionHref==='undefined'?null:addressInspectionHref,node:typeof addressProviderEvidence==='undefined'?null:addressProviderEvidence,focus:typeof addressInspectionReturnFocus==='undefined'?null:addressInspectionReturnFocus,location})",{URL,URLSearchParams});
 const cur=context(address),orig=context(oldAddress),records=[];
 const pins=Object.entries(cur.sourcePins);
 for(const [k,p] of pins){
@@ -48,6 +48,18 @@ for(const group of a.shared){
     assert.equal(action.text,"Review inspections");
     assert.equal(action.attrs["aria-label"],"Review inspections for "+r.name+" ("+cur.sourcePins[r.source][0]+", "+r.state+" "+r.ccn+")");
     assert.equal(cur.href(r,origin),expected);
+    assert.equal(action.attrs["data-address-inspection-provider"],[r.source,r.state,r.ccn].join(":"));
+    cur.location.hash=origin;
+    const url=cur.location.href, event={oldURL:url+expected,newURL:url+origin};
+    const restored=cur.focus(event);
+    assert.equal(restored.key,[r.source,r.state,r.ccn].join(":"));
+    assert.equal(restored.origin,origin);
+    assert.equal(cur.focus({...event,oldURL:event.oldURL+"&section=inspections"}),null);
+    assert.equal(cur.focus({...event,oldURL:event.oldURL.replace("section=inspections","section=overview")}),null);
+    assert.equal(cur.focus({...event,newURL:event.newURL.replace("example.invalid","other.invalid")}),null);
+    assert.equal(cur.focus({...event,newURL:url+"#commercial?context=nursing-systems"}),null);
+    cur.location.hash="#directory";
+    assert.equal(cur.focus(event),null);
     routed++;
   }
   kinds[r.source]=(kinds[r.source]??0)+1;

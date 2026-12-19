@@ -1801,7 +1801,21 @@ function addressInspectionHref(r,origin){
 function addressProviderEvidence(r,origin){
  const action=link("Review inspections",addressInspectionHref(r,origin));
  action.setAttribute("aria-label","Review inspections for "+r.name+" ("+sourceLabel(r.source)+", "+r.state+" "+r.ccn+")");
+ action.setAttribute("data-address-inspection-provider",key(r));
  return add(providerLink(r,origin),add(node("small",null),action))
+}
+function addressInspectionReturnFocus(event){
+ let before,after;
+ try{before=new URL(event.oldURL);after=new URL(event.newURL)}catch{return null}
+ if(before.origin!==after.origin||before.pathname!==after.pathname||
+  after.hash!==location.hash||!after.hash.startsWith("#commercial?")||
+  new URLSearchParams(after.hash.slice("#commercial?".length)).get("context")!=="reported-addresses"||
+  !before.hash.startsWith("#facility?"))return null;
+ const p=new URLSearchParams(before.hash.slice("#facility?".length));
+ const r={source:p.get("source"),state:p.get("state"),ccn:p.get("ccn")};
+ if(!Object.hasOwn(sourcePins,r.source)||!/^[A-Z]{2}$/.test(r.state||"")||
+  !/^[A-Z0-9]{6}$/.test(r.ccn||"")||before.hash!==addressInspectionHref(r,after.hash))return null;
+ return {key:key(r),origin:after.hash};
 }
 function addressExport(groups){
  return [["group_reference","matching_records","category","ccn","provider","address","city","state","zip","directory_edition","directory_sha256","facility_url","address_review_url","limits"],
@@ -7539,4 +7553,15 @@ document.querySelector?.("#global-search")?.addEventListener("submit",event=>{
  const q=String(new FormData(event.currentTarget).get("globalQuery")||"").trim();
  if(q)set("directory",{q})
 });
-window.addEventListener("hashchange",()=>{delete app.dataset.ready;render();window.scrollTo(0,0)});render();
+window.addEventListener("hashchange",event=>{
+ const focus=addressInspectionReturnFocus(event),epoch=serial+1;
+ delete app.dataset.ready;
+ const displayed=render();
+ window.scrollTo(0,0);
+ if(focus)displayed.then(()=>{
+  if(epoch!==serial||location.hash!==focus.origin||app.dataset.ready!=="commercial")return;
+  const action=Array.from(app.querySelectorAll("[data-address-inspection-provider]"))
+   .find(a=>a.getAttribute("data-address-inspection-provider")===focus.key);
+  action?.focus();
+ });
+});render();

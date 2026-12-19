@@ -52,14 +52,17 @@ def check_address_inspection_navigation(page, width, base, out):
             page.go_back()
             ready("commercial")
             assert urlsplit(page.url).fragment == origin[1:]
+            expect(jump).to_be_focused()
             page.go_forward()
             score_route(ccn, source, origin)
             page.get_by_role("link", name="Back to research", exact=True).click()
             ready("commercial")
             assert urlsplit(page.url).fragment == origin[1:]
             expect(jump).to_be_visible()
+            expect(jump).to_be_focused()
             seen.append({"provider": f"{source}/AK/{ccn}", "address_route": origin,
-                         "keyboard": True, "browser_back_forward": True, "in_app_return": True})
+                         "keyboard": True, "browser_back_forward": True, "in_app_return": True,
+                         "exact_focus_restored": True})
     page.screenshot(path=out / f"{width}-address-inspection-entry.png", animations="disabled")
     (out / f"{width}-address-inspection-entry.json").write_text(
         json.dumps({"width": width, "journeys": seen}, indent=2) + "\n", encoding="utf-8")
