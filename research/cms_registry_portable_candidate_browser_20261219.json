@@ -1,0 +1,52 @@
+{
+  "candidate_sha": "3e1188a294a5afb14e8d38402bf7993586d9ae38",
+  "pr": 791,
+  "standard_ci": {
+    "run": 50513635876,
+    "status": "success"
+  },
+  "browser": {
+    "run": 50513635921,
+    "job": 155863193670,
+    "overall": "cancelled",
+    "python_step": 9,
+    "python_conclusion": "success",
+    "upload_step": 10,
+    "upload_conclusion": "success",
+    "scope": "candidate",
+    "artifact": 17321183384,
+    "archive_sha256": "45b2d5bcccf4f01e03ea2bf9fab9286905c4f0a00b7ebbf9030160a64cab438e",
+    "report_sha256": "3e4bfdd922cd787042aa2504df273a58a6b9209359c5f9443ca2f0f296ce6f4c",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "exact_roundtrips": 21,
+    "related_association_checks": 49,
+    "layout_checks": 3787,
+    "entry_checks": 2,
+    "mobile_negatives": 12,
+    "captures": [
+      {
+        "width": 390,
+        "sha256": "aaf5b4f33670c044b0daab0d53f74eb7932e5409e132b5493f9036f7d5482b4a",
+        "note": "Original two-column registry fields table scrolls; values start outside mobile capture. Separate user-facing usability gap."
+      },
+      {
+        "width": 1440,
+        "sha256": "bad475d950d3c477440261b102ccb5a26641c0a0617b75994173631ad4124ef7",
+        "note": "Both columns and historical/no-match wording visible."
+      }
+    ]
+  },
+  "restored": {
+    "run": 50513635950,
+    "state": "skipped"
+  },
+  "production_changed": false
+}
