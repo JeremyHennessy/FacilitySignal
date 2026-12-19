@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 19 UTC — Exact query-safe CSV browser acceptance and restored-runtime blocker
+
+[Candidate browser and gate evidence](../research/address_query_browser_and_restored_hold_20261219.md) verifies query-safe individual and bulk address exports on desktop and mobile. The reserved #771 restored check skips because its branch is not admitted to the exact workflow; a retry would still skip. Pursue only reviewed one-candidate qualification against the previously verified public runtime. No publish, private data or protection change.
+
 ## December 19 UTC — Property seal reproduced against main and passes the full candidate offline
 
 [Public-input replay](../research/public_property_seal_composed_20261219.md) reproduces the F0880 property failure on main and standalone #788. Reserved #771 and the full #783–#788 composition both pass the unchanged property and export checks, with identical evidence across 137,541 exact positions. The live older K0521 drill-down still works. No deployment or restored-runtime result; retain the reserved lead and qualify the combined candidate only through the protected path.
