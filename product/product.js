@@ -1823,6 +1823,12 @@ function addressExport(groups){
   new URL(route("facility",{source:r.source,state:r.state,ccn:r.ccn}),location.href).href,new URL(sharedAddressRoute(group[0]),location.href).href,addressLimit,
   new URL(addressInspectionHref(r,sharedAddressRoute(group[0])),location.href).href]))]
 }
+function addressGroupExportButton(group,title){
+ const first=group[0],filename="facilitysignal-address-"+[first.source,first.state,first.ccn].join("-")+".csv";
+ const action=button("Export this address CSV",()=>csv(filename,addressExport([group])),"secondary");
+ action.setAttribute("aria-label","Export this address CSV: "+title);
+ return action;
+}
 async function addressResearch(p,signal,epoch){
  const state=p.state||"",q=(p.q||"").trim(),category=p.category||"",other=p.other||"",direct=Object.hasOwn(p,"ccn")||Object.hasOwn(p,"source");
  const allowed=direct?["context","state","source","ccn"]:["context","state","q","category","other","page"];
@@ -1874,7 +1880,7 @@ async function addressResearch(p,signal,epoch){
   const rows=group.map(r=>[addressProviderEvidence(r,origin),sourceLabel(r.source),[r.address,r.city,r.state,r.zip].join(", "),r.release,
    ["hospital","nursing"].includes(r.source)?link("Research reports",route("historical-reports",{source:r.source,state:r.state,ccn:r.ccn})):"See dossier"]);
   app.append(panel(title,namedTable("reported-address-"+i,title,["Provider and CCN","CMS category","Reported address","Edition","Cost reports"],rows),
-   add(controls(),save,direct?null:link("Open address",sharedAddressRoute(first),"button secondary")),status))
+   add(controls(),save,direct?null:link("Open address",sharedAddressRoute(first),"button secondary"),addressGroupExportButton(group,title)),status))
  }
  if(pages>1)app.append(add(node("div","pager"),page>1?link("Previous",route("commercial",{...p,page:page-1}),"button secondary"):null,node("span","page-count","Page "+page+" of "+pages),page<pages?link("Next",route("commercial",{...p,page:page+1}),"button secondary"):null))
 }
