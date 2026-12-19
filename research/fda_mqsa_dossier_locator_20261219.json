@@ -1,0 +1,23 @@
+{
+  "application_admitted": false,
+  "candidate_line_readbacks": 609,
+  "cms_keys_checked": 5435,
+  "negative_controls": 8,
+  "reverse_provider_dispositions": {
+    "ambiguous_reported_location": 9,
+    "exact_location_and_name_candidate_only": 609,
+    "no_exact_fda_location_in_this_edition": 4223,
+    "unique_location_different_recorded_name": 594
+  },
+  "verified_current_certifications": 0,
+  "verified_same_facility_links": 0,
+  "source_register_id": "FS-011",
+  "status": "offline evidence locator verified",
+  "cms_app_baseline": "eeffe3b846d93abdf499d26bb8611025989f4524",
+  "source_audit_base": "14f38cbd723cfdeeae25612888929ff4f36318e6",
+  "fda_zip_sha256": "79c9367625b5549308636c0a4cdc3856bf3f0d7f72d7a2bef14e0c0dbebb9020",
+  "cms_directory_sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+  "pinned_wrong_edition_refused_without_stdout": true,
+  "hosted_revision_unchanged": true,
+  "private_or_raw_records_committed": false
+}
