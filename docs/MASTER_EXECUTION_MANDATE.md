@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 19 UTC — Preserve active focus during inspection return
+
+[Draft #785](https://github.com/JeremyHennessy/FacilitySignal/blob/d8974b80e61796e2522848b0ec2eb8466dbaf2a7/research/shared_address_preserve_active_focus_20261219.md) now keeps deliberate keyboard focus on existing controls during the asynchronous return, and restores only a unique exact provider action when focus is otherwise unset. The prior exact callback reproduced the search-focus bug; all 12 focused tests and syntax checks pass after the correction at `d8974b80e61796e2522848b0ec2eb8466dbaf2a7`. Exact candidate workflow runs: 50454001927, 50454001953, 50454001932. Browser acceptance for this head remains pending; the prior green head is the rollback reference, and its older combined/offline receipt is not evidence for this revision. #771 reservation and production unchanged.
+
 ## December 19 UTC — Shared-address inspection keyboard return passed candidate Chromium
 
 [Exact candidate evidence](../research/shared_address_inspection_focus_browser_20261219.md) seals draft #785 at `b7474ea5e46909d325fd72d96d978e0e6e461562`. Eight desktop/mobile journeys restored focus to the exact provider action; full candidate browser and general checks passed. Offline exact-context application with #783 and #784 passed scoped checks, preserving #783’s timeout. No combined candidate, restored runtime acceptance, or deployment. Keep the independent #771 release reservation intact.
