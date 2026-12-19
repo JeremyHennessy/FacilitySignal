@@ -1,8 +1,12 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 19 UTC — Exact shared-address candidate browser qualification
+
+[Draft #785](https://github.com/JeremyHennessy/FacilitySignal/pull/785) at `e2d6dbf3373c5d25aba3f0d4869d573adea4f78e` passed standard 50439899070 and all seven Chromium widths in 50439899078; restored runtime 50439899066 skipped. [Exact retained evidence](../research/shared_address_inspection_browser_evidence_20261219.md) verifies the eight focused hospital/nursing, desktop/mobile, direct/filtered, keyboard/history journeys a second time and pins the runner merge tree and ZIP digest. The separate queued #783 already covers the same PR-only timeout with 50 minutes; do not stack #785's incompatible 45-minute hunk when composing that queue. Keep #771's guarded-release reservation and all live checks. Candidate green, not deployed.
+
 ## December 19 UTC — Shared-address browser evidence and candidate timeout
 
-[Verified browser receipts](../research/shared_address_inspection_browser_evidence_20261219.md) recover eight exact keyboard, history and return journeys at 390px and 1440px from the completed Chromium and upload steps at `967c328d1821f93f1bf991faa30e612c98b5e4d8`. Overall run 50434004633 was cancelled at the 40-minute boundary; it is not counted as passing CI. Candidate-only commit `e2d6dbf3373c5d25aba3f0d4869d573adea4f78e` adds five minutes to the read-only PR check, leaving all tests, permissions and production paths untouched. Exact replacement CI pending; no promotion or deploy.
+[Verified browser receipts](../research/shared_address_inspection_browser_evidence_20261219.md) recover eight exact keyboard, history and return journeys at 390px and 1440px from the completed Chromium and upload steps at `967c328d1821f93f1bf991faa30e612c98b5e4d8`. Overall run 50434004633 was cancelled at the 40-minute boundary; it is not counted as passing CI. Candidate-only commit `e2d6dbf3373c5d25aba3f0d4869d573adea4f78e` adds five minutes to the read-only PR check, leaving all tests, permissions and production paths untouched. The exact replacement passed as documented above; no promotion or deploy.
 
 ## December 19 UTC — Shared-address and penalty-window queue replay
 
