@@ -224,3 +224,11 @@
 .dossier-answer:not([hidden]){display:grid;gap:14px;min-width:0;grid-template-columns:minmax(0,1fr)}
 .dossier-answer>div{min-width:0}
 .dossier-answer:focus-visible,.dossier-topics button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* Keep the original registry value beside its label on narrow screens.
+   The following association table and all other evidence tables are untouched. */
+@media(max-width:700px){
+ #certification-results > .table-scroll:first-of-type table{min-width:0;table-layout:fixed}
+ #certification-results > .table-scroll:first-of-type :is(th,td){padding:8px;white-space:normal;overflow-wrap:anywhere}
+ #certification-results > .table-scroll:first-of-type th:first-child{width:46%}
+}

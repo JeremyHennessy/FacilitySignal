@@ -1,0 +1,5 @@
+# Keep exact registry values in view on narrow screens
+
+Baseline [#791 candidate browser capture](https://github.com/JeremyHennessy/FacilitySignal/blob/3b91d29ed88ba8a393e5f0fafed73aa91050b1cb/research/cms_registry_portable_candidate_browser_20261219.md) shows that at 390px the exact registry field labels are visible but the data column is outside the scroll viewport. The underlying evidence is present; generic evidence tables enforce a 560px minimum. The associated independent CSV and source identity remain unchanged.
+
+This candidate applies only to the first, two-column table within the exact registry result at width ≤700px. Both the retained labels and the exact reported values wrap in view. The following association table and all other research tables stay unchanged. JavaScript and data are byte-identical to #791. Browser checks assert both geometric visibility and CSV parity for the three namespaces; required seven-width candidate CI remains separate from protected restored and hosted acceptance. Local Python syntax, JS syntax and exact asset stamp passed. The local Chromium wrapper had no executable, so no local rendered pass is claimed.

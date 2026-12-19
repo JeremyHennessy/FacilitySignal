@@ -5327,6 +5327,15 @@ try:
                 if registry=="iqies":
                     assert rec["record"][-1]=="ambiguous" and rec["record"][-2] is None
                     assert detail.get_by_text("ambiguous",exact=True).count()==1
+                if width <= 700:
+                    box=detail.locator(".table-scroll").first
+                    fit=box.evaluate("""e=>{const r=e.getBoundingClientRect();return {
+                        overflow:e.scrollWidth-e.clientWidth,
+                        visible:[...e.querySelectorAll('th:last-child,td:last-child')].every(x=>{
+                            const c=x.getBoundingClientRect();return c.left>=r.left&&c.right<=r.right&&x.scrollWidth<=x.clientWidth+1;
+                        })
+                    }}""")
+                    assert fit["overflow"] <= 1 and fit["visible"], (registry,width,fit)
                 detail.scroll_into_view_if_needed();capture("certification-"+registry)
                 proof=row["exact_registry_url"]
                 route_parts=urlsplit(proof)
@@ -5348,7 +5357,7 @@ try:
                         page.goto(bad);ready("certification-registry")
                         expect(page.locator("#certification-history[data-ready=invalid]")).to_be_visible()
                         assert page.get_by_role("button",name="Export exact registry record",exact=True).count()==0
-                certification_checks.append({"width":width,"registry":registry,"csv_parity":True,"exact_share_roundtrip":True})
+                certification_checks.append({"width":width,"registry":registry,"csv_parity":True,"exact_share_roundtrip":True,"mobile_values_in_view":width <= 700})
             for family,(registry,key,st,shard,rec) in certdirs.items():
                 page.goto(BASE+"#facility?"+urlencode({"source":family,"state":st,"ccn":key}));ready("facility")
                 sec=page.locator("#certification-history[data-ready=true]")
