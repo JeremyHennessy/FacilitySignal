@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 19 UTC — Exact dialysis services and registry dossier evidence
+
+[Isolated same-edition candidate](https://github.com/JeremyHennessy/FacilitySignal/blob/1869008fcbf5141cb7015a5614b510620f47ee7d/research/dialysis_services_registry_evidence_20261219.md) connects the existing historical service and registry projections for exact same-state/type providers. Accepted public-source replay matched 2,194 providers in 52 jurisdictions and 37,298 field values; missing or ambiguous observations remain separate. Actual hosted Alaska dossier confirmed the two original controls. Candidate rendering and release acceptance are pending. Main, #771 reservation, private source gates and production are unchanged.
+
 ## December 19 UTC — Finance links pass combined exact replay
 
 [Integrated public replay](https://github.com/JeremyHennessy/FacilitySignal/blob/bcdbf590163e86ed6a4823dbd6408e0d9d85aef9/research/hospital_fiscal_csv_composition_20261219.md) checked all 135,318 measure links with the current offline regulatory composition. Adding the finance patch leaves all 137,541 exact property exports and period associations unchanged. The existing public Chandler report and its wrong-state refusal were verified in a live browser. The new candidate still needs rendered acceptance; its seven-width fixture is staged. #771, production and all source gates are unchanged.
