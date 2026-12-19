@@ -1,0 +1,65 @@
+{
+  "source_register_id": "FS-011",
+  "disposition": "offline source and match eligibility candidate only",
+  "fda": {
+    "retrieved_date": "2026-12-19",
+    "last_modified_utc": "2026-12-14T10:28:36Z",
+    "archive_bytes": 337564,
+    "zip_sha256": "79c9367625b5549308636c0a4cdc3856bf3f0d7f72d7a2bef14e0c0dbebb9020",
+    "member": "public.txt",
+    "member_sha256": "0a0fc70e446874e6598e7830836284f7a5142181ad7bab36d45bca97dfa9cdb6",
+    "http_status": 200
+  },
+  "cms": {
+    "sha256": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+    "directory_release": "2026-11-12",
+    "application_base": "eeffe3b846d93abdf499d26bb8611025989f4524"
+  },
+  "metrics": {
+    "association_dispositions": {
+      "ambiguous_reported_location": 12,
+      "no_literal_cms_hospital_location": 7921,
+      "unique_location_and_recorded_name_candidate_only": 609,
+      "unique_location_different_recorded_name": 594
+    },
+    "cms_directory_release": "2026-11-12",
+    "cms_hospitals": 5435,
+    "cms_unqualified_location": 0,
+    "duplicated_normalized_fda_locations": 26,
+    "fda_published_row_occurrences": 9136,
+    "field_blank": [
+      0,
+      0,
+      6842,
+      9136,
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "field_max_observed": [
+      69,
+      63,
+      40,
+      0,
+      24,
+      2,
+      10,
+      16,
+      10
+    ],
+    "monterey_notice_exact_published_name_occurrences": 0,
+    "monterey_notice_full_reported_location_occurrences": 0,
+    "output": "aggregate public-source research only; not a certification decision",
+    "reported_fda_geography_codes": 58,
+    "verified_cms_same_facility_links": 0
+  },
+  "checks": {
+    "synthetic": 10,
+    "independent_sql_group_join": true,
+    "reject_wrong_digest_before_output": true
+  },
+  "application_admitted": false,
+  "production_updated": false
+}
