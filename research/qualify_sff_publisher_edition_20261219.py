@@ -62,7 +62,8 @@ def decision(state, ccn, exact, states):
         return "different_state_only"
     return "ccn_absent"
 
-def parse(pdf, states):
+def parse(pdf, states, *, updated="December 2, 2026", sequence=TABLE_SEQUENCE,
+          expected_rows=EXPECTED_ROWS, first_column_x=(51,53)):
     layout = extracted(pdf, "-layout").decode("utf-8").split("\f")
     if not layout[-1].strip():
         layout.pop()
@@ -73,9 +74,9 @@ def parse(pdf, states):
     for page in range(4, 19):
         text, xml = layout[page-1], bbox[page-1]
         match = HEAD.findall(text)
-        require(len(match) == 1 and match[0][0] == TABLE_SEQUENCE[page-4],
+        require(len(match) == 1 and match[0][0] == sequence[page-4],
                 f"Unexpected table heading on page {page}")
-        require(re.search(rf"^Updated December 2, 2026\s+{page-3}\s*$", text, re.M),
+        require(re.search(rf"^Updated {re.escape(updated)}\s+(?:Page )?{page-3}\s*$", text, re.M),
                 f"Unexpected printed edition/page on page {page}")
         table = match[0][0]
         rows = []
@@ -88,9 +89,9 @@ def parse(pdf, states):
             rows.append((table, ss[0], lead[1], page, len(rows)+1))
         # Independent extraction from physical first-column word boxes, not line regex.
         box_ids = [word.text for word in xml.findall(".//{*}word")
-                   if 51 <= float(word.attrib["xMin"]) <= 53
+                   if first_column_x[0] <= float(word.attrib["xMin"]) <= first_column_x[1]
                    and ID.fullmatch(word.text or "")]
-        require([r[2] for r in rows] == box_ids and len(rows) == EXPECTED_ROWS[page-4],
+        require([r[2] for r in rows] == box_ids and len(rows) == expected_rows[page-4],
                 f"Independent provider-column replay disagrees on page {page}")
         all_rows.extend(rows)
     return all_rows
