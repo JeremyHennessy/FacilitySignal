@@ -134,3 +134,44 @@ def check_address_inspection_export(page, width, base, out):
                           "exact_provider_returns": sorted(row["ccn"] for row in records)})
     (out / f"{width}-address-inspection-export.json").write_text(
         json.dumps({"width": width, "journeys": summaries}, indent=2) + "\n", encoding="utf-8")
+
+
+def check_individual_address_export(page, width, base, out):
+    """Export one visible reported address without including the other search matches."""
+    origin = "#commercial?context=reported-addresses"
+    page.goto(base + origin)
+    expect(page.locator('main[data-ready="commercial"]')).to_be_visible(timeout=30000)
+    panels = page.locator("main section").filter(has=page.get_by_role(
+        "button", name=re.compile(r"^Export this address CSV:")))
+    assert panels.count() >= 2
+
+    def read_csv(download):
+        with Path(download.path()).open(encoding="utf-8", newline="") as stream:
+            reader = csv.DictReader(stream)
+            return reader.fieldnames, list(reader)
+
+    with page.expect_download() as captured:
+        page.get_by_role("button", name="Export matching addresses CSV", exact=True).click()
+    headers, all_rows = read_csv(captured.value)
+    assert len({row["group_reference"] for row in all_rows}) > panels.count()
+    tested = []
+    for i in range(2):
+        panel = panels.nth(i)
+        expected = panel.locator("[data-address-inspection-provider]").evaluate_all(
+            "(links) => links.map(link => link.getAttribute('data-address-inspection-provider'))")
+        assert len(expected) >= 2
+        action = panel.get_by_role("button", name=re.compile(r"^Export this address CSV:"))
+        with page.expect_download() as capture:
+            action.focus()
+            action.press("Enter")
+        actual = capture.value
+        assert actual.suggested_filename == "facilitysignal-address-" + expected[0].replace(":", "-") + ".csv"
+        fields, rows = read_csv(actual)
+        assert fields == headers
+        assert [":".join((row["category"], row["state"], row["ccn"])) for row in rows] == expected
+        assert rows == [row for row in all_rows if row["group_reference"] == expected[0]]
+        assert urlsplit(page.url).fragment == origin[1:]
+        tested.append({"group": expected[0], "records": len(rows), "exact_batch_subset": True, "keyboard": True})
+    assert tested[0]["group"] != tested[1]["group"]
+    (out / f"{width}-individual-address-export.json").write_text(
+        json.dumps({"width": width, "all_export_rows": len(all_rows), "groups": tested}, indent=2) + "\n", encoding="utf-8")

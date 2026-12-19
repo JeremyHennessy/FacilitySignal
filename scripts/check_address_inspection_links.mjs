@@ -18,9 +18,13 @@ const node=(tag)=>({tag,children:[]});
 const link=(text,href)=>({text,href,attrs:{},setAttribute(k,v){this.attrs[k]=v}});
 const providerLink=(record,origin)=>({record,origin,children:[]});
 const add=(element,...kids)=>{element.children.push(...kids);return element};
-const sourceLabel=k=>sourcePins[k][0];`;
+const sourceLabel=k=>sourcePins[k][0];
+const button=(text,act,cls)=>({text,act,cls,attrs:{},setAttribute(k,v){this.attrs[k]=v}});
+let captured=null;
+const csv=(filename,rows)=>{captured={filename,rows}};
+const single=()=>captured;`;
 const context=s=>vm.runInNewContext(constants+route+globals+s+
-"\n({sourcePins,reportedAddressGroups,addressMatches,addressExport,href:typeof addressInspectionHref==='undefined'?null:addressInspectionHref,node:typeof addressProviderEvidence==='undefined'?null:addressProviderEvidence,focus:typeof addressInspectionReturnFocus==='undefined'?null:addressInspectionReturnFocus,location})",{URL,URLSearchParams});
+"\n({sourcePins,reportedAddressGroups,addressMatches,addressExport,single,groupButton:typeof addressGroupExportButton==='undefined'?null:addressGroupExportButton,href:typeof addressInspectionHref==='undefined'?null:addressInspectionHref,node:typeof addressProviderEvidence==='undefined'?null:addressProviderEvidence,focus:typeof addressInspectionReturnFocus==='undefined'?null:addressInspectionReturnFocus,location})",{URL,URLSearchParams});
 const cur=context(address),orig=context(oldAddress),records=[];
 const pins=Object.entries(cur.sourcePins);
 for(const [k,p] of pins){
@@ -34,11 +38,25 @@ const a=cur.reportedAddressGroups(records), b=orig.reportedAddressGroups(records
 assert.equal(JSON.stringify(a),JSON.stringify(b));
 const oldCsv=orig.addressExport(b.shared),newCsv=cur.addressExport(a.shared);
 assert.equal(newCsv[0].at(-1),"inspection_dossier_url");
-assert.equal(JSON.stringify(newCsv.map(r=>r.slice(0,-1))),JSON.stringify(oldCsv));
+if(orig.href) assert.equal(JSON.stringify(newCsv),JSON.stringify(oldCsv));
+else assert.equal(JSON.stringify(newCsv.map(r=>r.slice(0,-1))),JSON.stringify(oldCsv));
+const groupFiles=new Set();
 let csvRow=1;
 let routed=0;const kinds={};let example;
 for(const group of a.shared){
- const anchor=group[0], q=new URLSearchParams({context:"reported-addresses",source:anchor.source,state:anchor.state,ccn:anchor.ccn});
+ const anchor=group[0];
+ if(cur.groupButton){
+  const title=[anchor.address,anchor.city,anchor.state,anchor.zip].join(", ");
+  const action=cur.groupButton(group,title);
+  assert.equal(action.text,"Export this address CSV");
+  assert.equal(action.attrs["aria-label"],"Export this address CSV: "+title);
+  action.act();
+  const {filename,rows}=cur.single();
+  assert.equal(filename,"facilitysignal-address-"+[anchor.source,anchor.state,anchor.ccn].join("-")+".csv");
+  assert(!groupFiles.has(filename)); groupFiles.add(filename);
+  assert.equal(JSON.stringify(rows),JSON.stringify([newCsv[0],...newCsv.slice(csvRow,csvRow+group.length)]));
+ }
+ const q=new URLSearchParams({context:"reported-addresses",source:anchor.source,state:anchor.state,ccn:anchor.ccn});
  const direct="#commercial?"+q;
  const filtered="#commercial?"+new URLSearchParams({context:"reported-addresses",state:anchor.state,q:anchor.address,page:"2"});
  for(const r of group){
@@ -80,4 +98,4 @@ assert.equal(csvRow,newCsv.length);
 assert.equal(new Set(newCsv.slice(1).map(r=>r.at(-1))).size,csvRow-1);
 assert(code.includes("group.map(r=>[addressProviderEvidence(r,origin),"));
 assert(code.includes('select(items.some(x=>x.id===p.section)?p.section:"overview",false);'));
-console.log(JSON.stringify({records:records.length,groups:a.shared.length,outside:a.skipped,routed,kinds,example,existingCsvColumnsUnchanged:true,inspectionDossierUrls:csvRow-1}));
+console.log(JSON.stringify({records:records.length,groups:a.shared.length,outside:a.skipped,routed,kinds,example,existingCsvColumnsUnchanged:true,inspectionDossierUrls:csvRow-1,individualAddressFiles:groupFiles.size}));
