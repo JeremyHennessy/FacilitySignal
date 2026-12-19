@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 19 UTC — Portable hospital fiscal-period survey evidence
+
+[Draft #790](https://github.com/JeremyHennessy/FacilitySignal/pull/790) removes browser tracking queries from links in the hospital fiscal-period survey CSV without changing exact row evidence or in-app return. [Live reproduction and public replay](https://github.com/JeremyHennessy/FacilitySignal/blob/bb99e3137cc9018e531449507a812812e4d9e8a3/research/hospital_fiscal_survey_portable_evidence_20261219.md) cover the four live Arizona rows and 268 exact rows across 34 retained reports. Candidate Chromium is pending; no admission, merge or deployment. The established #771 restored-runtime reservation and outstanding decision are unchanged.
+
 ## December 19 UTC — Dialysis dossier download passes candidate Chromium
 
 The [exact browser receipt](../research/dialysis_registry_candidate_browser_20261219.md) verifies #789 at seven widths. The keyboard export produced 17 source-matched rows, and the 390px and 1440px runs verified the registry link, Back, warm route, wrong-state refusal, and preservation of service evidence if registry data are unavailable. Both captures were inspected. The live Alabama dossier still has the original service-only export and no combined button. Restored-runtime qualification skipped; no deployment or admission. Keep the #771 reservation and separate restored gate intact.

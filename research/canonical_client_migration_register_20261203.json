@@ -1,4 +1,25 @@
 {
+  "hospital_fiscal_survey_portable_20261219": {
+    "pr": 790,
+    "head": "bb99e3137cc9018e531449507a812812e4d9e8a3",
+    "status": "draft exact-source offline replay passed; normal candidate browser pending; not deployed",
+    "live_report": [
+      "hospital",
+      "AZ",
+      "030085",
+      "808934"
+    ],
+    "live_browser_rows": 4,
+    "public_shards": 8,
+    "matched_reports": 34,
+    "verified_candidate_rows": 268,
+    "asset_stamp_check": true,
+    "existing_return_preserved": true,
+    "held_release": 771,
+    "protected_changes": false,
+    "private_data_used": false,
+    "evidence": "research/hospital_fiscal_survey_portable_evidence_20261219.md"
+  },
   "dialysis_registry_candidate_browser_20261219": {
     "checked_utc": "2026-12-19T14:52:33.213Z",
     "main": "eeffe3b846d93abdf499d26bb8611025989f4524",
