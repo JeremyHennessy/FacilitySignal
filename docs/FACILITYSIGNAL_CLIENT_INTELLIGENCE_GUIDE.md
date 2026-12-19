@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 19 UTC — Export exact inspection links for shared reported addresses
+
+[Draft #786](https://github.com/JeremyHennessy/FacilitySignal/pull/786) adds one exact provider inspection-dossier link per matching-address CSV row, preserving the existing columns and evidence limits. [National replay](https://github.com/JeremyHennessy/FacilitySignal/blob/e344dad48454581cfd6da49a699daed8f6f4548e/research/shared_address_inspection_csv_20261219.md) checks 1,045 unique links across 501 groups and all seven admitted provider categories. Exact candidate browser acceptance pending. Stacked on #785; protected #771 and production unchanged.
+
 ## December 19 UTC — Active keyboard focus preservation passed candidate Chromium
 
 [Exact candidate evidence](../research/shared_address_active_focus_browser_20261219.md) verifies #785 at `d8974b80e61796e2522848b0ec2eb8466dbaf2a7`: both desktop/mobile runs preserved focus on an already-active search field and all eight normal inspections restored the exact provider action. The newest guard also passes scoped offline composition with #783/#784. Candidate only: protected restored runtime skipped, no combined browser acceptance, and production/#771 reservation unchanged.
