@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 19 UTC — Shared-address and penalty-window queue replay
+
+[Exact offline composition](../research/shared_address_and_penalty_date_queue_replay_20261219.md) extends the #783 checkpoint with #784 and #785, reconstructing all 14 isolated patch hunks and applying 12 substantive hunks without fuzz plus one computed stamp. Both renderers passed focused tests: 2,090 inspection links across 48,004 pinned provider records and exact portfolio date scope/CSV. #785 standard CI passed; its exact Chromium check is still running. No new draft, production change or release promotion.
+
 ## December 19 UTC — Provider inspection links from shared reported addresses
 
 [Draft #785](https://github.com/JeremyHennessy/FacilitySignal/pull/785) opens the existing inspection topic on each separately identified CMS provider and returns to the same address review. [The exact candidate check](https://github.com/JeremyHennessy/FacilitySignal/blob/1906b087175fd2410b6be8c14440ae94f34bc1ca/research/shared_address_inspection_entry_candidate_20261219.md) verified seven public directory pins, 48,004 source records, 501 unchanged address groups, unchanged CSV and 2,090 exact route and return checks. No physical property relationship or present compliance is inferred. Candidate only. At `967c328d1821f93f1bf991faa30e612c98b5e4d8` the established Chromium suite now exercises both separate AK provider identities at 390px and 1440px, direct and filtered address routes, keyboard entry, the selected inspection panel, browser Back/Forward and the exact in-app return. [Chromium candidate run 50434004633](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50434004633) is in progress; restoration `50434004685` skipped. The ordinary public same-address route still serves JS `53da047d54cb5b48` and no direct inspection links. No deployment or changes to #771's reservation.

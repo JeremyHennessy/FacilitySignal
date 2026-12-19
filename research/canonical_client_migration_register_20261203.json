@@ -1,4 +1,22 @@
 {
+  "shared_address_penalty_queue_replay_20261219": {
+    "checked_utc": "2026-12-19T03:22:44.792Z",
+    "main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "combined_base": "23bb1eafd6358883a71ca8a4acd1426b0e0f8c9f",
+    "penalty_candidate": "f8583af389d73637c2e329ea69fbb1b32c3b2a77",
+    "address_candidate": "967c328d1821f93f1bf991faa30e612c98b5e4d8",
+    "stage": "exact_offline_composition_pass",
+    "original_hunks": 14,
+    "applied_substantive_hunks": 12,
+    "documented_stamp_replacements": 2,
+    "validated_links": 2090,
+    "pinned_provider_records": 48004,
+    "portfolio_renderer_pass": true,
+    "browser_run": 50434004633,
+    "browser_state": "in_progress",
+    "published": false,
+    "evidence": "research/shared_address_and_penalty_date_queue_replay_20261219.md"
+  },
   "shared_address_inspection_entry_candidate_20261219": {
     "checked_utc": "2026-12-19T02:51:59.919Z",
     "main": "eeffe3b846d93abdf499d26bb8611025989f4524",
