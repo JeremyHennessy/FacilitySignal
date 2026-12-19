@@ -6,9 +6,15 @@
     "lead_reservation": 771,
     "published": false,
     "reuse_changed": false,
-    "checkpoint": "candidate_local_verified",
+    "checkpoint": "candidate_standard_ci_and_offline_integration_verified",
     "underlying_observations": "Existing admitted October 28 CMS nursing penalties, exact state and CCN",
     "verification": [
+      {
+        "id": 50413746704,
+        "name": "FacilitySignal greenfield product candidate",
+        "status": "in_progress",
+        "conclusion": null
+      },
       {
         "id": 50413746737,
         "name": "FacilitySignal canonical directory full restored runtime candidate",
@@ -18,18 +24,19 @@
       {
         "id": 50413746702,
         "name": "FacilitySignal verification",
-        "status": "queued",
-        "conclusion": null
-      },
-      {
-        "id": 50413746704,
-        "name": "FacilitySignal greenfield product candidate",
-        "status": "queued",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       }
     ],
     "next": "Verify exact standard and seven-width browser results with scoped restored CSV and return path; do not merge during recovery reservation.",
-    "evidence": "research/portfolio_penalty_date_scope_candidate_20261218.md"
+    "evidence": "research/portfolio_penalty_date_scope_candidate_20261218.md",
+    "offline_replay": {
+      "base": "23bb1eafd6358883a71ca8a4acd1426b0e0f8c9f",
+      "combined_product_sha256": "4045b8b8f1386f87512b4f50edc0d8a41afed5ef1a303f2e6281b205dd256333",
+      "published_csv_sha256": "a636ab0a08698bcbf0940e8be0aba5370ea4876627194cdb6b7257e9d1d865aa",
+      "exact_windows": 50,
+      "published": false
+    }
   },
   "combined_client_queue_rendered_acceptance_20261218": {
     "checked_utc": "2026-12-18T23:21:22.667Z",

@@ -11,3 +11,21 @@ From a saved portfolio, review historical CMS enforcement with inclusive reporte
 Local `node --check product/product.js`, asset stamping and parity check, full `py_compile scripts/test_greenfield_product.py`, and `node tests/check_portfolio_penalty_date_scope.mjs` passed. The JS digest is `a0def23d01b39a4efa466428e73ce139daebca802d6cf25101144d03f96f85b1`; Chromium test digest is `71bdb61b9f5a4b5a0992c6bc08ce02be86122f0512e665e74353850755331e05`. The exact renderer fixture checks raw and summary CSV, preserved routes, distinct coverage, dates including leap days and inclusive endpoints, and invalid-window refusal. New Chrome checks use the existing 40-provider cohort and independently read the original state/CCN shards with SHA-256 checking for the exact single-day result, summary and raw CSV, and return path at 390 and 1440 pixels.
 
 At recorded check: [standard 50413746702](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50413746702) and [Chromium 50413746704](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50413746704) queued; separate automatic restored directory run 50413746737 skipped. No successful Chromium or live acceptance yet. Candidate standard/Chromium results and inspected captures are next. Promotion requires lead reservation to clear, exact-current composition, and unchanged guarded restored, hosted (plain/UTM/warm), and legacy verification. Keep one queue and do not add a parallel deployment.
+
+## December 19 00:20 UTC cycle: exact independent composition and live baseline differential
+
+[#784](https://github.com/JeremyHennessy/FacilitySignal/pull/784) stayed at `f8583af389d73637c2e329ea69fbb1b32c3b2a77`; [standard verification](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50413746702) completed success. [Standalone Chromium](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50413746704) was in its test script; no candidate artifact or pass yet. Main `eeffe3b846d93abdf499d26bb8611025989f4524`, #771 and #783 were unchanged. This follow-up made no product branch or publishing change.
+
+- Took the exact #784 GitHub patch and tested the product and Chromium script hunks independently against accepted offline #783 head `23bb1eafd6358883a71ca8a4acd1426b0e0f8c9f`. Each old hunk was uniquely matched with all context intact at JS line 7027 and Python line 2853. Added the standalone Node fixture; regenerated rather than reapplied the stale index asset stamp. All CSS bytes were preserved. Node syntax, Python syntax, asset parity, and exact renderer tests passed on the **composed scratch tree only**. The exact hashes were:
+
+```
+4045b8b8f1386f87512b4f50edc0d8a41afed5ef1a303f2e6281b205dd256333  product/product.js
+82bba33c437e2e8b9877f82def98b2ab507099876b362f274bb4b1f1c9fe1d98  product/index.html
+11e286a32da32e66ceefeafd4c5a99d626e1aae25c2a810d57ba4a52ae2ed7ad  product/client.css
+aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512  product/product.css
+88156f0ca61d71b4834920c24ed7acfddab3e19bc9bd338b03f4edcfe7443dac  scripts/test_greenfield_product.py
+```
+
+- Chromium opened the existing tagged live route and confirmed deployed asset stamps `53da047d54cb5b48` JS and `5fd3b54cd3187902` client CSS. Live production still had no penalty date input. The actual output from the existing export button had five rows for public CMS state/CCN AK/025036, four fines and one payment denial (raw CSV SHA-256 `a636ab0a08698bcbf0940e8be0aba5370ea4876627194cdb6b7257e9d1d865aa`; CMS `g6vv-u9sr`, pack `509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948`). From those exact public rows independently generated 50 inclusive, one-sided, invalid and missing-date windows using Python calendar comparisons and checked every raw row against the **composed** JavaScript functions. The July 19, 2024 single-day scope preserved both ordinals 88 and 89 (different penalty types). Only this provider's local differential was tested in this checkout; this is not a second browser qualification of the candidate, national source admission or a live feature release.
+
+Next: observe the existing exact candidate job and inspect its artifact/screenshots if delivered. Do not dispatch a new release or bypass the lead reservation.

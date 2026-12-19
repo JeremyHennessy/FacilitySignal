@@ -4,6 +4,8 @@
 
 [#784](https://github.com/JeremyHennessy/FacilitySignal/pull/784) adds an inclusive reported-penalty window and a separate missing-date view using already-admitted CMS rows. Counts and both exports preserve the exact cohort and distinguish unavailable evidence from no matches. [Exact verification record](../research/portfolio_penalty_date_scope_candidate_20261218.md). Local tests passed; standard and seven-width browser candidate checks pending. No production release, source expansion or change to the #771 reservation.
 
+December 19 UTC follow-up: exact #784 standard CI passed. Offline replay atop the rendered #783 candidate applied every behavior/test hunk without fuzz and regenerated the asset stamp. The combined filter matched 50 independently calculated windows from the actual hosted public penalty CSV (one exact Alaska provider); the tied date retained both fine and payment-denial records. Standalone seven-width Chromium still running at check. The combined replay is not a branch change or release. Production retains the original unfiltered report.
+
 ## December 18 · Exact combined candidate passes browser qualification
 
 #783 passed standard and actual candidate Chromium on the unchanged #771 test base after the asset stamp repair: seven widths, 3,836 layout checks and 91 regulatory checks. Exact keyboard return and wrong-axis refusal verified. [Acceptance evidence](../research/combined_client_queue_rendered_acceptance_20261218.md) distinguishes candidate coverage, existing public FY2024 reports and the held deployment. Warm-hosted and legacy release qualification are not established; main and the lead reservation are unchanged.
