@@ -132,14 +132,25 @@ def check_address_inspection_export(page, width, base, out):
                 recipient.close()
         summaries.append({"export_origin": origin, "canonical_group": direct,
                           "exact_provider_returns": sorted(row["ccn"] for row in records)})
+    # A deliberately visible browser-only query must not leave with a shared file.
+    page.goto(base + "?utm_source=address-fixture&ref=nonshareable-fixture" + direct)
+    expect(page.locator('main[data-ready="commercial"]')).to_be_visible(timeout=30000)
+    with page.expect_download() as captured:
+        page.get_by_role("button", name="Export matching addresses CSV", exact=True).click()
+    with Path(captured.value.path()).open(encoding="utf-8", newline="") as stream:
+        tagged = list(csv.DictReader(stream))
+    assert tagged == records
+    assert "ref=nonshareable-fixture" in urlsplit(page.url).query
+    assert all(not urlsplit(row[field]).query for row in tagged for field in
+               ("facility_url", "address_review_url", "inspection_dossier_url"))
     (out / f"{width}-address-inspection-export.json").write_text(
-        json.dumps({"width": width, "journeys": summaries}, indent=2) + "\n", encoding="utf-8")
+        json.dumps({"width": width, "journeys": summaries, "browser_query_not_exported": True}, indent=2) + "\n", encoding="utf-8")
 
 
 def check_individual_address_export(page, width, base, out):
     """Export one visible reported address without including the other search matches."""
     origin = "#commercial?context=reported-addresses"
-    page.goto(base + origin)
+    page.goto(base + "?utm_source=address-fixture&ref=nonshareable-fixture" + origin)
     expect(page.locator('main[data-ready="commercial"]')).to_be_visible(timeout=30000)
     panels = page.locator("main section").filter(has=page.get_by_role(
         "button", name=re.compile(r"^Export this address CSV:")))
@@ -171,6 +182,9 @@ def check_individual_address_export(page, width, base, out):
         assert [":".join((row["category"], row["state"], row["ccn"])) for row in rows] == expected
         assert rows == [row for row in all_rows if row["group_reference"] == expected[0]]
         assert urlsplit(page.url).fragment == origin[1:]
+        assert "ref=nonshareable-fixture" in urlsplit(page.url).query
+        assert all(not urlsplit(row[field]).query for row in rows for field in
+                   ("facility_url", "address_review_url", "inspection_dossier_url"))
         tested.append({"group": expected[0], "records": len(rows), "exact_batch_subset": True, "keyboard": True})
     assert tested[0]["group"] != tested[1]["group"]
     (out / f"{width}-individual-address-export.json").write_text(
