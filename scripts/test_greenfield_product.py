@@ -4617,6 +4617,11 @@ try:
             assert selected_finding.locator("dd").first.inner_text()==str(em_group[-1][0])
             assert selected_finding.get_by_text(em_group[-1][4],exact=True).count()==1
             assert page.locator("#emtala-exact-event-findings tbody tr").count()==len(em_group)
+            # The shared row adds one history entry; unwind it before testing dossier Back.
+            page.go_back();ready("emtala-regulatory")
+            assert urlsplit(page.url).fragment==em_exact_hash[1:]
+            expect(page.locator("#emtala-qcor-history[data-ready=exact-event]")).to_be_visible()
+            assert page.locator("#emtala-selected-finding").count()==0
             if width in (390,1440):
                 page.goto(share.rsplit("=",1)[0]+"=99999999");ready("emtala-regulatory")
                 expect(page.locator("#emtala-qcor-history[data-ready=missing-finding]")).to_be_visible()
