@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urljoin, urlsplit
 from urllib.error import HTTPError
 from urllib.request import urlopen
-from address_inspection_browser_fixture import check_address_inspection_navigation
+from address_inspection_browser_fixture import check_address_inspection_export, check_address_inspection_navigation
 from hha_browser_fixture import national_qcor_request_failures, read_hha_browser_fixture
 from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
@@ -3152,6 +3152,7 @@ try:
             assert page.get_by_role("heading",name=f"{len(expected_counties):,} matching county records",exact=True).count()==1
             if width in (390,1440):
                 check_address_inspection_navigation(page,width,BASE,OUT)
+                check_address_inspection_export(page,width,BASE,OUT)
             page.goto(BASE+"#commercial?context=dialysis-water&state=AZ");ready("commercial")
             data=json.loads((ROOT/"web/institutional-evidence.json").read_text())["sources"]["dialysis"]
             i=data["fields"].index("in_center_hemodialysis")+2

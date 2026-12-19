@@ -1,5 +1,7 @@
 """Public shared-address inspection journey, using the canonical browser path."""
+import csv
 import json
+from pathlib import Path
 import re
 from urllib.parse import parse_qs, urlencode, urlsplit
 
@@ -81,3 +83,54 @@ def check_address_inspection_navigation(page, width, base, out):
     page.screenshot(path=out / f"{width}-address-inspection-entry.png", animations="disabled")
     (out / f"{width}-address-inspection-entry.json").write_text(
         json.dumps({"width": width, "journeys": seen, "preserved_existing_focus": True}, indent=2) + "\n", encoding="utf-8")
+
+
+def check_address_inspection_export(page, width, base, out):
+    """Reopen exported exact provider links and return to the same reported address."""
+    direct = "#commercial?" + urlencode({"context": "reported-addresses", "source": "hospital",
+                                          "state": "AK", "ccn": "021311"})
+    filtered = "#commercial?" + urlencode({"context": "reported-addresses", "state": "AK",
+                                            "q": "021311", "category": "hospital", "other": "nursing"})
+    summaries = []
+    for origin in (direct, filtered):
+        page.goto(base + origin)
+        expect(page.locator('main[data-ready="commercial"]')).to_be_visible(timeout=30000)
+        with page.expect_download() as captured:
+            page.get_by_role("button", name="Export matching addresses CSV", exact=True).click()
+        download = captured.value
+        assert download.suggested_filename == "facilitysignal-addresses.csv"
+        with Path(download.path()).open(encoding="utf-8", newline="") as stream:
+            reader = csv.DictReader(stream)
+            assert reader.fieldnames == [
+                "group_reference", "matching_records", "category", "ccn", "provider", "address",
+                "city", "state", "zip", "directory_edition", "directory_sha256", "facility_url",
+                "address_review_url", "limits", "inspection_dossier_url",
+            ]
+            records = list(reader)
+        assert {row["ccn"] for row in records} == {"021311", "025010"} and len(records) == 2
+        assert {row["address_review_url"] for row in records} == {base + direct}
+        for row in records:
+            target = urlsplit(row["inspection_dossier_url"])
+            app = urlsplit(base)
+            assert (target.scheme, target.netloc, target.path, target.query) == (app.scheme, app.netloc, app.path, app.query)
+            assert target.fragment.split("?", 1)[0] == "facility"
+            assert parse_qs(target.fragment.split("?", 1)[1]) == {
+                "source": [row["category"]], "state": ["AK"], "ccn": [row["ccn"]],
+                "section": ["inspections"], "return": [direct],
+            }
+            # Use a fresh page as the recipient of a shared CSV would.
+            recipient = page.context.new_page()
+            try:
+                recipient.goto(row["inspection_dossier_url"])
+                expect(recipient.locator('main[data-ready="facility"]')).to_be_visible(timeout=30000)
+                expect(recipient.locator(".dossier-header .eyebrow")).to_contain_text(" / AK / " + row["ccn"])
+                expect(recipient.locator("#answer-inspections")).to_be_visible()
+                recipient.get_by_role("link", name="Back to research", exact=True).click()
+                expect(recipient.locator('main[data-ready="commercial"]')).to_be_visible(timeout=30000)
+                assert urlsplit(recipient.url).fragment == direct[1:]
+            finally:
+                recipient.close()
+        summaries.append({"export_origin": origin, "canonical_group": direct,
+                          "exact_provider_returns": sorted(row["ccn"] for row in records)})
+    (out / f"{width}-address-inspection-export.json").write_text(
+        json.dumps({"width": width, "journeys": summaries}, indent=2) + "\n", encoding="utf-8")
