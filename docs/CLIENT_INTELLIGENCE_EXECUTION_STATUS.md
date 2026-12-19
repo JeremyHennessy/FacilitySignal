@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 19 UTC — Full-source replay of the regulatory navigation composition
+
+[Full replay](../research/shared_address_combination_full_replay_20261219.md) verified 48,004 admitted directory records and exact cross-links on the complete locally composed JS, with unchanged address CSV and green penalty-date renderer checks. Exact composed browser and protected restored/hosted acceptance still pending. #771 reservation and production unchanged.
+
 ## December 19 UTC — Shared-address inspection keyboard return passed candidate Chromium
 
 [Exact candidate evidence](../research/shared_address_inspection_focus_browser_20261219.md) seals draft #785 at `b7474ea5e46909d325fd72d96d978e0e6e461562`. Eight desktop/mobile journeys restored focus to the exact provider action; full candidate browser and general checks passed. Offline exact-context application with #783 and #784 passed scoped checks, preserving #783’s timeout. No combined candidate, restored runtime acceptance, or deployment. Keep the independent #771 release reservation intact.
