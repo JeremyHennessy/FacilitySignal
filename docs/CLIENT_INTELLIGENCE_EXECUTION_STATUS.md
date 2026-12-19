@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 19 UTC — Provider inspection links from shared reported addresses
+
+[Draft #785](https://github.com/JeremyHennessy/FacilitySignal/pull/785) opens the existing inspection topic on each separately identified CMS provider and returns to the same address review. [The exact candidate check](https://github.com/JeremyHennessy/FacilitySignal/blob/1906b087175fd2410b6be8c14440ae94f34bc1ca/research/shared_address_inspection_entry_candidate_20261219.md) verified seven public directory pins, 48,004 source records, 501 unchanged address groups, unchanged CSV and 2,090 exact route and return checks. No physical property relationship or present compliance is inferred. Candidate only; rendered verification and guarded release remain open. #771 reservation unchanged.
+
 ## December 19 UTC — Matched failed release seal and exact property check
 
 [Full failed-seal and guard replay](../research/nursing_property_full_failed_seal_replay_20261219.md) accounted for all 3,782 entries: 3,779 byte-identical files from the prior Pages artifact (all 3,773 under web) and three exact checkout assets. The unchanged failing Python/Node guard rejects current main at the exact F0880 assertion and passes the reserved #771 build against the same public data. This is a complete comparison to the failed seal and a focused offline guard pass only, not a new guarded restore, source ZIP replay, or hosted acceptance. Keep #771 and the current production release untouched until the release owner clears the exact verification gate.

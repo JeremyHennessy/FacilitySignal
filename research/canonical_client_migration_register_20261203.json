@@ -1,4 +1,18 @@
 {
+  "shared_address_inspection_entry_candidate_20261219": {
+    "checked_utc": "2026-12-19T02:21:35.955Z",
+    "main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "pr": 785,
+    "candidate": "1906b087175fd2410b6be8c14440ae94f34bc1ca",
+    "stage": "isolated_draft_national_route_checks_pass_rendered_open",
+    "published": false,
+    "provider_records": 48004,
+    "address_groups": 501,
+    "validated_routes": 2090,
+    "existing_csv_unchanged": true,
+    "new_property_links": 0,
+    "evidence": "https://github.com/JeremyHennessy/FacilitySignal/blob/1906b087175fd2410b6be8c14440ae94f34bc1ca/research/shared_address_inspection_entry_candidate_20261219.md"
+  },
   "nursing_property_full_failed_seal_replay_20261219": {
     "checked_utc": "2026-12-19T01:53:07.419Z",
     "main": "eeffe3b846d93abdf499d26bb8611025989f4524",
