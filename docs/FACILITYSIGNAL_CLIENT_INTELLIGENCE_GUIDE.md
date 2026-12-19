@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 19 UTC — Individual address export and existing work pass combined replay
+
+[Exact offline full-queue replay](../research/individual_reported_address_composed_20261219.md) reconciles #787 with #783–#786. All 501 individual files match their group rows and every value in the old bulk file remains unchanged; penalty dates and keyboard focus regressions pass together. #787 general verification passed; separate Chromium was still running. No restored-runtime or hosted acceptance, and the protected #771 queue is unchanged.
+
 ## December 19 UTC — Share inspection evidence for one reported address
 
 [Draft #787](https://github.com/JeremyHennessy/FacilitySignal/pull/787) adds a single-address export to each address card, using the already-qualified CSV format and exact dossier links from #786. [Exact-source replay](https://github.com/JeremyHennessy/FacilitySignal/blob/4f8745f4631fbe73c6c0e24d56fbe1626bbc2ef1/research/individual_reported_address_export_20261219.md) verifies all 501 individual files match their group rows in the unchanged bulk export. Candidate Chromium and restored-runtime acceptance remain separate; no changes to the #771 reservation, source admission, or production.
