@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 19 UTC — Matched failed release seal and exact property check
+
+[Full failed-seal and guard replay](../research/nursing_property_full_failed_seal_replay_20261219.md) accounted for all 3,782 entries: 3,779 byte-identical files from the prior Pages artifact (all 3,773 under web) and three exact checkout assets. The unchanged failing Python/Node guard rejects current main at the exact F0880 assertion and passes the reserved #771 build against the same public data. This is a complete comparison to the failed seal and a focused offline guard pass only, not a new guarded restore, source ZIP replay, or hosted acceptance. Keep #771 and the current production release untouched until the release owner clears the exact verification gate.
+
 ## December 19 UTC — National replay for the reserved property and infection-control recovery
 
 [Exact offline replay](../research/nursing_property_recovery_national_replay_20261219.md) matched 427 public files to the original failed build seal, then passed the unchanged national property oracle for 137,541 source rows. A separate check matched 24,413 exact clinical F0880 rows without including them in the property export map. The #771 reservation is unchanged; this is not hosted or full guarded acceptance. No release promotion while the reservation is active.
