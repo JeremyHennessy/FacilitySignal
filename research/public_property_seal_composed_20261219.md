@@ -1,0 +1,18 @@
+# Public-input replay of the property seal on the full client candidate
+
+December 19, 2026 UTC. Replayed the original failing property-verification function and its unchanged Node export oracle, with the exact publicly admitted regulatory, directory and operating-period artifacts. This is scoped offline qualification evidence, not a protected restored-runtime run or an authorization to merge.
+
+| Product JS input | Outcome |
+| --- | --- |
+| Main `eeffe3b846d93abdf499d26bb8611025989f4524` (JS `2c446efd05f13f4fb0b66effa128c4ecce708640d31909054f733aa45d7bf15e`) | Reproduced the original property census assertion: F0880 appears in the property enumeration. |
+| Standalone #788 `5e727e212bf834af403f1e97340662bf3d6ea7d6` (JS `742f8938fc0f989b0a1e4d5cefc9e42dc1b01d055b9c062cb38253659735ef24`) | Same pre-existing assertion, as expected for a draft stacked on the old main lineage. Ordinary candidate CI is not proof this seal is green. |
+| Reserved #771 `2cc9c9002f5f09d7ad3e4e1e8e9b836074a6e60e` (JS `69ec0d4bf1b1b31368381ba4a9461d1d41b457b642de1d028c1ae41d9b5449a2`) | Pass. |
+| Offline #783→#784–#788 composition (JS `626eceb695fdb5f90c941d5f3d72271af5867df5753f4d488605e205c946d1cd`) | Pass, with byte-identical 348-byte result to #771 (`b1ab7779db87617623842231ecfb2bc958f295b1d19b7731e25495229777f007`). |
+
+Both passes: 53 jurisdictions, 17 property topics, 69 tags, 13,676 providers, 137,541 exact distinct exported source positions, 2017-01-09 to 2026-09-23; 14,526 prior + 17,581 expanded qualifying citation-to-period associations across 7,906 matched public cost-report periods. The unchanged checker also performs exact source pin, route and field checks. The literal clinical F0880 case stays separate; this replay does not admit a source or classify compliance.
+
+Inputs were only the previously admitted public artifact 17124439227 (ZIP `030147e45cca87e29433eb152a00f34afea6032ca6cd989256f8bebc62ed47aa`; tar `f4c786e9f203256f19a0a5dcc101c869bf75de974b015a46238b1c9ee4e71059`) and its pinned public directory, citation pack and cost-report period projection. Citation manifest `509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948`, public period asset `fb710c1ad8d8bdc94f0d42717c91b2a5ad7285bcb1cb6e2de9055faf5de3035f`. Ran unchanged `scripts/verify_property_topics.py` SHA-256 `986c126643413cb20d037631afe16d3f75583b0c938a0a0faee158f94071e8fe` and unchanged `scripts/check_system_research.mjs` SHA-256 `6d7b947a3131302fcc3895912e8274341bbfdf6878b9dc8b4097a318cb6d0227`. A bounded AST import adapter loaded the exact public constants and the original require/hash helpers without importing any private-source setup. No original CMS ZIP was opened or re-acquired; the report explicitly returned source_replayed=false.
+
+A distinct hosted browser check opened the [existing Arizona property view](https://jeremyhennessy.github.io/FacilitySignal/product/#commercial?context=nursing-systems&state=AZ&topic=heating_and_ventilation&tag=K0521&q=035070&from=2024-03-28&to=2024-03-28), found one result, and followed its evidence link to Casas Adobes 035070, K0521, date 2024-03-28, fire-family position 3. The existing evidence page labels that position as a delivery-array index, not the source's citation identifier or a distinct inspection. This confirms a live older workflow, not a new deployment.
+
+Keep [#771 reserved](https://github.com/JeremyHennessy/FacilitySignal/pull/771#issuecomment-7820175171); its protected restored-runtime gate is still pending. Do not merge #788 separately or bypass the existing combined qualification and visual gates. No workflow dispatch, production/Azure writes, private data, or custodian changes.

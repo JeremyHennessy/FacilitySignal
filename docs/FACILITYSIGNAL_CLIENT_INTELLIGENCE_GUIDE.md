@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 19 UTC — Property seal reproduced against main and passes the full candidate offline
+
+[Public-input replay](../research/public_property_seal_composed_20261219.md) reproduces the F0880 property failure on main and standalone #788. Reserved #771 and the full #783–#788 composition both pass the unchanged property and export checks, with identical evidence across 137,541 exact positions. The live older K0521 drill-down still works. No deployment or restored-runtime result; retain the reserved lead and qualify the combined candidate only through the protected path.
+
 ## December 19 UTC — Shared address exports omit browser-only queries
 
 [Draft #788](https://github.com/JeremyHennessy/FacilitySignal/pull/788) fixes a reproduced inherited-query defect before release. [Exact evidence](../research/address_export_browser_query_boundary_20261219.md) confirms all 501 individual groups and 1,045 bulk rows now produce query-free share links while preserving provider and filter context. Full offline composition replay passes; new candidate Chromium pending. Do not disturb the #771 protected queue.
