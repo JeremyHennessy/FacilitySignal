@@ -1818,9 +1818,10 @@ function addressInspectionReturnFocus(event){
  return {key:key(r),origin:after.hash};
 }
 function addressExport(groups){
- return [["group_reference","matching_records","category","ccn","provider","address","city","state","zip","directory_edition","directory_sha256","facility_url","address_review_url","limits"],
+ return [["group_reference","matching_records","category","ccn","provider","address","city","state","zip","directory_edition","directory_sha256","facility_url","address_review_url","limits","inspection_dossier_url"],
  ...groups.flatMap(group=>group.map(r=>[key(group[0]),group.length,r.source,r.ccn,r.name,r.address,r.city,r.state,r.zip,r.release,sourcePins[r.source][3],
-  new URL(route("facility",{source:r.source,state:r.state,ccn:r.ccn}),location.href).href,new URL(sharedAddressRoute(group[0]),location.href).href,addressLimit]))]
+  new URL(route("facility",{source:r.source,state:r.state,ccn:r.ccn}),location.href).href,new URL(sharedAddressRoute(group[0]),location.href).href,addressLimit,
+  new URL(addressInspectionHref(r,sharedAddressRoute(group[0])),location.href).href]))]
 }
 async function addressResearch(p,signal,epoch){
  const state=p.state||"",q=(p.q||"").trim(),category=p.category||"",other=p.other||"",direct=Object.hasOwn(p,"ccn")||Object.hasOwn(p,"source");

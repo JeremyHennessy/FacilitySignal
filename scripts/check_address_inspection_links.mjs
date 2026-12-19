@@ -32,13 +32,22 @@ for(const [k,p] of pins){
 assert.equal(records.length,48004);
 const a=cur.reportedAddressGroups(records), b=orig.reportedAddressGroups(records);
 assert.equal(JSON.stringify(a),JSON.stringify(b));
-assert.equal(JSON.stringify(cur.addressExport(a.shared)),JSON.stringify(orig.addressExport(b.shared)));
+const oldCsv=orig.addressExport(b.shared),newCsv=cur.addressExport(a.shared);
+assert.equal(newCsv[0].at(-1),"inspection_dossier_url");
+assert.equal(JSON.stringify(newCsv.map(r=>r.slice(0,-1))),JSON.stringify(oldCsv));
+let csvRow=1;
 let routed=0;const kinds={};let example;
 for(const group of a.shared){
  const anchor=group[0], q=new URLSearchParams({context:"reported-addresses",source:anchor.source,state:anchor.state,ccn:anchor.ccn});
  const direct="#commercial?"+q;
  const filtered="#commercial?"+new URLSearchParams({context:"reported-addresses",state:anchor.state,q:anchor.address,page:"2"});
  for(const r of group){
+  const row=newCsv[csvRow++];
+  const url=new URL(row.at(-1));
+  assert.equal(url.origin,"https://example.invalid");
+  assert.equal(url.pathname,"/FacilitySignal/product/");
+  assert.equal(url.hash,"#facility?"+new URLSearchParams({source:r.source,state:r.state,ccn:r.ccn,section:"inspections",return:direct}));
+  assert.equal(row[12],new URL(direct,cur.location.href).href);
   for(const origin of [direct,filtered]){
     const cell=cur.node(r,origin);
     assert.equal(cell.record,r);assert.equal(cell.origin,origin);
@@ -67,6 +76,8 @@ for(const group of a.shared){
  if(!example&&group.some(r=>r.source==="hospital")&&group.some(r=>r.source==="nursing"))example={direct,links:group.map(r=>({source:r.source,state:r.state,ccn:r.ccn,href:cur.href(r,direct)}))};
 }
 assert.equal(Object.keys(kinds).length,7);
+assert.equal(csvRow,newCsv.length);
+assert.equal(new Set(newCsv.slice(1).map(r=>r.at(-1))).size,csvRow-1);
 assert(code.includes("group.map(r=>[addressProviderEvidence(r,origin),"));
 assert(code.includes('select(items.some(x=>x.id===p.section)?p.section:"overview",false);'));
-console.log(JSON.stringify({records:records.length,groups:a.shared.length,outside:a.skipped,routed,kinds,example,existingCsvUnchanged:true}));
+console.log(JSON.stringify({records:records.length,groups:a.shared.length,outside:a.skipped,routed,kinds,example,existingCsvColumnsUnchanged:true,inspectionDossierUrls:csvRow-1}));
