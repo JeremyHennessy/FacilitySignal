@@ -3404,21 +3404,38 @@ const emtalaTitle="CMS EMTALA historical findings";
 const emtalaFindingKey=row=>JSON.stringify([row[1],row[2],row[4],row[6],row[7]]);
 function emtalaExactQuery(params){
  const keys=["ccn","state","event","date","edition"],seen=[...params.keys()];
- if(!["event","date","edition"].some(k=>params.has(k)))return null;
+ if(!["event","date","edition","ordinal"].some(k=>params.has(k)))return null;
+ if(params.has("ordinal"))keys.push("ordinal");
  need(seen.length===keys.length&&keys.every(k=>params.getAll(k).length===1),"Invalid exact EMTALA event link; no different records were substituted.");
  const q=Object.fromEntries(params);
  need(/^[A-Z0-9]{6}$/.test(q.ccn)&&/^[A-Z]{2}$/.test(q.state)&&/^[A-Z0-9]{6}$/.test(q.event)&&fiscalDate(q.date)&&q.edition===emtalaSource,"Invalid or stale exact EMTALA event link; no different records were substituted.");
+ if(q.ordinal!==undefined)need(/^[1-9]\d{0,8}$/.test(q.ordinal),"Invalid exact EMTALA source ordinal; no different records were substituted.");
  return q
 }
-function emtalaExactPath(ccn,state,row){return route("emtala-regulatory",{ccn,state,event:row[1],date:row[2],edition:emtalaSource})}
+function emtalaExactPath(ccn,state,row,includeOrdinal=false){return route("emtala-regulatory",{ccn,state,event:row[1],date:row[2],edition:emtalaSource,ordinal:includeOrdinal?row[0]:null})}
+function emtalaFindingUrl(ccn,state,row){
+ const u=new URL(emtalaExactPath(ccn,state,row,true),location.href);u.search="";
+ return u.href
+}
+function emtalaSelectedFinding(rows,q){
+ if(q.ordinal===undefined)return null;
+ const found=rows.filter(row=>String(row[0])===q.ordinal);
+ return found.length===1?found[0]:null
+}
 function emtalaExactRows(record,q){return (record?.rows||[]).filter(row=>row[1]===q.event&&row[2]===q.date).sort((a,b)=>a[0]-b[0])}
 function emtalaSourceCsv(ccn,state,association,m,rows){
- return [["source_key","source_sha256","source_capture","reported_ccn","reported_state","directory_association","hospital_exact_finding_key_overlap",...emtalaFields],...rows.map(row=>["cms-qcor-emtala",emtalaSource,m.source.source_capture,ccn,state,association,"yes",...row])]
+ return [["source_key","source_sha256","source_capture","reported_ccn","reported_state","directory_association","hospital_exact_finding_key_overlap",...emtalaFields,"exact_finding_url"],...rows.map(row=>["cms-qcor-emtala",emtalaSource,m.source.source_capture,ccn,state,association,"yes",...row,emtalaFindingUrl(ccn,state,row)])]
 }
 function renderEmtalaExactEvent(sec,q,record,m){
  const heading=node("h2",null,"Exact retained EMTALA survey event"),back=link("All retained EMTALA findings for this provider",route("emtala-regulatory",{ccn:q.ccn,state:q.state}),"button secondary");
  const rows=emtalaExactRows(record,q);
  if(!rows.length){sec.replaceChildren(heading,node("p","notice","This exact provider, event and date combination is not in the retained EMTALA edition. No other findings were substituted."),back);sec.dataset.ready="missing-event";return}
+ const selected=emtalaSelectedFinding(rows,q);
+ if(q.ordinal!==undefined&&!selected){sec.replaceChildren(heading,node("p","notice","This exact source row was not found in the retained EMTALA survey event. No other finding was substituted."),back);sec.dataset.ready="missing-finding";return}
+ const selection=selected?panel("Selected CMS finding",facts([["Source row",selected[0]],["Tag",selected[4]],["Tag type",selected[6]]]),
+  node("p",null,selected[5]||"Description not reported"),
+  node("p","small","The full reported survey event remains below. This is a retained historical source finding, not a current compliance determination.")):null;
+ if(selection)selection.id="emtala-selected-finding";
  const cs=record.directory_sources;
  const association=cs.length===1?"One exact CCN and reported-state directory candidate ("+sourceLabel(cs[0])+")":cs.length?"Multiple exact CCN and state directory candidates; unresolved":"No exact directory candidate; source-native record only";
  const presentation=rows.map(row=>row.map(v=>v===null||v===""?"Not reported":String(v)));
@@ -3431,7 +3448,7 @@ function renderEmtalaExactEvent(sec,q,record,m){
  compact.setAttribute("aria-label","Exact retained EMTALA finding rows");
  const controlsRow=add(controls(),back,button("Export exact EMTALA event (CSV)",()=>csv("facilitysignal-emtala-event-"+q.state+"-"+q.ccn+"-"+q.event+"-"+q.date+".csv",emtalaSourceCsv(q.ccn,q.state,association,m,rows)),"secondary"));
  if(cs.length===1)controlsRow.append(link("Open "+sourceLabel(cs[0])+" directory candidate",route("facility",{source:cs[0],state:q.state,ccn:q.ccn,return:route("emtala-regulatory",q)}),"button secondary"));
- sec.replaceChildren(heading,node("p","small","Historical structured source rows. These findings overlap the general hospital QCOR source. Do not count them twice or infer current compliance, corrective action, case narrative or confirmed property identity."),facts([["Reported provider",q.state+" · "+q.ccn],["Survey event ID",q.event],["Reported date",q.date],["Exact retained finding rows",n(rows.length)],["Survey type not reported",n(rows.filter(r=>r[3]==="").length)],["Directory association",association],["Source edition","EMTALA QCOR · "+q.edition.slice(0,12)],["Source captured",m.source.source_capture]]),controlsRow,detail,compact,provenance("CMS QCOR EMTALA 2567s",m.source.source_url));sec.dataset.ready="exact-event"
+ sec.replaceChildren(heading,node("p","small","Historical structured source rows. These findings overlap the general hospital QCOR source. Do not count them twice or infer current compliance, corrective action, case narrative or confirmed property identity."),facts([["Reported provider",q.state+" · "+q.ccn],["Survey event ID",q.event],["Reported date",q.date],["Exact retained finding rows",n(rows.length)],["Survey type not reported",n(rows.filter(r=>r[3]==="").length)],["Directory association",association],["Source edition","EMTALA QCOR · "+q.edition.slice(0,12)],["Source captured",m.source.source_capture]]),...(selection?[selection]:[]),controlsRow,detail,compact,provenance("CMS QCOR EMTALA 2567s",m.source.source_url));sec.dataset.ready="exact-event"
 }
 async function loadEmtala(ccn,state,signal){
  need(/^[A-Z0-9]{6}$/.test(ccn)&&/^[A-Z]{2}$/.test(state),"Invalid EMTALA source key");
