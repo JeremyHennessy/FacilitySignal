@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 19 UTC — Exact keyboard return from shared-address inspections
+
+[Draft #785](https://github.com/JeremyHennessy/FacilitySignal/pull/785) now returns keyboard focus to the exact provider inspection action after browser Back or the in-app return, only when the original shared-address fragment matches. [Focus and unchanged-source evidence](../research/shared_address_inspection_focus_20261219.md) verifies 2,090 route checks and 10,450 refusal checks with all 48,004 admitted records and unchanged CSV. Exact new browser CI must pass; the earlier green candidate remains a rollback point. No production change or reservation moved.
+
 ## December 19 UTC — Exact shared-address candidate browser qualification
 
 [Draft #785](https://github.com/JeremyHennessy/FacilitySignal/pull/785) at `e2d6dbf3373c5d25aba3f0d4869d573adea4f78e` passed standard 50439899070 and all seven Chromium widths in 50439899078; restored runtime 50439899066 skipped. [Exact retained evidence](../research/shared_address_inspection_browser_evidence_20261219.md) verifies the eight focused hospital/nursing, desktop/mobile, direct/filtered, keyboard/history journeys a second time and pins the runner merge tree and ZIP digest. The separate queued #783 already covers the same PR-only timeout with 50 minutes; do not stack #785's incompatible 45-minute hunk when composing that queue. Keep #771's guarded-release reservation and all live checks. Candidate green, not deployed.
