@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 19 UTC — Dialysis combined export submitted for browser qualification
+
+[Draft #789](https://github.com/JeremyHennessy/FacilitySignal/pull/789) at `5a7fc12fd3d5b743d4329a5ef8b87e442f6123cf` adds the exact seven-width browser test to the existing candidate workflow. It checks the 17-row keyboard download, the registry link and Back, warm tracking URL, wrong-state refusal, unavailable registry isolation and the existing partial home-training source behavior. Python/JavaScript syntax and exact Alabama fixture source identity (iQIES shard 044, row 2777) passed on the pinned public bundle. The local preview was not reachable from the managed browser, and the candidate Actions result is not yet recorded. Do not treat that as deployment or admission. The reserved #771 release and all production protections are unchanged.
+
 ## December 19 UTC — Exact dialysis services and registry dossier evidence
 
 [Isolated same-edition candidate](https://github.com/JeremyHennessy/FacilitySignal/blob/1869008fcbf5141cb7015a5614b510620f47ee7d/research/dialysis_services_registry_evidence_20261219.md) connects the existing historical service and registry projections for exact same-state/type providers. Accepted public-source replay matched 2,194 providers in 52 jurisdictions and 37,298 field values; missing or ambiguous observations remain separate. Actual hosted Alaska dossier confirmed the two original controls. Candidate rendering and release acceptance are pending. Main, #771 reservation, private source gates and production are unchanged.
