@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 19 UTC — Portable links for exact hospital financial evidence
+
+[Public finance export candidate and source replay](https://github.com/JeremyHennessy/FacilitySignal/blob/a857ba93b2f742b86dcbd904f6c2f6224aaa8feb/research/hospital_fiscal_csv_exact_links_20261219.md) fixes two gaps observed in the live Arizona example. The wide CSV no longer carries browser-only queries and the narrow CSV adds a direct exact report link. The staged code passed offline replay for 3,561 reports and 135,318 measure rows against the last accepted public artifact. All old nonlink cells match. Separate candidate browser required; no production, source admission or protected #771 changes.
+
 ## December 19 UTC — Exact query-safe CSV browser acceptance and restored-runtime blocker
 
 [Candidate browser and gate evidence](../research/address_query_browser_and_restored_hold_20261219.md) verifies query-safe individual and bulk address exports on desktop and mobile. The reserved #771 restored check skips because its branch is not admitted to the exact workflow; a retry would still skip. Pursue only reviewed one-candidate qualification against the previously verified public runtime. No publish, private data or protection change.
