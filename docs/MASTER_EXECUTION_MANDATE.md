@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 19 UTC — National replay of the full candidate composition with inspection CSVs
+
+[Exact offline verification](../research/shared_address_inspection_csv_composed_20261219.md) preserves the combined client evidence, penalty windows and keyboard behavior while appending provider-specific inspection links to all 1,045 admitted shared-address CSV rows. No combined browser result. #786 general CI passed; exact browser evidence not yet independently accepted. The separate #771 release gate and production remain unchanged.
+
 ## December 19 UTC — Export exact inspection links for shared reported addresses
 
 [Draft #786](https://github.com/JeremyHennessy/FacilitySignal/pull/786) adds one exact provider inspection-dossier link per matching-address CSV row, preserving the existing columns and evidence limits. [National replay](https://github.com/JeremyHennessy/FacilitySignal/blob/e344dad48454581cfd6da49a699daed8f6f4548e/research/shared_address_inspection_csv_20261219.md) checks 1,045 unique links across 501 groups and all seven admitted provider categories. Exact candidate browser acceptance pending. Stacked on #785; protected #771 and production unchanged.
