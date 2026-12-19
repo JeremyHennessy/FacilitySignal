@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 19 UTC — Dialysis dossier download passes candidate Chromium
+
+The [exact browser receipt](../research/dialysis_registry_candidate_browser_20261219.md) verifies #789 at seven widths. The keyboard export produced 17 source-matched rows, and the 390px and 1440px runs verified the registry link, Back, warm route, wrong-state refusal, and preservation of service evidence if registry data are unavailable. Both captures were inspected. The live Alabama dossier still has the original service-only export and no combined button. Restored-runtime qualification skipped; no deployment or admission. Keep the #771 reservation and separate restored gate intact.
+
 ## December 19 UTC — Dialysis and hospital finance pass national replay together
 
 The [exact offline composition](../research/dialysis_fiscal_composition_20261219.md) combines the staged dialysis dossier export and portable hospital fiscal evidence with the previously replayed regulatory candidates. Replayed 2,194 dialysis providers, 37,298 exact fields, 3,561 hospital reports and 135,318 measure links without changing the standalone results. Standard CI for #789 passed; candidate Chromium was running at this checkpoint and protected restored-runtime qualification skipped. Not rendered or deployed. Keep #771 reserved and wait for the exact browser result.

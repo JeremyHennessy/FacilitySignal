@@ -1,4 +1,41 @@
 {
+  "dialysis_registry_candidate_browser_20261219": {
+    "checked_utc": "2026-12-19T14:52:33.213Z",
+    "main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "pr": 789,
+    "tested_head": "5a7fc12fd3d5b743d4329a5ef8b87e442f6123cf",
+    "source_fixture": [
+      "dialysis",
+      "AL",
+      "012306"
+    ],
+    "browser_run": 50495391804,
+    "browser_job": 155806911154,
+    "artifact": 17314765197,
+    "artifact_bytes": 192837137,
+    "artifact_sha256": "063ba522b5dd8ed16d41c9aa10a438f859ca17d5ca3afcbec55cd65b6562fcc7",
+    "report_sha256": "219c91231aa2c010a4c8c256dac293a2a4394d9f438da8b5e5435320d1b71195",
+    "exact_combined_csv_rows": 17,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "inspected_screenshot_widths": [
+      390,
+      1440
+    ],
+    "restored_runtime_run": 50495391836,
+    "restored_runtime": "skipped",
+    "production_combined_button_present": false,
+    "production_original_button_present": true,
+    "status": "Candidate Chromium verified; restored gate skipped and production unchanged.",
+    "evidence": "research/dialysis_registry_candidate_browser_20261219.md"
+  },
   "dialysis_fiscal_composition_20261219": {
     "checked_utc": "2026-12-19T14:23:47.040Z",
     "current_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
