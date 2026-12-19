@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 19 UTC — Active keyboard focus preservation passed candidate Chromium
+
+[Exact candidate evidence](../research/shared_address_active_focus_browser_20261219.md) verifies #785 at `d8974b80e61796e2522848b0ec2eb8466dbaf2a7`: both desktop/mobile runs preserved focus on an already-active search field and all eight normal inspections restored the exact provider action. The newest guard also passes scoped offline composition with #783/#784. Candidate only: protected restored runtime skipped, no combined browser acceptance, and production/#771 reservation unchanged.
+
 ## December 19 UTC — National coverage of the unique keyboard-focus target
 
 [Exact national source replay](../research/shared_address_unique_focus_national_20261219.md) verifies that the unique-action guard does not withhold any normal return in the 501 admitted shared-address groups, across 1,477 page instances. General verification passed; the exact Chromium run is pending. No changes to production, protected workflow or ownership.
