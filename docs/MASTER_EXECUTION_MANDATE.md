@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 19 UTC — Fiscal survey candidate browser artifacts verified
+
+[Exact Chromium receipt](../research/hospital_fiscal_survey_candidate_browser_20261219.md) verifies #790 at all seven widths. The browser-test and evidence-upload steps passed before the overall job reported cancelled. Two captures were inspected; keyboard CSV export, exact survey link and report return hold at the checked widths. No hosted acceptance, restored-runtime result, merge or deployment. The #771 reservation remains separate.
+
 ## December 19 UTC — Fiscal-survey export checks national source parity
 
 The [exact public replay](../research/hospital_fiscal_survey_national_composition_20261219.md) covers all 3,561 hospital reports on the combined offline candidate. It verified 9,420 exact QCOR links across 1,587 reports in 52 jurisdictions; in-app return and nonlink fields stayed unchanged. Ambiguous, absent and no-in-period evidence remain distinct. #790 standard CI passed; Chromium still running at this check. No admission, restored result or production change.

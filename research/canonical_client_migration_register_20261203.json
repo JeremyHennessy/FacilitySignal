@@ -1,4 +1,33 @@
 {
+  "hospital_fiscal_survey_candidate_browser_20261219": {
+    "pr": 790,
+    "head": "bb99e3137cc9018e531449507a812812e4d9e8a3",
+    "workflow_id": 50504604539,
+    "job": 155835241925,
+    "overall": "cancelled",
+    "browser_step": "success",
+    "artifact_step": "success",
+    "artifact": 17317583065,
+    "archive_sha256": "e75cefaf3619097937844966215fc91feb6b2efddf37a20516e30f8892834519",
+    "report_sha256": "a7be0f2c1005a4fb599840e764ed6eedf983f857c670f03577030039d83737be",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "exact_rows": 4,
+    "inspected": [
+      390,
+      1440
+    ],
+    "restored": "skipped",
+    "production_changed": false,
+    "evidence": "research/hospital_fiscal_survey_candidate_browser_20261219.md"
+  },
   "hospital_fiscal_survey_national_composition_20261219": {
     "public_shards": 420,
     "all_reports": 3561,
