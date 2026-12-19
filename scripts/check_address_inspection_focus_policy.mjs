@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import vm from "node:vm";
+const text=fs.readFileSync(process.argv[2]||"product/product.js","utf8");
+const marker='window.addEventListener("hashchange",event=>{';
+assert.equal(text.split(marker).length,2);
+const actual=text.slice(text.lastIndexOf(marker));
+let checks=0;
+for(const [scenario,wanted] of Object.entries({default:1,documentElement:1,null:1,search:0,persistentMain:0,lateUserFocus:0,duplicate:0,noMatch:0,stale:0,wrongRoute:0,unready:0,notReturn:0})){
+ let handler,finish,hits=0,serial=0;
+ const doc={body:{},documentElement:{}}, field={};
+ doc.activeElement=({documentElement:doc.documentElement,null:null,search:field})[scenario];
+ if(!["documentElement","null","search"].includes(scenario))doc.activeElement=doc.body;
+ const matches=()=>({getAttribute:()=>"nursing:AK:025010",focus:()=>hits++});
+ const app={ownerDocument:doc,dataset:{},querySelectorAll:()=>scenario==="duplicate"?[matches(),matches()]:scenario==="noMatch"?[]:[matches()]};
+ if(scenario==="persistentMain")doc.activeElement=app;
+ const location={hash:"#commercial?context=reported-addresses"};
+ const focus={origin:location.hash,key:"nursing:AK:025010"};
+ const window={addEventListener:(k,f)=>{handler=f},scrollTo:()=>{}};
+ const render=()=>{serial++;return new Promise(r=>finish=r)};
+ const ctx={app,location,window,render,get serial(){return serial},addressInspectionReturnFocus:()=>scenario==="notReturn"?null:focus};
+ vm.runInNewContext(actual,ctx);
+ handler({});
+ if(scenario==="lateUserFocus")doc.activeElement=field;
+ if(scenario==="wrongRoute")location.hash="#directory";
+ if(scenario==="stale")serial++;
+ app.dataset.ready=scenario==="unready"?"error":"commercial";
+ finish();await Promise.resolve();
+ assert.equal(hits,wanted,scenario);checks++;
+}
+console.log("PUBLIC_ADDRESS_INSPECTION_FOCUS_POLICY_PASS",checks);

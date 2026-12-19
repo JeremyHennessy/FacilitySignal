@@ -7560,8 +7560,10 @@ window.addEventListener("hashchange",event=>{
  window.scrollTo(0,0);
  if(focus)displayed.then(()=>{
   if(epoch!==serial||location.hash!==focus.origin||app.dataset.ready!=="commercial")return;
-  const action=Array.from(app.querySelectorAll("[data-address-inspection-provider]"))
-   .find(a=>a.getAttribute("data-address-inspection-provider")===focus.key);
-  action?.focus();
+  const doc=app.ownerDocument,active=doc.activeElement;
+  if(active&&active!==doc.body&&active!==doc.documentElement)return;
+  const actions=Array.from(app.querySelectorAll("[data-address-inspection-provider]"))
+   .filter(a=>a.getAttribute("data-address-inspection-provider")===focus.key);
+  if(actions.length===1)actions[0].focus();
  });
 });render();

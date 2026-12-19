@@ -63,6 +63,21 @@ def check_address_inspection_navigation(page, width, base, out):
             seen.append({"provider": f"{source}/AK/{ccn}", "address_route": origin,
                          "keyboard": True, "browser_back_forward": True, "in_app_return": True,
                          "exact_focus_restored": True})
+    # Simulate focus moving to persistent search while the route is changing.
+    # Capture runs before the product hashchange handler starts the async render.
+    jump = page.get_by_role("link", name=re.compile(r"^Review inspections for .+, AK 025010\)$"))
+    jump.click()
+    score_route("025010", "nursing", contexts[-1])
+    search = page.get_by_role("searchbox", name="Search providers by name, city or ID")
+    page.evaluate("""() => window.addEventListener("hashchange", () => {
+      document.querySelector("#global-search input").focus();
+    }, {capture: true, once: true})""")
+    page.get_by_role("link", name="Back to research", exact=True).click()
+    ready("commercial")
+    # Wait a browser frame after readiness so the return promise has settled.
+    page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+    expect(search).to_be_focused()
+    expect(jump).not_to_be_focused()
     page.screenshot(path=out / f"{width}-address-inspection-entry.png", animations="disabled")
     (out / f"{width}-address-inspection-entry.json").write_text(
-        json.dumps({"width": width, "journeys": seen}, indent=2) + "\n", encoding="utf-8")
+        json.dumps({"width": width, "journeys": seen, "preserved_existing_focus": True}, indent=2) + "\n", encoding="utf-8")
