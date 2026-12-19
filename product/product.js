@@ -931,13 +931,14 @@ async function appendHospitalPeriodSurveys(r,x,signal,epoch,back){
   return
  }
  const {groups,ungrouped}=hospitalReportedSurveyGroups(rows);
+ const shareBase=new URL(location.href);shareBase.search="";
  const href=(row,context)=>route("hospital-finding",{state:r.state,ccn:r.ccn,ordinal:row[0],fiscal_report:x.report_key,fiscal_return:context});
  sec.append(facts([["Reported survey keys",n(groups.length)],["Tag rows",n(rows.filter(a=>a[7]==="tag").length)],["Memo rows",n(rows.filter(a=>a[7]==="memo").length)]]),
   node("p","small","A key groups rows by event ID and date. Memos are separate from deficiency tags. "+(ungrouped?n(ungrouped)+" rows lack a full key. ":"")+"CMS capture of November 25, 2026."),
   namedTable("hospital-period-surveys","Survey observations in this report period",["Survey date","Event ID","Survey type","Record","Source row"],rows.map(a=>[a[2],a[1]||"Unreported",a[3]||"Unreported",a[7]==="memo"?"Memo":"Tag "+(a[4]||"unreported"),link("Open row "+a[0],href(a,back))])),
   add(controls(),button("Export survey rows for this period CSV",()=>csv("facilitysignal-period-surveys-"+x.report_key+".csv",[
    ["ccn","state","report_key","period_begin","period_end","fiscal_cohort_sha256","survey_source","survey_source_sha256","source_capture",...hospitalQcorLabels,"facilitysignal_url","association"],
-   ...rows.map(a=>[r.ccn,r.state,x.report_key,x.period_begin,x.period_end,historicalPins.hospital.payload,"FS-020",hospitalQcorSource,source.manifest.source.source_capture,...a,new URL(href(a),location.href).href,"Exact CCN, state and date overlap only"])
+   ...rows.map(a=>[r.ccn,r.state,x.report_key,x.period_begin,x.period_end,historicalPins.hospital.payload,"FS-020",hospitalQcorSource,source.manifest.source.source_capture,...a,new URL(href(a),shareBase).href,"Exact CCN, state and date overlap only"])
   ]),"secondary"),all));sec.dataset.ready="true"
  }
  await load()
