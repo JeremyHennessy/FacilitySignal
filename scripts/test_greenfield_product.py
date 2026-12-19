@@ -4585,6 +4585,13 @@ try:
             assert len(em_out)==len(em_group)
             assert all(r["reported_ccn"]==ec and r["reported_state"]==es and r["source_sha256"]==em_exact["edition"] and r["hospital_exact_finding_key_overlap"]=="yes" for r in em_out)
             assert [[r[k] for k in emmanifest["source"]["fields"]] for r in em_out]==[[csv_value(v) for v in row] for row in em_group]
+            for out_row,source_row in zip(em_out,em_group):
+                ref=urlsplit(out_row["exact_finding_url"])
+                base=urlsplit(BASE)
+                assert (ref.scheme,ref.netloc,ref.path,ref.query)==(base.scheme,base.netloc,base.path,"")
+                view,values=ref.fragment.split("?",1)
+                assert view=="emtala-regulatory" and parse_qs(values)=={
+                    **{k:[str(v)] for k,v in em_exact.items()},"ordinal":[str(source_row[0])]}
             compact_finding_list=em_event_panel.get_by_role("list",name="Exact retained EMTALA finding rows")
             exact_table=em_event_panel.locator("#emtala-exact-event-findings")
             compact=width<=800
@@ -4603,7 +4610,20 @@ try:
                 capture("emtala-exact-readable-finding")
             em_event_panel.scroll_into_view_if_needed();capture("emtala-exact-event")
             page.reload();ready("emtala-regulatory");em_event_panel.wait_for()
+            share=em_out[-1]["exact_finding_url"]
+            page.goto(share);ready("emtala-regulatory")
+            selected_finding=page.locator("#emtala-selected-finding")
+            expect(selected_finding).to_be_visible()
+            assert selected_finding.locator("dd").first.inner_text()==str(em_group[-1][0])
+            assert selected_finding.get_by_text(em_group[-1][4],exact=True).count()==1
+            assert page.locator("#emtala-exact-event-findings tbody tr").count()==len(em_group)
             if width in (390,1440):
+                page.goto(share.rsplit("=",1)[0]+"=99999999");ready("emtala-regulatory")
+                expect(page.locator("#emtala-qcor-history[data-ready=missing-finding]")).to_be_visible()
+                assert page.locator("#emtala-selected-finding").count()==0
+                assert page.get_by_role("button",name="Export exact EMTALA event (CSV)",exact=True).count()==0
+                page.goto(share+"&ordinal="+str(em_group[-1][0]));ready("error")
+                assert page.get_by_text("Invalid exact EMTALA event link",exact=False).count()==1
                 page.goto(BASE+"#emtala-regulatory?"+urlencode({**em_exact,"date":"1900-01-01"}));ready("emtala-regulatory")
                 expect(page.locator("#emtala-qcor-history[data-ready=missing-event]")).to_be_visible()
                 assert page.get_by_role("button",name="Export exact EMTALA event (CSV)",exact=True).count()==0
