@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 19 UTC — Shared-address inspection keyboard return passed candidate Chromium
+
+[Exact candidate evidence](../research/shared_address_inspection_focus_browser_20261219.md) seals draft #785 at `b7474ea5e46909d325fd72d96d978e0e6e461562`. Eight desktop/mobile journeys restored focus to the exact provider action; full candidate browser and general checks passed. Offline exact-context application with #783 and #784 passed scoped checks, preserving #783’s timeout. No combined candidate, restored runtime acceptance, or deployment. Keep the independent #771 release reservation intact.
+
 ## December 19 UTC — Exact keyboard return from shared-address inspections
 
 [Draft #785](https://github.com/JeremyHennessy/FacilitySignal/pull/785) now returns keyboard focus to the exact provider inspection action after browser Back or the in-app return, only when the original shared-address fragment matches. [Focus and unchanged-source evidence](../research/shared_address_inspection_focus_20261219.md) verifies 2,090 route checks and 10,450 refusal checks with all 48,004 admitted records and unchanged CSV. Exact new browser CI must pass; the earlier green candidate remains a rollback point. No production change or reservation moved.
