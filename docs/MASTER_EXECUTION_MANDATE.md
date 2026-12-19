@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 19 UTC — Shared address exports omit browser-only queries
+
+[Draft #788](https://github.com/JeremyHennessy/FacilitySignal/pull/788) fixes a reproduced inherited-query defect before release. [Exact evidence](../research/address_export_browser_query_boundary_20261219.md) confirms all 501 individual groups and 1,045 bulk rows now produce query-free share links while preserving provider and filter context. Full offline composition replay passes; new candidate Chromium pending. Do not disturb the #771 protected queue.
+
 ## December 19 UTC — Individual address export passes candidate Chromium
 
 [Exact candidate receipt](../research/individual_reported_address_browser_20261219.md) verifies keyboard downloads for two groups at 390px and 1440px, and the existing exact inspection and focus-return journeys. All 501 groups previously passed source replay. The hosted app still serves the original bulk export; no restored-runtime or combined browser result. Keep the protected #771 queue unchanged.
