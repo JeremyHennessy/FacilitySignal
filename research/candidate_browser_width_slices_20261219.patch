@@ -1,0 +1,39 @@
+diff --git a/scripts/test_greenfield_product.py b/scripts/test_greenfield_product.py
+--- a/scripts/test_greenfield_product.py
++++ b/scripts/test_greenfield_product.py
+@@ -9,6 +9,20 @@
+ from playwright.sync_api import sync_playwright, expect
+ ROOT=Path(__file__).resolve().parents[1]
+-parser=argparse.ArgumentParser();parser.add_argument("--live",action="store_true");args=parser.parse_args()
+-OUT=Path(os.environ.get("RUNNER_TEMP","/tmp"))/("greenfield-product-live" if args.live else "greenfield-product-evidence");OUT.mkdir(exist_ok=True)
++ALL_WIDTHS=(390,768,1024,1440,1920,2560,3440)
++parser=argparse.ArgumentParser()
++parser.add_argument("--live",action="store_true")
++parser.add_argument("--candidate-widths",nargs="+",type=int,choices=ALL_WIDTHS,
++                    help="Run an explicitly partial local candidate check, never live acceptance.")
++args=parser.parse_args()
++if args.live and args.candidate_widths is not None:
++    parser.error("--candidate-widths is incompatible with --live")
++if args.candidate_widths is not None and len(set(args.candidate_widths))!=len(args.candidate_widths):
++    parser.error("duplicate candidate widths")
++widths=tuple(w for w in ALL_WIDTHS if args.candidate_widths is None or w in args.candidate_widths)
++partial=args.candidate_widths is not None
++name="greenfield-product-live" if args.live else "greenfield-product-evidence"
++if partial:
++    name="greenfield-product-partial-"+"-".join(str(w) for w in widths)
++OUT=Path(os.environ.get("RUNNER_TEMP","/tmp"))/name;OUT.mkdir(exist_ok=True)
+ BASE="https://jeremyhennessy.github.io/FacilitySignal/product/" if args.live else "http://127.0.0.1:8120/product/"
+ HASHES={f:hashlib.sha256((ROOT/"product"/f).read_bytes()).hexdigest() for f in ("index.html","product.css","client.css","product.js")}
+@@ -951,5 +965,4 @@
+         b=p.chromium.launch(headless=True,args=["--no-sandbox"])
+         entries=[entry(b,q) for q in ("","?utm_source=chatgpt.com")]
+-        widths=(390,768,1024,1440,1920,2560,3440)
+         layout_checks=[]
+         system_checks=[]
+@@ -6696,5 +6709,5 @@
+             ctx.close()
+         b.close()
+-    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"ordinary_live" if args.live else "candidate","entry_checks":entries,"layout_checks":layout_checks,"dossier_skip_checks":dossier_skip_checks,"system_checks":system_checks,"commercial_criterion_checks":commercial_criterion_checks,"dialysis_exact_dossier_checks":dialysis_exact_dossier_checks,"opo_timeline_checks":opo_timeline_checks,"hpt_exact_checks":hpt_exact_checks,"asc_event_checks":asc_event_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"hospital_water_guidance_checks":water_guidance_checks,"woodhull_procurement_checks":woodhull_procurement_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PASS"},indent=2))
++    (OUT/"report.json").write_text(json.dumps({"widths":list(widths),"scope":"canonical client workspace candidate, legacy recovery retained","mode":"partial_candidate" if partial else ("ordinary_live" if args.live else "candidate"),"entry_checks":entries,"layout_checks":layout_checks,"dossier_skip_checks":dossier_skip_checks,"system_checks":system_checks,"commercial_criterion_checks":commercial_criterion_checks,"dialysis_exact_dossier_checks":dialysis_exact_dossier_checks,"opo_timeline_checks":opo_timeline_checks,"hpt_exact_checks":hpt_exact_checks,"asc_event_checks":asc_event_checks,"regulatory_checks":regulatory_checks,"hospital_qcor_checks":hospital_qcor_checks,"hospital_water_guidance_checks":water_guidance_checks,"woodhull_procurement_checks":woodhull_procurement_checks,"extension_qcor_checks":extension_qcor_checks,"certification_checks":certification_checks,"survey_registry_checks":survey_registry_checks,"emtala_checks":emtala_checks,"hpt_checks":hpt_checks,"cmp_checks":cmp_checks,"public_notice_checks":public_notice_checks,"hospital_notice_timeline_checks":hospital_notice_timeline_checks,"saved_notice_checks":saved_notice_checks,"opo_checks":opo_checks,"clia_checks":clia_checks,"cah_checks":cah_checks,"saved_survey_checks":saved_survey_checks,"hospital_general_checks":hgchecks,"hcahps_checks":hcchecks,"clinical_checks":clchecks,"oas_checks":oaschecks,"payment_checks":paychecks,"additional_quality_checks":aqchecks,"catalog_quality_checks":cchecks,"final_catalog_checks":final_checks,"status":"PARTIAL_PASS" if partial else "PASS"},indent=2))
+ finally:
+     if server:server.terminate();server.wait(timeout=5)
