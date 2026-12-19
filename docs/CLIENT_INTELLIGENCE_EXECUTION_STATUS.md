@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 19 UTC — Shared-address CSV inspection links verified in candidate browser
+
+[Exact browser and artifact receipt](../research/shared_address_inspection_csv_browser_20261219.md) accepts the draft #786 browser evidence, including fresh-tab inspection and canonical-group return from both exact and filtered CSVs on mobile and desktop. The existing keyboard return was preserved. No combined restored-runtime or hosted acceptance; #771 remains separately reserved and production is unchanged.
+
 ## December 19 UTC — National replay of the full candidate composition with inspection CSVs
 
 [Exact offline verification](../research/shared_address_inspection_csv_composed_20261219.md) preserves the combined client evidence, penalty windows and keyboard behavior while appending provider-specific inspection links to all 1,045 admitted shared-address CSV rows. No combined browser result. #786 general CI passed; exact browser evidence not yet independently accepted. The separate #771 release gate and production remain unchanged.
