@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 19 UTC — Share inspection evidence for one reported address
+
+[Draft #787](https://github.com/JeremyHennessy/FacilitySignal/pull/787) adds a single-address export to each address card, using the already-qualified CSV format and exact dossier links from #786. [Exact-source replay](https://github.com/JeremyHennessy/FacilitySignal/blob/4f8745f4631fbe73c6c0e24d56fbe1626bbc2ef1/research/individual_reported_address_export_20261219.md) verifies all 501 individual files match their group rows in the unchanged bulk export. Candidate Chromium and restored-runtime acceptance remain separate; no changes to the #771 reservation, source admission, or production.
+
 ## December 19 UTC — Shared-address CSV inspection links verified in candidate browser
 
 [Exact browser and artifact receipt](../research/shared_address_inspection_csv_browser_20261219.md) accepts the draft #786 browser evidence, including fresh-tab inspection and canonical-group return from both exact and filtered CSVs on mobile and desktop. The existing keyboard return was preserved. No combined restored-runtime or hosted acceptance; #771 remains separately reserved and production is unchanged.
