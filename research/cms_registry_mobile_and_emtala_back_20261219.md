@@ -1,0 +1,17 @@
+# Exact registry mobile and EMTALA browser-history verification — December 19, 2026
+
+This is a candidate verification record only. Main, the protected release and the accepted recovery deployment are unchanged.
+
+## Exact registry mobile: independently read native Chromium evidence
+
+Draft [#792](https://github.com/JeremyHennessy/FacilitySignal/pull/792), exact candidate `b477c440b5576bf69182f79ee69079e8197a40e8`. [Standard checks](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50522945368) and [native Chromium candidate](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50522945251/job/155892135572) finished successfully. The test and upload each succeeded. Outer ZIP [artifact 17324986958](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50522945251/artifacts/17324986958) was independently rehashed: `64bbb7f09682833e608680e85d262032cf96a87dc45cce28a33004ab0ca63657`. Inner report: `e7b5be23249dafc2d0602ecb1075413ecbcf6cc049ff55b420f207ee85c1cc49`.
+
+Seven widths, 3,787 layout rows, two canonical/UTM warm-entry checks and 70 certification observations in the candidate report: 21 exact export/share round trips across three registries and 49 association-parity comparisons. All three 390px records explicitly passed the visible-value check. Visually inspected the 390px and 1440px CLIA certification captures: both display both columns, and long missing-value labels wrap in the phone layout. This evidence covers the exact registry detail table, not every other horizontally scrolling table. Browser bytes match candidate client CSS `5fa84ff107c67723dc63a7b14e8e89ad0ffd70271914a562ebe7f69bb8222003`, HTML `fee872117ba4b09ef19ea13d487f2be636a6e2028c4e52dadd8a68e78ce7ebc5` and JS `52eddda8758c48ec7719be512aa8c3771db4ad618fa36488ca16ee3fbb83211c`. No restored or live acceptance asserted.
+
+## EMTALA finding share: isolated browser test correction
+
+Draft [#793](https://github.com/JeremyHennessy/FacilitySignal/pull/793), old candidate `0549e3e09c8752cd533d4941df6ce9a10df924f3`. Standard checks passed. [Original browser candidate](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50526188490/job/155902252240) stopped at the first 768px dossier Back assertion. The browser had successfully gone back to the exact event route: `#emtala-regulatory?ccn=100080&state=FL&event=FYOD11&date=2026-04-07&edition=...` with matching main readiness, no app/page error. The test had added a distinct exact-finding URL to browser history but still expected one Back to skip the event and return directly to the dossier. The logged missing contract-personnel optional path did not prevent the event from rendering and was not changed.
+
+Test-only child `430ab4acf235a0aa81be50ef648482eea5a6d872` adds the necessary first Back, checks that the event hash is byte-exact, the event panel has settled and individual finding focus has cleared, then retains the previous dossier-Back check on the original widths and the existing negative cases. No source rows, production code, timeout or release settings changed. Test script compiled; repository bytes verified against blob `1bdf586fa602986daef7f452d95894f0088c360d`. Exact child hosted Chromium verification is pending; original failure is preserved, not relabeled a pass.
+
+The reserved restored test for #771 is still skipped under its release gate. No dispatch, merge, or production change was made.
