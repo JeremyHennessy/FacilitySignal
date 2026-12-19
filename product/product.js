@@ -981,6 +981,10 @@ function hospitalAmountsFor(evidence,r,x){
  return [...row.amounts,...(row.details||Array(22).fill(undefined))];
 }
 const showHospitalAmount=v=>v===null?"Not reported":(v<0?"−":"")+"$"+n(Math.abs(v));
+function portableHospitalReportURL(r,x){
+ const base=new URL(location.href);base.search="";
+ return new URL(route("historical-report",{source:"hospital",state:r.state,ccn:r.ccn,report:x.report_key}),base).href
+}
 function hospitalFiscalMatrix(items,evidence){
  const fields=fiscalMeasures.map(([id])=>id+"_usd");
  need(fields.length===38&&new Set(fields).size===38,"Hospital financial columns");
@@ -990,18 +994,17 @@ function hospitalFiscalMatrix(items,evidence){
   const values=hospitalAmountsFor(evidence,r,x);
   need(!seen.has(x.report_key)&&values.length===fields.length&&values.every(v=>v===null||Number.isSafeInteger(v)),"Incomplete or duplicate fiscal report");
   seen.add(x.report_key);
-  const href=route("historical-report",{source:r.source,state:r.state,ccn:r.ccn,report:x.report_key});
-  return [r.ccn,r.state,r.name,x.report_key,x.period_begin,x.period_end,...values,new URL(href,location.href).href,hospitalFiscalPin.sha,hospitalDetailPin.sha,"CMS FY2024. Blank amounts are unknown. Measures may overlap. Compare identical fiscal dates only. See the report for definitions and worksheets."]
+  return [r.ccn,r.state,r.name,x.report_key,x.period_begin,x.period_end,...values,portableHospitalReportURL(r,x),hospitalFiscalPin.sha,hospitalDetailPin.sha,"CMS FY2024. Blank amounts are unknown. Measures may overlap. Compare identical fiscal dates only. See the report for definitions and worksheets."]
  })]
 }
 function hospitalFinancialCSV(items,evidence,indices){
- return [["ccn","state","provider","report_key","period_begin","period_end","metric","label","value_usd","status","definition","worksheet","source","source_sha256","projection_sha256","scope"],
+ return [["ccn","state","provider","report_key","period_begin","period_end","metric","label","value_usd","status","definition","worksheet","source","source_sha256","projection_sha256","scope","report_url"],
  ...items.flatMap(({provider:r,report:x})=>{
   const values=hospitalAmountsFor(evidence,r,x);
   return indices.map(i=>{
    const v=values[i],{pin:p,native,scope}=fiscalSource(i);
    need(v!==undefined,"Unverified fiscal field");
-   return [r.ccn,r.state,r.name,x.report_key,x.period_begin,x.period_end,fiscalMeasures[i][0],fiscalMeasures[i][1],v,v===null?"not_reported":v<0?"reported_negative":v===0?"reported_zero":"reported_positive",fiscalMeasures[i][2],hospitalCoordinate(i),native?"CMS HCRIS FY2024":"CMS Hospital Provider Cost Report FY2024",native?i<16?p.header.archive:p.header.numeric_source:p.header.puf,p.sha,scope]
+   return [r.ccn,r.state,r.name,x.report_key,x.period_begin,x.period_end,fiscalMeasures[i][0],fiscalMeasures[i][1],v,v===null?"not_reported":v<0?"reported_negative":v===0?"reported_zero":"reported_positive",fiscalMeasures[i][2],hospitalCoordinate(i),native?"CMS HCRIS FY2024":"CMS Hospital Provider Cost Report FY2024",native?i<16?p.header.archive:p.header.numeric_source:p.header.puf,p.sha,scope,portableHospitalReportURL(r,x)]
   })
  })]
 }
