@@ -627,11 +627,31 @@ function dialysisDossierEvidenceRows(data,r){
     v.state==="reported_count"?v.count:v.state==="reported_yes"?"yes":v.state==="reported_no"?"no":""];
   })];
 }
+// Combine only two already admitted projections for the exact same public provider.
+function dialysisRegistryEvidenceRows(data,r,registry){
+ const services=dialysisDossierEvidenceRows(data,r),pin=dialysisPin,d=sourcePins.dialysis;
+ const {item,source}=registry||{},pair=item?.directory_candidates;
+ if(!data.by.has(r.ccn)||!item||source?.source_sha256!==pin.source||source.period!==pin.period
+    ||!Array.isArray(pair)||pair.length!==1||pair[0][0]!=="dialysis"||pair[0][1]!==r.state||pair[0][2]!=="same_state"
+    ||item.record[1]!==r.state||Number(item.record[2])!==7)return null;
+ return [["Evidence projection","Provider category","Reported jurisdiction","CCN","Provider","Directory release","Directory SHA-256","CMS source","Source period","Source SHA-256","Dictionary SHA-256","Public service evidence payload SHA-256","Registry manifest SHA-256","Registry source row","Source field","Evidence state","Reported value"],
+  ...services.slice(1).map(row=>["Historical service observation",...row.slice(0,11),"","",...row.slice(11)]),
+  ...certificationFields.slice(1).map((field,i)=>["Historical registry observation",r.source,r.state,r.ccn,services[1][3],r.release,d[3],"CMS iQIES Provider of Services",source.period,source.source_sha256,"","",certificationPin,item.record[0],field,item.record[i+1]===null?"not_available":"reported_literal",item.record[i+1]??""])];
+}
 async function appendDialysisEvidence(grid,r,signal,epoch){
  if(r.source!=="dialysis")return;
  const sec=panel("Historical iQIES dialysis services",node("p","loading","Checking qualified Q3 2026 observations…"));grid.append(sec);
  try{const data=await dialysisServices(signal);if(epoch!==serial)return;
   sec.replaceChildren(node("h2",null,"Historical iQIES dialysis services"),facts(dialysisFieldKeys.map(f=>[dialysisServiceFields[f],dialysisDisplay(dialysisValue(data,r,f))])),node("p","small","Q3 2026 iQIES: a separate corroborated cohort. Historical approved station counts are not the Care Compare directory capacity measure; service flags do not establish current operation."),add(controls(),button("Download exact iQIES evidence",()=>csv("facilitysignal-dialysis-iqies-"+r.state+"-"+r.ccn+".csv",dialysisDossierEvidenceRows(data,r)),"secondary"),link("Research dialysis services",route("dialysis-services",{state:r.state}))));
+  if(data.by.has(r.ccn)){
+   const connected=add(node("div","toolbar"),node("span","small","Checking a same-edition registry association…"));sec.append(connected);
+   try{
+    const registry=await loadCertification("iqies",r.ccn,signal);if(epoch!==serial||signal.aborted)return;
+    const report=dialysisRegistryEvidenceRows(data,r,registry);
+    if(report)connected.replaceChildren(button("Download services and registry evidence",()=>csv("facilitysignal-dialysis-services-registry-"+r.state+"-"+r.ccn+".csv",report),"secondary"),link("Inspect exact iQIES registry record",route("certification-registry",{registry:"iqies",key:r.ccn}),"button secondary"),node("p","small","Same provider candidate and historical iQIES edition, separate projections. Not evidence of current certification, compliance, service or property identity."));
+    else connected.replaceChildren(node("p","small","No unique same-edition registry association; service evidence remains separate."));
+   }catch(e){if(epoch===serial&&!signal.aborted)connected.replaceChildren(node("p","small","Registry evidence could not be verified; service evidence remains available."))}
+  }
  }catch(e){if(epoch!==serial)return;sec.replaceChildren(node("h2",null,"Historical iQIES dialysis services"),node("p","notice","Qualified iQIES evidence unavailable; no service value inferred."))}
 }
 async function dialysisResearch(p,signal,epoch){
