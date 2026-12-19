@@ -1,5 +1,9 @@
 # FacilitySignal master execution mandate and rolling next-action register
 
+## December 19 UTC — Finance links pass combined exact replay
+
+[Integrated public replay](https://github.com/JeremyHennessy/FacilitySignal/blob/bcdbf590163e86ed6a4823dbd6408e0d9d85aef9/research/hospital_fiscal_csv_composition_20261219.md) checked all 135,318 measure links with the current offline regulatory composition. Adding the finance patch leaves all 137,541 exact property exports and period associations unchanged. The existing public Chandler report and its wrong-state refusal were verified in a live browser. The new candidate still needs rendered acceptance; its seven-width fixture is staged. #771, production and all source gates are unchanged.
+
 ## December 19 UTC — Portable links for exact hospital financial evidence
 
 [Public finance export candidate and source replay](https://github.com/JeremyHennessy/FacilitySignal/blob/a857ba93b2f742b86dcbd904f6c2f6224aaa8feb/research/hospital_fiscal_csv_exact_links_20261219.md) fixes two gaps observed in the live Arizona example. The wide CSV no longer carries browser-only queries and the narrow CSV adds a direct exact report link. The staged code passed offline replay for 3,561 reports and 135,318 measure rows against the last accepted public artifact. All old nonlink cells match. Separate candidate browser required; no production, source admission or protected #771 changes.
