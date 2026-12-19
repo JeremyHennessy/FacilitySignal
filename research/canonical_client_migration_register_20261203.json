@@ -1,4 +1,29 @@
 {
+  "hospital_fiscal_survey_national_composition_20261219": {
+    "public_shards": 420,
+    "all_reports": 3561,
+    "matched_reports": 1587,
+    "excluded_scope_cases": {
+      "absent_provider_in_retained_qcor": 140,
+      "ambiguous_directory_source": 3,
+      "no_in_period_rows": 1831
+    },
+    "jurisdictions": 52,
+    "exact_csv_rows": 9420,
+    "untouched_source_cells": true,
+    "plain_tagged_equal": true,
+    "same_in_app_links": true,
+    "combined_js_sha256": "05a3ad2f3cba07d98d4676e8efb2bda8444a88d618869ed8853574f185f5deaf",
+    "accepted_public_artifact": 17124439227,
+    "pr": 790,
+    "standard_ci": 50504604522,
+    "candidate_chromium": 50504604539,
+    "protected_restored_skipped": 50504604524,
+    "prior_reservation_unchanged": 771,
+    "rendered": false,
+    "deployed": false,
+    "evidence": "research/hospital_fiscal_survey_national_composition_20261219.md"
+  },
   "hospital_fiscal_survey_portable_20261219": {
     "pr": 790,
     "head": "bb99e3137cc9018e531449507a812812e4d9e8a3",

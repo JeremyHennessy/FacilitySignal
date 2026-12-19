@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 19 UTC — Fiscal-survey export checks national source parity
+
+The [exact public replay](../research/hospital_fiscal_survey_national_composition_20261219.md) covers all 3,561 hospital reports on the combined offline candidate. It verified 9,420 exact QCOR links across 1,587 reports in 52 jurisdictions; in-app return and nonlink fields stayed unchanged. Ambiguous, absent and no-in-period evidence remain distinct. #790 standard CI passed; Chromium still running at this check. No admission, restored result or production change.
+
 ## December 19 UTC — Portable hospital fiscal-period survey evidence
 
 [Draft #790](https://github.com/JeremyHennessy/FacilitySignal/pull/790) removes browser tracking queries from links in the hospital fiscal-period survey CSV without changing exact row evidence or in-app return. [Live reproduction and public replay](https://github.com/JeremyHennessy/FacilitySignal/blob/bb99e3137cc9018e531449507a812812e4d9e8a3/research/hospital_fiscal_survey_portable_evidence_20261219.md) cover the four live Arizona rows and 268 exact rows across 34 retained reports. Candidate Chromium is pending; no admission, merge or deployment. The established #771 restored-runtime reservation and outstanding decision are unchanged.
