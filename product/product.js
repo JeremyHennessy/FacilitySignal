@@ -4375,6 +4375,21 @@ async function loadCertification(registry,key,signal){
  need(new Set(pairs.map(p=>p[0])).size===pairs.length,"Duplicate CMS certification candidate");
  return {item,source}
 }
+function registryPortableUrl(registry,key,source,item){
+ const u=new URL(route("certification-registry",{registry,key,record:source.source_sha256+"."+item.record[0]}),location.href);
+ u.search="";
+ return u.href
+}
+function registryPortableRequest(query,registry,key,manifest){
+ if(!query.has("record"))return null;
+ const fields=["registry","key","record"];
+ if(query.size!==fields.length||fields.some(k=>query.getAll(k).length!==1)||
+   query.get("registry")!==registry||query.get("key")!==key||!certificationKey(key))return false;
+ const match=/^([0-9a-f]{64})\.([1-9]\d{0,8})$/.exec(query.get("record"));
+ const source=manifest.sources[registry];
+ if(!match||match[1]!==source.source_sha256||Number(match[2])>source.source_rows)return false;
+ return {edition:match[1],ordinal:Number(match[2])}
+}
 function renderCertification(sec,registry,key,item,source,r=null){
  const heading=node("h2",null,"Historical CMS certification & registry evidence");
  const note=node("p","small",source.name+" · "+source.period+". Historical reported source values only. Raw date text is not an interpreted date. Missing or suppressed values remain unavailable; iQIES ambiguous dates are not guessed. This is not proof of current certification, compliance, operation or physical-property identity.");
@@ -4387,7 +4402,7 @@ function renderCertification(sec,registry,key,item,source,r=null){
  const fieldRows=certificationLabels.map((l,i)=>[l,values[i]===null?"Not available in qualified projection":String(values[i])]);
  const pairText=v=>v===null?"Not available":v===1?"Agrees":"Does not agree";
  const detail=node("div","panel");detail.id="certification-results";
- const exportButton=button("Export exact registry record",()=>csv("facilitysignal-"+registry+"-"+key+".csv",[["registry","source_identifier","source_period","source_sha256",...certificationFields],[registry,key,source.period,source.source_sha256,...values]]),"secondary");
+ const exportButton=button("Export exact registry record",()=>csv("facilitysignal-"+registry+"-"+key+".csv",[["registry","source_identifier","source_period","source_sha256",...certificationFields,"exact_registry_url"],[registry,key,source.period,source.source_sha256,...values,registryPortableUrl(registry,key,source,item)]]),"secondary");
  detail.append(facts([["Source identifier",key],["Registry",certificationSources[registry][0]],["Association",a]]),exportButton,table(["Retained field","Reported value"],fieldRows),node("p","small","Provider type and status are source codes or text. A CLIA identifier is not assumed to be a CCN. No source names or addresses were projected."));
  if(pairs.length)detail.append(table(["Directory category","State","Association","Address text","City text","ZIP5"],pairs.map(p=>[sourceLabel(p[0]),p[1],"Same state and provider type",...p.slice(3).map(pairText)])),button("Export candidate associations",()=>csv("facilitysignal-"+registry+"-"+key+"-associations.csv",[["registry","source_identifier",...certificationPairFields],...pairs.map(p=>[registry,key,...p])]),"secondary"));
  sec.replaceChildren(heading,note,detail);
@@ -4533,15 +4548,17 @@ async function certificationResearch(p,signal,epoch){
  const form=add(node("form","filterbar"),field("Registry source","registry",registry,Object.entries(certificationSources).map(([k,v])=>[k,v[0]])),field("Exact source identifier","key",key),node("button",null,"Find registry record"));form.addEventListener("submit",e=>{e.preventDefault();set("certification-registry",Object.fromEntries(new FormData(form)))});
  app.append(panel("Source-native lookup",form,link("Back to additional QCOR research",route("additional-regulatory")),link("Research CMS legal notices",route("public-notices"),"button secondary"),link("Research OPO surveys",route("opo-regulatory"),"button secondary"),link("Research CLIA laboratory surveys",route("clia-regulatory"),"button secondary")));
  const exactQuery=new URLSearchParams(location.hash.slice(1).split("?").slice(1).join("?"));
+ const portable=registryPortableRequest(exactQuery,registry,key,m);
  const exactClia=registry==="clia"?cliaRegistryBookmark(exactQuery,key,m):null;
  const exactHome=registry==="clia"?null:exactHomeRegistryRequest(exactQuery,registry,key,m);
  const invalidExact=sec=>{sec.replaceChildren(node("h2",null,"Historical CMS certification & registry evidence"),
   node("p","notice","This exact registry bookmark does not match the retained edition, row or provider. No other record has been substituted."),
   link("Search the historical registry",route("certification-registry",{registry:registry==="clia"?"clia":"iqies"}),"button secondary"));sec.dataset.ready="invalid"};
- if(exactHome===false||exactClia===false){const sec=panel("Historical CMS certification & registry evidence");sec.id="certification-history";invalidExact(sec);app.append(sec);return}
+ if(portable===false||exactHome===false||exactClia===false){const sec=panel("Historical CMS certification & registry evidence");sec.id="certification-history";invalidExact(sec);app.append(sec);return}
  if(!key){app.append(panel("Retained registry coverage",table(["Source","Retained rows","Period"],Object.entries(m.sources).map(([k,v])=>[certificationSources[k][0],n(v.source_rows),v.period])),node("p","small","Registry namespaces may overlap. "+n(m.suppressed_field_values["iqies:subtype"])+" iQIES subtype values were excluded by the qualified structured-field projection.")));return}
  const sec=panel("Historical CMS certification & registry evidence",node("p","loading","Checking retained registry source…"));sec.id="certification-history";app.append(sec);
  try{const {item,source}=await loadCertification(registry,key,signal);if(epoch===serial&&!signal.aborted){
+  if(portable&&(!item||source.source_sha256!==portable.edition||item.record[0]!==portable.ordinal)){invalidExact(sec);return}
   if(exactClia){
    const {ref,state,ordinal,edition}=exactClia;
    if(!cliaRegistryEvidenceMatches(item,source,{state},ordinal,edition)){invalidExact(sec);return}
