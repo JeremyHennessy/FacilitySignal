@@ -2986,6 +2986,49 @@ try:
             page.goto(BASE+"#dialysis-services?field=sp_home_trng_sprt_pd_sw&value=reported_yes");ready("error")
             page.unroute("**/web/dialysis-home-pd-evidence.json?*")
             page.reload();ready("dialysis-services")
+            # Primary source fixture: exact FY2024 report and unchanged QCOR rows, never UI counts.
+            f_ccn,f_key,f_state="030085","808934","AZ"
+            f_parts={"source":"hospital","state":f_state,"ccn":f_ccn,"report":f_key}
+            f_capa=(ROOT/"web/hcris-capacity/hospital.json").read_bytes()
+            assert hashlib.sha256(f_capa).hexdigest()=="48691c4574b372eed3dd50b17b75b04cbeb48b4c1e03f4789d57c4ce8554e3d5"
+            f_report=next(x for x in json.loads(f_capa)["records"] if x["report_key"]==f_key)
+            assert (f_report["ccn"],f_report["state"],f_report["period_begin"],f_report["period_end"])==(f_ccn,f_state,"2023-10-01","2024-09-30")
+            f_root=ROOT/"web/cms-qcor-hospital"
+            f_bucket=f_state+"-"+str(sum(map(ord,f_ccn))%8)
+            f_pack=(f_root/"shards"/(f_bucket+".json")).read_bytes()
+            f_manifest=json.loads((f_root/"manifest.json").read_bytes())
+            assert hashlib.sha256(f_pack).hexdigest()==f_manifest["shards"][f_bucket]["sha256"]
+            f_rec=json.loads(f_pack)["records"][f_ccn]
+            assert f_rec["directory_sources"]==["hospital"]
+            f_expected=[row for row in f_rec["rows"] if f_report["period_begin"]<=row[2]<=f_report["period_end"]]
+            assert [r[0] for r in f_expected]==[7933,7934,7935,7936]
+            f_return="#historical-reports?"+urlencode({"source":"hospital","state":f_state,"ccn":f_ccn,"period":"2023-10-01/2024-09-30"})
+            f_report_url=BASE+"?utm_source=qualification&portfolio_preview=1#historical-report?"+urlencode(f_parts)
+            page.goto(f_report_url);ready("historical-report")
+            f_sec=page.locator("#hospital-fiscal-survey-evidence[data-ready=true]")
+            f_export=f_sec.get_by_role("button",name="Export survey rows for this period CSV",exact=True)
+            with page.expect_download() as f_download:
+                f_export.press("Enter")
+            with open(f_download.value.path(),newline="",encoding="utf-8") as f_data:
+                f_rows=list(csv.DictReader(f_data,strict=True))
+            assert page.url==f_report_url and len(f_rows)==4
+            f_csv_fields=("Source row","Survey event ID","Survey date","Survey type","Tag","Published generic tag description","Tag type","Row kind","Reported subtype","CMS region")
+            for f_entry,f_source in zip(f_rows,f_expected):
+                assert [f_entry[k] for k in f_csv_fields]==["" if v is None else str(v) for v in f_source]
+                assert (f_entry["ccn"],f_entry["state"],f_entry["report_key"])==(f_ccn,f_state,f_key)
+                f_link=urlsplit(f_entry["facilitysignal_url"])
+                assert (f_link.scheme,f_link.netloc,f_link.path,f_link.query)==(*urlsplit(BASE)[:3],"")
+                f_view,sep,f_query=f_link.fragment.partition("?")
+                assert (f_view,sep)==("hospital-finding","?")
+                assert parse_qs(f_query)=={"state":[f_state],"ccn":[f_ccn],"ordinal":[str(f_source[0])],"fiscal_report":[f_key]}
+            if width in (390,1440):
+                f_sec.scroll_into_view_if_needed();capture("portable-hospital-fiscal-survey")
+                f_sec.get_by_role("link",name="Open row 7933",exact=True).click();ready("hospital-finding")
+                assert parse_qs(urlsplit(page.url).fragment.split("?",1)[1])["fiscal_return"]==[f_return]
+                page.go_back();ready("historical-report");assert page.url==f_report_url
+                page.goto(f_rows[0]["facilitysignal_url"]);ready("hospital-finding")
+                page.get_by_role("link",name="Back to cost report "+f_key,exact=True).click();ready("historical-report")
+                assert parse_qs(urlsplit(page.url).fragment.split("?",1)[1])["report"]==[f_key]
             page.goto(BASE+"#historical-reports?source=hospital");ready("historical-reports")
             assert page.get_by_role("heading",name="3,561 matching historical reports",exact=True).count()==1
             # Both CMS records are valid for one facility but have distinct fiscal periods.
