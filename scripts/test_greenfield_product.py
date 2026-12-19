@@ -5310,7 +5310,8 @@ try:
             asc_event_checks.append({"width":width,"exact_rows":5,"same_date_sibling_rows":7,"broad_rows":16,"exact_csv":True,"invalid_ref_controls":4,"source_only":True,"history_and_reload":True})
             # Reconcile native certification records and all seven dossier categories.
             for registry,(key,shard,rec) in certfixtures.items():
-                page.goto(BASE+"#certification-registry?"+urlencode({"registry":registry,"key":key}));ready("certification-registry")
+                entry=BASE+("?utm_source=registry-evidence" if width==390 else "")
+                page.goto(entry+"#certification-registry?"+urlencode({"registry":registry,"key":key}));ready("certification-registry")
                 sec=page.locator("#certification-history[data-ready=true]")
                 detail=sec.locator("#certification-results")
                 assert detail.locator(".table-scroll").first.locator("tbody tr").count()==13
@@ -5327,7 +5328,27 @@ try:
                     assert rec["record"][-1]=="ambiguous" and rec["record"][-2] is None
                     assert detail.get_by_text("ambiguous",exact=True).count()==1
                 detail.scroll_into_view_if_needed();capture("certification-"+registry)
-                certification_checks.append({"width":width,"registry":registry,"csv_parity":True})
+                proof=row["exact_registry_url"]
+                route_parts=urlsplit(proof)
+                page_parts=urlsplit(BASE)
+                assert (route_parts.scheme,route_parts.netloc,route_parts.path,route_parts.query)==(
+                    page_parts.scheme,page_parts.netloc,page_parts.path,"")
+                signed=certmanifest["sources"][registry]["source_sha256"]
+                required={"registry":[registry],"key":[key],"record":[signed+"."+str(rec["record"][0])]}
+                view,query=route_parts.fragment.split("?",1)
+                assert view=="certification-registry" and parse_qs(query)==required
+                page.goto(proof);ready("certification-registry")
+                exact=page.locator("#certification-history[data-ready=true] #certification-results")
+                expect(exact).to_be_visible()
+                assert exact.locator(".table-scroll").first.locator("tbody tr").first.locator("td").nth(1).inner_text()==str(rec["record"][0])
+                if width==390:
+                    for bad in (proof+"&record="+required["record"][0],proof.replace(signed,"0"*64),
+                                proof.rsplit(".",1)[0]+"."+str(rec["record"][0]+1),
+                                proof+"&return=%23home"):
+                        page.goto(bad);ready("certification-registry")
+                        expect(page.locator("#certification-history[data-ready=invalid]")).to_be_visible()
+                        assert page.get_by_role("button",name="Export exact registry record",exact=True).count()==0
+                certification_checks.append({"width":width,"registry":registry,"csv_parity":True,"exact_share_roundtrip":True})
             for family,(registry,key,st,shard,rec) in certdirs.items():
                 page.goto(BASE+"#facility?"+urlencode({"source":family,"state":st,"ccn":key}));ready("facility")
                 sec=page.locator("#certification-history[data-ready=true]")
