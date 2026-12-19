@@ -1,0 +1,62 @@
+{
+  "scope": "OFFLINE_EXACT_ACCEPTED_PUBLIC_BYTES_REPLAY",
+  "candidate": {
+    "pr": 791,
+    "sha": "3e1188a294a5afb14e8d38402bf7993586d9ae38",
+    "js_git_blob": "76472b33937891e1d34d92f36d0f66d181dab026",
+    "js_sha256": "52eddda8758c48ec7719be512aa8c3771db4ad618fa36488ca16ee3fbb83211c"
+  },
+  "accepted_origin": {
+    "release": "#761",
+    "commit": "f4bc59c12181a548c30cb47f88a623b2c3e4ec36",
+    "artifact": 17124439227,
+    "zip_sha256": "030147e45cca87e29433eb152a00f34afea6032ca6cd989256f8bebc62ed47aa",
+    "tar_sha256": "f4c786e9f203256f19a0a5dcc101c869bf75de974b015a46238b1c9ee4e71059"
+  },
+  "result_digest": "f4e13e9db4028e29192e641d31c5ee3db4b55f4b3e634cae9eca80215528f671",
+  "manifest": "08f95d8bd09de10ec3ddadae458892e91ffa4c5952e40ad68f0aa780c851cb6d",
+  "distinctShards": 222,
+  "stats": {
+    "clia": {
+      "shards": 63,
+      "records": 686058,
+      "noDirectoryCandidate": 686058,
+      "negativeControls": 4,
+      "exactCsvSample": true
+    },
+    "iqies": {
+      "shards": 108,
+      "records": 100334,
+      "noDirectoryCandidate": 59313,
+      "negativeControls": 8,
+      "exactCsvSample": true
+    },
+    "qies": {
+      "shards": 51,
+      "records": 13598,
+      "noDirectoryCandidate": 7455,
+      "negativeControls": 4,
+      "exactCsvSample": true
+    }
+  },
+  "total": 799990,
+  "checkedCsvFields": 52,
+  "syntheticRejects": 16,
+  "reference": {
+    "ordinal": 2777,
+    "state": "AL",
+    "fieldCount": 13
+  },
+  "production_changed": false,
+  "restored_workflow_acceptance": false,
+  "ci_steady": {
+    "standard": 50513635876,
+    "browser": 50513635921,
+    "restored": 50513635950,
+    "observed": [
+      "success",
+      "in_progress",
+      "skipped"
+    ]
+  }
+}
