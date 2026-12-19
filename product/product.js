@@ -1795,6 +1795,14 @@ function addressMatches(groups,{q="",state="",category="",other=""}){
 function sharedAddressRoute(r){
  return route("commercial",{context:"reported-addresses",source:r.source,state:r.state,ccn:r.ccn})
 }
+function addressInspectionHref(r,origin){
+ return route("facility",{source:r.source,state:r.state,ccn:r.ccn,section:"inspections",return:origin})
+}
+function addressProviderEvidence(r,origin){
+ const action=link("Review inspections",addressInspectionHref(r,origin));
+ action.setAttribute("aria-label","Review inspections for "+r.name+" ("+sourceLabel(r.source)+", "+r.state+" "+r.ccn+")");
+ return add(providerLink(r,origin),add(node("small",null),action))
+}
 function addressExport(groups){
  return [["group_reference","matching_records","category","ccn","provider","address","city","state","zip","directory_edition","directory_sha256","facility_url","address_review_url","limits"],
  ...groups.flatMap(group=>group.map(r=>[key(group[0]),group.length,r.source,r.ccn,r.name,r.address,r.city,r.state,r.zip,r.release,sourcePins[r.source][3],
@@ -1838,7 +1846,7 @@ async function addressResearch(p,signal,epoch){
   if(!groups.length){app.append(panel("No shared address shown",node("p","notice",addressKey(anchor)?"No second record met the exact address rule. Variations in spelling or unit numbers may prevent a match.":"The reported address is outside the street and ZIP rules. No association was made.")));return}
  }else groups=addressMatches(shared,{q,state,category,other});
  const size=10,pages=Math.max(1,Math.ceil(groups.length/size)),page=Math.min(pages,Number(p.page||1)),subset=groups.slice((page-1)*size,page*size);
- const total=groups.reduce((s,list)=>s+list.length,0);
+ const total=groups.reduce((s,list)=>s+list.length,0),origin=location.hash;
  const summary=panel("Address review",facts([["Matching addresses",n(groups.length)],["Provider records",n(total)],["Multiple categories",n(groups.filter(g=>new Set(g.map(r=>r.source)).size>1).length)]]),
   node("p","small","National coverage across seven CMS directories. "+n(skipped)+" of "+n(records.length)+" records fall outside the matching rules, which require a numbered street, city, state and ZIP and exclude identified postal boxes and rural routes."),
   add(controls(),groups.length?button("Export matching addresses CSV",()=>csv("facilitysignal-addresses.csv",addressExport(groups))):null,link("Open portfolio","#portfolio","button secondary"),back));
@@ -1848,7 +1856,7 @@ async function addressResearch(p,signal,epoch){
   const first=group[0],title=[first.address,first.city,first.state,first.zip].join(", ");
   const status=node("p","small");status.setAttribute("role","status");
   const save=button("Save these providers",()=>{try{status.textContent=n(saveRows(group))+" new provider records saved."}catch(e){status.textContent=e.message}});
-  const rows=group.map(r=>[providerLink(r),sourceLabel(r.source),[r.address,r.city,r.state,r.zip].join(", "),r.release,
+  const rows=group.map(r=>[addressProviderEvidence(r,origin),sourceLabel(r.source),[r.address,r.city,r.state,r.zip].join(", "),r.release,
    ["hospital","nursing"].includes(r.source)?link("Research reports",route("historical-reports",{source:r.source,state:r.state,ccn:r.ccn})):"See dossier"]);
   app.append(panel(title,namedTable("reported-address-"+i,title,["Provider and CCN","CMS category","Reported address","Edition","Cost reports"],rows),
    add(controls(),save,direct?null:link("Open address",sharedAddressRoute(first),"button secondary")),status))

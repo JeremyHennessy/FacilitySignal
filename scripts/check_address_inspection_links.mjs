@@ -1,0 +1,60 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {join} from "node:path";
+import {createHash} from "node:crypto";
+import vm from "node:vm";
+const [candidate,web,baseline]=process.argv.slice(2);
+const code=readFileSync(candidate,"utf8"),old=readFileSync(baseline,"utf8");
+const cut=(s,l,r)=>{const i=s.indexOf(l),j=s.indexOf(r,i+1);assert(i>=0&&j>i);return s.slice(i,j)};
+const constants=cut(code,"const sourcePins=","const keys=");
+const route=cut(code,"function route(","function parse(");
+const address=cut(code,"function addressKey(","async function addressResearch");
+const oldAddress=cut(old,"function addressKey(","async function addressResearch");
+const globals=`const key=r=>r.source+":"+r.state+":"+r.ccn;
+const need=(condition,message)=>{if(!condition)throw Error(message)};
+const addressLimit="association limit fixture";
+const location={href:"https://example.invalid/FacilitySignal/product/"};
+const node=(tag)=>({tag,children:[]});
+const link=(text,href)=>({text,href,attrs:{},setAttribute(k,v){this.attrs[k]=v}});
+const providerLink=(record,origin)=>({record,origin,children:[]});
+const add=(element,...kids)=>{element.children.push(...kids);return element};
+const sourceLabel=k=>sourcePins[k][0];`;
+const context=s=>vm.runInNewContext(constants+route+globals+s+
+"\n({sourcePins,reportedAddressGroups,addressMatches,addressExport,href:typeof addressInspectionHref==='undefined'?null:addressInspectionHref,node:typeof addressProviderEvidence==='undefined'?null:addressProviderEvidence})",{URL,URLSearchParams});
+const cur=context(address),orig=context(oldAddress),records=[];
+const pins=Object.entries(cur.sourcePins);
+for(const [k,p] of pins){
+ const bytes=readFileSync(join(web,"public-directory",k+".json"));
+ assert.equal(createHash("sha256").update(bytes).digest("hex"),p[3]);
+ const doc=JSON.parse(bytes);assert.equal(doc.source,k);assert.equal(doc.release,p[1]);assert.equal(doc.records.length,p[2]);
+ records.push(...doc.records.map(r=>({...r,source:k,release:p[1]})));
+}
+assert.equal(records.length,48004);
+const a=cur.reportedAddressGroups(records), b=orig.reportedAddressGroups(records);
+assert.equal(JSON.stringify(a),JSON.stringify(b));
+assert.equal(JSON.stringify(cur.addressExport(a.shared)),JSON.stringify(orig.addressExport(b.shared)));
+let routed=0;const kinds={};let example;
+for(const group of a.shared){
+ const anchor=group[0], q=new URLSearchParams({context:"reported-addresses",source:anchor.source,state:anchor.state,ccn:anchor.ccn});
+ const direct="#commercial?"+q;
+ const filtered="#commercial?"+new URLSearchParams({context:"reported-addresses",state:anchor.state,q:anchor.address,page:"2"});
+ for(const r of group){
+  for(const origin of [direct,filtered]){
+    const cell=cur.node(r,origin);
+    assert.equal(cell.record,r);assert.equal(cell.origin,origin);
+    const action=cell.children[0].children[0];
+    const expected="#facility?"+new URLSearchParams({source:r.source,state:r.state,ccn:r.ccn,section:"inspections",return:origin});
+    assert.equal(action.href,expected);
+    assert.equal(action.text,"Review inspections");
+    assert.equal(action.attrs["aria-label"],"Review inspections for "+r.name+" ("+cur.sourcePins[r.source][0]+", "+r.state+" "+r.ccn+")");
+    assert.equal(cur.href(r,origin),expected);
+    routed++;
+  }
+  kinds[r.source]=(kinds[r.source]??0)+1;
+ }
+ if(!example&&group.some(r=>r.source==="hospital")&&group.some(r=>r.source==="nursing"))example={direct,links:group.map(r=>({source:r.source,state:r.state,ccn:r.ccn,href:cur.href(r,direct)}))};
+}
+assert.equal(Object.keys(kinds).length,7);
+assert(code.includes("group.map(r=>[addressProviderEvidence(r,origin),"));
+assert(code.includes('select(items.some(x=>x.id===p.section)?p.section:"overview",false);'));
+console.log(JSON.stringify({records:records.length,groups:a.shared.length,outside:a.skipped,routed,kinds,example,existingCsvUnchanged:true}));
