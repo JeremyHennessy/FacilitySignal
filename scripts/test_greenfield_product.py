@@ -3155,7 +3155,10 @@ try:
             if width in (390,1440):
                 check_address_inspection_navigation(page,width,BASE,OUT)
                 check_address_inspection_export(page,width,BASE,OUT)
-                check_individual_address_export(page,width,BASE,OUT)
+                check_individual_address_export(
+                    page, width, BASE, OUT,
+                    browser_query="utm_source=address-fixture&ref=nonshareable-fixture",
+                )
             page.goto(BASE+"#commercial?context=dialysis-water&state=AZ");ready("commercial")
             data=json.loads((ROOT/"web/institutional-evidence.json").read_text())["sources"]["dialysis"]
             i=data["fields"].index("in_center_hemodialysis")+2
