@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 19 UTC — Individual address export passes candidate Chromium
+
+[Exact candidate receipt](../research/individual_reported_address_browser_20261219.md) verifies keyboard downloads for two groups at 390px and 1440px, and the existing exact inspection and focus-return journeys. All 501 groups previously passed source replay. The hosted app still serves the original bulk export; no restored-runtime or combined browser result. Keep the protected #771 queue unchanged.
+
 ## December 19 UTC — Individual address export and existing work pass combined replay
 
 [Exact offline full-queue replay](../research/individual_reported_address_composed_20261219.md) reconciles #787 with #783–#786. All 501 individual files match their group rows and every value in the old bulk file remains unchanged; penalty dates and keyboard focus regressions pass together. #787 general verification passed; separate Chromium was still running. No restored-runtime or hosted acceptance, and the protected #771 queue is unchanged.

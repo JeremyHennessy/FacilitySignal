@@ -1,0 +1,9 @@
+# Individual reported-address inspection export: exact candidate acceptance
+
+December 19 UTC. [Draft #787](https://github.com/JeremyHennessy/FacilitySignal/pull/787), exact head `4f8745f4631fbe73c6c0e24d56fbe1626bbc2ef1`: [general verification 50470299971](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50470299971) and [candidate Chromium 50470299978](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50470299978) passed. Independently downloaded artifact 17304013062 from job 155729612788; 193,010,952 bytes, SHA-256 `8b1ecd5adcb496a6f525547f4645e21908c2cfff1ce1a73c715f6e06c017a49a`; all 1,909 ZIP entries passed CRC.
+
+- At 390px and 1440px, keyboard-activated individual exports for `long-term-hospital:AK:022001` and `hospital:AK:021311` each had exactly two records and matched only that group's rows in the 1,045-record bulk CSV.
+- At both widths, the older exact-address and filtered-address bulk downloads retained the exact two provider dossier destinations and canonical returns. All eight prior browser-back/forward, in-app return and focus recovery journeys retained focus on the correct provider.
+- The [offline full-queue replay](individual_reported_address_composed_20261219.md) independently covers all 501 address groups and remains unchanged; these are separate candidate browser receipts, not combined browser or restored-runtime results.
+- A fresh live browser read of the canonical exact Alaska address still showed the bulk export and original CMS-linked provider records 021311/025010, not the candidate per-address export. No publish or merge; main remains `eeffe3b846d93abdf499d26bb8611025989f4524`.
+- [Protected lead #771](https://github.com/JeremyHennessy/FacilitySignal/pull/771) stays reserved. Its exact restored-runtime run 50148797391 remains skipped. Do not replace or rerun it, advance main, or claim current individual address exports are hosted. No Azure, private data, source admission, or workflow changes.
