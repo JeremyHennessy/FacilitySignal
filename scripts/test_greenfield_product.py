@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urljoin, urlsplit
 from urllib.error import HTTPError
 from urllib.request import urlopen
+from address_inspection_browser_fixture import check_address_inspection_navigation
 from hha_browser_fixture import national_qcor_request_failures, read_hha_browser_fixture
 from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
@@ -933,7 +934,7 @@ mount=None
 try:
     if not args.live:
         served=ROOT
-        if WOODHULL_CARD_PRESENT or (ROOT/"web/cms-snf-fy2024/contract-personnel.json").is_file():
+        if WOODHULL_CARD_PRESENT or b"function addressInspectionHref(" in (ROOT/"product"/"product.js").read_bytes() or (ROOT/"web/cms-snf-fy2024/contract-personnel.json").is_file():
             # The native history card is a canonical Pages-path feature. Its public directory
             # fixture needs no nursing financial file, but must use the same browser path.
             import tempfile
@@ -3149,6 +3150,8 @@ try:
             capture("county-detail")
             page.get_by_role("link",name="Back to county results",exact=True).click();ready("counties")
             assert page.get_by_role("heading",name=f"{len(expected_counties):,} matching county records",exact=True).count()==1
+            if width in (390,1440):
+                check_address_inspection_navigation(page,width,BASE,OUT)
             page.goto(BASE+"#commercial?context=dialysis-water&state=AZ");ready("commercial")
             data=json.loads((ROOT/"web/institutional-evidence.json").read_text())["sources"]["dialysis"]
             i=data["fields"].index("in_center_hemodialysis")+2
