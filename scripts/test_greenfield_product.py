@@ -2959,11 +2959,75 @@ try:
                     assert (x["Evidence state"],x["Reported value"])==(status,value)
             assert (r["state"], r["ccn"])==("AL","012306")
             exact_dialysis_download(r)
-            if width in (390,1440): capture("dialysis-dossier-evidence-export")
+            # Validate the new packet using independent, pinned public source values.
+            ccn=r["ccn"]
+            registry_manifest=ROOT/"web/cms-certification/manifest.json"
+            registry=json.loads(registry_manifest.read_text())
+            pin="iqies-"+str(sum(map(ord,ccn))%128).zfill(3)
+            registry_shard=ROOT/("web/cms-certification/shards/"+pin+".json")
+            assert hashlib.sha256(registry_shard.read_bytes()).hexdigest()==registry["shards"][pin]["sha256"]
+            source=registry["sources"]["iqies"]
+            registry_record=json.loads(registry_shard.read_text())["records"][ccn]
+            assert len(registry_record["directory_candidates"])==1
+            assert registry_record["directory_candidates"][0][:3]==["dialysis",r["state"],"same_state"]
+            assert (source["source_sha256"],source["period"])==(base_pack["source_sha256"],base_pack["period"])
+            combined_button=section.get_by_role("button",name="Download services and registry evidence",exact=True)
+            registry_link=section.get_by_role("link",name="Inspect exact iQIES registry record",exact=True)
+            def check_combined_dialysis(pd_missing=False):
+                with page.expect_download() as dl: combined_button.press("Enter")
+                assert dl.value.suggested_filename=="facilitysignal-dialysis-services-registry-"+r["state"]+"-"+ccn+".csv"
+                with open(dl.value.path(),newline="",encoding="utf-8") as fd:
+                    packet=list(csv.DictReader(fd))
+                assert len(packet)==17 and all(len(row)==17 for row in packet)
+                assert all((row["Provider category"],row["Reported jurisdiction"],row["CCN"],row["Source period"],row["Source SHA-256"])
+                    ==("dialysis",r["state"],ccn,source["period"],source["source_sha256"]) for row in packet)
+                assert all(row["Directory SHA-256"]==hashlib.sha256(directory_file.read_bytes()).hexdigest() for row in packet)
+                assert [row["Evidence projection"] for row in packet]==["Historical service observation"]*5+["Historical registry observation"]*12
+                for field,row in zip(["dlys_stn_cnt","hmdlys_srvc_sw","prtnl_dlys_srvc_sw","home_trng_sprt_only_srvc_sw","sp_home_trng_sprt_pd_sw"],packet[:5]):
+                    home=field=="sp_home_trng_sprt_pd_sw"
+                    obs=base_pack["records"][ccn].get(field,{})
+                    status=("unavailable" if pd_missing else pd[ccn]) if home else obs["state"]
+                    expected=str(obs["count"]) if status=="reported_count" else {"reported_yes":"yes","reported_no":"no"}.get(status,"")
+                    assert (row["Source field"],row["Evidence state"],row["Reported value"])==(field,status,expected)
+                    digest="" if home and pd_missing else hashlib.sha256((home_file if home else base_file).read_bytes()).hexdigest()
+                    assert row["Public service evidence payload SHA-256"]==digest
+                    assert not row["Registry source row"] and not row["Registry manifest SHA-256"]
+                for field,value,row in zip(source["fields"][1:],registry_record["record"][1:],packet[5:]):
+                    literal=value or ""
+                    if literal.lstrip().startswith(("=","+","@","-")):literal="'"+literal
+                    assert (row["Source field"],row["Reported value"],row["Evidence state"])==(field,literal,"not_available" if value is None else "reported_literal")
+                    assert row["Registry source row"]==str(registry_record["record"][0])
+                    assert row["Registry manifest SHA-256"]==hashlib.sha256(registry_manifest.read_bytes()).hexdigest()
+                    assert not row["Public service evidence payload SHA-256"]
+            check_combined_dialysis()
+            if width in (390,1440):
+                capture("dialysis-dossier-evidence-export")
+                assert registry_link.get_attribute("href")=="#certification-registry?registry=iqies&key="+ccn
+                registry_link.press("Enter");ready("certification-registry")
+                expect(page.get_by_role("button",name="Export exact registry record",exact=True)).to_be_visible()
+                page.go_back();ready("facility")
+                expect(combined_button).to_be_visible()
+                shard_route="**/web/cms-certification/shards/"+pin+".json?*"
+                page.route(shard_route,lambda route:route.fulfill(status=200,body="{}"))
+                page.reload();ready("facility")
+                expect(section.get_by_text("Registry evidence could not be verified; service evidence remains available.",exact=True)).to_be_visible()
+                assert combined_button.count()==0
+                exact_dialysis_download(r)
+                page.unroute(shard_route)
+                page.reload();ready("facility")
+                expect(combined_button).to_be_visible()
+                page.goto(BASE+"?utm_source=qualification#facility?source=dialysis&state="+r["state"]+"&ccn="+ccn);ready("facility")
+                check_combined_dialysis()
+                page.goto(BASE+"#facility?source=dialysis&state=AK&ccn="+ccn);ready("error")
+                assert combined_button.count()==0
+                page.go_back();ready("facility")
+                expect(combined_button).to_be_visible()
+
             page.route("**/web/dialysis-home-pd-evidence.json?*",lambda route:route.fulfill(status=200,body="{}"))
             page.reload();ready("facility")
             assert section.get_by_text("Source unavailable",exact=True).count()==1
             exact_dialysis_download(r,pd_missing=True)
+            check_combined_dialysis(pd_missing=True)
             base_pack_refused=None
             if width in (390,1440):
                 base_bad="**/web/dialysis-service-evidence.json?*"
@@ -2982,7 +3046,7 @@ try:
                 assert section.get_by_text("Source unavailable",exact=True).count()==1
                 base_pack_refused=True
             dialysis_exact_dossier_checks.append({"width":width,"provider":["dialysis","AL","012306"],
-                "exact_csv_rows":5,"directory_and_source_hashes":True,"partial_pd_failure":True,"base_pack_refused":base_pack_refused})
+                "exact_csv_rows":5,"combined_registry_packet_rows":17,"combined_registry_failure_isolated":width in (390,1440),"directory_and_source_hashes":True,"partial_pd_failure":True,"base_pack_refused":base_pack_refused})
             page.goto(BASE+"#dialysis-services?field=sp_home_trng_sprt_pd_sw&value=reported_yes");ready("error")
             page.unroute("**/web/dialysis-home-pd-evidence.json?*")
             page.reload();ready("dialysis-services")
