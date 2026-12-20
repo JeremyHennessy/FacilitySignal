@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "inputRegister": "FS-011",
+  "public_admission": false,
+  "cms_blob": "b0f0c73946064b5cb754912f685d2fcf975fb02b",
+  "add": [
+    {
+      "id": "fda-mqsa:169607:2023-08-22",
+      "published": "2023-08-22",
+      "source": "https://www.fda.gov/radiation-emitting-products/mqsa-reports-and-safety-notifications/mammography-facility-adverse-event-and-action-report-august-22-2023-phelps-memorial-health-center",
+      "subject_mqsa_id": "169607",
+      "candidate_cms_key": "NE:281362",
+      "association": "literal_dba_location_candidate_not_verified_same_facility",
+      "reported": {
+        "name": "Phelps Memorial Health Center",
+        "address": "1215 Tibbals St",
+        "city": "Holdrege",
+        "state": "NE",
+        "zip": "68949"
+      },
+      "comparison": "literal",
+      "events": [
+        [
+          "review_start",
+          "2023-01-24",
+          "additional_review_initiated",
+          "FDA"
+        ],
+        [
+          "review_result",
+          "2023-03-21",
+          "adverse_review_result_notice",
+          "ACR"
+        ],
+        [
+          "accreditation_revoked",
+          "2023-04-04",
+          "accreditation_revoked",
+          "ACR"
+        ],
+        [
+          "certificate_not_in_effect",
+          "2023-04-05",
+          "certificate_not_in_effect_notice",
+          "FDA"
+        ],
+        [
+          "notification_done",
+          "2023-06-23",
+          "patient_provider_notification_complete",
+          "FDA"
+        ],
+        [
+          "certificate_issued",
+          "2023-07-20",
+          "mqsa_certificate_issued",
+          "FDA"
+        ]
+      ]
+    },
+    {
+      "id": "fda-mqsa:170068:2022-09-06",
+      "published": "2022-09-06",
+      "source": "https://www.fda.gov/radiation-emitting-products/mqsa-reports-and-safety-notifications/mammography-facility-adverse-event-and-action-report-september-6-2022-ste-genevieve-county-memorial",
+      "subject_mqsa_id": "170068",
+      "candidate_cms_key": null,
+      "association": "no_cms_association_asserted",
+      "reported": {
+        "name": "Ste. Genevieve County Memorial Hospital",
+        "address": "800 Ste. Genevieve Drive",
+        "city": "Ste. Genevieve",
+        "state": "MO",
+        "zip": "63670"
+      },
+      "comparison": "address_disagreement",
+      "events": [
+        [
+          "review_start",
+          "2021-04-14",
+          "additional_review_initiated",
+          "ACR"
+        ],
+        [
+          "review_result",
+          "2021-05-27",
+          "adverse_review_result_notice",
+          "ACR"
+        ],
+        [
+          "accreditation_revoked",
+          "2021-06-16",
+          "accreditation_revoked",
+          "ACR"
+        ],
+        [
+          "certificate_not_in_effect",
+          "2021-06-23",
+          "certificate_not_in_effect_notice",
+          "FDA"
+        ],
+        [
+          "notification_done",
+          "2021-09-16",
+          "patient_provider_notification_complete",
+          "FDA"
+        ],
+        [
+          "accreditation_reinstated",
+          "2022-05-18",
+          "accreditation_reinstated",
+          "ACR"
+        ]
+      ]
+    },
+    {
+      "id": "fda-mqsa:129726:2022-12-08",
+      "published": "2022-12-08",
+      "source": "https://www.fda.gov/radiation-emitting-products/mqsa-reports-and-safety-notifications/mammography-facility-adverse-event-and-action-report-december-8-2022-palo-pinto-county-hospital",
+      "subject_mqsa_id": "129726",
+      "candidate_cms_key": null,
+      "association": "no_cms_association_asserted",
+      "reported": {
+        "name": "Palo Pinto General Hospital",
+        "address": "400 SW 25th Ave",
+        "city": "Mineral Wells",
+        "state": "TX",
+        "zip": "76067"
+      },
+      "comparison": "normalized_candidate_not_admitted",
+      "events": [
+        [
+          "review_start",
+          "2021-06-11",
+          "additional_review_initiated",
+          "TX certifier"
+        ],
+        [
+          "initial_review_result",
+          "2021-07-16",
+          "adverse_review_result_notice",
+          "ACR"
+        ],
+        [
+          "expanded_review_result",
+          "2021-09-20",
+          "adverse_expanded_review_result_notice",
+          "ACR"
+        ],
+        [
+          "suspension_requested",
+          "2021-09-24",
+          "voluntary_service_suspension_requested",
+          "TX certifier"
+        ],
+        [
+          "accreditation_revoked",
+          "2021-10-04",
+          "accreditation_revoked",
+          "ACR"
+        ],
+        [
+          "certificate_suspended",
+          "2021-10-04",
+          "certificate_suspended",
+          "TX certifier"
+        ],
+        [
+          "notification_done",
+          "2021-12-14",
+          "patient_provider_notification_complete",
+          "TX certifier"
+        ]
+      ]
+    }
+  ],
+  "explicit_subjects": [
+    {
+      "caseId": "fda-mqsa:247764:2023-02-07",
+      "eventId": "certificate_revoked",
+      "mqsaId": "247764",
+      "basis": "FDA Actions Taken paragraph explicitly ties the January 4, 2023 certificate revocation to 247764"
+    }
+  ]
+}
