@@ -1,0 +1,49 @@
+diff --git a/product/index.html b/product/index.html
+index 971fee4..d276b38 100644
+--- a/product/index.html
++++ b/product/index.html
+@@ -7,7 +7,7 @@
+ <title>FacilitySignal · Healthcare facility intelligence</title>
+ <link rel="stylesheet" href="product.css?v=aa856c3a096cb356">
+ <link rel="stylesheet" href="client.css?v=8eacfd0feb7b38c5">
+-<script src="product.js?v=2c446efd05f13f4f" defer></script>
++<script src="product.js?v=c21efcf8f3becce4" defer></script>
+ </head>
+ <body>
+ <a class="skip" href="#content">Skip to content</a>
+diff --git a/product/product.js b/product/product.js
+index e1cff85..6bd9978 100644
+--- a/product/product.js
++++ b/product/product.js
+@@ -142,12 +142,12 @@ function snfFinancialRow(financial,r,x){
+  need(row&&r.source==="nursing"&&row.ccn===r.ccn&&row.state===r.state&&["report_key","period_begin","period_end"].every(k=>row[k]===x[k]),"No exact financial report match");
+  return row;
+ }
+-function snfFinancialPanel(r,reports,financial){
++function snfFinancialPanel(r,reports,financial,activeReportKey=null){
+  const sec=panel("Historical contract personnel expense (USD)",node("p","small",snfFinancialPin.limit));sec.id="snf-financial-evidence";
+  if(!financial||reports===undefined){sec.append(node("p","notice","Qualified financial evidence unavailable. No value inferred."));return sec}
+  if(!reports.length){sec.append(node("p","notice","No exact historical report in the qualified cohort. Missing is not zero."));return sec}
+  const rows=reports.map(x=>snfFinancialRow(financial,r,x));
+- sec.append(namedTable("snf-financial-reports","Historical contract personnel expense",["Report key","Fiscal period","Reported USD","Evidence status"],rows.map((x,i)=>[reportLink(r,reports[i]),x.period_begin+" to "+x.period_end,x.contract_labor_usd===null?"Not reported":n(x.contract_labor_usd),x.contract_labor_usd===null?"Not reported — not zero":"Reported positive"])),
++ sec.append(namedTable("snf-financial-reports","Historical contract personnel expense",["Report key","Fiscal period","Reported USD","Evidence status"],rows.map((x,i)=>[x.report_key===activeReportKey?x.report_key:reportLink(r,reports[i]),x.period_begin+" to "+x.period_end,x.contract_labor_usd===null?"Not reported":n(x.contract_labor_usd),x.contract_labor_usd===null?"Not reported — not zero":"Reported positive"])),
+  provenance("CMS skilled nursing cost report",historicalPins.nursing.official),
+  button("Export exact financial evidence CSV",()=>csv("facilitysignal-snf-financial-evidence.csv",[["report_key","ccn","state","period_begin","period_end","contract_labor_usd","evidence_status","unit","source_form","source_coordinate","projection_sha256"],...rows.map(x=>[x.report_key,x.ccn,x.state,x.period_begin,x.period_end,x.contract_labor_usd,x.contract_labor_usd===null?"not_reported":"reported_positive","USD","CMS-2540-10","S3-Part2-Line-14-Column-3",snfFinancialPin.sha])]),"secondary"));
+  return sec;
+@@ -712,6 +712,7 @@ function nursingCostCSV(items,data){
+   ...items.map(item=>{
+    const {provider:r,report:x}=item,a=nursingCostRow(data,item);
+    const url=new URL(route("historical-report",{source:r.source,state:r.state,ccn:r.ccn,report:x.report_key}),location.href);
++   url.search="";
+    return [...a.identity,r.name,meta.form,meta.source,pin.sha,"As filed for this reporting complex and fiscal period",url.href,
+     ...nursingCostIDs.flatMap((_,i)=>[a.values[i],nursingCostState(a,i),meta.coordinates[i].join("/")])]
+   })]
+@@ -1118,7 +1119,7 @@ async function historicalReport(p,signal,epoch,routeHash){
+  const r=providers.find(x=>x.ccn===p.ccn&&x.state===p.state);need(r,"Exact historical provider not found");const x=reportRows(reports,r).find(x=>x.report_key===p.report);need(x,"Exact historical report not found; no substitute report shown");
+  const period=x.period_begin+"/"+x.period_end,back=typeof p.return==="string"&&p.return.length<1000&&/^#(?:historical-reports|compare|facility|facility-brief|organizations|commercial)(?:\?|$)/.test(p.return)?p.return:route("historical-reports",{source,state:r.state,ccn:r.ccn,period});
+  app.append(link("Back to historical research",back),pagehead("Discover / exact historical report","Historical cost report "+x.report_key,r.name+" · "+sourceLabel(source)+" · "+r.state+" · "+r.ccn),panel("Report identity",facts([["Form",pin.form==="hospital"?"CMS-2552-10":"CMS-2540-10"],["Report key",x.report_key],["CCN",r.ccn],["Reported jurisdiction",r.state],["Fiscal period",x.period_begin+" to "+x.period_end],["Directory edition",r.release]]),provenance("CMS cost-report source",pin.official)),panel("Reported capacity measures",facts(pin.fields.map(f=>[historicalFieldLabels[f],historicalValue(x.measures[f])])),node("p","small","Historical selected FY2024 public measures only; no current capacity, occupancy, financial totals or physical property inference. Missing is not zero."),add(controls(),button("Export exact report",()=>csv("facilitysignal-historical-report.csv",historicalExportRows(source,[{provider:r,report:x}]))),link("Open provider dossier",route("facility",{source,state:r.state,ccn:r.ccn,return:location.hash}),"button secondary"),link("Find reports in the same fiscal period",route("historical-reports",{source,state:r.state,period}),"button secondary"))));
+- if(source==="nursing"&&snfFinancialActive()){let data;try{data=await snfFinancialReports(signal)}catch(e){signal.throwIfAborted()}if(epoch!==serial||signal.aborted)return;app.append(snfFinancialPanel(r,[x],data));if(snfPublic()){
++ if(source==="nursing"&&snfFinancialActive()){let data;try{data=await snfFinancialReports(signal)}catch(e){signal.throwIfAborted()}if(epoch!==serial||signal.aborted)return;app.append(snfFinancialPanel(r,[x],data,x.report_key));if(snfPublic()){
+    await addNursingStatement(app,[{provider:r,report:x}],signal,epoch);
+    if(epoch===serial&&!signal.aborted)await appendReportFindings(r,x,signal,epoch,back)
+   }}
