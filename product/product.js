@@ -5840,36 +5840,70 @@ async function paymentRows(m,k,g,signal,by=new Map()){
  if(paymentProvider(k)){need(paymentGet(k,v,"State").trim().toUpperCase()===g.slice(-2)&&/^[A-Z0-9]{6}$/.test(paymentGet(k,v,"Facility ID").trim().toUpperCase()),"Payment identity");need(by.has(paymentKey(k,v))===g.startsWith("matched-"),"Payment association mismatch")}else if(g==="ccn-only")need(/^[A-Z0-9]{6}$/.test(paymentGet(k,v,"Facility ID").trim().toUpperCase()),"Payment CCN-only identity");return [row[0],v,g]});
  need(used.size===d.length,"Unused payment dictionary literal");return rows
 }
-function paymentExport(k,rows){const s=paymentSpecs[k];csv("facilitysignal-"+k+".csv",[["Source edition","Dataset ID","Source SHA-256","Source ordinal","Association status",...s.fields],...rows.map(([o,v,g])=>["2026-11-12",s.id,s.sha,o,paymentStatus(g),...v])])}
+function paymentExactHref(k,row){
+ const [ordinal,,group]=row,s=paymentSpecs[k],state=paymentProvider(k)?group.slice(-2):"";
+ return route("hospital-payment",{kind:k,state,group,ordinal,edition:"2026-11-12",sha:s.sha});
+}
+function paymentExactRequest(k,state,p){
+ const exactKeys=["group","ordinal","edition","sha"];
+ if(!exactKeys.some(key=>Object.hasOwn(p,key)))return null;
+ const s=paymentSpecs[k],group=p.group,ordinal=Number(p.ordinal);
+ const groupOK=paymentProvider(k)?!!state&&(group==="matched-"+state||group==="unmatched-"+state):!state&&group===(k==="payment-mspb-precision"?"ccn-only":"all");
+ need(p.kind===k&&groupOK&&/^[1-9][0-9]{0,5}$/.test(p.ordinal||"")&&ordinal<=s.rows&&p.edition==="2026-11-12"&&p.sha===s.sha,"Invalid exact payment source link");
+ return {group,ordinal};
+}
+function paymentExport(k,rows){
+ const s=paymentSpecs[k],base=location.origin+location.pathname;
+ csv("facilitysignal-"+k+".csv",[["Source edition","Dataset ID","Source SHA-256","Source ordinal","Association status",...s.fields,"Exact payment evidence URL"],...rows.map(row=>{
+   const [o,v,g]=row;return ["2026-11-12",s.id,s.sha,o,paymentStatus(g),...v,new URL(paymentExactHref(k,row),base).href];
+ })]);
+}
 async function paymentReferences(m,k,signal){
  let footnotes;try{footnotes=await clinicalFootnotes(signal)}catch(e){footnotes=new Map()}
  const benchmarks=k==="payment-mspb-hospital"?await Promise.all(["payment-mspb-state","payment-mspb-national"].map(async kind=>[kind,await paymentRows(m,kind,"all",signal)])):[];return {footnotes,benchmarks}
 }
-function paymentDetails(m,k,row,refs){
+function paymentDetails(m,k,row,refs,{portable=true}={}){
  const [o,v,g]=row,s=paymentSpecs[k],src=m.sources[k],sec=add(node("section","panel"),node("h3",null,"Payment source record "+o),facts([["Source edition",src.edition],["Dataset ID",s.id],["Source SHA-256",s.sha],["Reporting grain",src.grain],["Identity scope",paymentStatusLabel[paymentStatus(g)]]]));
  sec.append(table(["Original source field","Published value","Source field unit / semantics","Footnote definition"],src.fields.map((f,i)=>[f.field,generalValue(v[i]),f.unit,f.field.toLowerCase().includes("footnote")?footnoteMeaning(v[i],refs.footnotes):""])));
+ if(portable)sec.append(link("Open exact payment evidence",paymentExactHref(k,row),"button secondary"));
+ sec.append(button("Export this payment source record",()=>paymentExport(k,[row]),"secondary"));
  for(const [bk,rows] of refs.benchmarks){const match=rows.filter(x=>["Measure ID","Measure Name","Start Date","End Date"].every(f=>paymentGet(k,v,f)===paymentGet(bk,x[1],f))&&(bk!=="payment-mspb-state"||paymentGet(k,v,"State")===paymentGet(bk,x[1],"State")));sec.append(panel(paymentLabels[bk],node("p","small",match.length?match.length+" exact measure/period reference rows. Separate publisher grain.":"No exact measure/period reference row."),...(match.length?[table(["Source row",...paymentSpecs[bk].fields],match.map(([id,vals])=>[id,...vals.map(generalValue)])),button("Export exact payment reference records",()=>paymentExport(bk,match),"secondary")]:[])))}
  return sec
 }
-function paymentTable(sec,m,k,rows,options={}){
- const s=paymentSpecs[k],search=field("Search payment records and original values","payment_q",options.query||""),sort=field("Sort by original field (literal order)","payment_sort","ordinal",[["ordinal","Publisher row order"],...s.fields.map((f,i)=>["field:"+i,f])]),filter=field("Association status","payment_association","all",[["all","All source rows"],...Object.keys(s.association).map(st=>[st,paymentStatusLabel[st]])]),form=add(node("form","filterbar"),search,sort,...(options.dossier?[]:[filter]),node("button",null,"Apply payment filters")),result=node("div","panel"),details=node("div","panel payment-row-details");result.id=options.dossier?"payment-dossier-results":"payment-research-results";let page=1;
- function draw(){
-  const q=search.querySelector("input").value.trim().toLowerCase(),mode=sort.querySelector("select").value,st=options.dossier?"one_exact_ccn_state_candidate":filter.querySelector("select").value;
+function paymentResearchCriteria(k,p={}){
+  const spec=paymentSpecs[k], sort=p.sort||"ordinal", fieldIndex=Number(sort.slice(6));
+  const mode=/^field:(0|[1-9][0-9]*)$/.test(sort)&&Number.isSafeInteger(fieldIndex)&&fieldIndex<spec.fields.length?sort:"ordinal";
+  const association=Object.hasOwn(spec.association,p.association)?p.association:"all";
+  return {q:String(p.q||"").trim().slice(0,100),sort:mode,association,page:/^[1-9][0-9]{0,5}$/.test(p.page||"")?Number(p.page):1};
+ }
+ function paymentResearchHash(k,state,criteria){
+  const {q,sort,association,page}=criteria;
+  return route("hospital-payment",{kind:k,state,q,sort:sort==="ordinal"?"":sort,association:association==="all"?"":association,page:page>1?page:""});
+ }
+ function paymentTable(sec,m,k,rows,options={}){
+ const initial=paymentResearchCriteria(k,options.criteria||{q:options.query}),s=paymentSpecs[k],search=field("Search payment records and original values","payment_q",initial.q),sort=field("Sort by original field (literal order)","payment_sort",initial.sort,[["ordinal","Publisher row order"],...s.fields.map((f,i)=>["field:"+i,f])]),filter=field("Association status","payment_association",initial.association,[["all","All source rows"],...Object.keys(s.association).map(st=>[st,paymentStatusLabel[st]])]),form=add(node("form","filterbar"),search,sort,...(options.dossier?[]:[filter]),node("button",null,"Apply payment filters")),result=node("div","panel"),details=node("div","panel payment-row-details");result.id=options.dossier?"payment-dossier-results":"payment-research-results";let criteria=initial,page=initial.page;
+ function draw(sync=false){
+  const q=criteria.q.toLowerCase(),mode=criteria.sort,st=options.dossier?"one_exact_ccn_state_candidate":criteria.association;
   let match=rows.filter(x=>(st==="all"||paymentStatus(x[2])===st)&&(!q||String(x[0])===q||x[1].some(v=>v.toLowerCase().includes(q))));
   if(mode!=="ordinal"){const i=Number(mode.slice(6));need(Number.isInteger(i)&&i>=0&&i<s.fields.length,"Payment sort field");match=match.slice().sort((a,b)=>a[1][i].localeCompare(b[1][i])||a[0]-b[0])}
-  const pages=Math.max(1,Math.ceil(match.length/25));page=Math.min(page,pages);const out=button("Export matching payment source records",()=>paymentExport(k,match),"secondary");out.disabled=!match.length;
+  const pages=Math.max(1,Math.ceil(match.length/25));page=Math.min(page,pages);if(sync&&options.research){const href=paymentResearchHash(k,options.state, {...criteria,page});if(location.hash!==href)history.replaceState(history.state,"",href)}const out=button("Export matching payment source records",()=>paymentExport(k,match),"secondary");out.disabled=!match.length;
   const provider=paymentProvider(k)||k==="payment-mspb-precision",identity=new Set(["Facility ID","Facility Name","Address","City/Town","State","ZIP Code","County/Parish"]),preferred=["Fiscal Year","Measure ID","Measure Name","Score","Value","Total HAC Score","Payment Reduction","Excess Readmission Ratio","Number of Discharges","Number of Readmissions","Total Performance Score","Start Date","End Date"],others=s.fields.filter(f=>!identity.has(f)&&!f.toLowerCase().includes("footnote")),cols=provider?[...new Set([...preferred.filter(f=>s.fields.includes(f)),...others])].slice(0,8):s.fields;
   const headers=["Source row",...(provider&&!options.dossier?["Source identity"]:[]),"Association status",...cols,"Details"];
   const body=match.slice((page-1)*25,page*25).map(row=>{const [o,v,g]=row,r=g.startsWith("matched-")?options.by?.get(paymentKey(k,v)):null,ident=r?providerLink(r):[paymentGet(k,v,"Facility Name"),paymentGet(k,v,"Facility ID"),paymentGet(k,v,"State")].filter(Boolean).join(" · "),open=button("View payment source row "+o,()=>{details.replaceChildren(paymentDetails(m,k,row,options.refs));result.append(details);details.scrollIntoView({block:"nearest"})},"secondary compact");return [o,...(provider&&!options.dossier?[ident]:[]),paymentStatusLabel[paymentStatus(g)],...cols.map(f=>generalValue(paymentGet(k,v,f))),open]});
-  const pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+pages));if(page>1)pager.append(button("Previous",()=>{page--;draw()},"secondary"));if(page<pages)pager.append(button("Next",()=>{page++;draw()},"secondary"));
+  const pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+pages));if(page>1)pager.append(button("Previous",()=>{page--;draw(true)},"secondary"));if(page<pages)pager.append(button("Next",()=>{page++;draw(true)},"secondary"));
   result.replaceChildren(node("p","small",n(match.length)+" matching payment source records of "+n(rows.length)+"."),add(controls(),out),match.length?table(headers,body):node("p","notice","No matching payment source rows in this selected scope."),pager);details.replaceChildren()
  }
- form.addEventListener("submit",e=>{e.preventDefault();page=1;draw()});sec.append(form,result);draw()
+ form.addEventListener("submit",e=>{e.preventDefault();criteria=paymentResearchCriteria(k,{q:search.querySelector("input").value,sort:sort.querySelector("select").value,association:options.dossier?"":filter.querySelector("select").value});page=1;draw(true)});sec.append(form,result);draw(!!options.research)
 }
-async function appendHospitalPayment(r,signal,epoch){
+function paymentDossierHref(k,row,r){
+  need(paymentProvider(k)&&row[2]==="matched-"+r.state&&r.source==="hospital"&&paymentKey(k,row[1])===r.state+":"+r.ccn,"Payment dossier association mismatch");
+  return route("facility",{source:r.source,state:r.state,ccn:r.ccn,payment_kind:k,payment_focus:"1",return:paymentExactHref(k,row)});
+ }
+ function paymentDossierKind(p){return Object.hasOwn(paymentSpecs,p.payment_kind)&&paymentProvider(p.payment_kind)?p.payment_kind:""}
+ async function appendHospitalPayment(r,signal,epoch,p={}){
  if(r.source!=="hospital")return;const sec=panel("CMS hospital payment and performance",node("p","loading","Checking verified payment source edition…"));sec.id="hospital-payment";app.append(sec);
  try{const m=await paymentManifest(signal),dirs=await directory("hospital",signal),by=new Map(dirs.map(x=>[x.state+":"+x.ccn,x]));if(epoch!==serial||signal.aborted)return;
- const kinds=Object.keys(paymentLabels).filter(paymentProvider),choice=field("Payment program or measure","payment_category","payment-mspb-hospital",kinds.map(k=>[k,paymentLabels[k]])),content=node("div","panel");content.id="payment-dossier-content";let request=0;
+ const kinds=Object.keys(paymentLabels).filter(paymentProvider),choice=field("Payment program or measure","payment_category",paymentDossierKind(p)||"payment-mspb-hospital",kinds.map(k=>[k,paymentLabels[k]])),content=node("div","panel");content.id="payment-dossier-content";let request=0;
  sec.replaceChildren(node("h2",null,"CMS hospital payment and performance"),node("p","small",paymentScope),link("Research CMS payment and performance",route("hospital-payment",{kind:"payment-mspb-hospital",state:r.state}),"button secondary"),choice,content);
  async function load(){const token=++request,k=choice.querySelector("select").value;content.dataset.ready="loading";content.replaceChildren(node("p","loading","Checking selected payment records…"));
  try{const [all,refs]=await Promise.all([paymentRows(m,k,"matched-"+r.state,signal,by),paymentReferences(m,k,signal)]);if(epoch!==serial||signal.aborted||token!==request)return;const rows=all.filter(x=>paymentKey(k,x[1])===r.state+":"+r.ccn);content.replaceChildren(node("h3",null,paymentLabels[k]),facts([["Exact matched source rows",n(rows.length)],["Source edition","2026-11-12"],["Dataset ID",paymentSpecs[k].id]]));if(!rows.length)content.append(node("p","notice","No matching payment source rows for this hospital in this edition. No financial or performance value is inferred."));else paymentTable(content,m,k,rows,{dossier:true,refs});content.dataset.kind=k;content.dataset.ready="true";sec.dataset.ready="true"}catch(e){if(epoch!==serial||signal.aborted||token!==request)return;content.replaceChildren(node("p","notice","Selected payment source could not be verified. No value is inferred."));content.dataset.kind=k;content.dataset.ready="error";sec.dataset.ready="error"}}
@@ -5878,13 +5912,24 @@ async function appendHospitalPayment(r,signal,epoch){
 }
 async function hospitalPaymentResearch(p,signal,epoch){
  const k=p.kind||"payment-mspb-hospital",state=p.state||"",q=p.q||"";need(Object.hasOwn(paymentSpecs,k)&&(!state||baseline.manifest.jurisdictions.includes(state))&&q.length<=100,"Invalid payment research scope");
+ const selected=paymentExactRequest(k,state,p);
  app.append(pagehead("Discover / CMS payment and performance","Research hospital payment and performance",paymentScope));
  const form=add(node("form","filterbar"),field("Publisher dataset","kind",k,Object.entries(paymentLabels)),field("Jurisdiction","state",state,stateOpts()),node("button",null,"Open payment dataset"));form.addEventListener("submit",e=>{e.preventDefault();set("hospital-payment",Object.fromEntries(new FormData(form)))});app.append(panel("Choose payment dataset",form,node("p","small","Select a jurisdiction for complete reported hospital records, including unmatched rows. CCN-only and aggregate records remain unlinked.")));
  const m=await paymentManifest(signal);if(epoch!==serial||signal.aborted)return;const s=paymentSpecs[k],sec=panel(paymentLabels[k],facts([["Complete published source population",n(s.rows)],["Source edition","2026-11-12"],["Dataset ID",s.id],["Original permitted fields",s.fields.length],...Object.entries(s.association).map(([st,count])=>[paymentStatusLabel[st],n(count)])]));app.append(sec);
  if(paymentProvider(k)&&!state){sec.append(node("p","notice","Select a jurisdiction to inspect and export the complete reported hospital records."));return}
- const dirs=paymentProvider(k)?await directory("hospital",signal):[],by=new Map(dirs.map(x=>[x.state+":"+x.ccn,x])),groups=paymentProvider(k)?["matched-"+state,"unmatched-"+state]:paymentGroups(m,k);
+ if(selected)need(Object.hasOwn(m.shards,k+"-"+selected.group),"Exact payment shard is not published");
+ const dirs=paymentProvider(k)?await directory("hospital",signal):[],by=new Map(dirs.map(x=>[x.state+":"+x.ccn,x])),groups=selected?[selected.group]:paymentProvider(k)?["matched-"+state,"unmatched-"+state]:paymentGroups(m,k);
  const [sets,refs]=await Promise.all([Promise.all(groups.map(g=>paymentRows(m,k,g,signal,by))),paymentReferences(m,k,signal)]);if(epoch!==serial||signal.aborted)return;
- const all=sets.flat().sort((a,b)=>a[0]-b[0]),rows=k==="payment-mspb-state"&&state?all.filter(x=>paymentGet(k,x[1],"State").trim().toUpperCase()===state):all;paymentTable(sec,m,k,rows,{query:q,by,refs})
+ const all=sets.flat().sort((a,b)=>a[0]-b[0]);
+ if(selected){
+  const found=all.filter(row=>row[0]===selected.ordinal&&row[2]===selected.group);
+  need(found.length===1,"Exact payment source row not found in the pinned shard");
+  const row=found[0],r=row[2].startsWith("matched-")?by.get(paymentKey(k,row[1])):null;
+  sec.append(link("Return to payment dataset",route("hospital-payment",{kind:k,state}),"button secondary"));
+  if(r)sec.append(node("p","small","Exact CCN and reported jurisdiction candidate:"),link("Open matched hospital payment dossier",paymentDossierHref(k,row,r),"button secondary"));
+  sec.append(paymentDetails(m,k,row,refs,{portable:false}));return;
+ }
+ const rows=k==="payment-mspb-state"&&state?all.filter(x=>paymentGet(k,x[1],"State").trim().toUpperCase()===state):all;paymentTable(sec,m,k,rows,{criteria:p,state,research:true,by,refs})
 }
 
 
@@ -6618,7 +6663,7 @@ async function facility(p,signal,epoch){need(keys.includes(p.source)&&baseline.m
  await appendHospitalHcahps(r,signal,epoch);if(epoch!==serial)return;
  await appendHospitalOas(r,signal,epoch);if(epoch!==serial)return;
  await appendHospitalClinical(r,signal,epoch);if(epoch!==serial)return;
- await appendHospitalPayment(r,signal,epoch);if(epoch!==serial)return;
+ await appendHospitalPayment(r,signal,epoch,p);if(epoch!==serial)return;
  await appendHospitalAdditionalQuality(r,signal,epoch);if(epoch!==serial)return;
  await appendHospitalCatalog(r,signal,epoch);if(epoch!==serial)return;
  await appendFinalCatalog(r,signal,epoch);if(epoch!==serial)return;
@@ -6639,6 +6684,7 @@ async function facility(p,signal,epoch){need(keys.includes(p.source)&&baseline.m
  if(epoch===serial&&!signal.aborted&&r.source==="nursing"&&p.cycle1_focus==="1")document.getElementById("nursing-cycle1-fire-summary")?.scrollIntoView();
  else if(epoch===serial&&!signal.aborted&&r.source==="nursing"&&p.regulatory_focus==="1")document.getElementById(p.nursing_chronology==="1"?"nursing-chronology":"nursing-regulatory-history")?.scrollIntoView();
  if(epoch===serial&&!signal.aborted&&p.timeline_focus==="1")document.getElementById("hospital-observation-timeline")?.scrollIntoView();
+ if(epoch===serial&&!signal.aborted&&r.source==="hospital"&&p.payment_focus==="1"&&paymentDossierKind(p))document.getElementById("hospital-payment")?.scrollIntoView();
 }
 function portfolioScope(p){
  const source=p.source||"",state=p.state||"";
