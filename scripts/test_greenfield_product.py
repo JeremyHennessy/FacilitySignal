@@ -2934,7 +2934,7 @@ try:
             page.goto(BASE+"#facility?source=dialysis&state="+r["state"]+"&ccn="+r["ccn"]);ready("facility")
             section=page.locator(".panel").filter(has=page.get_by_role("heading",name="Historical iQIES dialysis services",exact=True))
             assert section.get_by_text("Continued home peritoneal dialysis",exact=True).count()==1
-            assert section.get_by_text("Continued home peritoneal dialysis",exact=True).locator("xpath=..").locator("dd").inner_text()=="Reported yes"
+            assert section.get_by_text("Continued home peritoneal dialysis",exact=True).locator("..").locator("dd").inner_text()=="Reported yes"
             directory_file=ROOT/"web/public-directory/dialysis.json"
             base_file=ROOT/"web/dialysis-service-evidence.json"
             home_file=ROOT/"web/dialysis-home-pd-evidence.json"
@@ -6447,7 +6447,7 @@ try:
             payment_result.get_by_role("button",name="View payment source row "+str(matched[25][0]),exact=True).click()
             payment_result.get_by_role("link",name="Open exact payment evidence",exact=True).click()
             ready("hospital-payment")
-            panel=page.get_by_role("heading",name="Payment source record "+str(matched[25][0]),exact=True).locator("..")
+            panel=page.get_by_role("heading",name="Payment source record "+str(matched[25][0]),exact=True).locator("xpath=..")
             expect(panel).to_be_visible()
             exact_hash=urlsplit(page.url).fragment
             expected_exact={"kind":[pk],"state":[ps],"group":[matched[25][2]],"ordinal":[str(matched[25][0])],
