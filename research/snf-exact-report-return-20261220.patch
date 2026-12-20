@@ -1,0 +1,18 @@
+diff --git a/product/product.js b/product/product.js
+--- a/product/product.js
++++ b/product/product.js
+@@ -144,3 +144,3 @@
+ }
+-function snfFinancialPanel(r,reports,financial){
++function snfFinancialPanel(r,reports,financial,activeReportKey=null){
+  const sec=panel("Historical contract personnel expense (USD)",node("p","small",snfFinancialPin.limit));sec.id="snf-financial-evidence";
+@@ -149,3 +149,3 @@
+  const rows=reports.map(x=>snfFinancialRow(financial,r,x));
+- sec.append(namedTable("snf-financial-reports","Historical contract personnel expense",["Report key","Fiscal period","Reported USD","Evidence status"],rows.map((x,i)=>[reportLink(r,reports[i]),x.period_begin+" to "+x.period_end,x.contract_labor_usd===null?"Not reported":n(x.contract_labor_usd),x.contract_labor_usd===null?"Not reported — not zero":"Reported positive"])),
++ sec.append(namedTable("snf-financial-reports","Historical contract personnel expense",["Report key","Fiscal period","Reported USD","Evidence status"],rows.map((x,i)=>[x.report_key===activeReportKey?x.report_key:reportLink(r,reports[i]),x.period_begin+" to "+x.period_end,x.contract_labor_usd===null?"Not reported":n(x.contract_labor_usd),x.contract_labor_usd===null?"Not reported — not zero":"Reported positive"])),
+  provenance("CMS skilled nursing cost report",historicalPins.nursing.official),
+@@ -1120,3 +1120,3 @@
+  app.append(link("Back to historical research",back),pagehead("Discover / exact historical report","Historical cost report "+x.report_key,r.name+" · "+sourceLabel(source)+" · "+r.state+" · "+r.ccn),panel("Report identity",facts([["Form",pin.form==="hospital"?"CMS-2552-10":"CMS-2540-10"],["Report key",x.report_key],["CCN",r.ccn],["Reported jurisdiction",r.state],["Fiscal period",x.period_begin+" to "+x.period_end],["Directory edition",r.release]]),provenance("CMS cost-report source",pin.official)),panel("Reported capacity measures",facts(pin.fields.map(f=>[historicalFieldLabels[f],historicalValue(x.measures[f])])),node("p","small","Historical selected FY2024 public measures only; no current capacity, occupancy, financial totals or physical property inference. Missing is not zero."),add(controls(),button("Export exact report",()=>csv("facilitysignal-historical-report.csv",historicalExportRows(source,[{provider:r,report:x}]))),link("Open provider dossier",route("facility",{source,state:r.state,ccn:r.ccn,return:location.hash}),"button secondary"),link("Find reports in the same fiscal period",route("historical-reports",{source,state:r.state,period}),"button secondary"))));
+- if(source==="nursing"&&snfFinancialActive()){let data;try{data=await snfFinancialReports(signal)}catch(e){signal.throwIfAborted()}if(epoch!==serial||signal.aborted)return;app.append(snfFinancialPanel(r,[x],data));if(snfPublic()){
++ if(source==="nursing"&&snfFinancialActive()){let data;try{data=await snfFinancialReports(signal)}catch(e){signal.throwIfAborted()}if(epoch!==serial||signal.aborted)return;app.append(snfFinancialPanel(r,[x],data,x.report_key));if(snfPublic()){
+    await addNursingStatement(app,[{provider:r,report:x}],signal,epoch);
