@@ -1,4 +1,19 @@
 {
+  "psychiatric_quality_exact_source_20261220": {
+    "tested_commit": "0ee012e95eee1ffebaeef4a05a974a5e3889808e",
+    "source_sha256": "4fd4cb5df839f1ee32e6bf8df297a1563b0bb8589c6c68681d67e4b8a99b4917",
+    "browser_widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "public_promotion": false,
+    "report": "research/psychiatric-quality-exact-source-20261220.md"
+  },
   "profile_topics_20261217": {
     "base": "316ab1db12b862553b6cd546ab78215c145f8eff",
     "guard": 50116239703,

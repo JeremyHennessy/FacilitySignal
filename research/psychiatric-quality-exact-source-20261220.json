@@ -1,0 +1,111 @@
+{
+  "tested_commit": "0ee012e95eee1ffebaeef4a05a974a5e3889808e",
+  "source_sha256": "4fd4cb5df839f1ee32e6bf8df297a1563b0bb8589c6c68681d67e4b8a99b4917",
+  "manifest_sha256": "82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3",
+  "scope": "Public CMS psychiatric facility program observation only; no deployment or new source admission.",
+  "replay": {
+    "results": [
+      {
+        "width": 390,
+        "bulk": 32,
+        "records": [
+          "69",
+          "93"
+        ],
+        "fields": 78,
+        "wrongState": true,
+        "wrongSource": true,
+        "missingShard": true,
+        "history": true
+      },
+      {
+        "width": 768,
+        "bulk": 32,
+        "records": [
+          "69",
+          "93"
+        ],
+        "fields": 78,
+        "wrongState": true,
+        "wrongSource": true,
+        "missingShard": true,
+        "history": true
+      },
+      {
+        "width": 1024,
+        "bulk": 32,
+        "records": [
+          "69",
+          "93"
+        ],
+        "fields": 78,
+        "wrongState": true,
+        "wrongSource": true,
+        "missingShard": true,
+        "history": true
+      },
+      {
+        "width": 1440,
+        "bulk": 32,
+        "records": [
+          "69",
+          "93"
+        ],
+        "fields": 78,
+        "wrongState": true,
+        "wrongSource": true,
+        "missingShard": true,
+        "history": true
+      },
+      {
+        "width": 1920,
+        "bulk": 32,
+        "records": [
+          "69",
+          "93"
+        ],
+        "fields": 78,
+        "wrongState": true,
+        "wrongSource": true,
+        "missingShard": true,
+        "history": true
+      },
+      {
+        "width": 2560,
+        "bulk": 32,
+        "records": [
+          "69",
+          "93"
+        ],
+        "fields": 78,
+        "wrongState": true,
+        "wrongSource": true,
+        "missingShard": true,
+        "history": true
+      },
+      {
+        "width": 3440,
+        "bulk": 32,
+        "records": [
+          "69",
+          "93"
+        ],
+        "fields": 78,
+        "wrongState": true,
+        "wrongSource": true,
+        "missingShard": true,
+        "history": true
+      }
+    ],
+    "assets": {
+      "product/client.css": "8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844",
+      "product/index.html": "5dd053bd9bcc65e8fcdab7d0781c86a62eaa423d476c97e4f2d3b3c70aed208b",
+      "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+      "product/product.js": "79a2bbfd0af0022cd62266ee2d910418d48f85741f21916cdd594500afefa0bf"
+    },
+    "chrome": "159.0.8154.108",
+    "source": "4fd4cb5df839f1ee32e6bf8df297a1563b0bb8589c6c68681d67e4b8a99b4917",
+    "manifest": "82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3"
+  },
+  "report": "research/psychiatric-quality-exact-source-20261220.md"
+}

@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-20 · Exact psychiatric facility quality source links
+
+An isolated public-source candidate reopens a specific historical CMS psychiatric **facility** observation from a CSV or its catalog detail. The source hash, exact jurisdiction and original ordinal are verified before displaying the row. The Arizona matched fixture and Arkansas source-only fixture preserve all 78 qualified fields; the source-only row acquires no dossier link. Seven viewport widths, original CSV values and refusal of nonmatching or unavailable evidence passed in Chrome. [Evidence and next release gate](../research/psychiatric-quality-exact-source-20261220.md). No source admission, public financial publication, Azure write, CI dispatch, merge or deployment.
+
 ## 2026-12-17 · Facility profile topics and infection control
 
 #765 merged at 316ab1db12b862553b6cd546ab78215c145f8eff after checks 50109913199 and 50109913326 passed. Protected deployment 50116239703 must finish before any further main change. #764 served the cooling-tower work and passed focused seven-width checks. Its full live jobs stopped on an Ohio 503, then on an unmatched or ambiguous hospital row-count assertion. Focused public Ohio and hospital checks passed separately. The second failure's cause is unknown. Preserve the accepted #761 recovery point.
