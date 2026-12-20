@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 20 — Combined public regulatory and quality evidence (isolated)
+
+[Candidate evidence](../research/composed-public-regulatory-quality-20261220.md) pins `c0b477f071e0c1022e29a34e10111013bacff983`: retained ICF-IID chronology (181 exact groups), psychiatric evidence (78 fields), and patient-safety rate availability with source-faithful missingness. All seven desktop/mobile widths and cross-route history passed against admitted public evidence. No source, style, main or deployment change. Observed Pages HTML/JS/CSS still match `316ab1db12b862553b6cd546ab78215c145f8eff` (deploy succeeded but full live gate failed); the prior full-acceptance recovery reference remains `f4bc59c12181a548c30cb47f88a623b2c3e4ec36`. Scoped public survey-route recheck passed but does not promote either candidate.
+
 ## 2026-12-17 · Facility profile topics and infection control
 
 #765 merged at 316ab1db12b862553b6cd546ab78215c145f8eff after checks 50109913199 and 50109913326 passed. Protected deployment 50116239703 must finish before any further main change. #764 served the cooling-tower work and passed focused seven-width checks. Its full live jobs stopped on an Ohio 503, then on an unmatched or ambiguous hospital row-count assertion. Focused public Ohio and hospital checks passed separately. The second failure's cause is unknown. Preserve the accepted #761 recovery point.

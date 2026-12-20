@@ -1,4 +1,22 @@
 {
+  "combined_public_regulatory_quality_20261220": {
+    "candidate": "c0b477f071e0c1022e29a34e10111013bacff983",
+    "source_receipt": "research/composed-public-regulatory-quality-20261220.json",
+    "verified_widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "public_only": true,
+    "production_changed": false,
+    "served_asset_commit": "316ab1db12b862553b6cd546ab78215c145f8eff",
+    "last_fully_accepted": "f4bc59c12181a548c30cb47f88a623b2c3e4ec36",
+    "full_guarded_qualification": false
+  },
   "profile_topics_20261217": {
     "base": "316ab1db12b862553b6cd546ab78215c145f8eff",
     "guard": 50116239703,
