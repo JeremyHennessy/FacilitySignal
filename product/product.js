@@ -4109,6 +4109,39 @@ function icfReducedExportRows(source,ref,rows,withLinks=false){
  const legacy=icfReducedExportRows(source,ref,rows);
  return [[...legacy[0],"exact_group_url","exact_observation_url"],...legacy.slice(1).map((row,i)=>[...row,...links[i]])];
 }
+function icfRetainedTimeline(ccn,source,rows,current=null){
+ const list=node("details","panel"),groups=new Map();let withheld=0,page=1;
+ for(const row of rows){
+  const ref=icfReducedRowRef(ccn,row);
+  if(!ref){withheld++;continue}
+  const k=JSON.stringify([ref.date,ref.event]);
+  let g=groups.get(k);
+  if(!g){g={ref,first:row[0],memo:0,nonmemo_tag:0,no_tag_reported:0};groups.set(k,g)}
+  g.first=Math.min(g.first,row[0]);g[row[3]]++;
+ }
+ const items=[...groups.values()].sort((a,b)=>b.ref.date.localeCompare(a.ref.date)||a.first-b.first);
+ list.id="icf-source-timeline";
+ const body=node("div"),labels=["Reported survey date","Reported event ID","Source rows","Memo rows","Non-memo tag rows","No tag reported"],values=g=>[g.ref.date,g.ref.event,g.memo+g.nonmemo_tag+g.no_tag_reported,g.memo,g.nonmemo_tag,g.no_tag_reported];
+ const count=node("p","small",n(items.length)+" exact source groups"+(withheld?"; "+n(withheld)+" observations without a qualified event/date link remain in the original row list.":"."));
+ const save=button("Export ICF-IID survey timeline CSV",()=>csv("facilitysignal-FS-031-"+ccn+"-timeline.csv",[
+  ["Source identifier","Source SHA-256","Archive capture (UTC)",...labels,"Exact group URL"],
+  ...items.map(g=>[ccn,source.source_sha256,source.source_capture,...values(g),icfPublicRoute+route("additional-regulatory",g.ref)])
+ ]),"secondary");
+ save.disabled=!items.length;
+ const pageSize=20;if(current){const idx=items.findIndex(g=>g.ref.date===current.date&&g.ref.event===current.event);if(idx>=0)page=Math.floor(idx/pageSize)+1}
+ function draw(){
+  const count=Math.max(1,Math.ceil(items.length/pageSize)),pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+count));
+  if(page>1)pager.append(button("Previous survey groups",()=>{page--;draw()},"secondary"));
+  if(page<count)pager.append(button("Next survey groups",()=>{page++;draw()},"secondary"));
+  const tableRows=items.slice((page-1)*pageSize,page*pageSize).map(g=>{
+   const row=values(g),a=link(g.ref.event,route("additional-regulatory",g.ref));a.setAttribute("aria-label","Open retained ICF-IID event "+g.ref.event+" for "+g.ref.date);
+   if(current&&g.ref.date===current.date&&g.ref.event===current.event)a.setAttribute("aria-current","true");
+   return [row[0],a,...row.slice(2)];
+  });
+  body.replaceChildren(items.length?namedTable("icf-timeline-rows","Retained ICF-IID survey chronology",labels,tableRows):node("p","notice","No exact timeline groups are available for these rows."),pager);
+ }
+ list.append(node("summary",null,"Review ICF-IID survey timeline"),node("p","small","One group per reported event ID and survey date for this source identifier. Counts are retained observations, not findings, corrections, locations or current compliance."),count,save,body);draw();return list
+}
 function icfReducedGroup(sec,source,record,ref){
  const back=link("Back to retained ICF-IID source records",route("additional-regulatory",{sid:ref.sid,ccn:ref.ccn}),"button secondary");
  const single=Boolean(ref.observation),group={sid:ref.sid,ccn:ref.ccn,event:ref.event,date:ref.date,edition:ref.edition};
@@ -4123,7 +4156,7 @@ function icfReducedGroup(sec,source,record,ref){
  for(const header of results.querySelectorAll("thead th"))header.scope="col";
  const nav=add(controls(),back,out);if(context)nav.prepend(context);
  if(!single)nav.append(button("Export ICF-IID group with source links",()=>csv("facilitysignal-FS-031-"+ref.ccn+"-"+ref.date+"-row-"+rows[0][0]+"-linked-survey.csv",icfReducedExportRows(source,ref,rows,true)),"secondary"));
- sec.replaceChildren(head,note,facts([["Source identifier",ref.ccn],["Reported event ID",ref.event],["Reported survey date",ref.date],[single?"Source row":"Original source rows",single?ref.observation:n(rows.length)],["Memo rows (not deficiency citations)",n(rows.filter(row=>row[3]==="memo").length)]]),nav,add(node("div","icf-exact-rows"),results));
+ sec.replaceChildren(head,note,facts([["Source identifier",ref.ccn],["Reported event ID",ref.event],["Reported survey date",ref.date],[single?"Source row":"Original source rows",single?ref.observation:n(rows.length)],["Memo rows (not deficiency citations)",n(rows.filter(row=>row[3]==="memo").length)]]),nav,add(node("div","icf-exact-rows"),results),icfRetainedTimeline(ref.ccn,source,record.rows,ref));
  sec.dataset.ready="true"
 }
 function renderExtensionQcor(sec,sid,ccn,record,source,r=null){
@@ -4148,6 +4181,7 @@ function renderExtensionQcor(sec,sid,ccn,record,source,r=null){
  form.addEventListener("submit",e=>{e.preventDefault();const v=new FormData(form);k=v.get("ext_kind");q=String(v.get("ext_q")||"").trim().slice(0,100).toLocaleLowerCase("en-US");page=1;draw()});
  sec.replaceChildren(heading,note,facts([["Source identifier",ccn],["Source state","Not reported"],["Association",association],["Survey-event groups",n(events)],["Non-memo tag rows",n(raw.filter(v=>v[3]==="nonmemo_tag").length)],["Memo rows",n(raw.filter(v=>v[3]==="memo").length)]]),form,detail);
  if(!r&&candidates.length)sec.append(add(controls(),...candidates.map(x=>link("Open "+sourceLabel(x[0])+" "+x[1]+" directory candidate",route("facility",{source:x[0],state:x[1],ccn,return:route("additional-regulatory",{sid,ccn})}),"button secondary"))));
+ if(!r&&sid===icfReducedSid)sec.append(icfRetainedTimeline(ccn,source,raw));
  draw();sec.dataset.ready="true"
 }
 async function appendExtensionQcor(r,signal,epoch){
