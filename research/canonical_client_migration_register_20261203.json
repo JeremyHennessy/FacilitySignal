@@ -1,4 +1,5 @@
 {
+  "combined_public_diligence_candidate_20261220": {"state":"TARGETED_BROWSER_VERIFIED_NOT_DEPLOYED","code_commit":"aaac71df3ad8b1dd91c8e62415edf31f2fc7c822","receipt":"research/composed-public-diligence-20261220.json","parents":["86ca51afa8f5830fd2e00f785b3f4737b275cb27","0a443435bef6615b88e50b26c2e969083b0594ad"],"fresh_production_release":false},
   "organization_chronology_source_rows_candidate_20261220": {"state":"TARGETED_BROWSER_VERIFIED_NOT_DEPLOYED","code_commit":"1f8350fb2295834bb894979cffefb6f7f0d59d3f","receipt":"research/organization-chronology-source-rows-20261220.json","source":"existing public CMS regulatory history","published":false,"required_next":"Reconcile queued integration; complete guarded restored, legacy and live acceptance without displacing the reserved release."},
   "profile_topics_20261217": {
     "base": "316ab1db12b862553b6cd546ab78215c145f8eff",

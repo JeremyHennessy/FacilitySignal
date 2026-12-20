@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 20 — Composed organization and fiscal diligence (candidate only)
+
+[Integrated browser verification](../research/composed-public-diligence-20261220.md): two reviewed public slices now coexist without touching the reserved workflow. Chrome passed 35 retained-source journeys at seven widths plus cross-route Back/Forward on mobile and desktop. Adopt only through the normal restored, legacy, and live acceptance process; no production changes.
+
 ## December 20 — Organization chronology original rows (candidate only)
 
 [Reproducible evidence](../research/organization-chronology-source-rows-20261220.md): the organization chronology now offers a separate download of every matching retained CMS date reference in the reviewed candidate, with complete admitted row fields and source replay links. Chrome matched the public source data at seven widths and tested exact returns, page-two parity and fail-closed exports. No new data admission, deployment or full release qualification. Keep the current exact-main reservation and normal restored/legacy gate.
