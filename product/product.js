@@ -5984,10 +5984,14 @@ async function catalogRows(m,k,state,signal,by=new Map(),matchedOnly=false,onPro
  }
  const all=pieces.flat().sort((a,b)=>a[0]-b[0]);need(new Set(all.map(x=>x[0])).size===all.length,"Duplicate ASC/IPF source ordinal");if(catalogASC(k)&&!state&&!matchedOnly)need(all.length===pop&&all.every((x,i)=>x[0]===i+1),"ASC facility full source ordinal parity");return !catalogFacility(k)&&state&&src.fields.some(f=>f.field==="State")?all.filter(x=>catalogValue(m,k,x[1],"State")===state):all
 }
-function catalogExport(m,k,rows){const s=m.sources[k];csv("facilitysignal-"+k+".csv",[["Source edition","Dataset ID","Source SHA-256","Source ordinal",...s.fields.map(f=>f.field)],...rows.map(([o,v])=>[s.edition,s.dataset_id,s.source_sha256,o,...v])])}
-function catalogDetails(m,k,row){
+function ipfObservationRoute(m,row){
+ const k="catalog-ipf-facility",state=catalogValue(m,k,row[1],"State").trim().toUpperCase();
+ return route("hospital-catalog-quality",{kind:k,state,record:row[0],source:m.sources[k].source_sha256})
+}
+function catalogExport(m,k,rows){const s=m.sources[k],portable=catalogProvider(k);csv("facilitysignal-"+k+".csv",[["Source edition","Dataset ID","Source SHA-256","Source ordinal",...s.fields.map(f=>f.field),...(portable?["Exact FacilitySignal evidence URL"]:[])],...rows.map(row=>{const [o,v]=row;return [s.edition,s.dataset_id,s.source_sha256,o,...v,...(portable?[new URL(ipfObservationRoute(m,row),location.origin+location.pathname).href]:[])]})])}
+function catalogDetails(m,k,row,portableLink=true){
  const [o,v,g]=row,s=m.sources[k],sec=panel("ASC/IPF source record "+o,facts([["Source edition",s.edition],["Dataset ID",s.dataset_id],["Reporting grain",s.grain],["Association",catalogASC(k)?(/^[A-Z0-9]{10}$/.test(catalogValue(m,k,v,"Facility ID").trim().toUpperCase())?"ASC source identity only; unlinked":"Unqualified reported ASC key; unlinked"):catalogProvider(k)?(g.startsWith("matched-")?"Exact reported CCN/state candidate":"No exact CCN/state candidate; unlinked"):"Separate benchmark population"],...(catalogASC(k)?[["Withheld field","NPI — organizational identity not qualified"]]:[])]),facts([["Source SHA-256",s.source_sha256]]));
- const fields=table(["Original source field","Published value","Source unit / semantics"],s.fields.map((f,i)=>[f.field,generalValue(v[i]),f.unit]));fields.classList.add("catalog-fields");sec.append(fields,node("p","small","Field definitions retain publisher column semantics; detailed measure interpretation remains separate. No cross-measure or cross-period comparison is inferred."),button("Export this ASC/IPF source record",()=>catalogExport(m,k,[row]),"secondary"));return sec
+ const fields=table(["Original source field","Published value","Source unit / semantics"],s.fields.map((f,i)=>[f.field,generalValue(v[i]),f.unit]));fields.classList.add("catalog-fields");sec.append(fields,node("p","small","Field definitions retain publisher column semantics; detailed measure interpretation remains separate. No cross-measure or cross-period comparison is inferred."),button("Export this ASC/IPF source record",()=>catalogExport(m,k,[row]),"secondary"));if(portableLink&&catalogProvider(k))sec.append(link("Open exact psychiatric facility source record",ipfObservationRoute(m,row),"button secondary"));return sec
 }
 function catalogSortMode(value,len){return /^field:\d{1,3}$/.test(value||"")&&Number(value.slice(6))<len?value:"ordinal"}
 function catalogPageNumber(value){return /^\d{1,5}$/.test(value||"")?Math.max(1,Number(value)):1}
@@ -6004,7 +6008,27 @@ function catalogTable(sec,m,k,rows,opts={}){
  result.replaceChildren(node("p","small",n(match.length)+" matching ASC/IPF source records of "+n(rows.length)+"."),out,match.length?table(["Source row",...(provider&&!opts.dossier?["Facility source identity","Association"]:[]),...cols,"Details"],body):node("p","notice","No matching source rows in this selected scope."),pager);details.replaceChildren()}
  form.addEventListener("submit",e=>{e.preventDefault();page=1;draw(true)});sec.append(form,result);draw()
 }
+async function ipfExactObservation(p,signal,epoch){
+ const k="catalog-ipf-facility",state=p.state||"",record=p.record||"",source=p.source||"";
+ const back=link("Back to psychiatric facility quality",route("hospital-catalog-quality",{kind:k,state:baseline.manifest.jurisdictions.includes(state)?state:""}),"button secondary");
+ const notice=node("p","notice","This exact psychiatric facility record could not be verified; no other row was substituted.");
+ app.append(pagehead("Discover / CMS psychiatric quality","Exact psychiatric facility source record","A single original CMS program observation. It is not a current compliance finding."),back);
+ if(p.kind!==k||!baseline.manifest.jurisdictions.includes(state)||!/^\d{1,4}$/.test(record)||String(Number(record))!==record||Number(record)<1||Number(record)>catalogCounts[k][0]||!/^([a-f0-9]{64})$/.test(source)){app.append(notice);return}
+ try{
+  const m=await catalogManifest(signal);
+  if(source!==m.sources[k].source_sha256){if(epoch===serial&&!signal.aborted)app.append(notice);return}
+  const by=new Map((await directory("hospital",signal)).map(x=>[x.state+":"+x.ccn,x]));
+  const rows=await catalogRows(m,k,state,signal,by),hit=rows.filter(row=>String(row[0])===record);
+  if(epoch!==serial||signal.aborted)return;
+  if(hit.length!==1){app.append(notice);return}
+  const row=hit[0],sec=catalogDetails(m,k,row,false);sec.id="ipf-exact-source";
+  const provider=row[2].startsWith("matched-")?by.get(catalogKey(m,k,row[1])):null;
+  if(provider)sec.append(providerLink(provider,ipfObservationRoute(m,row)));
+  app.append(sec)
+ }catch(e){if(epoch===serial&&!signal.aborted)app.append(notice)}
+}
 async function catalogResearch(p,signal,epoch){
+ if(Object.hasOwn(p,"record")||Object.hasOwn(p,"source"))return ipfExactObservation(p,signal,epoch);
  const k=p.kind||"catalog-ipf-facility",state=p.state||"",q=p.q||"";need(Object.hasOwn(catalogLabels,k)&&(!state||baseline.manifest.jurisdictions.includes(state))&&q.length<=100,"Invalid ASC/IPF scope");
  app.append(pagehead("Discover / CMS ASC and psychiatric quality","Research ASC and psychiatric quality",catalogScope));
  const form=add(node("form","filterbar"),field("Publisher dataset","kind",k,Object.entries(catalogLabels)),field("Jurisdiction","state",state,stateOpts()),node("button",null,"Open ASC/IPF dataset"));form.addEventListener("submit",e=>{e.preventDefault();set("hospital-catalog-quality",Object.fromEntries(new FormData(form)))});app.append(panel("Choose source dataset",form,node("p","small","National ASC benchmarks are not jurisdiction-filtered; facility and benchmark records remain separate.")));
