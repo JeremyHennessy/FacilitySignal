@@ -1,0 +1,7 @@
+# Exact nursing fiscal-report return: route replay
+
+December 20 UTC. Follow-up to [the confirmed public symptom and patch](snf-exact-report-return-20261220.md). Main `eeffe3b846d93abdf499d26bb8611025989f4524`, public product.js blob `e1cff852978214ac513754ac836ff49e6aa66492`. Tested baseline and minimal candidate in Node with exact route and panel source and synthetic inputs. Run [the self-contained fixture](snf-exact-report-return-route-fixture-20261220.mjs) with Node. No admitted data or main files were changed.
+
+27 checks passed. Both variants opened the exact report from the nursing results page, retained the original plant-filtered page return before any further navigation, preserved the statements and inspection callbacks and exported the exact report ID. Baseline alone exposed a self-link whose subsequent return dropped the plant filter. The candidate shows the current key as text, not a link, while preserving actual links from the results page. Both variants reject a duplicate report parameter without showing another report.
+
+This was an integrated route replay with a minimal DOM implementation. Cloud Chromium failed to connect to the isolated localhost test page; no candidate browser, visual or release acceptance is claimed. The previously observed live symptom remains separate. No workflow ran, no protected input was read, #771 still awaits its separate qualification decision, and main and Pages remain unchanged.
