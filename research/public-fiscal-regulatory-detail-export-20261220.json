@@ -1,0 +1,219 @@
+{
+  "status": "verified_candidate_not_in_production",
+  "completed_utc": "2026-12-20T20:54:05.926Z",
+  "candidate_sha": "0a443435bef6615b88e50b26c2e969083b0594ad",
+  "parent_candidate_sha": "3ffe0e57f2e23cfd93afae89769ef9acbbfa3d81",
+  "main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+  "browser": {
+    "verified": true,
+    "ref": "0a443435bef6615b88e50b26c2e969083b0594ad",
+    "chrome": "159.0.8154.108",
+    "assets": {
+      "product/index.html": "18dc2eb5999cf0130a3bdb9ee52735a34ff0efe2f83c7de53daf52b08acd8852",
+      "product/product.js": "d02ac336dc0db6ccb8114e644e89d8bc710d784362e2b593ceda237b0e62d61f",
+      "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+      "product/client.css": "8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844"
+    },
+    "journeys": 14,
+    "source": "candidate product assets; all hashed data fetched read-only from verified public production"
+  },
+  "journeys": [
+    [
+      390,
+      "hospital",
+      1,
+      [
+        "rows_in_period",
+        "no_rows_in_period"
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      390,
+      "nursing",
+      13,
+      [
+        "rows_in_period",
+        "rows_in_period"
+      ],
+      [
+        12,
+        1
+      ]
+    ],
+    [
+      768,
+      "hospital",
+      1,
+      [
+        "rows_in_period",
+        "no_rows_in_period"
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      768,
+      "nursing",
+      13,
+      [
+        "rows_in_period",
+        "rows_in_period"
+      ],
+      [
+        12,
+        1
+      ]
+    ],
+    [
+      1024,
+      "hospital",
+      1,
+      [
+        "rows_in_period",
+        "no_rows_in_period"
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      1024,
+      "nursing",
+      13,
+      [
+        "rows_in_period",
+        "rows_in_period"
+      ],
+      [
+        12,
+        1
+      ]
+    ],
+    [
+      1440,
+      "hospital",
+      1,
+      [
+        "rows_in_period",
+        "no_rows_in_period"
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      1440,
+      "nursing",
+      13,
+      [
+        "rows_in_period",
+        "rows_in_period"
+      ],
+      [
+        12,
+        1
+      ]
+    ],
+    [
+      1920,
+      "hospital",
+      1,
+      [
+        "rows_in_period",
+        "no_rows_in_period"
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      1920,
+      "nursing",
+      13,
+      [
+        "rows_in_period",
+        "rows_in_period"
+      ],
+      [
+        12,
+        1
+      ]
+    ],
+    [
+      2560,
+      "hospital",
+      1,
+      [
+        "rows_in_period",
+        "no_rows_in_period"
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      2560,
+      "nursing",
+      13,
+      [
+        "rows_in_period",
+        "rows_in_period"
+      ],
+      [
+        12,
+        1
+      ]
+    ],
+    [
+      3440,
+      "hospital",
+      1,
+      [
+        "rows_in_period",
+        "no_rows_in_period"
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      3440,
+      "nursing",
+      13,
+      [
+        "rows_in_period",
+        "rows_in_period"
+      ],
+      [
+        12,
+        1
+      ]
+    ]
+  ],
+  "normal_source_rows_compared": 98,
+  "partial_missing_case": {
+    "width": 390,
+    "observed_report": "AZ:035070:1421179",
+    "rows_verified": 12,
+    "unavailable_report": "AZ:035083:1421187",
+    "coverage": "unavailable"
+  },
+  "all_missing_case": {
+    "width": 1440,
+    "detail_download": false,
+    "summary_availability_label": true
+  },
+  "production_release_invoked": false,
+  "azure_mutated": false
+}
