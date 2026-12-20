@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 20 — Organization chronology original rows (candidate only)
+
+[Reproducible evidence](../research/organization-chronology-source-rows-20261220.md): the organization chronology now offers a separate download of every matching retained CMS date reference in the reviewed candidate, with complete admitted row fields and source replay links. Chrome matched the public source data at seven widths and tested exact returns, page-two parity and fail-closed exports. No new data admission, deployment or full release qualification. Keep the current exact-main reservation and normal restored/legacy gate.
+
 ## 2026-12-17 · Facility profile topics and infection control
 
 #765 merged at 316ab1db12b862553b6cd546ab78215c145f8eff after checks 50109913199 and 50109913326 passed. Protected deployment 50116239703 must finish before any further main change. #764 served the cooling-tower work and passed focused seven-width checks. Its full live jobs stopped on an Ohio 503, then on an unmatched or ambiguous hospital row-count assertion. Focused public Ohio and hospital checks passed separately. The second failure's cause is unknown. Preserve the accepted #761 recovery point.
