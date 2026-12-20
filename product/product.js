@@ -711,7 +711,7 @@ function nursingCostCSV(items,data){
    ...nursingCostIDs.flatMap((id,i)=>[id,id+"_state",id+"_coordinate"])],
   ...items.map(item=>{
    const {provider:r,report:x}=item,a=nursingCostRow(data,item);
-   const url=new URL(route("historical-report",{source:r.source,state:r.state,ccn:r.ccn,report:x.report_key}),location.href);
+   const url=new URL(route("historical-report",{source:r.source,state:r.state,ccn:r.ccn,report:x.report_key}),location.origin+location.pathname);
    return [...a.identity,r.name,meta.form,meta.source,pin.sha,"As filed for this reporting complex and fiscal period",url.href,
     ...nursingCostIDs.flatMap((_,i)=>[a.values[i],nursingCostState(a,i),meta.coordinates[i].join("/")])]
   })]
