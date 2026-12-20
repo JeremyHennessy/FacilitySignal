@@ -1,0 +1,192 @@
+{
+  "admitted": false,
+  "benchmark_pdf_sha256": "14b9659801a071b4e65a6d70baf4419d05506d34d663113a369fe8ca46ae191e",
+  "controls": 7,
+  "exact_paragraphs": 9,
+  "exact_tags": 20,
+  "manual_edition": "2025-06-23",
+  "manual_sha256": "fe02155c4d0a9243c66a59f0ae347e9ab5ecee9af3fb1d42a7a76cbf4abeaaa4",
+  "manual_url": "https://www.cms.gov/files/document/qso-25-10-clia-revised-2025-06-23.pdf",
+  "references": {
+    "D2000": {
+      "authority_scope": "2025 interpretive reference only; not the survey-date rule",
+      "benchmark_citation": "493.801",
+      "benchmark_year": 2024,
+      "dated_manual_page_url": "https://www.cms.gov/files/document/qso-25-10-clia-revised-2025-06-23.pdf#page=60",
+      "manual_paragraph_page": null,
+      "manual_tag_page": 60,
+      "table": "condition"
+    },
+    "D2016": {
+      "authority_scope": "2025 interpretive reference only; not the survey-date rule",
+      "benchmark_citation": "493.803",
+      "benchmark_year": 2024,
+      "dated_manual_page_url": "https://www.cms.gov/files/document/qso-25-10-clia-revised-2025-06-23.pdf#page=69",
+      "manual_paragraph_page": null,
+      "manual_tag_page": 69,
+      "table": "condition"
+    },
+    "D5209": {
+      "authority_scope": "2025 interpretive reference only; not the survey-date rule",
+      "benchmark_citation": "493.1235",
+      "benchmark_year": 2024,
+      "dated_manual_page_url": "https://www.cms.gov/files/document/qso-25-10-clia-revised-2025-06-23.pdf#page=129",
+      "manual_paragraph_page": null,
+      "manual_tag_page": 129,
+      "table": "standard"
+    },
+    "D5217": {
+      "authority_scope": "2025 interpretive reference only; not the survey-date rule",
+      "benchmark_citation": "493.1236(c)(1)",
+      "benchmark_year": 2024,
+      "dated_manual_page_url": "https://www.cms.gov/files/document/qso-25-10-clia-revised-2025-06-23.pdf#page=132",
+      "manual_paragraph_page": 132,
+      "manual_tag_page": 132,
+      "table": "standard"
+    },
+    "D5300": {
+      "authority_scope": "2025 interpretive reference only; not the survey-date rule",
+      "benchmark_citation": "493.1240",
+      "benchmark_year": 2024,
+      "dated_manual_page_url": "https://www.cms.gov/files/document/qso-25-10-clia-revised-2025-06-23.pdf#page=137",
+      "manual_paragraph_page": null,
+      "manual_tag_page": 137,
+      "table": "condition"
+    },
+    "D5400": {
+      "authority_scope": "2025 interpretive reference only; not the survey-date rule",
+      "benchmark_citation": "493.1250",
+      "benchmark_year": 2024,
+      "dated_manual_page_url": "https://www.cms.gov/files/document/qso-25-10-clia-revised-2025-06-23.pdf#page=148",
+      "manual_paragraph_page": null,
+      "manual_tag_page": 148,
+      "table": "condition"
+    },
+    "D5401": {
+      "authority_scope": "2025 interpretive reference only; not the survey-date rule",
+      "benchmark_citation": "493.1251(a)",
+      "benchmark_year": 2024,
+      "dated_manual_page_url": "https://www.cms.gov/files/document/qso-25-10-clia-revised-2025-06-23.pdf#page=148",
+      "manual_paragraph_page": 148,
+      "manual_tag_page": 148,
+      "table": "standard"
+    },
+    "D5403": {
+      "authority_scope": "2025 interpretive reference only; not the survey-date rule",
+      "benchmark_citation": "493.1251(b)",
+      "benchmark_year": 2024,
+      "dated_manual_page_url": "https://www.cms.gov/files/document/qso-25-10-clia-revised-2025-06-23.pdf#page=149",
+      "manual_paragraph_page": 149,
+      "manual_tag_page": 149,
+      "table": "standard"
+    },
+    "D5413": {
+      "authority_scope": "2025 interpretive reference only; not the survey-date rule",
+      "benchmark_citation": "493.1252(b)",
+      "benchmark_year": 2024,
+      "dated_manual_page_url": "https://www.cms.gov/files/document/qso-25-10-clia-revised-2025-06-23.pdf#page=153",
+      "manual_paragraph_page": 153,
+      "manual_tag_page": 153,
+      "table": "standard"
+    },
+    "D5417": {
+      "authority_scope": "2025 interpretive reference only; not the survey-date rule",
+      "benchmark_citation": "493.1252(d)",
+      "benchmark_year": 2024,
+      "dated_manual_page_url": "https://www.cms.gov/files/document/qso-25-10-clia-revised-2025-06-23.pdf#page=156",
+      "manual_paragraph_page": 156,
+      "manual_tag_page": 155,
+      "table": "standard"
+    },
+    "D5421": {
+      "authority_scope": "2025 interpretive reference only; not the survey-date rule",
+      "benchmark_citation": "493.1253(b)(1)",
+      "benchmark_year": 2024,
+      "dated_manual_page_url": "https://www.cms.gov/files/document/qso-25-10-clia-revised-2025-06-23.pdf#page=157",
+      "manual_paragraph_page": 157,
+      "manual_tag_page": 157,
+      "table": "standard"
+    },
+    "D5429": {
+      "authority_scope": "2025 interpretive reference only; not the survey-date rule",
+      "benchmark_citation": "493.1254(a)(1)",
+      "benchmark_year": 2024,
+      "dated_manual_page_url": "https://www.cms.gov/files/document/qso-25-10-clia-revised-2025-06-23.pdf#page=167",
+      "manual_paragraph_page": 167,
+      "manual_tag_page": 167,
+      "table": "standard"
+    },
+    "D5805": {
+      "authority_scope": "2025 interpretive reference only; not the survey-date rule",
+      "benchmark_citation": "493.1291(c)",
+      "benchmark_year": 2024,
+      "dated_manual_page_url": "https://www.cms.gov/files/document/qso-25-10-clia-revised-2025-06-23.pdf#page=276",
+      "manual_paragraph_page": 276,
+      "manual_tag_page": 276,
+      "table": "standard"
+    },
+    "D6000": {
+      "authority_scope": "2025 interpretive reference only; not the survey-date rule",
+      "benchmark_citation": "493.1403",
+      "benchmark_year": 2024,
+      "dated_manual_page_url": "https://www.cms.gov/files/document/qso-25-10-clia-revised-2025-06-23.pdf#page=293",
+      "manual_paragraph_page": null,
+      "manual_tag_page": 293,
+      "table": "condition"
+    },
+    "D6016": {
+      "authority_scope": "2025 interpretive reference only; not the survey-date rule",
+      "benchmark_citation": "493.1407(e)(4)(i)",
+      "benchmark_year": 2024,
+      "dated_manual_page_url": "https://www.cms.gov/files/document/qso-25-10-clia-revised-2025-06-23.pdf#page=301",
+      "manual_paragraph_page": 301,
+      "manual_tag_page": 301,
+      "table": "standard"
+    },
+    "D6033": {
+      "authority_scope": "2025 interpretive reference only; not the survey-date rule",
+      "benchmark_citation": "493.1409",
+      "benchmark_year": 2024,
+      "dated_manual_page_url": "https://www.cms.gov/files/document/qso-25-10-clia-revised-2025-06-23.pdf#page=305",
+      "manual_paragraph_page": null,
+      "manual_tag_page": 305,
+      "table": "condition"
+    },
+    "D6063": {
+      "authority_scope": "2025 interpretive reference only; not the survey-date rule",
+      "benchmark_citation": "493.1421",
+      "benchmark_year": 2024,
+      "dated_manual_page_url": "https://www.cms.gov/files/document/qso-25-10-clia-revised-2025-06-23.pdf#page=315",
+      "manual_paragraph_page": null,
+      "manual_tag_page": 315,
+      "table": "condition"
+    },
+    "D6076": {
+      "authority_scope": "2025 interpretive reference only; not the survey-date rule",
+      "benchmark_citation": "493.1441",
+      "benchmark_year": 2024,
+      "dated_manual_page_url": "https://www.cms.gov/files/document/qso-25-10-clia-revised-2025-06-23.pdf#page=321",
+      "manual_paragraph_page": null,
+      "manual_tag_page": 321,
+      "table": "condition"
+    },
+    "D6108": {
+      "authority_scope": "2025 interpretive reference only; not the survey-date rule",
+      "benchmark_citation": "493.1447",
+      "benchmark_year": 2024,
+      "dated_manual_page_url": "https://www.cms.gov/files/document/qso-25-10-clia-revised-2025-06-23.pdf#page=332",
+      "manual_paragraph_page": null,
+      "manual_tag_page": 332,
+      "table": "condition"
+    },
+    "D6168": {
+      "authority_scope": "2025 interpretive reference only; not the survey-date rule",
+      "benchmark_citation": "493.1487",
+      "benchmark_year": 2024,
+      "dated_manual_page_url": "https://www.cms.gov/files/document/qso-25-10-clia-revised-2025-06-23.pdf#page=358",
+      "manual_paragraph_page": null,
+      "manual_tag_page": 358,
+      "table": "condition"
+    }
+  }
+}
