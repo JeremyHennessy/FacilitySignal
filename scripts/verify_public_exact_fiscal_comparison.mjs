@@ -32,7 +32,7 @@ const cfg={URL,URLSearchParams,location,baseline:{manifest:{jurisdictions:[...re
  namedTable:(...a)=>a,providerLink:r=>r.ccn,reportLink:(r,x)=>x.report_key,historicalFieldLabels:{available_beds_at_period_end:'beds',available_bed_days:'days'},historicalValue:v=>v,
  addHospitalAmountPanel:async (app,items)=>dload.push(['hospital-native',items.map(x=>x.report.report_key)]),
  addNursingStatement:async (app,items)=>dload.push(['nursing-native',items.map(x=>x.report.report_key)]),
- localStorage:{getItem(){throw Error('Must not read saved portfolio')},setItem(){throw Error('Must not alter saved portfolio')}}
+ publicFiscalRegulatoryPanel:async (items,source)=>{checks++;assert(items.every(({provider:r})=>r.source===source))},localStorage:{getItem(){throw Error('Must not read saved portfolio')},setItem(){throw Error('Must not alter saved portfolio')}}
 };
 const snippets=[
  ...["const historicalPins=","const hospitalFiscalPin=","const hospitalDetailPin=","const nursingStatementPin=","const evidenceKey=","function route(view"].map(sameLine),

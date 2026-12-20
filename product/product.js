@@ -1156,6 +1156,61 @@ async function appendHistoricalComparison(p,details,signal,epoch){
   }catch(e){if(epoch!==serial||signal.aborted)return;sec.replaceChildren(node("h2",null,heading),node("p","notice","Historical comparison unavailable or ambiguous. No substitute values shown."))}
  }
 }
+function fiscalRegulatorySummary(source,report,payload){
+ const blank=status=>({status,counts:source==="hospital"?[null,null,null,null]:[null,null],latest:null});
+ if(source==="hospital"){
+  if(!payload.record)return blank("no_retained_source_record");
+  const rows=periodSurveyRows(payload.record,report);
+  if(rows===null)return blank("ambiguous_directory_association");
+  const group=hospitalReportedSurveyGroups(rows),memos=rows.filter(row=>row[7]==="memo").length;
+  const sorted=rows.slice().sort((a,b)=>b[2].localeCompare(a[2])||a[0]-b[0]);
+  const latest=sorted.length?{date:sorted[0][2],ordinal:sorted[0][0],kind:sorted[0][7]}:null;
+  return {status:rows.length?"rows_in_period":"no_rows_in_period",counts:[group.groups.length,rows.length-memos,memos,group.ungrouped],latest}
+ }
+ need(source==="nursing","Unsupported fiscal regulatory form");
+ const rows=nursingPeriodRows(payload.records,report),health=rows.filter(x=>x.family==="health_citations").length;
+ return {status:rows.length?"rows_in_period":"no_rows_in_period",counts:[health,rows.length-health],
+  latest:rows.length?{date:rows[0].row[0],family:rows[0].family,position:rows[0].position,tag:rows[0].row[2]}:null}
+}
+function fiscalRegulatoryHref(r,x,v,back){
+ if(!v)return "";
+ return r.source==="hospital"?route("hospital-finding",{state:r.state,ccn:r.ccn,ordinal:v.ordinal,fiscal_report:x.report_key,fiscal_return:back})
+  :route("nursing-finding",{state:r.state,ccn:r.ccn,edition:r.release,pack:nursingRegulatoryPin,family:v.family,position:v.position,fiscal_report:x.report_key,fiscal_return:back})
+}
+const fiscalRegulatoryStatuses={
+ rows_in_period:"Rows in this edition",no_rows_in_period:"No dated rows in this edition",no_retained_source_record:"No retained source record",
+ ambiguous_directory_association:"Directory match ambiguous",unavailable:"Source not verified"
+};
+async function publicFiscalRegulatoryPanel(items,source,signal,epoch,routeHash){
+ const hospital=source==="hospital",header=hospital?["Reported survey keys","Tag rows","Memo rows","Rows without a full key"]:["Health citation rows","Fire and emergency citation rows"];
+ const edition=hospital?"CMS QCOR Hospital 2567 · captured November 25, 2026":"CMS nursing home health and fire citations · October 28, 2026 edition";
+ const pin=hospital?hospitalQcorPin:nursingRegulatoryPin;
+ const sec=panel("Regulatory evidence during these fiscal dates",
+  node("p","small",edition+". Matched only by exact CCN, reported state and survey date. These observations do not explain expenses, count distinct inspections or establish current compliance. The regulatory edition is shown separately from the pinned financial comparison."),
+  node("p","loading","Checking each provider’s retained evidence…"));sec.id="public-fiscal-regulatory";app.append(sec);
+ const results=await Promise.all(items.map(async ({provider:r,report:x})=>{
+  try{const data=hospital?await hospitalQcor(r.ccn,r.state,signal):await loadNursingRegulatory(r,signal);return fiscalRegulatorySummary(source,x,data)}
+  catch(e){return {status:"unavailable",counts:header.map(()=>null),latest:null}}
+ }));
+ if(signal.aborted||epoch!==serial)return;
+ sec.querySelector(".loading").remove();
+ const absolute=href=>href?new URL(href,location.origin+location.pathname).href:"";
+ const tableRows=items.map(({provider:r,report:x},i)=>{
+  const p=results[i],v=p.latest,href=fiscalRegulatoryHref(r,x,v,routeHash);
+  const label=v?(hospital?(v.kind==="memo"?"Memo row ":"Tag row ")+v.ordinal:(v.family==="health_citations"?"Health ":"Fire ")+(v.tag||"citation")+" · row "+v.position)+" · "+v.date:"";
+  return [providerLink(r),reportLink(r,x),fiscalRegulatoryStatuses[p.status],...p.counts.map(v=>v===null?"Not established":n(v)),href?link(label,href):"No in-period row available"]
+ });
+ sec.append(namedTable("public-fiscal-regulatory-rows","Regulatory evidence by report",["Provider","Fiscal report","Retained evidence",...header,"Latest exact dated row"],tableRows),
+  button("Export fiscal-period regulatory context CSV",()=>csv("facilitysignal-"+source+"-fiscal-regulatory-context.csv",[
+   ["source","ccn","state","report_key","period_begin","period_end","fiscal_cohort_sha256","regulatory_edition","regulatory_manifest_sha256","retained_evidence_state",...header,"latest_source_date","latest_exact_row","exact_report_url","association"],
+   ...items.map(({provider:r,report:x},i)=>{
+    const p=results[i],a=route("historical-report",{source,state:r.state,ccn:r.ccn,report:x.report_key,return:routeHash});
+    return [source,r.ccn,r.state,x.report_key,x.period_begin,x.period_end,historicalPins[source].payload,edition,pin,p.status,...p.counts,p.latest?.date||"",absolute(fiscalRegulatoryHref(r,x,p.latest,routeHash)),absolute(a),"Exact CCN, state and date overlap only; no expense attribution or current compliance."]
+   })
+  ]),"secondary"));
+ sec.dataset.ready="true";
+}
+
 function publicFiscalEdition(source){
  need(Object.hasOwn(historicalPins,source),"Unsupported public fiscal form");
  const statement=source==="hospital"?hospitalFiscalPin.sha+"."+hospitalDetailPin.sha:nursingStatementPin.sha;
@@ -1218,6 +1273,7 @@ async function publicFiscalEvidence(signal,epoch,routeHash){
   panel("Share this comparison",holder,add(controls(),share),feedback));
  if(source==="hospital")await addHospitalAmountPanel(app,items,signal,epoch);
  else await addNursingStatement(app,items,signal,epoch);
+ if(epoch===serial&&!signal.aborted)await publicFiscalRegulatoryPanel(items,source,signal,epoch,routeHash);
 }
 
 async function historicalResearch(p,signal,epoch){
@@ -3251,7 +3307,7 @@ async function nursingFindingDetail(p,signal,epoch,routeHash){
   try{periods=await historicalReports("nursing",signal)}catch(e){signal.throwIfAborted()}
   if(epoch!==serial||signal.aborted)return;
   const match=periods&&reportRows(periods,r).find(x=>x.report_key===p.fiscal_report&&x.period_begin<=row[0]&&row[0]<=x.period_end);
-  if(match)app.append(link("Back to cost report "+match.report_key,route("historical-report",{source:"nursing",state,ccn,report:match.report_key,return:typeof p.fiscal_return==="string"&&p.fiscal_return.length<1000&&/^#historical-reports\?[^#]+$/.test(p.fiscal_return)?p.fiscal_return:""})))
+  if(match)app.append(link("Back to cost report "+match.report_key,route("historical-report",{source:"nursing",state,ccn,report:match.report_key,return:typeof p.fiscal_return==="string"&&p.fiscal_return.length<1000&&/^#(?:historical-reports|fiscal-evidence)\?[^#]+$/.test(p.fiscal_return)?p.fiscal_return:""})))
  }
  const f=i=>regulatoryCell(fields[i],row[i]),label=nursingRegulatoryLabels[family],dataset=nursingRegulatorySources[family][0];
  app.append(link(dateContext?"Back to facility date context":"Back to facility regulatory history",back),pagehead("Nursing / "+label,"Deficiency tag "+f(2),r.name+" · "+state+" · "+ccn+" · "+f(0)));
@@ -3436,7 +3492,7 @@ async function hospitalFindingDetail(p,signal,epoch){
   try{periods=await historicalReports("hospital",signal)}catch(e){signal.throwIfAborted()}
   if(epoch!==serial||signal.aborted)return;
   const match=periods&&reportRows(periods,{state,ccn,source:"hospital"}).find(x=>x.report_key===p.fiscal_report&&x.period_begin<=row[2]&&row[2]<=x.period_end);
-  if(match)links.unshift(link("Back to cost report "+match.report_key,route("historical-report",{source:"hospital",state,ccn,report:match.report_key,return:typeof p.fiscal_return==="string"&&p.fiscal_return.length<1000&&/^#historical-reports\?[^#]+$/.test(p.fiscal_return)?p.fiscal_return:""}),"button secondary"))
+  if(match)links.unshift(link("Back to cost report "+match.report_key,route("historical-report",{source:"hospital",state,ccn,report:match.report_key,return:typeof p.fiscal_return==="string"&&p.fiscal_return.length<1000&&/^#(?:historical-reports|fiscal-evidence)\?[^#]+$/.test(p.fiscal_return)?p.fiscal_return:""}),"button secondary"))
  }
  const incomingTimeline=timelineSource?hospitalTimelineState(p,timelineSource):null;
  const timelineReturn=incomingTimeline&&!incomingTimeline.error?hospitalTimelineRouteState(incomingTimeline):{};
