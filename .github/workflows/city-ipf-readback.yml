@@ -1,0 +1,45 @@
+name: Verify live facility briefs, hospital costs and city tower exports
+on:
+  pull_request:
+    paths:
+      - scripts/test_city_ipf_readback.py
+      - research/city-ipf-fixture-20261216.js
+      - .github/workflows/city-ipf-readback.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readback:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'verify/city-and-ipf-20261216'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: 50035462401
+          path: ${{ runner.temp }}/replay
+          github-token: ${{ github.token }}
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Compare live customer downloads with verified public source projections
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/replay"
+          echo 'fba7065beff73ebdafa205b6862f92b88d6320df426cad93c29523beb6e6b798  artifact.tar' | sha256sum -c -
+          mkdir FacilitySignal review
+          tar xf artifact.tar -C FacilitySignal ./web ./product
+          python "$GITHUB_WORKSPACE/scripts/test_city_ipf_readback.py"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: city-ipf-browser
+          path: ${{ runner.temp }}/replay/review
+          retention-days: 7
+          if-no-files-found: warn
