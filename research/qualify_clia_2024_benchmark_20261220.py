@@ -22,12 +22,30 @@ TABLES = {
                  "D6063:182:1.08 D6033:189:1.13 D6168:172:1.02 D6108:110:0.65 D5300:82:0.49"
 }
 
+# The exact pinned edition lays out the citation at zero-based column 24 on
+# BOTH pages. The date/citation map was independently read from the two rendered pages.
+CITATION_COL = 24
+CITATION_TOKEN = re.compile(r"493\.\d+(?:\([A-Za-z0-9]+\))*(?=\s|$)")
+RENDERED_CITATIONS = dict(item.split(":") for item in (
+    "D5413:493.1252(b) D5209:493.1235 D5401:493.1251(a) D5403:493.1251(b) D5417:493.1252(d) "
+    "D5217:493.1236(c)(1) D5421:493.1253(b)(1) D6016:493.1407(e)(4)(i) D5429:493.1254(a)(1) "
+    "D5805:493.1291(c) D2016:493.803 D6000:493.1403 D6076:493.1441 D5400:493.1250 "
+    "D2000:493.801 D6063:493.1421 D6033:493.1409 D6168:493.1487 D6108:493.1447 D5300:493.1240"
+).split())
+
 def check(ok, reason):
     if not ok:
         raise ValueError(reason)
 
 def digest(raw):
     return sha256(raw).hexdigest()
+
+def citation_cell(row, tag):
+    cells = [m.group() for line in row.splitlines()
+             if (m := CITATION_TOKEN.match(line, CITATION_COL))]
+    check(len(cells) == 1, f"Missing or ambiguous publisher citation cell: {tag}")
+    check(cells[0] == RENDERED_CITATIONS.get(tag), f"Publisher citation render mismatch: {tag}")
+    return cells[0]
 
 def publication(pdf):
     check(digest(pdf.read_bytes()) == PDF_SHA, "Unrecognized PDF edition")
@@ -44,16 +62,15 @@ def publication(pdf):
         found = []
         for i, cut in enumerate(cuts):
             end = cuts[i + 1].start() if i + 1 < len(cuts) else len(source)
-            body = source[cut.end():end]
+            body = source[cut.start():end]
             p = re.findall(r"(\d+)\s+(\d+\.\d+)%", body)
-            cfr = re.findall(r"(?:^|\s)(493\.\d+(?:\([A-Za-z0-9]+\))*)", body)
-            check(len(p) == 1 and len(cfr) >= 1, "Exact publisher cell missing")
+            check(len(p) == 1, "Exact publisher count/rate cell missing")
             n, pct = p[0]
             tag = cut[0]
             found.append(":".join([tag, n, pct]))
             data[tag] = {"year": 2024, "table": level, "pdf_page": page, "publisher_row": i + 1,
                          "published_count": int(n), "published_percent_literal": pct,
-                         "cfr_printed": cfr[0]}
+                         "cfr_printed": citation_cell(body, tag)}
         check(" ".join(found) == cells, "Publisher extraction and rendered transcription disagree")
     return data
 
@@ -164,7 +181,17 @@ def main():
               (2024,"standard","5413","invalid_exact_tag")]
     for y,s,t,expect in controls:
         check(locate(rows,y,s,t)["status"]==expect, "Exact join scope/edition guard failed")
-    print(json.dumps({"source_context_only": True, "admitted": False, "exact_table": rows,
+    collision = " " * 69 + "493.1423\n" + " " * 24 + "493.1421  182 1.08%\n"
+    check(citation_cell(collision, "D6063") == "493.1421", "Narrative reference displaced citation")
+    for invalid in (" " * 69 + "493.1423", " " * 24 + "493.1423",
+                    collision + " " * 24 + "493.1421"):
+        try:
+            citation_cell(invalid, "D6063")
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Invalid citation cell passed")
+    print(json.dumps({"citation_cell_controls": 4, "source_context_only": True, "admitted": False, "exact_table": rows,
                       "denominator_intervals_if_rounded": complete(rows),
                       "lookup_controls": len(controls), **results},sort_keys=True,indent=2))
 
