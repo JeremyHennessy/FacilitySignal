@@ -1,0 +1,192 @@
+{
+  "status": "verified_candidate_not_in_production",
+  "completed_utc": "2026-12-20T20:25:37.072Z",
+  "candidate_sha": "3ffe0e57f2e23cfd93afae89769ef9acbbfa3d81",
+  "parent_candidate_sha": "1d070f92dd0de110db9b6a08b5ecdbe1515a0c3b",
+  "main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+  "browser": {
+    "complete": true,
+    "ref": "3ffe0e57f2e23cfd93afae89769ef9acbbfa3d81",
+    "assets": {
+      "product/index.html": "6fcc9d315201f15590d69413a1aa5c4918a2453e6bcbb7f11410e1db0f92c68d",
+      "product/product.js": "09e0f01c3f5be5497cdc2f542d096e9733be63e6d193cd49a9745c8eb9eded4b",
+      "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+      "product/client.css": "8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844"
+    },
+    "chrome": "159.0.8154.108",
+    "journeys": 14
+  },
+  "unit": {
+    "cases": 72,
+    "hospital": [
+      817892,
+      817798
+    ],
+    "nursing": [
+      1421179,
+      1421187
+    ]
+  },
+  "journeys": [
+    {
+      "width": 390,
+      "source": "hospital",
+      "report": "817892",
+      "peer": "817798",
+      "leadingZerosPreserved": true,
+      "untaggedSharedURL": true,
+      "noPortfolioSideEffect": true,
+      "newTabRows": 2
+    },
+    {
+      "width": 390,
+      "source": "nursing",
+      "report": "1421179",
+      "peer": "1421187",
+      "leadingZerosPreserved": true,
+      "untaggedSharedURL": true,
+      "noPortfolioSideEffect": true,
+      "newTabRows": 2
+    },
+    {
+      "width": 768,
+      "source": "hospital",
+      "report": "817892",
+      "peer": "817798",
+      "leadingZerosPreserved": true,
+      "untaggedSharedURL": true,
+      "noPortfolioSideEffect": true,
+      "newTabRows": 2
+    },
+    {
+      "width": 768,
+      "source": "nursing",
+      "report": "1421179",
+      "peer": "1421187",
+      "leadingZerosPreserved": true,
+      "untaggedSharedURL": true,
+      "noPortfolioSideEffect": true,
+      "newTabRows": 2
+    },
+    {
+      "width": 1024,
+      "source": "hospital",
+      "report": "817892",
+      "peer": "817798",
+      "leadingZerosPreserved": true,
+      "untaggedSharedURL": true,
+      "noPortfolioSideEffect": true,
+      "newTabRows": 2
+    },
+    {
+      "width": 1024,
+      "source": "nursing",
+      "report": "1421179",
+      "peer": "1421187",
+      "leadingZerosPreserved": true,
+      "untaggedSharedURL": true,
+      "noPortfolioSideEffect": true,
+      "newTabRows": 2
+    },
+    {
+      "width": 1440,
+      "source": "hospital",
+      "report": "817892",
+      "peer": "817798",
+      "leadingZerosPreserved": true,
+      "untaggedSharedURL": true,
+      "noPortfolioSideEffect": true,
+      "newTabRows": 2
+    },
+    {
+      "width": 1440,
+      "source": "nursing",
+      "report": "1421179",
+      "peer": "1421187",
+      "leadingZerosPreserved": true,
+      "untaggedSharedURL": true,
+      "noPortfolioSideEffect": true,
+      "newTabRows": 2
+    },
+    {
+      "width": 1920,
+      "source": "hospital",
+      "report": "817892",
+      "peer": "817798",
+      "leadingZerosPreserved": true,
+      "untaggedSharedURL": true,
+      "noPortfolioSideEffect": true,
+      "newTabRows": 2
+    },
+    {
+      "width": 1920,
+      "source": "nursing",
+      "report": "1421179",
+      "peer": "1421187",
+      "leadingZerosPreserved": true,
+      "untaggedSharedURL": true,
+      "noPortfolioSideEffect": true,
+      "newTabRows": 2
+    },
+    {
+      "width": 2560,
+      "source": "hospital",
+      "report": "817892",
+      "peer": "817798",
+      "leadingZerosPreserved": true,
+      "untaggedSharedURL": true,
+      "noPortfolioSideEffect": true,
+      "newTabRows": 2
+    },
+    {
+      "width": 2560,
+      "source": "nursing",
+      "report": "1421179",
+      "peer": "1421187",
+      "leadingZerosPreserved": true,
+      "untaggedSharedURL": true,
+      "noPortfolioSideEffect": true,
+      "newTabRows": 2
+    },
+    {
+      "width": 3440,
+      "source": "hospital",
+      "report": "817892",
+      "peer": "817798",
+      "leadingZerosPreserved": true,
+      "untaggedSharedURL": true,
+      "noPortfolioSideEffect": true,
+      "newTabRows": 2
+    },
+    {
+      "width": 3440,
+      "source": "nursing",
+      "report": "1421179",
+      "peer": "1421187",
+      "leadingZerosPreserved": true,
+      "untaggedSharedURL": true,
+      "noPortfolioSideEffect": true,
+      "newTabRows": 2
+    }
+  ],
+  "diff": [
+    {
+      "filename": "product/index.html",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "product/product.js",
+      "additions": 47,
+      "deletions": 5
+    },
+    {
+      "filename": "scripts/verify_public_fiscal_peer_anchor_20261220.mjs",
+      "additions": 24,
+      "deletions": 0
+    }
+  ],
+  "public_portfolio_mutations": 0,
+  "guarded_release_invoked": false,
+  "azure_mutated": false
+}
