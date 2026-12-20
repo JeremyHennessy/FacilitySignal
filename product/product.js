@@ -1181,6 +1181,28 @@ const fiscalRegulatoryStatuses={
  rows_in_period:"Rows in this edition",no_rows_in_period:"No dated rows in this edition",no_retained_source_record:"No retained source record",
  ambiguous_directory_association:"Directory match ambiguous",unavailable:"Source not verified"
 };
+
+function fiscalRegulatoryObservations(source,report,payload,summary){
+ if(summary.status!=="rows_in_period")return [];
+ if(source==="hospital")return periodSurveyRows(payload.record,report).slice().sort((a,b)=>b[2].localeCompare(a[2])||a[0]-b[0]).map(row=>({
+  family:"hospital_qcor",date:row[2],kind:row[7],ordinal:row[0],row
+ }));
+ return nursingPeriodRows(payload.records,report).map(({family,position,row})=>({family,position,date:row[0],kind:"citation",row}));
+}
+function publicFiscalRegulatoryDetailCsv(items,source,results,routeHash,originPath){
+ const hospital=source==="hospital", fields=hospital?hospitalQcorFields:nursingRegulatorySources.health_citations[4];
+ need(hospital||JSON.stringify(fields)===JSON.stringify(nursingRegulatorySources.fire_citations[4]),"Citation source fields differ; no combined export");
+ const pin=hospital?hospitalQcorPin:nursingRegulatoryPin;
+ const scope=items.map(({provider:r,report:x},i)=>r.state+":"+r.ccn+":"+x.report_key+":"+results[i].status).join(" | ");
+ const columns=["form","state","ccn","provider","report_key","period_begin","period_end","source_family","source_dataset","source_sha256","regulatory_manifest_sha256","retained_position","compare_source_coverage","original_evidence_url","exact_report_url",...fields];
+ return [columns,...items.flatMap(({provider:r,report:x},i)=>results[i].observations.map(v=>{
+  const family=hospital?["QCOR Hospital 2567",hospitalQcorSource]:nursingRegulatorySources[v.family];
+  const original=new URL(fiscalRegulatoryHref(r,x,v,routeHash),originPath).href;
+  const report=new URL(route("historical-report",{source,state:r.state,ccn:r.ccn,report:x.report_key,return:routeHash}),originPath).href;
+  return [source,r.state,r.ccn,r.name,x.report_key,x.period_begin,x.period_end,v.family,family[0],family[1],pin,hospital?"":v.position,scope,original,report,...v.row];
+ }))];
+}
+
 async function publicFiscalRegulatoryPanel(items,source,signal,epoch,routeHash){
  const hospital=source==="hospital",header=hospital?["Reported survey keys","Tag rows","Memo rows","Rows without a full key"]:["Health citation rows","Fire and emergency citation rows"];
  const edition=hospital?"CMS QCOR Hospital 2567 · captured November 25, 2026":"CMS nursing home health and fire citations · October 28, 2026 edition";
@@ -1189,8 +1211,12 @@ async function publicFiscalRegulatoryPanel(items,source,signal,epoch,routeHash){
   node("p","small",edition+". Matched only by exact CCN, reported state and survey date. These observations do not explain expenses, count distinct inspections or establish current compliance. The regulatory edition is shown separately from the pinned financial comparison."),
   node("p","loading","Checking each provider’s retained evidence…"));sec.id="public-fiscal-regulatory";app.append(sec);
  const results=await Promise.all(items.map(async ({provider:r,report:x})=>{
-  try{const data=hospital?await hospitalQcor(r.ccn,r.state,signal):await loadNursingRegulatory(r,signal);return fiscalRegulatorySummary(source,x,data)}
-  catch(e){return {status:"unavailable",counts:header.map(()=>null),latest:null}}
+  try{
+   const data=hospital?await hospitalQcor(r.ccn,r.state,signal):await loadNursingRegulatory(r,signal);
+   const summary=fiscalRegulatorySummary(source,x,data);
+   return {...summary,observations:fiscalRegulatoryObservations(source,x,data,summary)};
+  }
+  catch(e){return {status:"unavailable",counts:header.map(()=>null),latest:null,observations:[]}}
  }));
  if(signal.aborted||epoch!==serial)return;
  sec.querySelector(".loading").remove();
@@ -1208,6 +1234,9 @@ async function publicFiscalRegulatoryPanel(items,source,signal,epoch,routeHash){
     return [source,r.ccn,r.state,x.report_key,x.period_begin,x.period_end,historicalPins[source].payload,edition,pin,p.status,...p.counts,p.latest?.date||"",absolute(fiscalRegulatoryHref(r,x,p.latest,routeHash)),absolute(a),"Exact CCN, state and date overlap only; no expense attribution or current compliance."]
    })
   ]),"secondary"));
+ const detailCount=results.reduce((a,b)=>a+b.observations.length,0);
+ if(detailCount)sec.append(node("p","small",n(detailCount)+" retained in-period evidence rows are available. The row download includes exact source links and each report’s coverage state; use the summary for reports without rows."),
+  button("Export retained in-period evidence rows CSV",()=>csv("facilitysignal-"+source+"-fiscal-regulatory-rows.csv",publicFiscalRegulatoryDetailCsv(items,source,results,routeHash,location.origin+location.pathname)),"secondary"));
  sec.dataset.ready="true";
 }
 
