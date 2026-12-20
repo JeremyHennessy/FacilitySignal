@@ -315,19 +315,41 @@ function organizationDateCounts(record,scope){
  const [family,field]=nursingChronologyAxes.find(a=>nursingDateAxisKey(a)===scope.axis);
  const fields=nursingRegulatorySources[family][4],i=fields.indexOf(field),rows=record[family];
  need(i>=0&&Array.isArray(rows),"Unqualified organization date axis");
- let matching=0,missing=0;
- for(const row of rows){
+ let missing=0;const evidence=[],seen=new Map();
+ rows.forEach((row,index)=>{
   need(Array.isArray(row)&&row.length===fields.length,"Unqualified organization date reference");
-  const date=row[i];
-  if(!fiscalDate(date)){missing++;if(scope.mode==="undated")matching++}
-  else if(scope.mode!=="undated"&&(!scope.from||date>=scope.from)&&(!scope.to||date<=scope.to))matching++;
- }
- return {matching,missing,retained:rows.length};
+  const literal=row[i],date=fiscalDate(literal)?literal:"undated";
+  if(date==="undated")missing++;
+  const ordinal=seen.get(date)||0;
+  seen.set(date,ordinal+1);
+  if(date==="undated"?scope.mode==="undated":scope.mode!=="undated"&&(!scope.from||date>=scope.from)&&(!scope.to||date<=scope.to)){
+   evidence.push({row,position:index+1,literal,date,contextPage:Math.floor(ordinal/25)+1});
+  }
+ });
+ return {matching:evidence.length,missing,retained:rows.length,evidence};
 }
 function organizationDateExport(group,p,scope,rows){
  const a=nursingChronologyAxes.find(x=>nursingDateAxisKey(x)===scope.axis),[family,field]=a, [datasetId,pin,association]=nursingRegulatorySources[family];
  const headers=["cms_chain_id","cms_group_label","reported_jurisdiction_scope","directory_ccn","directory_state","provider_name","regulatory_family","date_reference_field","source_edition","dataset_id","source_sha256","pack_manifest_sha256","association","date_qualification","inclusive_from","inclusive_through","matching_date_references","missing_or_uninterpreted_references","retained_family_rows"];
  return [headers,...rows.map(({provider:r,date:d})=>[group.id,group.name,p.state||"All jurisdictions",r.ccn,r.state,r.name,family,field,"2026-10-28",datasetId,pin,nursingRegulatoryPin,association,scope.mode==="undated"?"missing_or_uninterpreted":"calendar_date",scope.from,scope.to,d.matching,d.missing,d.retained])];
+}
+function organizationDateEvidenceRows(group,p,scope,rows,baseUrl){
+ const a=nursingChronologyAxes.find(x=>nursingDateAxisKey(x)===scope.axis),[family,field]=a;
+ const [dataset,pin,association,,fields]=nursingRegulatorySources[family];
+ const headers=["cms_chain_id","cms_group_label","reported_jurisdiction_scope","directory_ccn","directory_state","provider_name","regulatory_family","date_reference_field","source_edition","dataset_id","source_sha256","pack_manifest_sha256","association","date_qualification","inclusive_from","inclusive_through","retained_pack_position","retained_date_literal","evidence_link_scope","provider_evidence_url",...fields];
+ const body=rows.flatMap(({provider:r,date:d},i)=>{
+  const back=organizationRegulatoryReturn(group,p,/^[1-9][0-9]{0,4}$/.test(p.regpage||"")?p.regpage:"",{...scope,page:Math.floor(i/25)+1});
+  return d.evidence.map(x=>{
+   const exact=nursingDateContextFindingLink(r,{release:"2026-10-28"},a,x,x.date,x.contextPage,{return:back});
+   const path=typeof exact==="number"?route("facility",{source:"nursing",state:r.state,ccn:r.ccn,regulatory_focus:1,
+    nursing_date_context:1,nursing_context_date:x.date,nursing_context_axis:scope.axis,nursing_context_page:x.contextPage,
+    nursing_context_denials:field==="reported_payment_denial_start"?1:"",nursing_context_corrections:field==="reported_correction_date"?1:"",return:back}):exact.getAttribute("href");
+   return [group.id,group.name,p.state||"All jurisdictions",r.ccn,r.state,r.name,family,field,"2026-10-28",dataset,pin,nursingRegulatoryPin,association,
+    x.date==="undated"?"missing_or_uninterpreted":"calendar_date",scope.from,scope.to,x.position,x.literal,typeof exact==="number"?"provider_date_context":"exact_retained_finding",
+    new URL(path,baseUrl).href,...x.row];
+  });
+ });
+ return [headers,...body];
 }
 function organizationDatesPanel(group,p,scope,rows){
  const sec=panel("Dated regulatory evidence across members",node("p","small","Compare exact CMS date references for this reported affiliation group. These are historical source references, not unique inspections, verified corrections or current compliance."));sec.id="organization-regulatory-dates";
@@ -347,10 +369,12 @@ function organizationDatesPanel(group,p,scope,rows){
  const pages=Math.max(1,Math.ceil(rows.length/25)),page=Math.min(scope.page,pages);
  const linkTo=r=>link(r.name,route("facility",{source:"nursing",state:r.state,ccn:r.ccn,regulatory_focus:1,nursing_chronology:1,nc_axis:scope.axis,nc_from:scope.from,nc_to:scope.to,nc_mode:scope.mode,return:route("organizations",here)}));
  const grid=table(["Member dossier","Matching references","Missing or uninterpreted","Retained source rows"],rows.slice((page-1)*25,page*25).map(({provider:r,date:d})=>[linkTo(r),n(d.matching),n(d.missing),d.retained?n(d.retained):"No matching historical rows"]));grid.id="organization-regulatory-dated-members";grid.setAttribute("role","region");grid.setAttribute("aria-label","Member date-reference coverage");grid.tabIndex=0;
+ const detail=button("Export matching source rows (CSV)",()=>csv("facilitysignal-organization-chronology-source-rows-"+group.id+".csv",organizationDateEvidenceRows(group,p,scope,rows,location.origin+location.pathname)),"secondary");
+ detail.disabled=total===0;
  const pg=add(node("div","pager"),node("span","page-count","Member chronology page "+page+" of "+pages));
  if(page>1)pg.append(link("Previous member chronology page",route("organizations",{...here,od_page:page-1}),"button secondary"));
  if(page<pages)pg.append(link("Next member chronology page",route("organizations",{...here,od_page:page+1}),"button secondary"));
- return add(sec,node("p","notice",n(total)+" matching date references across "+n(matching)+" of "+n(rows.length)+" members. "+n(uninterpreted)+" dates in this source type are missing or uninterpreted; "+n(noref)+" members have no retained rows in this source family."),node("p","small",a[2]+" · CMS edition 2026-10-28 · "+nursingRegulatoryLinks[nursingRegulatorySources[family][2]]+". No date or affiliation inferred."),button("Export member chronology coverage (CSV)",()=>csv("facilitysignal-organization-member-chronology-"+group.id+".csv",organizationDateExport(group,p,scope,rows)),"secondary"),grid,pg);
+ return add(sec,node("p","notice",n(total)+" matching date references across "+n(matching)+" of "+n(rows.length)+" members. "+n(uninterpreted)+" dates in this source type are missing or uninterpreted; "+n(noref)+" members have no retained rows in this source family."),node("p","small",a[2]+" · CMS edition 2026-10-28 · "+nursingRegulatoryLinks[nursingRegulatorySources[family][2]]+". No date or affiliation inferred."),add(controls(),button("Export member chronology coverage (CSV)",()=>csv("facilitysignal-organization-member-chronology-"+group.id+".csv",organizationDateExport(group,p,scope,rows)),"secondary"),detail),node("p","small","The source-row export includes every matching date reference across all pages. A link opens either the exact finding or the provider date context, as labeled. Zero matches do not imply no regulatory history."),grid,pg);
 }
 function organizationRegulatoryReturn(group,p,page,dateScope){
  return route("organizations",{id:group.id,state:p.state,regulatory:1,regpage:page,orgdates:dateScope?"1":"",
