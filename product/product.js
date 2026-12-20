@@ -4109,6 +4109,39 @@ function icfReducedExportRows(source,ref,rows,withLinks=false){
  const legacy=icfReducedExportRows(source,ref,rows);
  return [[...legacy[0],"exact_group_url","exact_observation_url"],...legacy.slice(1).map((row,i)=>[...row,...links[i]])];
 }
+function icfRetainedTimeline(ccn,source,rows,current=null){
+ const list=node("details","panel"),groups=new Map();let withheld=0,page=1;
+ for(const row of rows){
+  const ref=icfReducedRowRef(ccn,row);
+  if(!ref){withheld++;continue}
+  const k=JSON.stringify([ref.date,ref.event]);
+  let g=groups.get(k);
+  if(!g){g={ref,first:row[0],memo:0,nonmemo_tag:0,no_tag_reported:0};groups.set(k,g)}
+  g.first=Math.min(g.first,row[0]);g[row[3]]++;
+ }
+ const items=[...groups.values()].sort((a,b)=>b.ref.date.localeCompare(a.ref.date)||a.first-b.first);
+ list.id="icf-source-timeline";
+ const body=node("div"),labels=["Reported survey date","Reported event ID","Source rows","Memo rows","Non-memo tag rows","No tag reported"],values=g=>[g.ref.date,g.ref.event,g.memo+g.nonmemo_tag+g.no_tag_reported,g.memo,g.nonmemo_tag,g.no_tag_reported];
+ const count=node("p","small",n(items.length)+" exact source groups"+(withheld?"; "+n(withheld)+" observations without a qualified event/date link remain in the original row list.":"."));
+ const save=button("Export ICF-IID survey timeline CSV",()=>csv("facilitysignal-FS-031-"+ccn+"-timeline.csv",[
+  ["Source identifier","Source SHA-256","Archive capture (UTC)",...labels,"Exact group URL"],
+  ...items.map(g=>[ccn,source.source_sha256,source.source_capture,...values(g),icfPublicRoute+route("additional-regulatory",g.ref)])
+ ]),"secondary");
+ save.disabled=!items.length;
+ const pageSize=20;if(current){const idx=items.findIndex(g=>g.ref.date===current.date&&g.ref.event===current.event);if(idx>=0)page=Math.floor(idx/pageSize)+1}
+ function draw(){
+  const count=Math.max(1,Math.ceil(items.length/pageSize)),pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+count));
+  if(page>1)pager.append(button("Previous survey groups",()=>{page--;draw()},"secondary"));
+  if(page<count)pager.append(button("Next survey groups",()=>{page++;draw()},"secondary"));
+  const tableRows=items.slice((page-1)*pageSize,page*pageSize).map(g=>{
+   const row=values(g),a=link(g.ref.event,route("additional-regulatory",g.ref));a.setAttribute("aria-label","Open retained ICF-IID event "+g.ref.event+" for "+g.ref.date);
+   if(current&&g.ref.date===current.date&&g.ref.event===current.event)a.setAttribute("aria-current","true");
+   return [row[0],a,...row.slice(2)];
+  });
+  body.replaceChildren(items.length?namedTable("icf-timeline-rows","Retained ICF-IID survey chronology",labels,tableRows):node("p","notice","No exact timeline groups are available for these rows."),pager);
+ }
+ list.append(node("summary",null,"Review ICF-IID survey timeline"),node("p","small","One group per reported event ID and survey date for this source identifier. Counts are retained observations, not findings, corrections, locations or current compliance."),count,save,body);draw();return list
+}
 function icfReducedGroup(sec,source,record,ref){
  const back=link("Back to retained ICF-IID source records",route("additional-regulatory",{sid:ref.sid,ccn:ref.ccn}),"button secondary");
  const single=Boolean(ref.observation),group={sid:ref.sid,ccn:ref.ccn,event:ref.event,date:ref.date,edition:ref.edition};
@@ -4123,7 +4156,7 @@ function icfReducedGroup(sec,source,record,ref){
  for(const header of results.querySelectorAll("thead th"))header.scope="col";
  const nav=add(controls(),back,out);if(context)nav.prepend(context);
  if(!single)nav.append(button("Export ICF-IID group with source links",()=>csv("facilitysignal-FS-031-"+ref.ccn+"-"+ref.date+"-row-"+rows[0][0]+"-linked-survey.csv",icfReducedExportRows(source,ref,rows,true)),"secondary"));
- sec.replaceChildren(head,note,facts([["Source identifier",ref.ccn],["Reported event ID",ref.event],["Reported survey date",ref.date],[single?"Source row":"Original source rows",single?ref.observation:n(rows.length)],["Memo rows (not deficiency citations)",n(rows.filter(row=>row[3]==="memo").length)]]),nav,add(node("div","icf-exact-rows"),results));
+ sec.replaceChildren(head,note,facts([["Source identifier",ref.ccn],["Reported event ID",ref.event],["Reported survey date",ref.date],[single?"Source row":"Original source rows",single?ref.observation:n(rows.length)],["Memo rows (not deficiency citations)",n(rows.filter(row=>row[3]==="memo").length)]]),nav,add(node("div","icf-exact-rows"),results),icfRetainedTimeline(ref.ccn,source,record.rows,ref));
  sec.dataset.ready="true"
 }
 function renderExtensionQcor(sec,sid,ccn,record,source,r=null){
@@ -4148,6 +4181,7 @@ function renderExtensionQcor(sec,sid,ccn,record,source,r=null){
  form.addEventListener("submit",e=>{e.preventDefault();const v=new FormData(form);k=v.get("ext_kind");q=String(v.get("ext_q")||"").trim().slice(0,100).toLocaleLowerCase("en-US");page=1;draw()});
  sec.replaceChildren(heading,note,facts([["Source identifier",ccn],["Source state","Not reported"],["Association",association],["Survey-event groups",n(events)],["Non-memo tag rows",n(raw.filter(v=>v[3]==="nonmemo_tag").length)],["Memo rows",n(raw.filter(v=>v[3]==="memo").length)]]),form,detail);
  if(!r&&candidates.length)sec.append(add(controls(),...candidates.map(x=>link("Open "+sourceLabel(x[0])+" "+x[1]+" directory candidate",route("facility",{source:x[0],state:x[1],ccn,return:route("additional-regulatory",{sid,ccn})}),"button secondary"))));
+ if(!r&&sid===icfReducedSid)sec.append(icfRetainedTimeline(ccn,source,raw));
  draw();sec.dataset.ready="true"
 }
 async function appendExtensionQcor(r,signal,epoch){
@@ -5984,10 +6018,14 @@ async function catalogRows(m,k,state,signal,by=new Map(),matchedOnly=false,onPro
  }
  const all=pieces.flat().sort((a,b)=>a[0]-b[0]);need(new Set(all.map(x=>x[0])).size===all.length,"Duplicate ASC/IPF source ordinal");if(catalogASC(k)&&!state&&!matchedOnly)need(all.length===pop&&all.every((x,i)=>x[0]===i+1),"ASC facility full source ordinal parity");return !catalogFacility(k)&&state&&src.fields.some(f=>f.field==="State")?all.filter(x=>catalogValue(m,k,x[1],"State")===state):all
 }
-function catalogExport(m,k,rows){const s=m.sources[k];csv("facilitysignal-"+k+".csv",[["Source edition","Dataset ID","Source SHA-256","Source ordinal",...s.fields.map(f=>f.field)],...rows.map(([o,v])=>[s.edition,s.dataset_id,s.source_sha256,o,...v])])}
-function catalogDetails(m,k,row){
+function ipfObservationRoute(m,row){
+ const k="catalog-ipf-facility",state=catalogValue(m,k,row[1],"State").trim().toUpperCase();
+ return route("hospital-catalog-quality",{kind:k,state,record:row[0],source:m.sources[k].source_sha256})
+}
+function catalogExport(m,k,rows){const s=m.sources[k],portable=catalogProvider(k);csv("facilitysignal-"+k+".csv",[["Source edition","Dataset ID","Source SHA-256","Source ordinal",...s.fields.map(f=>f.field),...(portable?["Exact FacilitySignal evidence URL"]:[])],...rows.map(row=>{const [o,v]=row;return [s.edition,s.dataset_id,s.source_sha256,o,...v,...(portable?[new URL(ipfObservationRoute(m,row),location.origin+location.pathname).href]:[])]})])}
+function catalogDetails(m,k,row,portableLink=true){
  const [o,v,g]=row,s=m.sources[k],sec=panel("ASC/IPF source record "+o,facts([["Source edition",s.edition],["Dataset ID",s.dataset_id],["Reporting grain",s.grain],["Association",catalogASC(k)?(/^[A-Z0-9]{10}$/.test(catalogValue(m,k,v,"Facility ID").trim().toUpperCase())?"ASC source identity only; unlinked":"Unqualified reported ASC key; unlinked"):catalogProvider(k)?(g.startsWith("matched-")?"Exact reported CCN/state candidate":"No exact CCN/state candidate; unlinked"):"Separate benchmark population"],...(catalogASC(k)?[["Withheld field","NPI — organizational identity not qualified"]]:[])]),facts([["Source SHA-256",s.source_sha256]]));
- const fields=table(["Original source field","Published value","Source unit / semantics"],s.fields.map((f,i)=>[f.field,generalValue(v[i]),f.unit]));fields.classList.add("catalog-fields");sec.append(fields,node("p","small","Field definitions retain publisher column semantics; detailed measure interpretation remains separate. No cross-measure or cross-period comparison is inferred."),button("Export this ASC/IPF source record",()=>catalogExport(m,k,[row]),"secondary"));return sec
+ const fields=table(["Original source field","Published value","Source unit / semantics"],s.fields.map((f,i)=>[f.field,generalValue(v[i]),f.unit]));fields.classList.add("catalog-fields");sec.append(fields,node("p","small","Field definitions retain publisher column semantics; detailed measure interpretation remains separate. No cross-measure or cross-period comparison is inferred."),button("Export this ASC/IPF source record",()=>catalogExport(m,k,[row]),"secondary"));if(portableLink&&catalogProvider(k))sec.append(link("Open exact psychiatric facility source record",ipfObservationRoute(m,row),"button secondary"));return sec
 }
 function catalogSortMode(value,len){return /^field:\d{1,3}$/.test(value||"")&&Number(value.slice(6))<len?value:"ordinal"}
 function catalogPageNumber(value){return /^\d{1,5}$/.test(value||"")?Math.max(1,Number(value)):1}
@@ -6004,7 +6042,27 @@ function catalogTable(sec,m,k,rows,opts={}){
  result.replaceChildren(node("p","small",n(match.length)+" matching ASC/IPF source records of "+n(rows.length)+"."),out,match.length?table(["Source row",...(provider&&!opts.dossier?["Facility source identity","Association"]:[]),...cols,"Details"],body):node("p","notice","No matching source rows in this selected scope."),pager);details.replaceChildren()}
  form.addEventListener("submit",e=>{e.preventDefault();page=1;draw(true)});sec.append(form,result);draw()
 }
+async function ipfExactObservation(p,signal,epoch){
+ const k="catalog-ipf-facility",state=p.state||"",record=p.record||"",source=p.source||"";
+ const back=link("Back to psychiatric facility quality",route("hospital-catalog-quality",{kind:k,state:baseline.manifest.jurisdictions.includes(state)?state:""}),"button secondary");
+ const notice=node("p","notice","This exact psychiatric facility record could not be verified; no other row was substituted.");
+ app.append(pagehead("Discover / CMS psychiatric quality","Exact psychiatric facility source record","A single original CMS program observation. It is not a current compliance finding."),back);
+ if(p.kind!==k||!baseline.manifest.jurisdictions.includes(state)||!/^\d{1,4}$/.test(record)||String(Number(record))!==record||Number(record)<1||Number(record)>catalogCounts[k][0]||!/^([a-f0-9]{64})$/.test(source)){app.append(notice);return}
+ try{
+  const m=await catalogManifest(signal);
+  if(source!==m.sources[k].source_sha256){if(epoch===serial&&!signal.aborted)app.append(notice);return}
+  const by=new Map((await directory("hospital",signal)).map(x=>[x.state+":"+x.ccn,x]));
+  const rows=await catalogRows(m,k,state,signal,by),hit=rows.filter(row=>String(row[0])===record);
+  if(epoch!==serial||signal.aborted)return;
+  if(hit.length!==1){app.append(notice);return}
+  const row=hit[0],sec=catalogDetails(m,k,row,false);sec.id="ipf-exact-source";
+  const provider=row[2].startsWith("matched-")?by.get(catalogKey(m,k,row[1])):null;
+  if(provider)sec.append(providerLink(provider,ipfObservationRoute(m,row)));
+  app.append(sec)
+ }catch(e){if(epoch===serial&&!signal.aborted)app.append(notice)}
+}
 async function catalogResearch(p,signal,epoch){
+ if(Object.hasOwn(p,"record")||Object.hasOwn(p,"source"))return ipfExactObservation(p,signal,epoch);
  const k=p.kind||"catalog-ipf-facility",state=p.state||"",q=p.q||"";need(Object.hasOwn(catalogLabels,k)&&(!state||baseline.manifest.jurisdictions.includes(state))&&q.length<=100,"Invalid ASC/IPF scope");
  app.append(pagehead("Discover / CMS ASC and psychiatric quality","Research ASC and psychiatric quality",catalogScope));
  const form=add(node("form","filterbar"),field("Publisher dataset","kind",k,Object.entries(catalogLabels)),field("Jurisdiction","state",state,stateOpts()),node("button",null,"Open ASC/IPF dataset"));form.addEventListener("submit",e=>{e.preventDefault();set("hospital-catalog-quality",Object.fromEntries(new FormData(form)))});app.append(panel("Choose source dataset",form,node("p","small","National ASC benchmarks are not jurisdiction-filtered; facility and benchmark records remain separate.")));
@@ -6049,21 +6107,47 @@ async function finalCatalogRows(m,k,state,signal,by=new Map(),matchedOnly=false)
 function finalCatalogAssociation(k,g){const a=finalCatalogSpecs[k].association;return a==="hospital"?(g.startsWith("matched-")?"Exact reported CCN/state candidate":"No exact CCN/state candidate; unlinked"):a==="vha"?"VHA source-native identity; unlinked":a==="ccn-only"?"Reported CCN only; no qualified state association":a==="reported-geocode"?"Publisher-reported coordinates; not a verified property or provider link":a==="update"?"Publisher metadata; not facility evidence":"Separate benchmark population"}
 function finalCatalogExport(m,k,rows){const s=m.sources[k],update=finalCatalogSpecs[k].association==="update";csv("facilitysignal-"+k+".csv",[["Source edition","Dataset ID","Source SHA-256","Source ordinal",...s.fields.map(f=>f.field),...(update?s.fields.map(f=>f.field+" — cell disposition"):[])],...rows.map(([o,v])=>[s.edition,s.dataset_id,s.source_sha256,o,...v,...(update?v.map(x=>x===null?"guard_withheld":x===""?"publisher_blank":"published_literal"):[])])])}
 function finalCatalogDetails(m,k,row){const [o,v,g]=row,s=m.sources[k],sec=panel("CMS source record "+o,facts([["Source edition",s.edition],["Dataset ID",s.dataset_id],["Reporting grain",s.grain],["Association",finalCatalogAssociation(k,g)],...(s.withheld_fields.length?[["Withheld original fields",s.withheld_fields.join("; ")]]:[])]),facts([["Source SHA-256",s.source_sha256]]));const fields=table(["Original source field","Published value","Source unit / semantics"],s.fields.map((f,i)=>[f.field,finalCatalogCell(v[i]),f.unit]));fields.classList.add("final-catalog-fields");sec.append(fields,node("p","small","Values and source semantics are reported literals; missing and withheld cells are distinct. No cross-measure or cross-period interpretation is inferred."),button("Export this CMS source record",()=>finalCatalogExport(m,k,[row]),"secondary"));return sec}
+const psiCatalogKind="remaining-psi-precision";
+const psiAvailabilityOptions=[["","All source literals"],["numeric","Numeric literal reported"],["blank","Publisher left the rate blank"],["nonnumeric","Publisher reported nonnumeric text"]];
+function psiCatalogAvailability(v){
+ const text=String(v??"");
+ return !text.trim()?"blank":/^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)$/.test(text.trim())?"numeric":"nonnumeric"
+}
 function finalCatalogTable(sec,m,k,rows,opts={}){
  const s=finalCatalogSpecs[k],src=m.sources[k],identity=s.fields.includes("Facility Name"),search=field("Search all published source fields","final_catalog_q",opts.query||""),sort=field("Sort by original field (literal order)","final_catalog_sort","ordinal",[["ordinal","Publisher row order"],...s.fields.map((f,i)=>["field:"+i,f])]),form=add(node("form","filterbar"),search,sort,node("button",null,"Apply final catalog filters")),result=node("div","panel"),details=node("div","panel");result.id=opts.dossier?"final-catalog-dossier-results-"+k:"final-catalog-research-results";details.classList.add("catalog-row-details","final-catalog-row-details");let page=1;
- function draw(){const q=search.querySelector("input").value.trim().toLowerCase(),mode=sort.querySelector("select").value;let match=rows.filter(([o,v])=>!q||String(o)===q||v.some(x=>x!==null&&x.toLowerCase().includes(q)));if(mode!=="ordinal"){const i=Number(mode.slice(6));need(Number.isInteger(i)&&i>=0&&i<s.fields.length,"Invalid final catalog sort");match=match.slice().sort((a,b)=>String(a[1][i]??"").localeCompare(String(b[1][i]??""))||a[0]-b[0])}
+ const psi=k===psiCatalogKind,measureIds=psi?[...new Set(rows.map(row=>finalCatalogValue(m,k,row[1],"Measure ID")).filter(x=>x))].sort():[];
+ const measure=psi?field("Exact CMS patient safety measure","psi_measure",opts.psiMeasure||"",[["","All measure IDs"],...measureIds.map(x=>[x,x]),...(opts.psiMeasure&&!measureIds.includes(opts.psiMeasure)?[[opts.psiMeasure,opts.psiMeasure+" (not found in this scope)"]]:[])]):null;
+ const rate=psi?field("Reported rate availability","psi_rate",opts.psiRate||"",psiAvailabilityOptions):null;
+ if(psi){form.insertBefore(measure,form.lastElementChild);form.insertBefore(rate,form.lastElementChild)}
+ function draw(){const q=search.querySelector("input").value.trim().toLowerCase(),mode=sort.querySelector("select").value;
+ const chosen=measure?.querySelector("select").value||"",rateMode=rate?.querySelector("select").value||"";
+ let match=rows.filter(([o,v])=>(!q||String(o)===q||v.some(x=>x!==null&&x.toLowerCase().includes(q)))&&(!chosen||finalCatalogValue(m,k,v,"Measure ID")===chosen)&&(!rateMode||psiCatalogAvailability(finalCatalogValue(m,k,v,"Rate"))===rateMode));if(mode!=="ordinal"){const i=Number(mode.slice(6));need(Number.isInteger(i)&&i>=0&&i<s.fields.length,"Invalid final catalog sort");match=match.slice().sort((a,b)=>String(a[1][i]??"").localeCompare(String(b[1][i]??""))||a[0]-b[0])}
  const pages=Math.max(1,Math.ceil(match.length/25));page=Math.min(page,pages);const out=button("Export matching final catalog source records",()=>finalCatalogExport(m,k,match),"secondary");out.disabled=!match.length;
- const cols=s.fields.filter(f=>!identity||!["Facility ID","Facility Name","Address","City/Town","ZIP Code","County/Parish"].includes(f)).slice(0,identity?3:5),body=match.slice((page-1)*25,page*25).map(row=>{const [o,v,g]=row,r=s.association==="hospital"&&g.startsWith("matched-")?opts.by?.get(finalCatalogKey(m,k,v)):null;return [o,...(identity&&!opts.dossier?[r?providerLink(r):finalCatalogValue(m,k,v,"Facility Name"),finalCatalogAssociation(k,g)]:[]),...cols.map(f=>finalCatalogCell(finalCatalogValue(m,k,v,f))),button("View final catalog source row "+o,()=>{details.replaceChildren(finalCatalogDetails(m,k,row));result.append(details);details.scrollIntoView({block:"nearest"})},"secondary compact")]});
+ const cols=psi?["Measure ID","Measure Name","Rate","Footnote","Start Date","End Date"]:s.fields.filter(f=>!identity||!["Facility ID","Facility Name","Address","City/Town","ZIP Code","County/Parish"].includes(f)).slice(0,identity?3:5),body=match.slice((page-1)*25,page*25).map(row=>{const [o,v,g]=row,r=s.association==="hospital"&&g.startsWith("matched-")?opts.by?.get(finalCatalogKey(m,k,v)):null;return [o,...(identity&&!opts.dossier?[r?providerLink(r):finalCatalogValue(m,k,v,"Facility Name"),finalCatalogAssociation(k,g)]:[]),...cols.map(f=>finalCatalogCell(finalCatalogValue(m,k,v,f))),button("View final catalog source row "+o,()=>{details.replaceChildren(finalCatalogDetails(m,k,row));result.append(details);details.scrollIntoView({block:"nearest"})},"secondary compact")]});
  const pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+pages));if(page>1)pager.append(button("Previous",()=>{page--;draw()},"secondary"));if(page<pages)pager.append(button("Next",()=>{page++;draw()},"secondary"));
  result.replaceChildren(node("p","small",n(match.length)+" matching final catalog source records of "+n(rows.length)+"."),out,match.length?table(["Source row",...(identity&&!opts.dossier?["Facility source identity","Association"]:[]),...cols,"Details"],body):node("p","notice","No matching source rows in this selected scope."),pager);details.replaceChildren()}
- form.addEventListener("submit",e=>{e.preventDefault();page=1;draw()});sec.append(form,result);draw()
+ form.addEventListener("submit",e=>{
+  e.preventDefault();page=1;
+  if(psi&&!opts.dossier){
+   const hash=route("hospital-final-catalog",{kind:k,state:opts.state,q:search.querySelector("input").value.trim().slice(0,100),psi_measure:measure.querySelector("select").value,psi_rate:rate.querySelector("select").value});
+   if(hash!==location.hash)history.replaceState(history.state,"",hash);
+  }
+  draw()
+ });
+ if(psi)sec.append(node("p","small","Filter on an exact CMS measure ID and the published rate literal. Nonnumeric text and blanks are not zero and do not establish why no numeric rate was reported. Dates and footnotes remain as published; no current findings or severity are inferred."));
+ sec.append(form,result);draw()
 }
 async function finalCatalogResearch(p,signal,epoch){
- const k=p.kind||"remaining-psi-precision",state=p.state||"",q=p.q||"";need(Object.hasOwn(finalCatalogSpecs,k)&&(!state||baseline.manifest.jurisdictions.includes(state))&&q.length<=100,"Invalid final CMS catalog scope");const s=finalCatalogSpecs[k];
+ const k=p.kind||psiCatalogKind,state=p.state||"",q=p.q||"",psiMeasure=p.psi_measure||"",psiRate=p.psi_rate||"";
+ need(Object.hasOwn(finalCatalogSpecs,k)&&(!state||baseline.manifest.jurisdictions.includes(state))&&q.length<=100,"Invalid final CMS catalog scope");
+ if((psiMeasure||psiRate)&&(k!==psiCatalogKind||psiMeasure.length>50||!psiAvailabilityOptions.some(x=>x[0]===psiRate))){
+  app.append(pagehead("Discover / CMS hospital catalog","Unsupported patient safety filter","No source rows were substituted."),link("Back to patient safety research",route("hospital-final-catalog",{kind:psiCatalogKind}),"button secondary"));return
+ }
+ const s=finalCatalogSpecs[k];
  app.append(pagehead("Discover / CMS hospital catalog","Research hospital catalog sources",finalCatalogScope));
  const form=add(node("form","filterbar"),field("Publisher dataset","kind",k,Object.entries(finalCatalogSpecs).map(([k,v])=>[k,v.label])),field("Jurisdiction","state",state,stateOpts()),node("button",null,"Open CMS catalog dataset"));form.addEventListener("submit",e=>{e.preventDefault();set("hospital-final-catalog",Object.fromEntries(new FormData(form)))});app.append(panel("Choose source dataset",form,node("p","small","Jurisdiction filtering is applied only to source records reporting a state. National benchmarks, CCN-only and update metadata retain their full publisher population.")));
  const m=await finalCatalogManifest(s.family,signal),dirs=s.association==="hospital"?await directory("hospital",signal):[],by=new Map(dirs.map(x=>[x.state+":"+x.ccn,x])),rows=await finalCatalogRows(m,k,state,signal,by);if(epoch!==serial||signal.aborted)return;
- const sec=panel(s.label,facts([["Complete source population",n(s.rows)],["Published source fields",s.fields.length],["Source edition",m.sources[k].edition],["Dataset ID",s.id],["Reporting grain",m.sources[k].grain],...(s.withheld.length?[["Withheld original fields",s.withheld.join("; ")]]:[]),...(s.association==="update"?[["Guard-withheld metadata cells","90 (18 location, 72 filename)"],["Source blank locations",1]]:[])]));app.append(sec);finalCatalogTable(sec,m,k,rows,{query:q,by})
+ const sec=panel(s.label,facts([["Complete source population",n(s.rows)],["Published source fields",s.fields.length],["Source edition",m.sources[k].edition],["Dataset ID",s.id],["Reporting grain",m.sources[k].grain],...(s.withheld.length?[["Withheld original fields",s.withheld.join("; ")]]:[]),...(s.association==="update"?[["Guard-withheld metadata cells","90 (18 location, 72 filename)"],["Source blank locations",1]]:[])]));app.append(sec);finalCatalogTable(sec,m,k,rows,{query:q,by,state,psiMeasure,psiRate})
 }
 async function appendFinalCatalog(r,signal,epoch){
  if(r.source!=="hospital")return;const sec=panel("CMS patient safety precision and episode spending",node("p","loading","Checking verified source rows…"));sec.id="hospital-final-catalog";app.append(sec);
