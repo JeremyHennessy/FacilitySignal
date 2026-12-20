@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-20 · ICF-IID source-native survey timeline
+
+A new review candidate groups the existing pinned CMS FS-031 rows by exact event ID and date for one source identifier. Clients can scan the chronology, open exact groups and export the full dated list without treating memo rows as deficiencies. The 05G022 fixture reconciled 181 groups from 251 rows at seven Chrome widths. [Verified behavior and release limits](../research/icf-retained-survey-timeline-20261220.md). Nothing deployed or newly admitted.
+
 ## 2026-12-17 · Facility profile topics and infection control
 
 #765 merged at 316ab1db12b862553b6cd546ab78215c145f8eff after checks 50109913199 and 50109913326 passed. Protected deployment 50116239703 must finish before any further main change. #764 served the cooling-tower work and passed focused seven-width checks. Its full live jobs stopped on an Ohio 503, then on an unmatched or ambiguous hospital row-count assertion. Focused public Ohio and hospital checks passed separately. The second failure's cause is unknown. Preserve the accepted #761 recovery point.

@@ -1,0 +1,90 @@
+{
+  "tested_commit": "449e26f7205606674a862fa28361677a403e8013",
+  "base": "eeffe3b846d93abdf499d26bb8611025989f4524",
+  "browser": {
+    "results": [
+      {
+        "width": 390,
+        "groups": 181,
+        "rawRows": 251,
+        "excluded": 0,
+        "rowsInTwoGroups": 8,
+        "history": true,
+        "wrongEdition": true,
+        "missingShard": true
+      },
+      {
+        "width": 768,
+        "groups": 181,
+        "rawRows": 251,
+        "excluded": 0,
+        "rowsInTwoGroups": 8,
+        "history": true,
+        "wrongEdition": true,
+        "missingShard": true
+      },
+      {
+        "width": 1024,
+        "groups": 181,
+        "rawRows": 251,
+        "excluded": 0,
+        "rowsInTwoGroups": 8,
+        "history": true,
+        "wrongEdition": true,
+        "missingShard": true
+      },
+      {
+        "width": 1440,
+        "groups": 181,
+        "rawRows": 251,
+        "excluded": 0,
+        "rowsInTwoGroups": 8,
+        "history": true,
+        "wrongEdition": true,
+        "missingShard": true
+      },
+      {
+        "width": 1920,
+        "groups": 181,
+        "rawRows": 251,
+        "excluded": 0,
+        "rowsInTwoGroups": 8,
+        "history": true,
+        "wrongEdition": true,
+        "missingShard": true
+      },
+      {
+        "width": 2560,
+        "groups": 181,
+        "rawRows": 251,
+        "excluded": 0,
+        "rowsInTwoGroups": 8,
+        "history": true,
+        "wrongEdition": true,
+        "missingShard": true
+      },
+      {
+        "width": 3440,
+        "groups": 181,
+        "rawRows": 251,
+        "excluded": 0,
+        "rowsInTwoGroups": 8,
+        "history": true,
+        "wrongEdition": true,
+        "missingShard": true
+      }
+    ],
+    "assets": {
+      "product/client.css": "8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844",
+      "product/index.html": "f410a67cb2d1bd18f24fd059c8151a29c4aa93b478b6044139e0aeee8d33b5df",
+      "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+      "product/product.js": "7e59daa87845560df4dd57931c058231ea445ca4671e342a6bdeae2585a86a8e"
+    },
+    "chrome": "159.0.8154.108",
+    "ccn": "05G022",
+    "manifestSha": "4f056c74aee5d710400dda02cff06c3350f48fa571c883431c9249439d09afe5",
+    "edition": "4522aff6cf8242a7315814d1629c58729c2a17971038b51a3e717780ca8e4dda",
+    "shard": "2511d76287d67f889b560d78343b7cc0855a37e474f112a6cd721d9d698afcbd"
+  },
+  "public_promotion": false
+}

@@ -1,4 +1,14 @@
 {
+  "icf_retained_survey_timeline_20261220": {
+    "tested_commit": "449e26f7205606674a862fa28361677a403e8013",
+    "source_sha256": "4522aff6cf8242a7315814d1629c58729c2a17971038b51a3e717780ca8e4dda",
+    "source_id": "FS-031",
+    "fixture": "05G022",
+    "groups": 181,
+    "rows": 251,
+    "public_promotion": false,
+    "report": "research/icf-retained-survey-timeline-20261220.md"
+  },
   "profile_topics_20261217": {
     "base": "316ab1db12b862553b6cd546ab78215c145f8eff",
     "guard": 50116239703,
