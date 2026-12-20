@@ -1,0 +1,58 @@
+
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const assert=require('node:assert/strict'),{createHash}=require('node:crypto');
+const ref="1d070f92dd0de110db9b6a08b5ecdbe1515a0c3b", pins={"product/index.html":"2cb75d2f057b3ae6ab7d0bf1f4602b4066c88b97","product/product.js":"b508a068b9e3f56553d8df29357e77beb02ebcd0","product/product.css":"8d928d6f977fd942e991ef088c6884f85d0d84f0","product/client.css":"ff33e9ef7ff978d8e445a7191137f0c66f81f95d"};
+const base='http://localhost:8120/FacilitySignal/', raw='https://raw.githubusercontent.com/JeremyHennessy/FacilitySignal/'+ref+'/', live='https://jeremyhennessy.github.io/FacilitySignal/';
+const sha=b=>createHash('sha256').update(b).digest('hex'), git=b=>createHash('sha1').update(Buffer.from('blob '+b.length+'\0')).update(b).digest('hex');
+const em='web/cms-qcor-emtala/', manifestSha='3f031da1b74a89b68b8c234f8833fe80f9010e4ed21cc60d96f2288778757713';
+const cached=new Map(), file=(u)=>{if(!cached.has(u))cached.set(u,(async()=>{const r=await fetch(u,{signal:AbortSignal.timeout(20000)});return {status:r.status,body:Buffer.from(await r.arrayBuffer())}})());return cached.get(u)};
+function parse(s){let out=[],row=[],v='',inQ=false;for(let i=0;i<s.length;i++){const c=s[i];if(c==='"'){if(inQ&&s[i+1]==='"'){v+='"';i++}else inQ=!inQ}else if(!inQ&&c===','){row.push(v);v=''}else if(!inQ&&c==='\n'){row.push(v.replace(/\r$/,''));out.push(row);row=[];v=''}else if(!inQ&&c==='\r'&&s[i+1]==='\n'){}else v+=c}assert(!inQ&&row.length===0&&!v);return out}
+
+const cases=[{"source":"hospital","edition":"48691c4574b372eed3dd50b17b75b04cbeb48b4c1e03f4789d57c4ce8554e3d5.b4aa66f4d1d3022a2edef36ef2c971ca6b5f042f04166fd405e9b59f3faf11d4.6a4aacb73dfd4fb9e1e4c7036869fc4e56b7981206c2ab7bafc38a98993a1b36","rows":["AZ:030030:817892","AZ:030094:817798"],"report":"817892","sourceSelector":"#hospital-finding-record","finding":"hospital-finding","latest":"7343","latestLabel":"Memo row 7343","counts":[["1","0","1","0"],["0","0","0","0"]],"start":"2024-04-01","end":"2025-03-31"},{"source":"nursing","edition":"fb710c1ad8d8bdc94f0d42717c91b2a5ad7285bcb1cb6e2de9055faf5de3035f.f3d7547a84713553d25f863c07eb4e00ac8561d8e84a69b83c1762794ca4ffc7","rows":["AZ:035070:1421179","AZ:035083:1421187"],"report":"1421179","finding":"nursing-finding","latest":"6","latestLabel":"Health F0600","counts":[["8","4"],null],"start":"2024-01-01","end":"2024-12-31"}];
+
+(async()=>{
+const v={}; for(const [p,h] of Object.entries(pins)){const r=await file(raw+p);assert.equal(r.status,200,p);assert.equal(git(r.body),h,p);v[p]=sha(r.body)}
+const b=await chromium.launch({...(process.env.BROWSER_EXECUTABLE ? {executablePath:process.env.BROWSER_EXECUTABLE} : {}),chromiumSandbox:true});
+try{const evidence=[];
+for(const width of [390,768,1024,1440,1920,2560,3440]){
+const ctx=await b.newContext({viewport:{width,height:900},acceptDownloads:true});
+try{
+ const page=await ctx.newPage(),errors=[],failed=[];page.on('pageerror',e=>errors.push(String(e)));
+ await ctx.route('**/*',async route=>{const u=new URL(route.request().url());const p=u.pathname.replace(/^\/FacilitySignal\//,'').replace(/^product\/$/,'product/index.html');
+ if(u.origin!=='http://localhost:8120'||!u.pathname.startsWith('/FacilitySignal/')||(!pins[p]&&!p.startsWith('web/'))){await route.abort();return}
+ try{const f=await file((pins[p]?raw:live)+p);if(f.status!==200)failed.push([p,f.status]);await route.fulfill({status:f.status,body:f.body,contentType:p.endsWith('.js')?'application/javascript':p.endsWith('.css')?'text/css':p.endsWith('.json')?'application/json':'text/html'})}
+ catch(e){failed.push([p,String(e)]);await route.abort()}
+ });
+ const ready=s=>page.locator('main[data-ready="'+s+'"]').waitFor({state:'visible',timeout:22000});
+ for(const f of cases){
+ const hash='#fiscal-evidence?'+new URLSearchParams({source:f.source,edition:f.edition,reports:f.rows.join('|')});
+ await page.goto(base+'product/?utm_source=fiscal_qa'+hash);try{await ready('fiscal-evidence')}catch(e){throw Error((await page.locator('main').innerText()).slice(0,950)+' failures '+JSON.stringify(failed)+' '+e)}
+ const table=page.locator('#public-fiscal-regulatory[data-ready=true]');await table.waitFor({timeout:22000});
+ const reportRows=page.locator('#public-fiscal-exact-reports tbody tr'), regulatory=table.locator('tbody tr');assert.equal(await reportRows.count(),2);assert.equal(await regulatory.count(),2);
+ const p=page.getByLabel('Exact public comparison link');const link=new URL(await p.inputValue());assert.equal(link.search,'');assert.equal(link.hash,hash);
+ const cells=await regulatory.first().locator('td').allTextContents();assert.deepEqual(cells.slice(3,-1),f.counts[0]);assert(cells.at(-1).includes(f.latestLabel));
+ if(f.counts[1])assert.deepEqual((await regulatory.last().locator('td').allTextContents()).slice(3,-1),f.counts[1]);
+ const csvPromise=page.waitForEvent('download',{timeout:10000});await table.getByRole('button',{name:'Export fiscal-period regulatory context CSV',exact:true}).click();const csv=parse(require('node:fs').readFileSync(await (await csvPromise).path(),'utf8')), hdr=csv.shift();
+ assert.equal(csv.length,2);const at=k=>{const i=hdr.indexOf(k);assert(i>=0,k);return i};
+ for(let i=0;i<csv.length;i++){const row=csv[i], [state,ccn,key]=f.rows[i].split(':');assert.equal(row[at('state')],state);assert.equal(row[at('ccn')],ccn);assert.equal(row[at('report_key')],key);assert.equal(row[at('period_begin')],f.start);assert.equal(row[at('period_end')],f.end);
+ const u=new URL(row[at('exact_report_url')]);assert.equal(u.search,'');assert.equal(new URLSearchParams(u.hash.split('?')[1]).get('return'),hash);
+ }
+ const origLink=new URL(csv[0][at('latest_exact_row')]);assert.equal(origLink.search,'');const origArgs=new URLSearchParams(origLink.hash.split('?')[1]);assert.equal(origArgs.get(f.source==='hospital'?'ordinal':'position'),f.latest);assert.equal(origArgs.get('fiscal_return'),hash);
+ if(f.source==='hospital'){assert.equal(csv[0][at('latest_source_date')],'2025-01-07');assert.equal(csv[1][at('latest_exact_row')],'');assert.equal(csv[1][at('retained_evidence_state')],'no_rows_in_period')}
+ else {assert.equal(csv[0][at('latest_source_date')],'2024-06-14');assert.equal(csv[1][at('latest_source_date')],'2024-12-31')}
+ await regulatory.first().getByRole('link',{name:f.latestLabel,exact:false}).click();await ready(f.finding);
+ if(f.source==='hospital')assert((await page.locator('main').innerText()).match(/not a deficiency/i));
+ const reportBack=page.getByRole('link',{name:'Back to cost report '+f.report,exact:true});await reportBack.click();await ready('historical-report');
+ const returnLink=page.locator('main a').filter({hasText:/back to (the )?(exact |fiscal |report |public )*(comparison|results|list)/i});
+ const direct=page.locator('main a').and(page.locator('a[href='+JSON.stringify(hash)+']'));
+ assert((await direct.count())>0,'missing selected fiscal comparison return '+await returnLink.allTextContents());
+ await direct.first().click();await ready('fiscal-evidence');await table.waitFor();assert.equal(new URL(page.url()).hash,hash);
+ if(width===390||width===1440){await page.goto(base+'product/'+hash.replace(encodeURIComponent(f.edition),'0'.repeat(f.edition.length)));await ready('error');assert.equal(await table.count(),0)}
+ evidence.push([width,f.source,csv.map(r=>r[at('latest_source_date')]),csv.map(r=>r[at('retained_evidence_state')])]);console.log(JSON.stringify(evidence.at(-1)))
+ }
+ assert.deepEqual(errors,[]);
+} finally {await ctx.close()}
+}
+console.log(JSON.stringify({verified:true,ref,chrome:b.version(),assets:v,journeys:evidence.length,source:'candidate product assets; all hashed data fetched read-only from verified public production'}));
+}finally{await b.close()}
+})().catch(e=>{console.error(e.stack);process.exitCode=1});

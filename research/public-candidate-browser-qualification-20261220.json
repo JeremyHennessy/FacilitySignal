@@ -1,0 +1,290 @@
+{
+  "disposition": "targeted_candidate_browser_pass_not_full_gate",
+  "observed_utc": "2026-12-20T19:56:39.877Z",
+  "main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+  "last_verified_release": "f4bc59c12181a548c30cb47f88a623b2c3e4ec36",
+  "reserved_restore_run": "50148797391",
+  "browser": "159.0.8154.108",
+  "emtala": {
+    "summary": {
+      "complete": true,
+      "ref": "430ab4acf235a0aa81be50ef648482eea5a6d872",
+      "chrome": "159.0.8154.108",
+      "verified": {
+        "product/index.html": "2715826955cc710d830a5962ae95befd7ed1209dba88e16010881318cf5cd602",
+        "product/product.js": "9bb17e7544a8cb565bc9343118aa68032448885580f6b7284b8729e7a0a351b8",
+        "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+        "product/client.css": "8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844"
+      },
+      "manifestSha": "3f031da1b74a89b68b8c234f8833fe80f9010e4ed21cc60d96f2288778757713",
+      "groups": [
+        2206,
+        2207,
+        2208
+      ],
+      "widths": [
+        768,
+        390,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "networkScope": "exact pinned product and EMTALA assets, other requested data GET from unchanged public production"
+    },
+    "cases": [
+      {
+        "width": 768,
+        "group": 3,
+        "ordinal": 2208,
+        "recoveredDossier": true,
+        "untaggedExport": true,
+        "pageErrors": 0,
+        "relatedFailures": []
+      },
+      {
+        "width": 390,
+        "group": 3,
+        "ordinal": 2208,
+        "recoveredDossier": true,
+        "untaggedExport": true,
+        "pageErrors": 0,
+        "relatedFailures": []
+      },
+      {
+        "width": 1024,
+        "group": 3,
+        "ordinal": 2208,
+        "recoveredDossier": true,
+        "untaggedExport": true,
+        "pageErrors": 0,
+        "relatedFailures": []
+      },
+      {
+        "width": 1440,
+        "group": 3,
+        "ordinal": 2208,
+        "recoveredDossier": true,
+        "untaggedExport": true,
+        "pageErrors": 0,
+        "relatedFailures": []
+      },
+      {
+        "width": 1920,
+        "group": 3,
+        "ordinal": 2208,
+        "recoveredDossier": true,
+        "untaggedExport": true,
+        "pageErrors": 0,
+        "relatedFailures": []
+      },
+      {
+        "width": 2560,
+        "group": 3,
+        "ordinal": 2208,
+        "recoveredDossier": true,
+        "untaggedExport": true,
+        "pageErrors": 0,
+        "relatedFailures": []
+      },
+      {
+        "width": 3440,
+        "group": 3,
+        "ordinal": 2208,
+        "recoveredDossier": true,
+        "untaggedExport": true,
+        "pageErrors": 0,
+        "relatedFailures": []
+      }
+    ]
+  },
+  "fiscal": {
+    "summary": {
+      "verified": true,
+      "ref": "1d070f92dd0de110db9b6a08b5ecdbe1515a0c3b",
+      "chrome": "159.0.8154.108",
+      "assets": {
+        "product/index.html": "254e783e311d489a6f42a27f367f4d521a37c641c5bc24b5620837cddab6087d",
+        "product/product.js": "fcbd066129275e3ee95b954a2b84bea3e731a69b1bf59576e1a70b8b65ee8fce",
+        "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+        "product/client.css": "8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844"
+      },
+      "journeys": 14,
+      "source": "candidate product assets; all hashed data fetched read-only from verified public production"
+    },
+    "cases": [
+      [
+        390,
+        "hospital",
+        [
+          "2025-01-07",
+          ""
+        ],
+        [
+          "rows_in_period",
+          "no_rows_in_period"
+        ]
+      ],
+      [
+        390,
+        "nursing",
+        [
+          "2024-06-14",
+          "2024-12-31"
+        ],
+        [
+          "rows_in_period",
+          "rows_in_period"
+        ]
+      ],
+      [
+        768,
+        "hospital",
+        [
+          "2025-01-07",
+          ""
+        ],
+        [
+          "rows_in_period",
+          "no_rows_in_period"
+        ]
+      ],
+      [
+        768,
+        "nursing",
+        [
+          "2024-06-14",
+          "2024-12-31"
+        ],
+        [
+          "rows_in_period",
+          "rows_in_period"
+        ]
+      ],
+      [
+        1024,
+        "hospital",
+        [
+          "2025-01-07",
+          ""
+        ],
+        [
+          "rows_in_period",
+          "no_rows_in_period"
+        ]
+      ],
+      [
+        1024,
+        "nursing",
+        [
+          "2024-06-14",
+          "2024-12-31"
+        ],
+        [
+          "rows_in_period",
+          "rows_in_period"
+        ]
+      ],
+      [
+        1440,
+        "hospital",
+        [
+          "2025-01-07",
+          ""
+        ],
+        [
+          "rows_in_period",
+          "no_rows_in_period"
+        ]
+      ],
+      [
+        1440,
+        "nursing",
+        [
+          "2024-06-14",
+          "2024-12-31"
+        ],
+        [
+          "rows_in_period",
+          "rows_in_period"
+        ]
+      ],
+      [
+        1920,
+        "hospital",
+        [
+          "2025-01-07",
+          ""
+        ],
+        [
+          "rows_in_period",
+          "no_rows_in_period"
+        ]
+      ],
+      [
+        1920,
+        "nursing",
+        [
+          "2024-06-14",
+          "2024-12-31"
+        ],
+        [
+          "rows_in_period",
+          "rows_in_period"
+        ]
+      ],
+      [
+        2560,
+        "hospital",
+        [
+          "2025-01-07",
+          ""
+        ],
+        [
+          "rows_in_period",
+          "no_rows_in_period"
+        ]
+      ],
+      [
+        2560,
+        "nursing",
+        [
+          "2024-06-14",
+          "2024-12-31"
+        ],
+        [
+          "rows_in_period",
+          "rows_in_period"
+        ]
+      ],
+      [
+        3440,
+        "hospital",
+        [
+          "2025-01-07",
+          ""
+        ],
+        [
+          "rows_in_period",
+          "no_rows_in_period"
+        ]
+      ],
+      [
+        3440,
+        "nursing",
+        [
+          "2024-06-14",
+          "2024-12-31"
+        ],
+        [
+          "rows_in_period",
+          "rows_in_period"
+        ]
+      ]
+    ]
+  },
+  "production_mutated": false,
+  "azure_mutated": false,
+  "release_invoked": false
+}
