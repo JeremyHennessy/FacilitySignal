@@ -991,7 +991,7 @@ function hospitalFiscalMatrix(items,evidence){
   need(!seen.has(x.report_key)&&values.length===fields.length&&values.every(v=>v===null||Number.isSafeInteger(v)),"Incomplete or duplicate fiscal report");
   seen.add(x.report_key);
   const href=route("historical-report",{source:r.source,state:r.state,ccn:r.ccn,report:x.report_key});
-  return [r.ccn,r.state,r.name,x.report_key,x.period_begin,x.period_end,...values,new URL(href,location.href).href,hospitalFiscalPin.sha,hospitalDetailPin.sha,"CMS FY2024. Blank amounts are unknown. Measures may overlap. Compare identical fiscal dates only. See the report for definitions and worksheets."]
+  return [r.ccn,r.state,r.name,x.report_key,x.period_begin,x.period_end,...values,new URL(href,location.origin+location.pathname).href,hospitalFiscalPin.sha,hospitalDetailPin.sha,"CMS FY2024. Blank amounts are unknown. Measures may overlap. Compare identical fiscal dates only. See the report for definitions and worksheets."]
  })]
 }
 function hospitalFinancialCSV(items,evidence,indices){
