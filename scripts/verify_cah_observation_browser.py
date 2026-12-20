@@ -78,6 +78,22 @@ def main():
             sec.get_by_role("link",name="Open containing CAH survey group").click()
             expect(sec.get_by_role("heading",name="Exact reported CAH survey",exact=True)).to_be_visible()
             expect(sec.get_by_role("link",name="Open exact CAH observation 318")).to_be_visible()
+            group_ref=f"cah-regulatory?state=CA&ccn=051303&event=C22E21&date=2014-02-13&edition={EDITION}"
+            page.goto(url("utm_source=cah_acceptance",group_ref),wait_until="domcontentloaded")
+            history=page.locator("#cah-earlier-tag-history")
+            selector=history.get_by_role("combobox",name="Tag and tag type in this survey group")
+            selector.select_option(label="K0018 · standard")
+            group=history.get_by_role("row").filter(has_text="2J7421")
+            expect(group.get_by_role("link",name="2J7421",exact=True)).to_be_visible()
+            for ordinal in (2859,2860):
+                cited=group.get_by_role("link",name=f"Open exact earlier CAH observation {ordinal}",exact=True)
+                expect(cited).to_be_visible()
+                cited.click()
+                expect(sec.get_by_role("heading",name=f"Exact CAH observation {ordinal}")).to_be_visible()
+                assert parse_qs(urlsplit(page.url).fragment.split("?",1)[1])["shard"]==["CA"]
+                page.go_back()
+                expect(cited).to_be_visible()
+                assert selector.locator("option:checked").inner_text()=="K0018 · standard"
             context.close()
         browser.close()
     print("CAH_OBSERVATION_BROWSER_PASS",WIDTHS)

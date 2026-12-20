@@ -21,7 +21,7 @@ const getParams=x=>new URLSearchParams(x.slice(x.indexOf('?')+1));
 const tags=(v,t)=>Array.isArray(v)?v.flatMap(w=>tags(w,t)):!v||typeof v!=='object'?[]:[...(v.tag===t?[v]:[]),...tags(v.children??v.rows??[],t)];
 let checks=0,rows=0,unmatched=0,memo=0; const keys=new Set(), ordinals=new Set(), links=new Set();
 function eq(a,b){if(JSON.stringify(a)!==JSON.stringify(b))throw Error(JSON.stringify([a,b]).slice(0,410));checks++}
-const boot=(hash='#cah-regulatory')=>{
+const boot=(hash='#cah-regulatory',cached=null)=>{
  const node=(tag,cls,value)=>({tag,cls,value,children:[],dataset:{},style:{},append(...v){this.children.push(...v)},replaceChildren(...v){this.children=v},setAttribute(k,v){this[k]=v},addEventListener(k,v){this[k]=v}});
  const add=(x,...v)=>{x.append(...v);return x},app=node('main'),out=[],calls=[];
  const location={hash,origin:'https://jeremyhennessy.github.io',pathname:'/FacilitySignal/product/',search:'?utm_source=test'};
@@ -33,12 +33,12 @@ const boot=(hash='#cah-regulatory')=>{
   exactObjectKeys:(x,y)=>JSON.stringify(Object.keys(x).sort())===JSON.stringify([...y].sort()),
   extensionQcorKey:(sid,c)=>sid==='FS-023'&&/^[A-Z0-9]{6}$/.test(c),
   fiscalDate:s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&new Date(s).toISOString().slice(0,10)===s,
-  directory:async()=>dir, serial:1, history:{state:null},csv:(filename,rows)=>out.push({filename,rows}),
+  directory:async()=>dir, serial:1, history:{state:cached?{facilitySignalCahEarlierTag:cached}:null},csv:(filename,rows)=>out.push({filename,rows}),
   field:(label,_,value)=>{const v=node('input',null,value);return {tag:'label',value,querySelector:()=>v}},
   exact:async(path,digest)=>{calls.push(path);if(path==='cms-qcor-cah/manifest.json'&&digest===pin)return M;
     const st=path.split('/').at(-1).slice(0,2);if(digest===M.shards[st]?.sha256&&byState[st])return byState[st];throw Error('Unavailable verified fixture')}
  };
- return {...new Function(...Object.keys(ctx),route+'\n'+code+'\nreturn {cahResearch,cahObservationRef,cahObservationHref,cahExportObservations,cahSurveyRowRef,cahManifest,cahLoadRows}')(...Object.values(ctx)),app,out,calls};
+ return {...new Function(...Object.keys(ctx),route+'\n'+code+'\nreturn {cahResearch,cahObservationRef,cahObservationHref,cahExportObservations,cahSurveyRowRef,cahManifest,cahLoadRows,cahEarlierGroupRows,cahEarlierCitationPanel}')(...Object.values(ctx)),app,out,calls};
 };
 const A=boot(),m=await A.cahManifest({}),sample=await A.cahLoadRows(m,states,{});
 for(const x of sample){
@@ -88,4 +88,67 @@ function routeFromGroup(g){return '#cah-regulatory?'+new URLSearchParams(g)}
 const old=boot(oldGroup);await old.cahResearch(q(oldGroup),{},1);
 eq(old.app.children.find(x=>x.id==='cah-history').dataset.ready,'true');
 eq(tags(old.app,'a').some(x=>x['aria-label']?.startsWith('Open exact CAH observation ')),true);
-console.log(JSON.stringify({checks,rows,jurisdictions:states.length,unmatched,memo,exactDetails:controls.length}));
+
+const chrono=boot('#cah-regulatory',{tag:'K0018',kind:'standard'});
+let extraLinks=0,rowMatches=0,groupMatches=0;
+for(const st of states){
+ const byProvider=new Map();
+ for(const x of byState[st].rows){
+   if(!byProvider.has(x[1]))byProvider.set(x[1],[]);
+   byProvider.get(x[1]).push(x);
+ }
+ for(const providerRows of byProvider.values()){
+  const reference=new Map();
+  const eligible=x=>x[11]==='nonmemo_tag'&&/^[A-Z][0-9]{4}$/.test(x[8])&&['standard','condition'].includes(x[9])&&x[5]==='qualified_postal_code';
+  for(const x of providerRows.filter(eligible)){
+    const tag=x[8]+':'+x[9],id=x[2]+':'+x[3];
+    if(!reference.has(tag))reference.set(tag,new Map);
+    const events=reference.get(tag);
+    if(!events.has(id))events.set(id,[]);
+    events.get(id).push(x)
+  }
+  const anchors=new Map();
+  for(const options of reference.values())for(const [key,rs] of options)anchors.set(key,rs[0]);
+  for(const [anchorKey,x] of anchors){
+    const ref=A.cahSurveyRowRef(x),got=chrono.cahEarlierGroupRows(providerRows,ref);
+    const expected=[...reference].filter(([kind,events])=>events.has(anchorKey)).sort(([a],[b])=>a.localeCompare(b));
+    eq(got.length,expected.length);
+    for(const [j,[kind,events]] of expected.entries()){
+       const groups=[...events.values()].filter(rs=>rs[0][3]<x[3]).sort((a,b)=>b[0][3].localeCompare(a[0][3])||a[0][2].localeCompare(b[0][2]));
+       const read=got[j];eq(read.tag+':'+read.kind,kind);eq(read.groups.length,groups.length);
+       for(const [i,sourceRows] of groups.entries()){
+         const g=read.groups[i];
+         eq(g.rows,sourceRows);eq(g.ref,A.cahSurveyRowRef(sourceRows[0]));
+         ++groupMatches;rowMatches+=sourceRows.length;
+       }
+    }
+  }
+ }
+}
+const anchor=byState.CA.rows.find(x=>x[0]===2822);
+const anchorRef=chrono.cahSurveyRowRef(anchor);
+const focused=boot(routeFromGroup(anchorRef),{scope:JSON.stringify(['state','ccn','event','date','edition'].map(k=>anchorRef[k])),tag:'K0018',kind:'standard'});
+const pane=focused.cahEarlierCitationPanel(m,anchorRef,byState.CA.rows);
+const tableView=tags(pane,'table')[0];
+eq(tableView.header,['Earlier reported date','Reported survey key','Matching source rows','Source observations']);
+const exactGroup=tableView.rows.find(x=>x[1].value==='2J7421');
+eq(exactGroup[0],'2012-04-19');
+eq(exactGroup[2],'2');
+const detailLinks=exactGroup[3].children.flat();
+eq(detailLinks.map(a=>a['aria-label']),['Open exact earlier CAH observation 2859','Open exact earlier CAH observation 2860']);
+eq(detailLinks.map(a=>q(a.href).row),['2859','2860']);
+eq(detailLinks.map(a=>q(a.href).sha),[source,source]);
+const action=tags(pane,'button').find(x=>x.value==='Export earlier matching CAH rows');
+action.fn();const exp=focused.out[0].rows;
+eq(exp[0].at(-1),'exact_observation_url');
+for(const link of detailLinks){
+ const ordinal=Number(q(link.href).row);
+ const csv=exp.find(row=>row[5]===ordinal);
+ eq(csv.at(-1),'https://jeremyhennessy.github.io/FacilitySignal/product/'+link.href);
+ const t=boot(link.href);await t.cahResearch(q(link.href),{},1);
+ const sec=t.app.children.find(x=>x.id==='cah-history');
+ eq(sec.dataset.ready,'true');
+ eq(tags(sec,'table')[0].rows[0][1],String(ordinal));extraLinks++;
+}
+
+console.log(JSON.stringify({checks,rows,jurisdictions:states.length,unmatched,memo,exactDetails:controls.length,extraLinks,rowMatches,groupMatches}));

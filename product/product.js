@@ -4303,7 +4303,7 @@ function cahEarlierGroupRows(stateRows,anchor){
 }
 function cahEarlierCitationPanel(m,anchor,stateRows){
  const choices=cahEarlierGroupRows(stateRows,anchor),sec=panel("Earlier CAH observations with this reported tag",
-  node("p","small","Only earlier dates in this retained CAH edition, matching the same reported CCN, jurisdiction, tag and tag type. Each link opens the cited survey key. A matching tag does not establish a repeat violation, correction status or current compliance."));
+  node("p","small","Only earlier dates in this retained CAH edition, matching the same reported CCN, jurisdiction, tag and tag type. Open the reported survey group or an exact source row. A matching tag does not establish a repeat violation, correction status or current compliance."));
  sec.id="cah-earlier-tag-history";
  if(!choices.length){sec.append(node("p","notice","No eligible non-memo tag is reported in this survey group."));return sec}
  // Keep the analyst's selection on this Back/Forward entry without changing source URLs.
@@ -4324,7 +4324,14 @@ function cahEarlierCitationPanel(m,anchor,stateRows){
    ...rows.map(x=>[m.source.source_id,m.source.source_sha256,m.source.source_capture,anchor.event,anchor.date,...x,cahObservationUrl(x)])
   ]),"secondary");
   view.replaceChildren(facts([["Earlier reported dates",n(dates.size)],["Earlier reported survey keys",n(choice.groups.length)],["Matching source rows",n(rows.length)]]),spreadsheet,
-   table(["Earlier reported date","Reported survey key","Matching source rows"],choice.groups.map(g=>[g.ref.date,link(g.ref.event,route("cah-regulatory",g.ref)),n(g.rows.length)])));
+   table(["Earlier reported date","Reported survey key","Matching source rows","Source observations"],choice.groups.map(g=>[
+    g.ref.date,link(g.ref.event,route("cah-regulatory",g.ref)),n(g.rows.length),
+    add(node("div","toolbar"),[...g.rows].sort((a,b)=>a[0]-b[0]).map(x=>{
+     const a=link(String(x[0]),cahObservationHref(x));
+     a.setAttribute("aria-label","Open exact earlier CAH observation "+x[0]);
+     return a
+    }))
+   ])));
  };
  select.addEventListener("change",()=>{
   const choice=choices[Number(select.value)];
