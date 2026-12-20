@@ -1,4 +1,14 @@
 {
+  "patient_safety_rate_coverage_20261220": {
+    "tested_commit": "b42592e2b838f2c9fa7ebe7be1b6072bcc0580c4",
+    "source_sha256": "238b483415f7d947d111ef8b6e82ad337863c3623908de589aef63da2eecd7d6",
+    "fixture": "AZ PSI_03",
+    "numeric": 63,
+    "nonnumeric": 24,
+    "blank": 0,
+    "public_promotion": false,
+    "report": "research/patient-safety-rate-coverage-20261220.md"
+  },
   "profile_topics_20261217": {
     "base": "316ab1db12b862553b6cd546ab78215c145f8eff",
     "guard": 50116239703,

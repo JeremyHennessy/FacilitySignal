@@ -1,0 +1,82 @@
+{
+  "tested_commit": "b42592e2b838f2c9fa7ebe7be1b6072bcc0580c4",
+  "base": "eeffe3b846d93abdf499d26bb8611025989f4524",
+  "verification": {
+    "results": [
+      {
+        "width": 390,
+        "numeric": 63,
+        "nonnumeric": 24,
+        "blank": 0,
+        "fields": 13,
+        "reload": true,
+        "invalidRefused": true
+      },
+      {
+        "width": 768,
+        "numeric": 63,
+        "nonnumeric": 24,
+        "blank": 0,
+        "fields": 13,
+        "reload": true,
+        "invalidRefused": true
+      },
+      {
+        "width": 1024,
+        "numeric": 63,
+        "nonnumeric": 24,
+        "blank": 0,
+        "fields": 13,
+        "reload": true,
+        "invalidRefused": true
+      },
+      {
+        "width": 1440,
+        "numeric": 63,
+        "nonnumeric": 24,
+        "blank": 0,
+        "fields": 13,
+        "reload": true,
+        "invalidRefused": true
+      },
+      {
+        "width": 1920,
+        "numeric": 63,
+        "nonnumeric": 24,
+        "blank": 0,
+        "fields": 13,
+        "reload": true,
+        "invalidRefused": true
+      },
+      {
+        "width": 2560,
+        "numeric": 63,
+        "nonnumeric": 24,
+        "blank": 0,
+        "fields": 13,
+        "reload": true,
+        "invalidRefused": true
+      },
+      {
+        "width": 3440,
+        "numeric": 63,
+        "nonnumeric": 24,
+        "blank": 0,
+        "fields": 13,
+        "reload": true,
+        "invalidRefused": true
+      }
+    ],
+    "chrome": "159.0.8154.108",
+    "assets": {
+      "product/client.css": "8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844",
+      "product/index.html": "21f9cc95afdbba5b70b5a5f5ea6e0be1b4161c759aac8148e7097a6b4e8e6e89",
+      "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+      "product/product.js": "9142e93b398e2b0587d11edde7b1f73203c4704e3de43877585afa2687afa18c"
+    },
+    "edition": "238b483415f7d947d111ef8b6e82ad337863c3623908de589aef63da2eecd7d6",
+    "shard": "bf9d96f4993c8ae533337d07a6f86d8526ca356157db3c4381cfd6879176e0a2",
+    "manifestSha": "29cc4cce39e7a4f1a10c07d00b58473cf9e208f2ba6b787f927134b3fff93c0c"
+  },
+  "public_promotion": false
+}

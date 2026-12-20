@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-20 · CMS patient-safety rate evidence filters
+
+An isolated release candidate filters the admitted patient-safety records by exact CMS measure ID and whether the rate is a numeric literal, nonnumeric source text, or blank. Dates, footnotes, and values remain CMS literals; an unavailable measure is not a zero or a current finding. The public Arizona fixture separated 63 numeric PSI_03 rows from 24 publisher “Not Available” rows at seven Chrome widths. [Evidence and scope](../research/patient-safety-rate-coverage-20261220.md). No new data admission or production change.
+
 ## 2026-12-17 · Facility profile topics and infection control
 
 #765 merged at 316ab1db12b862553b6cd546ab78215c145f8eff after checks 50109913199 and 50109913326 passed. Protected deployment 50116239703 must finish before any further main change. #764 served the cooling-tower work and passed focused seven-width checks. Its full live jobs stopped on an Ohio 503, then on an unmatched or ambiguous hospital row-count assertion. Focused public Ohio and hospital checks passed separately. The second failure's cause is unknown. Preserve the accepted #761 recovery point.
