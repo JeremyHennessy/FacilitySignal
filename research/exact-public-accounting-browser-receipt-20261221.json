@@ -1,0 +1,126 @@
+{
+  "runtime": "54e938aa0c2a2bb3124d79c48306c27f623be63f",
+  "pins": {
+    "product/index.html": "d215abebff5b418fdabdcbff2b4671077bcd8399",
+    "product/product.js": "230307d9e0efc021d1fc86db356585365c1d9801",
+    "product/client.css": "ff33e9ef7ff978d8e445a7191137f0c66f81f95d",
+    "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0"
+  },
+  "assets": {
+    "product/index.html": "23942af349ab226e8394362077af5f6049ee7a98686b3d942abbea177888b449",
+    "product/product.js": "150cf19457fbf5aafbc8052ac0c38981f4a1f3507223e044c74c85bd556b9621",
+    "product/client.css": "8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844",
+    "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512"
+  },
+  "liveAssets": {
+    "product/index.html": "32dde5b4caa672266cdfb9025416a8b6a8f99535",
+    "product/product.js": "f23dd54feebc92bf97a5baa043658ab0dfea8c3f",
+    "product/client.css": "e116a92009dc94850d6b8097d2fea79bd2de444e",
+    "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0"
+  },
+  "packs": {
+    "snf": [
+      "web/cms-snf-expenses/statement.json",
+      "f3d7547a84713553d25f863c07eb4e00ac8561d8e84a69b83c1762794ca4ffc7"
+    ],
+    "base": [
+      "web/cms-hospital-fy2024/property-periods.json",
+      "b4aa66f4d1d3022a2edef36ef2c971ca6b5f042f04166fd405e9b59f3faf11d4"
+    ],
+    "detail": [
+      "web/cms-hospital-fiscal-detail/statement.json",
+      "6a4aacb73dfd4fb9e1e4c7036869fc4e56b7981206c2ab7bafc38a98993a1b36"
+    ]
+  },
+  "journeys": [
+    {
+      "width": 390,
+      "source": "nursing",
+      "state": "AZ",
+      "ccn": "035070",
+      "report": "1421179",
+      "measure": "plant",
+      "coordinate": "A000000/00500/00300",
+      "status": "reported_positive",
+      "amount": 575050
+    },
+    {
+      "width": 768,
+      "source": "nursing",
+      "state": "MN",
+      "ccn": "245402",
+      "report": "1405773",
+      "measure": "equipment",
+      "coordinate": "A000000/00200/00300",
+      "status": "split_category_withheld",
+      "amount": null
+    },
+    {
+      "width": 1024,
+      "source": "hospital",
+      "state": "AZ",
+      "ccn": "034032",
+      "report": "797633",
+      "measure": "contract_direct",
+      "coordinate": "S-3 II line 11 column 4",
+      "status": "not_reported",
+      "amount": null
+    },
+    {
+      "width": 1440,
+      "source": "hospital",
+      "state": "AZ",
+      "ccn": "031309",
+      "report": "798909",
+      "measure": "maintenance",
+      "coordinate": "A line 6 column 7",
+      "status": "reported_positive",
+      "amount": 2321136
+    },
+    {
+      "width": 1920,
+      "source": "nursing",
+      "state": "FL",
+      "ccn": "105402",
+      "report": "1381747",
+      "measure": "equipment",
+      "coordinate": "A000000/00200/00300",
+      "status": "not_reported",
+      "amount": null
+    },
+    {
+      "width": 2560,
+      "source": "hospital",
+      "state": "AZ",
+      "ccn": "031307",
+      "report": "798535",
+      "measure": "net_income",
+      "coordinate": "G-3 line 29 column 1",
+      "status": "reported_negative",
+      "amount": -69561772
+    },
+    {
+      "width": 3440,
+      "source": "hospital",
+      "state": "AZ",
+      "ccn": "034032",
+      "report": "797633",
+      "measure": "depreciation",
+      "coordinate": "A-7 III line 3 column 9",
+      "status": "reported_positive",
+      "amount": 628415
+    }
+  ],
+  "controls": [
+    "wrong-edition",
+    "cross-form-measure",
+    "duplicate-provider",
+    "wrong-state",
+    "wrong-report",
+    "selected-supplement-503",
+    "base-measure-retained-with-supplement-outage"
+  ],
+  "compareReturn": true,
+  "verified_utc": "2026-12-21T08:55:46.733Z",
+  "status": "isolated browser verified; not deployed"
+}
