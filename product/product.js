@@ -3608,6 +3608,13 @@ function savedNursingEvidencePanel(scope={}){
  }catch{sec.append(node("p","notice","Saved nursing evidence could not be verified. No bookmarks were opened or changed."))}
  return sec;
 }
+// Portable evidence excludes visit filters, tracking parameters, and browser-local state.
+function exactPublicNursingEvidenceURL({state,ccn,family,edition,position,tag,compare=0}){
+ const href=route("nursing-finding",{state,ccn,family,edition,pack:nursingRegulatoryPin,position,
+  saved_tag:typeof tag==="string"&&/^[A-Z][0-9]{4}$/.test(tag)?tag:"",
+  ...(compare?{related_page:1,compare_position:compare}:{})});
+ return new URL(href,location.origin+location.pathname).href;
+}
 function nursingFindingComparisonPanel(c,fields,pin){
  const {state,ccn,family,manifest,position,returnTo,recordHref}=pin;
  const id="nursing-finding-comparison";
@@ -3617,9 +3624,11 @@ function nursingFindingComparisonPanel(c,fields,pin){
  }
  const data=nursingRegulatorySources[family],render=(i,value)=>regulatoryCell(fields[i],value);
  const rows=c.values.map(([a,b,status],i)=>[nursingRegulatoryFields[fields[i]],render(i,a),render(i,b),status]);
+ const loc={state,ccn,family,edition:manifest.release,tag:c.values[2][0]};
+ const portable=[exactPublicNursingEvidenceURL({...loc,position}),exactPublicNursingEvidenceURL({...loc,position:c.position}),exactPublicNursingEvidenceURL({...loc,position,compare:c.position})];
  const report=()=>csv("facilitysignal-nursing-comparison-"+[state,ccn,family,position,c.position].join("-")+".csv",[
-  ["dataset_id","release","ccn","state","citation_family","association","pack_manifest_sha256","selected_retained_position","compared_retained_position","field","selected_retained_value","compared_retained_value","comparison"],
-  ...c.values.map(([a,b,status],i)=>[data[0],manifest.release,ccn,state,family,data[2],nursingRegulatoryPin,position,c.position,fields[i],a,b,status])
+  ["dataset_id","release","ccn","state","citation_family","association","pack_manifest_sha256","selected_retained_position","compared_retained_position","field","selected_retained_value","compared_retained_value","comparison","selected_exact_finding_url","compared_exact_finding_url","exact_comparison_url"],
+  ...c.values.map(([a,b,status],i)=>[data[0],manifest.release,ccn,state,family,data[2],nursingRegulatoryPin,position,c.position,fields[i],a,b,status,...portable])
  ]);
  const results=table(["Retained field","Selected row "+position,"Compared row "+c.position,"Comparison"],rows);
  results.tabIndex=0;results.setAttribute("role","region");results.setAttribute("aria-label","Side-by-side retained CMS findings");
@@ -3706,8 +3715,9 @@ async function nursingFindingDetail(p,signal,epoch,routeHash){
  app.append(link(dateContext?"Back to facility date context":"Back to facility regulatory history",back),pagehead("Nursing / "+label,"Deficiency tag "+f(2),r.name+" · "+state+" · "+ccn+" · "+f(0)));
  const identity=panel("Published finding",facts([["Survey date",f(0)],["Survey type",f(1)],["Deficiency tag",f(2)],["Category",f(3)],["Scope / severity code",f(5)]]),nursingScopeSeverityNote(family,row[5]),node("p","small","Scope and severity are shown as published. This historical observation is not a current compliance conclusion."),node("h3",null,"Published tag description"),node("p",null,f(4)),node("p","small","The description is the generic CMS tag wording, not the individual inspection narrative."));identity.id="nursing-finding-record";
  const correction=panel("Reported correction evidence",facts([["Reported correction wording",f(6)],["Correction interpretation",f(7)],["Reported correction date",f(8)],["Date evidence",f(9)]]),node("p","small","Reported correction is not independent evidence of a completed correction or revisit. Individual inspection narratives and follow-up verification remain unavailable."));correction.id="nursing-finding-correction";
- const headers=["source","dataset_id","release","directory_ccn","directory_state","association","retained_pack_position","pack_manifest_sha256",...fields];
- const exportSelected=()=>csv("facilitysignal-nursing-finding.csv",[headers,[family,dataset,manifest.release,ccn,state,nursingRegulatorySources[family][2],position,nursingRegulatoryPin,...row]]);
+ const headers=["source","dataset_id","release","directory_ccn","directory_state","association","retained_pack_position","pack_manifest_sha256",...fields,"exact_finding_url"];
+ const exportSelected=()=>csv("facilitysignal-nursing-finding.csv",[headers,[family,dataset,manifest.release,ccn,state,nursingRegulatorySources[family][2],position,nursingRegulatoryPin,...row,
+  exactPublicNursingEvidenceURL({state,ccn,family,edition:manifest.release,position,tag:row[2]})]]);
  const source=panel("Exact source provenance",facts([["Dataset ID",dataset],["Source edition",manifest.release],["Provider association",nursingRegulatoryLinks[nursingRegulatorySources[family][2]]],["Retained pack position",position],["Pack manifest SHA-256",nursingRegulatoryPin]]),node("p","small","Position is one-based within this provider and citation family in the pinned delivery array. It is not a CMS citation ID, source-file ordinal or distinct inspection identifier."),button("Export exact finding",exportSelected,"secondary"),
   /^[A-Z][0-9]{4}$/.test(row[2]||"")?nursingEvidenceSaveActions("Save exact finding",{state,ccn,family,edition:manifest.release,pack:nursingRegulatoryPin,position,compare_position:0,tag:row[2]}):null);source.id="nursing-finding-provenance";
  app.append(identity);const waterGuidance=nursingWaterGuidance(family,row);if(waterGuidance)app.append(waterGuidance);app.append(correction,source,originalCitationView(r,records,signal,{finding:{family,position,row}}));
