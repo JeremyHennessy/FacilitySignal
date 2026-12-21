@@ -1,0 +1,11 @@
+# CMS hospital maintenance cost in same-report bed capacity context
+
+2026-12-21T21:21:30.043Z · Isolated public candidate, not deployed.
+
+An exact hospital fiscal comparison now shows adjusted maintenance and repairs cost divided by available beds **at fiscal period end** when the existing selected measure is Maintenance and repairs. Both inputs are from the same verified CMS-2552-10 report and every selected report keeps the exact common fiscal dates. The whole-dollar quotient is descriptive only, not a rate per occupied or staffed bed, current spending, service efficiency, contractor opportunity or an insurance score. Blank, negative, zero-denominator and unverified inputs do not produce a quotient. The existing raw amounts, differences and exports are preserved. A separate CSV records each input, worksheet coordinate, two source projection digests, exact links and the reason when not calculable. The visible quotient is adjacent to the provider so the mobile user need not scroll to see it; supporting cells remain accessible in the existing table.
+
+## Focused verification
+
+The fixture hash-checked the current published CMS projections and reconciled 3,561 property-cost report keys, their capacity records and exact state/CCN directory records. Oct 1 2023 to Sep 30 2024: report 795634, KY 180017, historical $5,019,871 divided by 112 = $44,820 rounded. FL 100093 report 794731 is missing the amount; AR 040119 report 815267 retains negative $17,130 and does not report a quotient. In an isolated public-source 503, all calculations stayed unavailable; provenance did not claim an accounting input. CSV bytes/fields and portability checked at 360, 390, and 1440 px. Chrome rendered the main result at 390 through 3440 px; 390 px screenshot inspected, exact accounting link and Back verified, plant selection suppresses the new maintenance-only panel. The zero-bed branch is explicit but not exercised by this real same-period browser selection. No page overflow or unhandled exception. JS `cd915b53306552027240daf52eaa96f8040272b4`; HTML `85257d7a521d35d0f7f8ed2fe8e9bf0907ff2e25`. [Replay](../scripts/check_public_hospital_maintenance_capacity_20261221.cjs).
+
+Guarded main remains `eeffe3b846d93abdf499d26bb8611025989f4524`. No private data, restore qualification, Pages deployment, or Azure writes.

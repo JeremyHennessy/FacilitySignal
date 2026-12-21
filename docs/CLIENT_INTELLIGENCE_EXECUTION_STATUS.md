@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 21 · Historical hospital maintenance and capacity, isolated candidate
+
+[Exact hospital report context](../research/public-hospital-maintenance-capacity-20261221.md) links the existing adjusted-maintenance cost and period-end beds for the same verified FY2024 hospital report, retaining original evidence, reasons and a separate CSV. Desktop/mobile and a public source-unavailable fixture passed. No restored qualification or production promotion.
+
 ## December 21 · NYC hospital property context, isolated candidate
 
 [Hospital brief property context](../research/hospital-brief-city-property-context-20261221.md) connects the retained city building, parcel and annual benchmark families to the NYC address-candidate section. Exact public data, tested counts, CSV evidence and browser navigation were verified in isolation. No restored-runner qualification or production change. Keep the guarded main sequence and all source holds unchanged.

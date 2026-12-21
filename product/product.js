@@ -1630,6 +1630,37 @@ function publicFiscalMeasureDifferences(rows,source,{id,label,routeHash}){
  },"secondary");
  box.append(btn);return box;
 }
+function hospitalMaintenanceCapacityContext(rows,routeHash){
+ const id="maintenance",denominator="available_beds_at_period_end",bp=historicalPins.hospital.payload;
+ const limit="Adjusted maintenance and repairs cost for allocation divided by reported available beds at fiscal period end, rounded to the nearest whole US dollar. These are separate fields in the same CMS-2552-10 report. This is not spending per staffed, licensed or occupied bed, a measure of efficiency, or an estimate of current costs.";
+ const fmt=v=>v===null?"Not calculable":"$"+v.toLocaleString("en-US");
+ const data=rows.map(row=>{
+  const {provider:r,report:x}=row,bed=x.measures[denominator];
+  const amount=Number.isSafeInteger(row.value)&&row.pin===hospitalFiscalPin.sha?row.value:null;
+  const beds=Number.isSafeInteger(bed)&&bed>=0?bed:null;
+  const status=amount===null?"amount_unavailable":amount<0?"negative_amount_not_used":beds===null?"bed_count_not_reported":beds===0?"reported_zero_beds":"calculated";
+  let ratio=null;
+  if(status==="calculated"){const b=BigInt(beds);ratio=Number((2n*BigInt(amount)+b)/(2n*b));}
+  return {r,x,amount,beds,status,ratio,coordinate:row.coordinate};
+ });
+ const labels={amount_unavailable:"Verified cost unavailable",negative_amount_not_used:"Reported negative cost; no quotient",bed_count_not_reported:"Bed count not reported",reported_zero_beds:"Reported zero beds; no quotient",calculated:"Calculated from this report"};
+ const cost=({r,x})=>publicAccountingEvidenceHref(r,x,id);
+ const report=({r,x})=>route("historical-report",{source:"hospital",state:r.state,ccn:r.ccn,report:x.report_key,return:routeHash});
+ const box=panel("Maintenance cost and reported bed capacity",
+  node("p","small",limit),
+  namedTable("public-hospital-maintenance-capacity-rows","Maintenance cost and capacity by historical report",
+   ["Provider","USD per reported bed","Report key","Adjusted cost (USD)","Beds at period end","Calculation status","Evidence"],
+   data.map(z=>[providerLink(z.r,routeHash),fmt(z.ratio),z.x.report_key,z.amount===null?"Not established":showHospitalAmount(z.amount),z.beds===null?"Not reported":n(z.beds),labels[z.status],add(node("span"),z.amount!==null?link("Cost source",cost(z)):null,z.amount!==null?node("span",null," · "):null,link("Bed count report",report(z)))])));
+ box.id="public-hospital-maintenance-capacity";
+ box.append(add(controls(),button("Export maintenance and capacity context",()=>{
+  if(!box.isConnected||location.hash!==routeHash)return;
+  csv("facilitysignal-hospital-maintenance-capacity.csv",[
+   ["cms_form","state","ccn","report_key","period_begin","period_end","measure_id","accounting_coordinate","accounting_projection_sha256","maintenance_usd_as_filed","capacity_field","capacity_projection_sha256","available_beds_at_period_end","usd_per_reported_bed_rounded","calculation_status","exact_accounting_url","exact_cost_report_url","exact_comparison_url","interpretation_limit"],
+   ...data.map(z=>["CMS-2552-10",z.r.state,z.r.ccn,z.x.report_key,z.x.period_begin,z.x.period_end,id,z.coordinate,z.amount===null?"":hospitalFiscalPin.sha,z.amount,denominator,bp,z.beds,z.ratio,z.status,z.amount===null?"":publicFiscalAddress(cost(z)),publicFiscalAddress(report(z)),publicFiscalAddress(routeHash),limit])
+  ]);
+ },"secondary")));
+ return box;
+}
 function publicFiscalEvidenceBrief(items,source,financial,regulatory,routeHash,affiliationPromise,selection){
  const hospital=source==="hospital",pin=historicalPins[source],meta=nursingStatementPin.header;
  const catalog=hospital?fiscalMeasures:nursingCostIDs.map((id,i)=>[id,meta.labels[i],"As filed for this reporting complex"]);
@@ -1688,6 +1719,7 @@ function publicFiscalEvidenceBrief(items,source,financial,regulatory,routeHash,a
    rows.map(row=>{const {provider:r,report:x,regulated:p,affiliation:g}=row,v=p.latest,href=fiscalRegulatoryHref(r,x,v,routeHash);
     return [providerLink(r,routeHash),x.report_key,row.value===null?"Not established":showHospitalAmount(row.value),states[row.state],fiscalRegulatoryStatuses[p.status],...countHeaders.map((_,k)=>displayCount(p,k+(hospital?1:0))),href?link(v.kind==="memo"?"Open memo (not a citation)":"Open source row",href):"No row link",row.pin?link("Open exact accounting measure",publicAccountingEvidenceHref(r,x,id)):"Source not verified",link("Open cost report",hrefReport(row)),...(!hospital?[g.href?link(g.name+" · CMS "+g.id,g.href):fiscalAffiliationStates[g.status]]:[])];})),
    add(controls(),download),publicFiscalMeasureDifferences(rows,source,{id,label,routeHash}));
+  if(hospital&&id==="maintenance")summary.append(hospitalMaintenanceCapacityContext(rows,routeHash));
  };
  select.addEventListener("change",()=>{
   if(!section.isConnected||location.hash!==routeHash)return;

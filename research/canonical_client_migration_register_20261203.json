@@ -1,4 +1,62 @@
 {
+  "public_hospital_maintenance_capacity_20261221": {
+    "checked_utc": "2026-12-21T21:21:30.043Z",
+    "status": "isolated_candidate_only",
+    "base_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "branch_base": "32c16e42ae1173e1c9782669a32fa663fe0adb18",
+    "report": "research/public-hospital-maintenance-capacity-20261221.md",
+    "qa": "scripts/check_public_hospital_maintenance_capacity_20261221.cjs",
+    "fixture": {
+      "widths": [
+        360,
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "picks": [
+        {
+          "report": "795634",
+          "ccn": "180017",
+          "st": "KY",
+          "s": "2023-10-01",
+          "e": "2024-09-30",
+          "v": 5019871,
+          "b": 112
+        },
+        {
+          "report": "794731",
+          "ccn": "100093",
+          "st": "FL",
+          "s": "2023-10-01",
+          "e": "2024-09-30",
+          "v": null,
+          "b": 278
+        },
+        {
+          "report": "815267",
+          "ccn": "040119",
+          "st": "AR",
+          "s": "2023-10-01",
+          "e": "2024-09-30",
+          "v": -17130,
+          "b": 172
+        }
+      ],
+      "fixture503": 360,
+      "baselineCount": 3561
+    },
+    "assets": {
+      "js": "cd915b53306552027240daf52eaa96f8040272b4",
+      "html": "85257d7a521d35d0f7f8ed2fe8e9bf0907ff2e25",
+      "oldStamp": "165b39bc53415172",
+      "stamp": "204e9a6968552adc"
+    },
+    "production_unchanged": true
+  },
   "hospital_brief_city_property_context_20261221": {
     "checked_utc": "2026-12-21T20:53:00.711Z",
     "status": "isolated_candidate_only",
