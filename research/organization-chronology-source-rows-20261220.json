@@ -1,0 +1,197 @@
+{
+  "status": "pass",
+  "candidate": "1f8350fb2295834bb894979cffefb6f7f0d59d3f",
+  "id": "507",
+  "state": "AZ",
+  "member_count": 40,
+  "asset_sha": {
+    "product/client.css": "8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844",
+    "product/index.html": "0c43b73dab51d271c60e92af8e81c8cfc65289fe11e4c041e139bc8cdad956a8",
+    "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+    "product/product.js": "992bb4cc431b945a7149d86db667f73c1dc4b617e98186826b7ae1a4ca20120d"
+  },
+  "window": "2022-12-08",
+  "results": [
+    {
+      "width": 390,
+      "each": [
+        [
+          "health_citations",
+          "survey_date",
+          "",
+          5
+        ],
+        [
+          "health_citations",
+          "reported_correction_date",
+          "undated",
+          3
+        ],
+        [
+          "survey_dates",
+          "survey_date",
+          "",
+          2
+        ]
+      ],
+      "negative": true
+    },
+    {
+      "width": 768,
+      "each": [
+        [
+          "health_citations",
+          "survey_date",
+          "",
+          5
+        ],
+        [
+          "health_citations",
+          "reported_correction_date",
+          "undated",
+          3
+        ],
+        [
+          "survey_dates",
+          "survey_date",
+          "",
+          2
+        ]
+      ],
+      "negative": false
+    },
+    {
+      "width": 1024,
+      "each": [
+        [
+          "health_citations",
+          "survey_date",
+          "",
+          5
+        ],
+        [
+          "health_citations",
+          "reported_correction_date",
+          "undated",
+          3
+        ],
+        [
+          "survey_dates",
+          "survey_date",
+          "",
+          2
+        ]
+      ],
+      "negative": false
+    },
+    {
+      "width": 1440,
+      "each": [
+        [
+          "health_citations",
+          "survey_date",
+          "",
+          5
+        ],
+        [
+          "health_citations",
+          "reported_correction_date",
+          "undated",
+          3
+        ],
+        [
+          "survey_dates",
+          "survey_date",
+          "",
+          2
+        ]
+      ],
+      "negative": true
+    },
+    {
+      "width": 1920,
+      "each": [
+        [
+          "health_citations",
+          "survey_date",
+          "",
+          5
+        ],
+        [
+          "health_citations",
+          "reported_correction_date",
+          "undated",
+          3
+        ],
+        [
+          "survey_dates",
+          "survey_date",
+          "",
+          2
+        ]
+      ],
+      "negative": false
+    },
+    {
+      "width": 2560,
+      "each": [
+        [
+          "health_citations",
+          "survey_date",
+          "",
+          5
+        ],
+        [
+          "health_citations",
+          "reported_correction_date",
+          "undated",
+          3
+        ],
+        [
+          "survey_dates",
+          "survey_date",
+          "",
+          2
+        ]
+      ],
+      "negative": false
+    },
+    {
+      "width": 3440,
+      "each": [
+        [
+          "health_citations",
+          "survey_date",
+          "",
+          5
+        ],
+        [
+          "health_citations",
+          "reported_correction_date",
+          "undated",
+          3
+        ],
+        [
+          "survey_dates",
+          "survey_date",
+          "",
+          2
+        ]
+      ],
+      "negative": false
+    }
+  ],
+  "production_changed": false,
+  "exact_main_reviewed": "eeffe3b846d93abdf499d26bb8611025989f4524",
+  "actual_in_app_return_widths": [
+    390,
+    1440
+  ],
+  "all_rows_from_page_two_widths": [
+    390,
+    1440
+  ],
+  "workflow_scope": "targeted_existing_public_data",
+  "release_gate": "not_run",
+  "browser_replay": "scripts/verify_organization_chronology_source_rows_chrome_20261220.cjs"
+}

@@ -1,0 +1,395 @@
+{
+  "reviewed_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+  "tested_candidate": "aaac71df3ad8b1dd91c8e62415edf31f2fc7c822",
+  "parents": [
+    "86ca51afa8f5830fd2e00f785b3f4737b275cb27",
+    "0a443435bef6615b88e50b26c2e969083b0594ad"
+  ],
+  "organization": {
+    "status": "pass",
+    "candidate": "aaac71df3ad8b1dd91c8e62415edf31f2fc7c822",
+    "id": "507",
+    "state": "AZ",
+    "member_count": 40,
+    "asset_sha": {
+      "product/client.css": "8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844",
+      "product/index.html": "0783baff97ead23d8b131ddba1bb607ddd3b4f6032ceeea8d36a19358ac00fb6",
+      "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+      "product/product.js": "5e90bc9755111f222f0920fc4f365e20daa0f475d10e9403a9c03c0aa0162457"
+    },
+    "window": "2022-12-08",
+    "results": [
+      {
+        "width": 390,
+        "each": [
+          [
+            "health_citations",
+            "survey_date",
+            "",
+            5
+          ],
+          [
+            "health_citations",
+            "reported_correction_date",
+            "undated",
+            3
+          ],
+          [
+            "survey_dates",
+            "survey_date",
+            "",
+            2
+          ]
+        ],
+        "negative": true
+      },
+      {
+        "width": 768,
+        "each": [
+          [
+            "health_citations",
+            "survey_date",
+            "",
+            5
+          ],
+          [
+            "health_citations",
+            "reported_correction_date",
+            "undated",
+            3
+          ],
+          [
+            "survey_dates",
+            "survey_date",
+            "",
+            2
+          ]
+        ],
+        "negative": false
+      },
+      {
+        "width": 1024,
+        "each": [
+          [
+            "health_citations",
+            "survey_date",
+            "",
+            5
+          ],
+          [
+            "health_citations",
+            "reported_correction_date",
+            "undated",
+            3
+          ],
+          [
+            "survey_dates",
+            "survey_date",
+            "",
+            2
+          ]
+        ],
+        "negative": false
+      },
+      {
+        "width": 1440,
+        "each": [
+          [
+            "health_citations",
+            "survey_date",
+            "",
+            5
+          ],
+          [
+            "health_citations",
+            "reported_correction_date",
+            "undated",
+            3
+          ],
+          [
+            "survey_dates",
+            "survey_date",
+            "",
+            2
+          ]
+        ],
+        "negative": true
+      },
+      {
+        "width": 1920,
+        "each": [
+          [
+            "health_citations",
+            "survey_date",
+            "",
+            5
+          ],
+          [
+            "health_citations",
+            "reported_correction_date",
+            "undated",
+            3
+          ],
+          [
+            "survey_dates",
+            "survey_date",
+            "",
+            2
+          ]
+        ],
+        "negative": false
+      },
+      {
+        "width": 2560,
+        "each": [
+          [
+            "health_citations",
+            "survey_date",
+            "",
+            5
+          ],
+          [
+            "health_citations",
+            "reported_correction_date",
+            "undated",
+            3
+          ],
+          [
+            "survey_dates",
+            "survey_date",
+            "",
+            2
+          ]
+        ],
+        "negative": false
+      },
+      {
+        "width": 3440,
+        "each": [
+          [
+            "health_citations",
+            "survey_date",
+            "",
+            5
+          ],
+          [
+            "health_citations",
+            "reported_correction_date",
+            "undated",
+            3
+          ],
+          [
+            "survey_dates",
+            "survey_date",
+            "",
+            2
+          ]
+        ],
+        "negative": false
+      }
+    ]
+  },
+  "fiscal": {
+    "verified": true,
+    "ref": "aaac71df3ad8b1dd91c8e62415edf31f2fc7c822",
+    "chrome": "159.0.8154.108",
+    "assets": {
+      "product/client.css": "8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844",
+      "product/index.html": "0783baff97ead23d8b131ddba1bb607ddd3b4f6032ceeea8d36a19358ac00fb6",
+      "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+      "product/product.js": "5e90bc9755111f222f0920fc4f365e20daa0f475d10e9403a9c03c0aa0162457"
+    },
+    "journeys": 14,
+    "source": "candidate product assets; all hashed data fetched read-only from verified public production"
+  },
+  "fiscal_case_rows": [
+    [
+      390,
+      "hospital",
+      1,
+      [
+        "rows_in_period",
+        "no_rows_in_period"
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      390,
+      "nursing",
+      13,
+      [
+        "rows_in_period",
+        "rows_in_period"
+      ],
+      [
+        12,
+        1
+      ]
+    ],
+    [
+      768,
+      "hospital",
+      1,
+      [
+        "rows_in_period",
+        "no_rows_in_period"
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      768,
+      "nursing",
+      13,
+      [
+        "rows_in_period",
+        "rows_in_period"
+      ],
+      [
+        12,
+        1
+      ]
+    ],
+    [
+      1024,
+      "hospital",
+      1,
+      [
+        "rows_in_period",
+        "no_rows_in_period"
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      1024,
+      "nursing",
+      13,
+      [
+        "rows_in_period",
+        "rows_in_period"
+      ],
+      [
+        12,
+        1
+      ]
+    ],
+    [
+      1440,
+      "hospital",
+      1,
+      [
+        "rows_in_period",
+        "no_rows_in_period"
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      1440,
+      "nursing",
+      13,
+      [
+        "rows_in_period",
+        "rows_in_period"
+      ],
+      [
+        12,
+        1
+      ]
+    ],
+    [
+      1920,
+      "hospital",
+      1,
+      [
+        "rows_in_period",
+        "no_rows_in_period"
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      1920,
+      "nursing",
+      13,
+      [
+        "rows_in_period",
+        "rows_in_period"
+      ],
+      [
+        12,
+        1
+      ]
+    ],
+    [
+      2560,
+      "hospital",
+      1,
+      [
+        "rows_in_period",
+        "no_rows_in_period"
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      2560,
+      "nursing",
+      13,
+      [
+        "rows_in_period",
+        "rows_in_period"
+      ],
+      [
+        12,
+        1
+      ]
+    ],
+    [
+      3440,
+      "hospital",
+      1,
+      [
+        "rows_in_period",
+        "no_rows_in_period"
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      3440,
+      "nursing",
+      13,
+      [
+        "rows_in_period",
+        "rows_in_period"
+      ],
+      [
+        12,
+        1
+      ]
+    ]
+  ],
+  "cross_route_history_widths": [
+    390,
+    1440
+  ],
+  "guarded_release_run": false,
+  "production_changed": false
+}
