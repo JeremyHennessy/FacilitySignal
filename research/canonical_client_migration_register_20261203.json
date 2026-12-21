@@ -1,4 +1,46 @@
 {
+  "exact_cah_source_observation_links_20261221": {
+    "checked_utc": "2026-12-21T11:54:11.569Z",
+    "runtime_commit": "fdb700c207910ef764a02f963cc05a0e4905f3d5",
+    "public_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "production_asset_pins": {
+      "product/client.css": "e116a92009dc94850d6b8097d2fea79bd2de444e",
+      "product/index.html": "32dde5b4caa672266cdfb9025416a8b6a8f99535",
+      "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+      "product/product.js": "f23dd54feebc92bf97a5baa043658ab0dfea8c3f"
+    },
+    "status": "isolated_scoped_seven_width_and_all_shard_identity_checks_passed_not_deployed",
+    "qa_path": "tests/check_cah_exact_observation_candidate_20261221.cjs",
+    "evidence": "research/cah-source-observation-links-20261221.md",
+    "source_sha256": "3155a2152874f5b89767de4834b6e500dcaeed78020a6350b6078c824089c386",
+    "source_shards": 45,
+    "source_rows": 56226,
+    "memo_rows": 10667,
+    "nonmemo_rows": 45559,
+    "unqualified_row_links": 0,
+    "fixture": {
+      "state": "TX",
+      "ccn": "451300",
+      "survey": "3WBV21",
+      "date": "2022-09-22",
+      "ordinal": 44602,
+      "rows": 6
+    },
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "visually_inspected_widths": [
+      390,
+      1440
+    ],
+    "full_production_acceptance": false
+  },
   "city_building_change_rows_20261221": {
     "checked_utc": "2026-12-21T11:21:52.427Z",
     "runtime_commit": "25c90d2b32712da76281051b4c15e0fe6f46c4ba",
