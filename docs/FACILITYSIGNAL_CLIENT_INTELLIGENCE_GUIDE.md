@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-21 · Compare historical registry records in combined reports
+
+[Verified candidate comparison](../research/combined-facility-historical-registry-20261221.md) connects exact hospital, home-health and hospice registry rows in one report while preserving source states, dates, status codes and limitations. Three raw records and CSV parity passed across eight Chrome widths; injected hospital registry failure isolated cleanly and retry recovered the exact record. Candidate only; production and protected qualification unchanged.
+
 ## 2026-12-21 · Filter evidence gaps in combined reports
 
 [Verified candidate filter](../research/combined-facility-evidence-follow-up-filter-20261221.md) separates retained entries, no match in the retained edition, and items needing follow-up without changing the full CSV or linking sources together. Exact matches and links for 145 entries passed eight Chrome widths; the injected home-health source failure left the other providers unchanged. Candidate only; protected qualification and production unchanged.

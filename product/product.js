@@ -8347,6 +8347,56 @@ function homeCareRowsForCombinedReport(r,rows){
    state:status,period,source:dataset,sha:edition,association:exact?"Exact published provider key; independent historical source":"No exact source link established",reference:reference||null,href,reported_date:date};
  })
 }
+function combinedRegistryEvidence(sections,signal,epoch,bookmark){
+ const sec=panel("Historical CMS registry comparison",
+  node("p","small","A separate retained registry edition, not present-day certification, ownership, compliance, or status on the date of a survey or notice. Raw dates and codes are shown as published."));
+ sec.id="combined-registry-evidence";sec.dataset.ready="idle";
+ const msg=node("p","small");msg.setAttribute("role","status");
+ const current=()=>epoch===serial&&!signal.aborted&&sec.isConnected&&location.hash===bookmark;
+ const action=button("Load historical registry evidence",async()=>{
+  if(!current()||action.disabled)return;
+  action.disabled=true;sec.dataset.ready="loading";msg.textContent="Checking exact directory associations in the pinned CMS registry…";
+  const results=await Promise.all(sections.map(async({x})=>{
+   const r=x.record;if(!r)return {x,state:"directory_unresolved"};
+   const scope=certificationScopes[r.source];if(!scope)return {x,state:"not_covered"};
+   const [registry,type]=scope;
+   try{
+    const {item,source}=await loadCertification(registry,r.ccn,signal);
+    if(!item)return {x,registry,source,state:"no_match"};
+    const row=item.record,p=item.directory_candidates;
+    if(row[1]!==r.state||String(Number(row[2]))!==type||p.length!==1||p[0][0]!==r.source||p[0][1]!==r.state||p[0][2]!=="same_state")
+     return {x,registry,source,state:"association_unresolved"};
+    return {x,registry,source,row,state:"verified",href:route("certification-registry",{registry,key:r.ccn})};
+   }catch{return {x,registry,state:"source_unavailable"}}
+  }));
+  if(!current())return;
+  const labels={verified:"Verified historical registry row",no_match:"No row in retained registry",directory_unresolved:"Provider directory record unresolved",not_covered:"Not covered by this registry",association_unresolved:"Exact directory association unresolved",source_unavailable:"Registry source unavailable or not verified"};
+  const values=results.filter(z=>z.state==="verified");
+  const previous=sec.querySelector("#combined-registry-rows");if(previous)previous.remove();
+  const previousExport=sec.querySelector("#combined-registry-download");if(previousExport)previousExport.remove();
+  const raw=v=>v===null||v===undefined||v===""?"Not reported":String(v);
+  sec.append(namedTable("combined-registry-rows","Historical registry by provider",
+   ["Provider","Registry result","Source period","Reported status","Certification date (raw)","Termination / expiration date (raw)","Source row","Evidence"],
+   results.map(({x,registry,source,row,state,href})=>[x.saved.name+" · "+x.saved.state+" "+x.saved.ccn,
+    labels[state],source?.period??"Not established",raw(row?.[6]),raw(row?.[4]),raw(row?.[5]),raw(row?.[0]),
+    href?link("Open registry lookup",href):"No verified link"])));
+  const download=button("Download verified registry rows (CSV)",()=>{
+   if(!current()||!values.length)return;
+   const base=location.origin+location.pathname;
+   csv("facilitysignal-combined-historical-registry.csv",[
+    ["directory_source","directory_state","directory_ccn","directory_edition","registry","registry_period","registry_manifest_sha256","registry_source_sha256","registry_lookup_url",...certificationFields],
+    ...values.map(({x,registry,source,row,href})=>[x.record.source,x.record.state,x.record.ccn,x.record.release,registry,source.period,certificationPin,source.source_sha256,new URL(href,base).href,...row])
+   ]);
+  },"secondary");
+  download.id="combined-registry-download";download.disabled=!values.length;sec.append(download);
+  msg.textContent=n(values.length)+" of "+n(results.length)+" provider records have a verified historical registry row. The registry CSV includes verified rows only.";
+  const unavailable=results.some(x=>x.state==="source_unavailable");
+  action.textContent="Retry unavailable registry sources";action.hidden=!unavailable;action.disabled=!unavailable;
+  sec.dataset.ready="true";
+ },"secondary");
+ sec.append(add(controls(),action),msg);
+ return sec;
+}
 async function portfolioNursingBrief(p,details,signal,epoch,mixed=false,shared=false){
  need(details.every(x=>mixed?facilityEvidenceKinds.includes(x.saved.source):x.saved.source==="nursing"),mixed?"Combined facility evidence requires saved hospital, nursing, home-health or hospice records":"Combined nursing evidence requires only saved nursing records");
  const back={...p};delete back.briefs;const href=route("compare",p),includesHomeCare=details.some(x=>homeCareEvidenceKinds.includes(x.saved.source));
@@ -8410,6 +8460,7 @@ async function portfolioNursingBrief(p,details,signal,epoch,mixed=false,shared=f
  const scopeLabel=node("label",null,"Evidence to show");scopeLabel.htmlFor=scope.id;
  summary.append(add(controls(),add(node("div"),scopeLabel,scope)),node("p","small","Needs follow-up includes unverified or unavailable sources, unresolved links, and information not reported. No match means the retained edition did not show a matching entry, not that no event occurred. The CSV always includes the full report."));
  update();
+ if(mixed)summary.after(combinedRegistryEvidence(sections,signal,epoch,location.hash));
  if(shared)summary.append(node("p","small","You can share this address. It identifies only public provider keys and their directory editions. Evidence shows the currently published editions listed below; download the CSV to keep a dated copy."));
  else if(sections.every(x=>x.x.record))summary.append(link("Open shareable public report",sharedFacilityEvidenceHref(sections.map(x=>x.x.record)),"button secondary"));
 }

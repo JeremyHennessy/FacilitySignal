@@ -1,4 +1,44 @@
 {
+  "combined_facility_historical_registry_20261221": {
+    "checked_utc": "2026-12-21T20:22:42.850Z",
+    "status": "isolated_candidate_only",
+    "base_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "branch_base": "c29d739b279b498ffe7c7294203d47e86d8f5609",
+    "report": "research/combined-facility-historical-registry-20261221.md",
+    "qa": "scripts/check_combined_facility_historical_registry_20261221.cjs",
+    "widths": [
+      360,
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "verified_registry_source_rows": [
+      [
+        "hospital",
+        "101304",
+        "Verified historical registry row",
+        2420
+      ],
+      [
+        "home-health",
+        "103193",
+        "Verified historical registry row",
+        71909
+      ],
+      [
+        "hospice",
+        "101545",
+        "Verified historical registry row",
+        31802
+      ]
+    ],
+    "failed_shard_recovered": "web/cms-certification/shards/qies-041.json",
+    "production_unchanged": true
+  },
   "combined_facility_evidence_follow_up_20261221": {
     "checked_utc": "2026-12-21T19:54:28.442Z",
     "status": "isolated_candidate_only",
