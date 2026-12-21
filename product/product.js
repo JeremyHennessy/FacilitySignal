@@ -3894,15 +3894,16 @@ async function extensionQcorManifest(signal){
 const browseFamilies=["FS-024","FS-026","FS-027","FS-028","FS-029","FS-030"];
 const surveyScope="These historical CMS QCOR rows do not identify the source state or confirm a link to a property. A memo is not a deficiency. Tag text, survey type, corrections and narratives are unavailable. No current compliance conclusion follows.";
 function surveyRequest(q){
- const p=Object.fromEntries(q),{sid,browse,contains="",from="",to="",kind="",page="",ccn="",survey_id="",survey_day="",survey_pin=""}=p;
- const fields=["sid","browse","contains","from","to","kind","page"],group=["ccn","survey_id","survey_day","survey_pin"];
+ const p=Object.fromEntries(q),{sid,browse,contains="",from="",to="",kind="",page="",ccn="",survey_id="",survey_day="",survey_pin="",survey_row=""}=p;
+ const fields=["sid","browse","contains","from","to","kind","page"],group=["ccn","survey_id","survey_day","survey_pin","survey_row"];
  const detail=group.some(k=>q.has(k));
  need(browse==="surveys"&&browseFamilies.includes(sid)&&[...q.keys()].every(k=>[...fields,...group].includes(k)&&q.getAll(k).length===1)&&
   /^[A-Za-z0-9-]{0,20}$/.test(contains)&&(!from||fiscalDate(from))&&(!to||fiscalDate(to))&&(!from||!to||from<=to)&&
   ["","memo","nonmemo_tag","mixed"].includes(kind)&&(!page||/^[1-9][0-9]{0,3}$/.test(page)),"Invalid survey filters");
  if(detail)need(extensionQcorKey(sid,ccn)&&/^[0-9A-Z-]{6,9}$/.test(survey_id)&&fiscalDate(survey_day)&&survey_pin===extensionQcorSources[sid][1],"Invalid survey identity or edition");
+ if(q.has("survey_row"))need(/^[1-9][0-9]{0,8}$/.test(survey_row)&&Number(survey_row)>=2&&Number(survey_row)<=extensionQcorSources[sid][2]+1,"Invalid survey source ordinal");
  const filters={sid,browse,contains,from,to,kind,page};
- return {filters,detail:detail?{ccn,survey_id,survey_day,survey_pin}:null};
+ return {filters,detail:detail?{ccn,survey_id,survey_day,survey_pin,row:survey_row||null}:null};
 }
 function surveyGroups(sid,ccn,rows){
  const groups=new Map();
@@ -3954,6 +3955,13 @@ function surveyExport(groups){
    return g.rows.map(row=>[g.sid,spec[1],spec[4],g.ccn,"",...row,url,surveyScope]);
   })];
 }
+function surveyObservationLink(g,row,f={}){
+ return route("additional-regulatory",{...f,sid:g.sid,browse:"surveys",ccn:g.ccn,survey_id:g.event,survey_day:g.day,survey_pin:extensionQcorSources[g.sid][1],survey_row:String(row[0])});
+}
+function surveyLinkedExport(g,rows){
+ const [header,...data]=surveyExport([{...g,rows}]);
+ return [[...header,"exact_observation_url"],...data.map((r,i)=>[...r,"https://jeremyhennessy.github.io/FacilitySignal/product/"+surveyObservationLink(g,rows[i])])];
+}
 async function browseAdditional(q,signal,epoch){
  let req;
  try{req=surveyRequest(q)}catch(e){
@@ -3962,17 +3970,28 @@ async function browseAdditional(q,signal,epoch){
  const {filters:f,detail}=req,sid=f.sid,source=extensionQcorSources[sid],back=route("additional-regulatory",f);
  const note=node("p","small","CMS QCOR · "+sid+" · Captured "+source[4].slice(0,10)+". Publisher release date unknown. "+surveyScope);
  if(detail){
-  const {ccn,survey_id:event,survey_day:day}=detail;
-  app.append(link("Back to survey results",back),pagehead("Inspections & risk / "+source[0],"Historical survey group",ccn+" · "+event+" · "+day),note);
+  const {ccn,survey_id:event,survey_day:day,row:ordinal}=detail;
+  const groupBack=route("additional-regulatory",{...f,ccn,survey_id:event,survey_day:day,survey_pin:detail.survey_pin});
+  app.append(ordinal?link("Back to this survey group",groupBack):link("Back to survey results",back),pagehead("Inspections & risk / "+source[0],ordinal?"Exact historical survey observation":"Historical survey group",ccn+" · "+event+" · "+day+(ordinal?" · Source row "+ordinal:"")),note);
   try{
    const {record}=await loadExtensionQcor(sid,ccn,signal);if(epoch!==serial||signal.aborted)return;
    const g=surveyGroups(sid,ccn,record?.rows||[]).find(g=>g.event===event&&g.day===day);
-   if(!g){app.append(node("p","notice","No exact group matched this identifier, event, date and edition."));return}
+   if(!g){app.append(node("p","notice",ordinal?"No exact observation matched this identifier, event, date, edition and source row. No substitute was opened.":"No exact group matched this identifier, event, date and edition."));return}
+   if(ordinal){
+    const matched=g.rows.filter(r=>String(r[0])===ordinal);
+    if(matched.length!==1){app.append(node("p","notice","No exact observation matched this identifier, event, date, edition and source row. No substitute was opened."));return}
+    const [r]=matched;
+    app.append(panel("Selected source observation",facts([["Source family",sid],["Reported identifier",ccn],["Archive capture (UTC)",source[4]],["Source SHA-256",source[1]],["Reported state","Not reported"]]),
+     button("Export this survey observation (CSV)",()=>csv("facilitysignal-"+sid+"-"+ccn+"-row-"+ordinal+".csv",surveyLinkedExport(g,matched)),"secondary"),
+     namedTable("exact-historical-survey-row","Exact source observation",["Source row","Event ID","Survey date","Retained record kind"],[[String(r[0]),r[1],r[2],extensionQcorKinds[r[3]]]])));
+    return;
+   }
    app.append(panel("Rows in this group",facts([["Source rows",n(g.rows.length)],["Memo rows",n(g.memos)],["Non-memo tag rows",n(g.rows.length-g.memos)]]),
     add(controls(),button("Export this survey group (CSV)",()=>csv("facilitysignal-"+sid+"-"+ccn+"-"+event+"-"+day+".csv",surveyExport([g]))),
+     button("Export group with observation links",()=>csv("facilitysignal-"+sid+"-"+ccn+"-"+event+"-linked.csv",surveyLinkedExport(g,g.rows)),"secondary"),
      link("All rows for this identifier",route("additional-regulatory",{sid,ccn}),"button secondary")),
-    namedTable("survey-row-list","All rows in the survey group",["Source row","Event ID","Survey date","Retained record kind"],g.rows.map(r=>[String(r[0]),r[1],r[2],extensionQcorKinds[r[3]]]))));
-  }catch(e){if(epoch===serial&&!signal.aborted)app.append(node("p","notice","This survey group could not be verified. No substitute shown."))}
+    namedTable("survey-row-list","All rows in the survey group",["Source row","Event ID","Survey date","Retained record kind"],g.rows.map(r=>{const open=link(String(r[0]),surveyObservationLink(g,r,f));open.setAttribute("aria-label","Open historical survey observation "+r[0]);return [open,r[1],r[2],extensionQcorKinds[r[3]]]}))));
+  }catch(e){if(epoch===serial&&!signal.aborted)app.append(node("p","notice",ordinal?"This survey observation could not be verified. No substitute shown.":"This survey group could not be verified. No substitute shown."))}
   return;
  }
  const family=field("Survey family","sid",sid,browseFamilies.map(k=>[k,extensionQcorSources[k][0]]));
@@ -4191,7 +4210,7 @@ async function appendExtensionQcor(r,signal,epoch){
 }
 async function additionalRegulatoryResearch(p,signal,epoch){
  const surveyQuery=new URLSearchParams(location.hash.slice(location.hash.indexOf("?")+1));
- if(["browse","survey_id","survey_day","survey_pin"].some(k=>surveyQuery.has(k)))return browseAdditional(surveyQuery,signal,epoch);
+ if(["browse","survey_id","survey_day","survey_pin","survey_row"].some(k=>surveyQuery.has(k)))return browseAdditional(surveyQuery,signal,epoch);
  const ref=extensionAscEventRequest(location.hash);
  if(ref!==undefined){
   app.append(pagehead("Discover / additional regulatory evidence","ASC survey-event evidence","Exact source-native grouping from one retained CMS QCOR edition."));
