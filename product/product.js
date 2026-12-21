@@ -8379,6 +8379,13 @@ async function portfolioNursingBrief(p,details,signal,epoch,mixed=false,shared=f
  }
  if(epoch!==serial||signal.aborted)return;loading.remove();
  const [header]=nursingBriefExportRows(null,[],location.href);
+ const scope=node("select");scope.id="combined-evidence-view";
+ const categories={all:"All evidence",observed:"Retained evidence",not_found:"No match in retained edition",review:"Needs follow-up"};
+ for(const [id,title] of Object.entries(categories)){const option=node("option",null,title);option.value=id;scope.append(option)}
+ const classify=v=>["reported","reported_zero","retained","exact_historical_group","exact_historical_row","exact_historical_registry_observation"].includes(v.state)?"observed":["no_match","no_retained_rows","no_record","no_report_in_published_cohort","not_assigned_in_edition"].includes(v.state)?"not_found":"review";
+ const views=[];
+ const update=()=>{for(const view of views)view(scope.value)};
+ scope.addEventListener("change",update);
  const savedColumns=shared?[]:["saved_name","saved_edition"];
  const exported=[[...header,...savedColumns,"provider_resolution",...(includesHomeCare?["reported_event_date"]:[])]];
  for(const {x,rows} of sections){
@@ -8388,11 +8395,21 @@ async function portfolioNursingBrief(p,details,signal,epoch,mixed=false,shared=f
    app.append(panel(s.name+" · "+s.state+" · "+s.ccn,node("p","notice",x.resolution+"; no facility evidence inferred.")));continue
   }
   exported.push(...nursingBriefExportRows(r,rows,location.href).slice(1).map((row,i)=>[...row,...(shared?[]:[s.name,s.release]),x.resolution,...(includesHomeCare?[rows[i].reported_date??""]:[])]));
-  app.append(panel(r.name+" · "+r.state+" · "+r.ccn,add(controls(),link("Open provider dossier",nursingBriefHref(r,"facility",href.length<1000?{return:href}:{}),"button secondary"),r.source==="nursing"?link("Open individual evidence brief",nursingBriefHref(r,"facility-brief",shared?{return:href}:{}),"button secondary"):homeCareEvidenceKinds.includes(r.source)?link("Open individual home-care evidence brief",nursingBriefHref(r,"home-care-brief",shared?{return:href}:{}),"button secondary"):mixed?link("Open individual hospital evidence brief",nursingBriefHref(r,"hospital-brief",{return:href.length<1000?href:""}),"button secondary"):null),namedTable("portfolio-brief-"+(mixed?r.source+"-":"")+r.state+"-"+r.ccn,"Evidence for "+(mixed?sourceLabel(r.source)+" ":"")+r.state+" "+r.ccn,["Evidence section","Metric","Reported value","Evidence status","Edition / period","Source","Drill-down"],rows.map(v=>[v.section,v.metric,v.value===null?nursingBriefStates[v.state]:typeof v.value==="number"?n(v.value):v.value,nursingBriefStates[v.state],v.reported_date?[v.period,"Reported "+v.reported_date].filter(Boolean).join(" · "):v.period,v.source,link(v.reference===null?"Open evidence":"Open "+v.reference,v.href)]))));
+  let evidence=node("div");const viewStatus=node("p","small");viewStatus.setAttribute("role","status");
+  views.push(mode=>{
+   const visible=mode==="all"?rows:rows.filter(v=>classify(v)===mode);
+   viewStatus.textContent=n(visible.length)+" of "+n(rows.length)+" evidence entries shown for "+r.name+". These are report entries, not inspection counts.";
+   const nextEvidence=visible.length?namedTable("portfolio-brief-"+(mixed?r.source+"-":"")+r.state+"-"+r.ccn,"Evidence for "+(mixed?sourceLabel(r.source)+" ":"")+r.state+" "+r.ccn,["Evidence section","Metric","Reported value","Evidence status","Edition / period","Source","Drill-down"],visible.map(v=>[v.section,v.metric,v.value===null?nursingBriefStates[v.state]:typeof v.value==="number"?n(v.value):v.value,nursingBriefStates[v.state],v.reported_date?[v.period,"Reported "+v.reported_date].filter(Boolean).join(" · "):v.period,v.source,link(v.reference===null?"Open evidence":"Open "+v.reference,v.href)])):node("p","notice","No entries in this view. This is not a compliance finding.");
+   evidence.replaceWith(nextEvidence);evidence=nextEvidence;
+  });
+  app.append(panel(r.name+" · "+r.state+" · "+r.ccn,add(controls(),link("Open provider dossier",nursingBriefHref(r,"facility",href.length<1000?{return:href}:{}),"button secondary"),r.source==="nursing"?link("Open individual evidence brief",nursingBriefHref(r,"facility-brief",shared?{return:href}:{}),"button secondary"):homeCareEvidenceKinds.includes(r.source)?link("Open individual home-care evidence brief",nursingBriefHref(r,"home-care-brief",shared?{return:href}:{}),"button secondary"):mixed?link("Open individual hospital evidence brief",nursingBriefHref(r,"hospital-brief",{return:href.length<1000?href:""}),"button secondary"):null),viewStatus,evidence));
  }
  const summary=includesHomeCare||shared?panel("Report actions"):notice;
  if(includesHomeCare||shared)notice.before(summary);
  summary.append(node("p","small",n(details.length)+(shared?" selected public facility records; ":includesHomeCare?" selected saved facility records; ":mixed?" selected saved hospital or nursing records; ":" selected saved nursing records; ")+n(sections.filter(s=>s.rows!==null).length)+" exact published records resolved."),button("Download combined evidence CSV",()=>csv(mixed?"facilitysignal-combined-facility-evidence.csv":"facilitysignal-combined-nursing-evidence.csv",exported),"secondary"),node("p","small","Import directory_ccn and source_reference as text in spreadsheets to preserve leading zeros."));
+ const scopeLabel=node("label",null,"Evidence to show");scopeLabel.htmlFor=scope.id;
+ summary.append(add(controls(),add(node("div"),scopeLabel,scope)),node("p","small","Needs follow-up includes unverified or unavailable sources, unresolved links, and information not reported. No match means the retained edition did not show a matching entry, not that no event occurred. The CSV always includes the full report."));
+ update();
  if(shared)summary.append(node("p","small","You can share this address. It identifies only public provider keys and their directory editions. Evidence shows the currently published editions listed below; download the CSV to keep a dated copy."));
  else if(sections.every(x=>x.x.record))summary.append(link("Open shareable public report",sharedFacilityEvidenceHref(sections.map(x=>x.x.record)),"button secondary"));
 }

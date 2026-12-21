@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-21 · Filter evidence gaps in combined reports
+
+[Verified candidate filter](../research/combined-facility-evidence-follow-up-filter-20261221.md) separates retained entries, no match in the retained edition, and items needing follow-up without changing the full CSV or linking sources together. Exact matches and links for 145 entries passed eight Chrome widths; the injected home-health source failure left the other providers unchanged. Candidate only; protected qualification and production unchanged.
+
 ## 2026-12-21 · Browse older exact survey evidence in saved date comparisons
 
 [Verified in-app older survey evidence](../research/saved-survey-date-range-older-groups-20261221.md) makes the complete retained date-range result browseable in twelve-group pages. Customers can open the exact source and return with each provider page intact. 105 independently matched Florida groups and the unchanged 106-row CSV passed at eight widths. Isolated candidate only; production and protected qualification remain unchanged.
