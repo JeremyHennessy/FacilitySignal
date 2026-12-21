@@ -80,5 +80,79 @@
         "skipped"
       ]
     ]
+  },
+  "cross_state_verification": {
+    "qualified_at_utc": "2026-12-21T05:22:13.982Z",
+    "runtime_commit": "79aa0c23113d22f726c7c1c7c4d0b77f1a93ff6d",
+    "protected_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "verified_hosted_product_commit": "316ab1db12b862553b6cd546ab78215c145f8eff",
+    "candidate_is_live": false,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "scoped_passes": 14,
+    "adverse_widths": [
+      390,
+      1440
+    ],
+    "cases": [
+      {
+        "form": "hospital",
+        "provider_reports": [
+          "AZ:030030:817892",
+          "AR:041328:817640"
+        ],
+        "fiscal": [
+          "2024-04-01",
+          "2025-03-31"
+        ],
+        "amounts_usd": [
+          41074333,
+          7791979
+        ],
+        "measure": "salaries",
+        "retained_tag_rows": [
+          0,
+          0
+        ],
+        "retained_memo_rows": [
+          1,
+          1
+        ]
+      },
+      {
+        "form": "nursing",
+        "provider_reports": [
+          "AZ:035070:1421179",
+          "VA:495140:1420978"
+        ],
+        "fiscal": [
+          "2024-01-01",
+          "2024-12-31"
+        ],
+        "amounts_usd": [
+          575050,
+          447249
+        ],
+        "measure": "plant",
+        "retained_health_rows": [
+          8,
+          3
+        ],
+        "retained_fire_rows": [
+          4,
+          0
+        ]
+      }
+    ],
+    "source_failure_behavior": "Only the affected peer lost its regulatory counts and exact row URL; the other verified row and both accounting values remained.",
+    "identity_behavior": "Wrong-state peer refused without substitution; exact source-row route and browser Back restored comparison.",
+    "scope": "Isolated Chrome using candidate product bytes and independently rehashed live public source objects, not restored or full production acceptance. No Azure or deployment change."
   }
 }

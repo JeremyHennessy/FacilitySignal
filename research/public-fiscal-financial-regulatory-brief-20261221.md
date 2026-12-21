@@ -7,3 +7,7 @@ Both source panels reuse their already loaded evidence; the brief does not intro
 This is isolated browser qualification, not release acceptance. No production, protected workflow, private stylesheet, source admission or Azure change. See the adjacent receipt for the exact tested product commit and live release state.
 
 [Machine-readable browser receipt](public-fiscal-financial-regulatory-brief-20261221.json).
+
+## Cross-state acceptance checks
+
+Fourteen isolated Chrome journeys cover seven widths for two real same-period comparisons. The Arizona/Arkansas hospital salary amounts were $41,074,333 and $7,791,979, with one retained memo—not a citation—for each. The Arizona/Virginia nursing plant amounts were $575,050 and $447,249; retained health/fire counts were 8/4 and 3/0. These are historical accounting and source observations, not a current risk rating. At 390 and 1440 px, an injected failure of only the second state's regulatory shard removes that peer's counts and link without turning unknown into zero or dropping the other peer or their accounting values. Wrong-state report identities are refused even when the CCN and report key otherwise match. The exact source link and browser Back were also checked. Source bytes were tested against release hashes, not accepted merely because they returned HTTP 200. [Replay](../scripts/verify_public_fiscal_cross_state_20261221.cjs). No product runtime, admission or production change.
