@@ -7556,6 +7556,40 @@ async function appendPortfolioEnforcement(nursing,p,signal,epoch){
  sec.append(downloads,t);sec.dataset.ready="true";
 }
 
+
+function portfolioFiscalPairs(confirmed){
+ const grouped=new Map();
+ for(const entry of confirmed){
+  const {r,row}=entry,k=[r.source,row.period_begin,row.period_end].join("|");
+  let g=grouped.get(k);if(!g){g=new Map();grouped.set(k,g)}
+  if(g.has(key(r)))g.set(key(r),null);else g.set(key(r),entry);
+ }
+ const available=[...grouped].map(([k,v])=>[k,[...v.values()].filter(Boolean)]).filter(([,v])=>v.length>=2).sort(([a],[b])=>a.localeCompare(b));
+ const sec=panel("Compare saved providers on identical fiscal dates",node("p","small","Comparisons require 2 to 4 different providers with the same CMS form and exact fiscal dates. No estimate is substituted if reports are missing. Regulatory rows show date overlap, not cause or current compliance."));
+ sec.id="portfolio-fiscal-pairs";
+ if(!available.length){sec.append(node("p","notice","No verified pairs share both a CMS form and exact fiscal dates in this scope."));return sec}
+ const named=([k,v])=>{const [source,begin,end]=k.split("|");return sourceLabel(source)+" · "+begin+" to "+end+" · "+n(v.length)+" saved providers"};
+ const fieldset=field("Comparable report group","matched_group","",[["","Choose a matched report group"],...available.map(g=>[g[0],named(g)])]),select=fieldset.querySelector("select");
+ const tray=node("div");tray.id="portfolio-fiscal-selection";
+ select.addEventListener("change",()=>{
+  tray.replaceChildren();
+  const current=available.find(([k])=>k===select.value)?.[1];if(!current)return;
+  const picks=new Map(),brief=publicFiscalShareButton(()=>[...picks.values()],current[0].r.source);
+  const feedback=node("p","small","0 selected. Choose 2 to 4 providers.");feedback.setAttribute("role","status");
+  const table=namedTable("portfolio-fiscal-pair-rows","Exact reports in the selected matched group",["Select","Provider","Reported identity","Report key"],current.map(({r,row,href})=>{
+   const id=key(r),check=node("input");check.type="checkbox";
+   check.setAttribute("aria-label","Select "+r.name+" ("+r.state+" "+r.ccn+"), report "+row.report_key);
+   check.addEventListener("change",()=>{
+    if(check.checked&&picks.size===4){check.checked=false;feedback.textContent="Only four providers can be compared. Remove one to select another.";return}
+    if(check.checked)picks.set(id,{provider:r,report:row});else picks.delete(id);
+    brief.disabled=picks.size<2;feedback.textContent=n(picks.size)+" selected. "+(brief.disabled?"Choose 2 to 4 providers.":"The exact public comparison is ready.");
+   });
+   return [check,providerLink(r),r.state+" "+r.ccn,link(row.report_key,href)];
+  }));
+  tray.append(table,add(controls(),brief),feedback);
+ });
+ sec.append(add(node("div","filterbar"),fieldset),tray);return sec;
+}
 async function portfolioFiscalReports(eligible,scope,signal,epoch){
  const sec=panel("Historical CMS cost reports",node("p","small","Selected FY2024 public report cohort only. A missing match does not establish an absence of filings. These reports do not establish current capacity or ownership."));
  sec.id="portfolio-fiscal-reports";sec.dataset.ready="loading";
@@ -7586,6 +7620,7 @@ async function portfolioFiscalReports(eligible,scope,signal,epoch){
  action.disabled=!confirmed.length;sec.append(add(controls(),action));
  const matched=new Set(confirmed.map(({r})=>key(r))).size;
  status.textContent=n(confirmed.length)+" verified reports for "+n(matched)+" of "+n(eligible.length)+" eligible saved providers. Other provider categories are not covered by these two forms.";
+ if(snfPublic())sec.append(portfolioFiscalPairs(confirmed));
  sec.dataset.ready="true";
 }
 async function portfolioEvidence(p,signal,epoch){

@@ -227,3 +227,8 @@
 
 /* Keep wide accounting evidence inside its own scroll region. */
 #public-fiscal-evidence-brief{grid-template-columns:minmax(0,1fr)}
+
+/* Keep the opt-in saved fiscal group and its scrolling table inside narrow viewports. */
+#portfolio-fiscal-reports,#portfolio-fiscal-pairs,#portfolio-fiscal-selection{min-width:0}
+#portfolio-fiscal-pairs .filterbar{grid-template-columns:minmax(0,1fr)}
+#portfolio-fiscal-pairs .filterbar :is(label,select){min-width:0;max-width:100%}
