@@ -8123,14 +8123,14 @@ function savedSurveyResult(record,rows,spec){
  }
  const ordered=[...groups.values()].sort((a,b)=>b.date.localeCompare(a.date)||a.event.localeCompare(b.event)||(a.reporter??"").localeCompare(b.reporter??""));
  return {state:ordered.length?"qualified":matched.length?"no_exact_group":"no_record",
-         count:ordered.length||null,latest:ordered.length?ordered.filter(q=>q.date===ordered[0].date):[]};
+         count:ordered.length||null,ordered,latest:ordered.length?ordered.filter(q=>q.date===ordered[0].date):[]};
 }
 async function loadSavedSurveyComparison(chosen,signal){
  need(chosen.length>=2&&chosen.length<=4&&new Set(chosen.map(key)).size===chosen.length,"Invalid saved survey comparison scope");
  const dirs=new Map(),manifests=new Map(),shards=new Map();
  const once=(cache,k,load)=>{if(!cache.has(k))cache.set(k,Promise.resolve().then(load));return cache.get(k)};
  return Promise.all(chosen.map(async saved=>{
-  const spec=Object.hasOwn(savedSurveyKinds,saved.source)?savedSurveyKinds[saved.source]:null,empty=(state)=>({saved,spec,state,count:null,latest:[]});
+  const spec=Object.hasOwn(savedSurveyKinds,saved.source)?savedSurveyKinds[saved.source]:null,empty=(state)=>({saved,spec,state,count:null,ordered:[],latest:[]});
   if(!spec)return empty("not_applicable");
   let exactRecord;
   try{
@@ -8149,12 +8149,62 @@ async function loadSavedSurveyComparison(chosen,signal){
   }catch{signal.throwIfAborted();return empty("source_unavailable")}
  }));
 }
+function parseSavedSurveyWindow(query){
+ const fields=["survey_from","survey_to"];
+ if(fields.every(k=>!query.has(k)))return undefined;
+ const dates=fields.map(k=>query.get(k));
+ const valid=d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d??"")||d.startsWith("0000"))return false;const u=new Date(d+"T00:00:00Z");return Number.isFinite(+u)&&u.toISOString().slice(0,10)===d};
+ return fields.every(k=>query.getAll(k).length===1)&&dates.every(valid)&&dates[0]<=dates[1]?{from:dates[0],to:dates[1]}:null;
+}
+function savedSurveyWindowControls(back,range){
+ const form=node("form","toolbar"),from=field("First reported date","survey_from"),to=field("Last reported date","survey_to"),a=from.querySelector("input"),b=to.querySelector("input"),go=node("button",null,"Apply date range");
+ for(const el of [a,b]){el.type="date";el.required=true;el.min="0001-01-01";el.max="9999-12-31"}
+ a.value=range?.from??"";b.value=range?.to??"";
+ const status=node("p","notice");status.setAttribute("role","alert");status.hidden=true;
+ form.addEventListener("submit",e=>{
+  e.preventDefault();const next=parseSavedSurveyWindow(new URLSearchParams({survey_from:a.value,survey_to:b.value}));
+  if(!next){status.textContent="Choose two real dates with the first date on or before the last date.";status.hidden=false;return}
+  set("compare",{...back,survey_review:1,survey_from:next.from,survey_to:next.to});
+ });
+ add(form,from,to,go,link("Clear date range",route("compare",{...back,survey_review:1}),"button secondary"));
+ return panel("Compare the same reported date range",node("p","small","Dates are inclusive. Source programs have different coverage and publication rules; these are not inspection rates."),form,status);
+}
+function savedSurveyWindowPanel(chosen,range){
+ const fields=["directory_source","directory_ccn","reported_state","survey_source","survey_source_sha256","requested_date_from","requested_date_to","evidence_status","retained_exact_groups_in_range","reported_survey_date","survey_event","reported_authority","exact_evidence_url"];
+ const before=location.origin+location.pathname;
+ const selected=chosen.map(x=>{
+  const groups=x.ordered.filter(q=>q.date>=range.from&&q.date<=range.to);
+  return {...x,groups,windowStatus:x.state==="qualified"&&!groups.length?"no_qualified_group_in_range":x.state}
+ });
+ const upload=selected.flatMap(x=>{
+  const prefix=[x.saved.source,x.saved.ccn,x.saved.state,x.spec?.source??"",x.spec?.edition??"",range.from,range.to,x.windowStatus,x.state==="qualified"?x.groups.length:""];
+  return x.groups.length?x.groups.map(q=>[...prefix,q.date,q.event,q.reporter||"",new URL(route(x.spec.view,q),before).href]):[[...prefix,"","","",""]];
+ });
+ const summaries=selected.map(x=>{
+  const title=sourceLabel(x.saved.source)+" · "+x.saved.state+" · "+x.saved.ccn;
+  const status=x.windowStatus==="no_qualified_group_in_range"?"No qualified retained survey group in this range":savedSurveyStatus[x.windowStatus];
+  const list=x.groups.length?node("ul"):null;
+  if(list)for(const q of x.groups.slice(0,12))list.append(add(node("li"),link(q.date+" · "+q.event+(q.reporter?" · "+q.reporter:""),route(x.spec.view,q))));
+  const card=panel(title,node("p",null,x.saved.name),node("p","notice",status+(x.groups.length?" · "+n(x.groups.length)+" source groups":"")),list,
+     x.groups.length>12?node("p","small","Showing the 12 most recent groups. The CSV includes all "+n(x.groups.length)+" groups in this range."):null);
+  card.dataset.windowStatus=x.windowStatus;return card;
+ });
+ const section=panel("Retained survey groups in the selected range",
+  node("p","muted",range.from+" through "+range.to+" (inclusive)"),
+  node("p","small","A zero count when this provider has exact groups elsewhere in the retained source is not zero deficiencies or proof of compliance. Unavailable sources or unverified matches have no count."),
+  ...summaries,button("Export survey groups in this date range",()=>csv("facilitysignal-survey-date-range.csv",[fields,...upload]),"secondary"));
+ section.id="saved-survey-window";section.dataset.ready="true";return section;
+}
 async function savedSurveyComparisonPage(p,chosen,signal,epoch){
- const back=Object.fromEntries(Object.entries(p).filter(([k])=>k!=="survey_review"));
+ const back=Object.fromEntries(Object.entries(p).filter(([k])=>!["survey_review","survey_from","survey_to"].includes(k)));
+ const range=parseSavedSurveyWindow(new URLSearchParams(location.hash.split("?").slice(1).join("?")));
  app.append(pagehead("Portfolio / compare surveys","Compare reported survey evidence","Review exact retained home health, hospice and critical access hospital survey groups for up to four saved records. Historical source coverage is not a current inspection or compliance finding."));
+ app.append(savedSurveyWindowControls(back,range));
+ if(range===null){app.append(node("p","notice","The requested date range is invalid or incomplete. No broader survey lookup was substituted."));return}
  const wait=node("p","loading","Checking source editions, jurisdictions and exact survey keys…");app.append(wait);
  const rows=await loadSavedSurveyComparison(chosen,signal);
  if(epoch!==serial||signal.aborted)return;
+ if(range){wait.replaceWith(savedSurveyWindowPanel(rows,range));app.append(link("Back to saved-record comparison",route("compare",back),"button secondary"));return}
  const mklink=(x,q)=>link(q.event+(q.reporter?" · "+q.reporter:""),route(x.spec.view,q));
  const records=table(["Saved provider","Reported state","Source","Evidence status","Exact source groups","Latest qualified reported date","Open every group on that date"],rows.map(x=>[
   providerLink(x.saved),x.saved.state,x.spec?.label??"Not applicable",savedSurveyStatus[x.state],
