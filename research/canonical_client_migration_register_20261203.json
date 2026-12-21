@@ -1,4 +1,23 @@
 {
+  "public_nursing_checked_evidence_list_20261221": {
+    "status": "isolated browser-verified candidate, not deployed",
+    "exact_runtime": "1b1191973fa1787a659a1f6a326371a277255144",
+    "evidence": "research/public-nursing-checked-evidence-list-20261221.json",
+    "public_manifest_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "positive_journeys": 7,
+    "negative_cases": 8,
+    "source_check": "Exact public CMS edition, provider, family, row and same-tag comparison; stale and unavailable rows export no links.",
+    "public_only": true
+  },
   "public_nursing_finding_portable_evidence_20261221": {
     "status": "isolated browser-verified candidate, not deployed",
     "exact_runtime": "bbdf5b7b5e152691fc72e88eb6f8196c9fd2736e",
