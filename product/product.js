@@ -8260,11 +8260,15 @@ function hospitalPropertyRows(r,d,sites){
  const result=[{...base,value:matches.length||null,state:matches.length?"retained":"no_match",period:d.sources["FS-182"].rows_updated_utc}];
  const pairs=new Map(matches.filter(s=>s.bin_bbl).map(s=>[s.bin_bbl,s]));
  for(const [pair,site] of pairs){
-  for(const family of ["FS-094","FS-095","FS-183","FS-185","FS-186","FS-191","FS-192","FS-193"]){
+  const checked=Boolean(site.records["FS-188"]?.length===1&&site.records["FS-189"]?.length===1);
+  result.push({...base,reference:pair,href:waterRoute({site:site.row}),source:"FS-182 · NYC care sites",period:d.sources["FS-182"].rows_updated_utc,metric:pair+" · Independent city building/lot check",value:checked?"City building and tax lot match":null,state:checked?"retained":"not_reported",unit:"source status",association:"City building and tax lot evidence only. This does not verify the hospital occupies, owns or operates the property."});
+  for(const family of ["FS-094","FS-095","FS-183","FS-185","FS-186","FS-188","FS-189","FS-190","FS-191","FS-192","FS-193"]){
+   if(["FS-188","FS-189","FS-190"].includes(family)&&!checked)continue;
    const records=site.records[family];
    if(!records?.length)continue;
    const src=d.sources[family],row={...base,reference:pair,href:waterRoute({site:site.row,family}),source:family+" · "+src.dataset,period:src.rows_updated_utc,state:"retained"};
-   result.push({...row,metric:pair+" · "+waterFamilies[family]+" (rows)",value:records.length});
+   const propertyScope=["FS-188","FS-189","FS-190"].includes(family)?buildingScopes[family]+" "+association:association;
+   result.push({...row,association:propertyScope,metric:pair+" · "+waterFamilies[family]+" (rows)",value:records.length});
    if(family==="FS-094"){
     const ids=waterTowerReview(d,[site]).filter(x=>x[1]&&x[2]).length;
     result.push({...row,metric:pair+" · Distinct registered system IDs",value:ids||null,state:ids?"retained":"not_reported",unit:"system IDs"})

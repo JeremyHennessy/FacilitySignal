@@ -1,0 +1,11 @@
+# Trace NYC hospital address candidates to city building and lot evidence
+
+2026-12-21T20:53:00.711Z · Isolated FacilitySignal candidate
+
+A hospital evidence brief already listed cooling towers, tanks, devices and work filings for the reported NYC address candidate. It did not distinguish independent city building/lot corroboration in that view or surface the existing verified building, lot and benchmark families in the same product journey. Hospital briefs and combined facility reports now show the separate city-link status and, where both retained city building and parcel records match, expose FS-188, FS-189 and FS-190 with source periods, exact building/lot reference, source-view links, and distinct interpretation limits in the existing CSV. No source was admitted or fetched beyond the existing verified pack. An uncorroborated city reference does not acquire these data; source unavailability remains a distinct state, never a zero or a conclusion that a facility has no asset. A street/ZIP candidate does not establish occupancy, legal ownership, installed equipment or condition; the older flood flags and annual benchmarks remain historical.
+
+## Exact verification
+
+The isolated Chrome fixture independently authenticated the production directory and building pack. For NY hospital CCN 330019, NYC source site row-anft_d2xr-p9p4, BIN/BBL 3182231/3067720004, the retained edition contains one building verification row, one parcel row, and two annual resource benchmark rows. The visible table and export matched the three family scopes and exact counts. The CSV kept the original pack hash and record reference. The link to FS-190 and browser Back worked at 390 and 1440 px; the 390 px screenshot was inspected. Widths 390–3440 had no document overflow or page exceptions. The separate 360 px fixture injected a 503 on the city source and displayed unavailable without implying a building match. [Browser replay](../scripts/check_hospital_brief_city_property_context_20261221.cjs). This checks the hospital brief entry point, not a separate combined-report browser journey. Fixture JS b82de703dfc1e7fe418ab66a31f3f648c92a8b5f; HTML 600b9e37d25ee27bf9c7a54ecfc0d3393b3794fb.
+
+Base main `eeffe3b846d93abdf499d26bb8611025989f4524` unchanged. No restored-runner qualification, guarded deployment, publication, or Azure change.

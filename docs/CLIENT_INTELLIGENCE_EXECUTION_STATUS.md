@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 21 · NYC hospital property context, isolated candidate
+
+[Hospital brief property context](../research/hospital-brief-city-property-context-20261221.md) connects the retained city building, parcel and annual benchmark families to the NYC address-candidate section. Exact public data, tested counts, CSV evidence and browser navigation were verified in isolation. No restored-runner qualification or production change. Keep the guarded main sequence and all source holds unchanged.
+
 ## 2026-12-21 · Compare historical registry records in combined reports
 
 [Verified candidate comparison](../research/combined-facility-historical-registry-20261221.md) connects exact hospital, home-health and hospice registry rows in one report while preserving source states, dates, status codes and limitations. Three raw records and CSV parity passed across eight Chrome widths; injected hospital registry failure isolated cleanly and retry recovered the exact record. Candidate only; production and protected qualification unchanged.

@@ -1,4 +1,39 @@
 {
+  "hospital_brief_city_property_context_20261221": {
+    "checked_utc": "2026-12-21T20:53:00.711Z",
+    "status": "isolated_candidate_only",
+    "base_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "branch_base": "ef128332ac8251285d0ace7899b38260565b7688",
+    "report": "research/hospital-brief-city-property-context-20261221.md",
+    "qa": "scripts/check_hospital_brief_city_property_context_20261221.cjs",
+    "fixture": {
+      "id": "330019",
+      "pair": "3182231/3067720004",
+      "site": "row-anft_d2xr-p9p4",
+      "expected": {
+        "FS-188": 1,
+        "FS-189": 1,
+        "FS-190": 2
+      },
+      "checked": [
+        360,
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "fixture503": 360
+    },
+    "assets": {
+      "stamp": "165b39bc53415172",
+      "js": "b82de703dfc1e7fe418ab66a31f3f648c92a8b5f",
+      "html": "600b9e37d25ee27bf9c7a54ecfc0d3393b3794fb"
+    },
+    "production_unchanged": true
+  },
   "combined_facility_historical_registry_20261221": {
     "checked_utc": "2026-12-21T20:22:42.850Z",
     "status": "isolated_candidate_only",
