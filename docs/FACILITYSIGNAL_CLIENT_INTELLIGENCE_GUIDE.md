@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-21 · Open exact survey evidence from saved comparison downloads
+
+[Verified portable saved survey links](../research/saved-survey-comparison-portable-evidence-20261221.md) keep the original CSV route field and add a complete evidence URL for each verified record. Three publisher-pinned CAH, home health and hospice survey groups reopened from a fresh browser without a saved portfolio; eight viewport widths passed. Missing and unavailable records have no replacement links. Isolated candidate only; protected qualification and live hosting are unchanged.
+
 ## 2026-12-21 · Preserve exact saved cost-report selections, isolated only
 
 [Verified saved fiscal return](../research/public-portfolio-fiscal-selection-return-20261221.md) retains the matched CMS form, exact period and source report selections on Browser Back or reload while rechecking against the current qualified rows. Eight isolated Chromium widths passed. Protected release and production are unchanged.
