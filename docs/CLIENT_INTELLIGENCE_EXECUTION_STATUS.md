@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-21 · Preserve exact saved cost-report selections, isolated only
+
+[Verified saved fiscal return](../research/public-portfolio-fiscal-selection-return-20261221.md) retains the matched CMS form, exact period and source report selections on Browser Back or reload while rechecking against the current qualified rows. Eight isolated Chromium widths passed. Protected release and production are unchanged.
+
 ## 2026-12-21 · Recover exact saved-provider evidence after directory outages, isolated only
 
 [Verified correction](../research/public-portfolio-directory-recovery-20261221.md) removes dossier links when identity cannot be verified, distinguishes an unavailable directory from a missing published match, and retries the same filtered report without a history change. Candidate Chromium verified all seven prescribed widths plus 360 px; production and the protected release prerequisite are unchanged.

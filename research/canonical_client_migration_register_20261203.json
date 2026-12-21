@@ -1,4 +1,50 @@
 {
+  "portfolio_fiscal_selection_return_20261221": {
+    "checked_utc": "2026-12-21T18:22:34.799Z",
+    "runtime_commit": "39ba8cc4853469579479c002192d740b220e13c0",
+    "prior_runtime": "bbe4dc2257d4eaf56dc15d9f4ec7fe61f9dc0b7a",
+    "base_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "release": "isolated_candidate_only",
+    "evidence": "research/public-portfolio-fiscal-selection-return-20261221.md",
+    "qa": "scripts/check_portfolio_fiscal_selection_return_20261221.cjs",
+    "reproduction": "scripts/reproduce_portfolio_fiscal_selection_loss_20261221.cjs",
+    "viewport_widths": [
+      360,
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "group": "nursing|2024-01-01|2024-12-31",
+    "verified_public_report_keys": [
+      [
+        "525462",
+        "1421050"
+      ],
+      [
+        "525333",
+        "1422896"
+      ],
+      [
+        "525560",
+        "1422924"
+      ],
+      [
+        "525108",
+        "1424710"
+      ],
+      [
+        "525274",
+        "1424718"
+      ]
+    ],
+    "production_change": false,
+    "admitted_source_change": false,
+    "protected_prerequisite_run": 50148797391
+  },
   "portfolio_exact_directory_recovery_20261221": {
     "checked_utc": "2026-12-21T17:53:33.597Z",
     "runtime_commit": "d3efe7c260c827817805a750853258ac8dddff32",
