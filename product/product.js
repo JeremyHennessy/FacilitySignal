@@ -7963,6 +7963,15 @@ function portfolioCoverageRow(x){
   marks.some(a=>a.status==="Source unavailable")?"unavailable":marks.some(a=>a.value===null)?"incomplete":"verified";
  return {x,lane};
 }
+function portfolioDirectoryLookup(r){
+ return link("Find published identifier",route("directory",{source:r.source,state:r.state,q:r.ccn}),"button secondary compact");
+}
+function portfolioEvidenceProviderCell(x){
+ const s=x.saved,r=x.record;
+ if(r)return providerLink(s);
+ const id=node("small",null,s.ccn+" · "+sourceLabel(s.source));
+ return add(node("div"),node("span",null,s.name),id,x.resolution==="Source unavailable"?null:portfolioDirectoryLookup(s));
+}
 function appendPortfolioCoverage(rows,scope){
  const selected=scope.review||"followup", id="portfolio-coverage-review";
  const section=panel("Review gaps in portfolio evidence",node("p","small","Follow up on unavailable sources, provider identifiers that no longer match, or missing historical nursing evidence. This is not an inspection risk ranking or current compliance status."));
@@ -7980,11 +7989,11 @@ function appendPortfolioCoverage(rows,scope){
  const reason={unavailable:"Retry the unavailable source before interpreting this record.",unmatched:"Check the saved identifier against the published directory.",incomplete:"Check the named historical source; no count was inferred.",verified:"Review the matched historical records, not current status.",other:"Use this category’s dossier; these nursing checks do not apply."};
  for(const r of result){
   const {x,lane}=r,{saved:s,record}=x;
-  const target=record?route("facility",{source:record.source,state:record.state,ccn:record.ccn,regulatory_focus:record.source==="nursing"?"1":undefined,return:location.hash}):route("directory",{source:s.source,state:s.state,q:s.ccn});
+  const target=record?route("facility",{source:record.source,state:record.state,ccn:record.ccn,regulatory_focus:record.source==="nursing"?"1":undefined,return:location.hash}):null;
   const evidence=(label,d)=>node("li",null,label+": "+(d.value===null?d.status:n(d.value)+" reported")+" ("+d.release+")");
   const detail=add(node("li"),add(node("div"),node("strong",null,record?.name||s.name),node("small",null,s.state+" · "+s.ccn+" · "+sourceLabel(s.source))),node("p",null,portfolioCoverageLanes[lane]+". "+reason[lane]));
   if(s.source==="nursing"&&record)detail.append(add(node("ul"),evidence("Health citation rows",x.health),evidence("Fire citation rows",x.fire),evidence("Cycle 1 fire deficiencies",x.cycle)));
-  detail.append(link(record?"Open "+(record.source==="nursing"?"regulatory ":"")+"dossier":"Find published identifier",target,"button secondary compact"));ul.append(detail);
+  detail.append(target?link("Open "+(record.source==="nursing"?"regulatory ":"")+"dossier",target,"button secondary compact"):x.resolution==="Source unavailable"?node("small",null,"Use Retry unavailable directories above to check this identifier."):portfolioDirectoryLookup(s));ul.append(detail);
  }
  const header=["source","reported_jurisdiction","public_identifier","provider_name","saved_directory_edition","current_directory_edition","directory_resolution","review_lane","next_step","health_rows","health_status","health_edition","fire_rows","fire_status","fire_edition","cycle_fire_deficiencies","cycle_status","cycle_edition"];
  section.append(button("Export this evidence review (CSV)",()=>csv("facilitysignal-portfolio-evidence-review.csv",[header,...result.map(({x,lane})=>[x.saved.source,x.saved.state,x.saved.ccn,x.record?.name||x.saved.name,x.saved.release,sourcePins[x.saved.source][1],x.resolution,lane,reason[lane],x.health.value,x.health.status,x.health.release,x.fire.value,x.fire.status,x.fire.release,x.cycle.value,x.cycle.status,x.cycle.release])]),"secondary"),ul);app.append(section);
@@ -7999,7 +8008,17 @@ async function portfolioEvidence(p,signal,epoch){
  if(!list.length){app.append(node("p","notice","No saved records match this report scope."));return}
  const status=node("p","loading","Resolving exact source records and qualified citation groups…");app.append(status);
  const rows=await resolvePortfolioEvidence(list,signal);if(epoch!==serial)return;
- const exact=rows.filter(x=>x.record).length,unavailable=rows.filter(x=>x.resolution==="Source unavailable").length;status.replaceWith(node("p","notice",n(exact)+" of "+n(rows.length)+" exact published source records resolved; "+n(unavailable)+" source unavailable."));
+ const exact=rows.filter(x=>x.record).length,unavailable=rows.filter(x=>x.resolution==="Source unavailable").length;
+ const outcome=node("p","notice",n(exact)+" of "+n(rows.length)+" exact published source records resolved; "+n(unavailable)+" source unavailable.");
+ outcome.id="portfolio-directory-status";outcome.setAttribute("role","status");outcome.tabIndex=-1;
+ if(unavailable){
+  const originHash=location.hash,retry=button("Retry unavailable directories",async()=>{
+   retry.disabled=true;
+   await render();
+   if(location.hash===originHash)document.getElementById("portfolio-directory-status")?.focus();
+  },"secondary");
+  status.replaceWith(outcome,retry);
+ }else status.replaceWith(outcome);
  const eligible=rows.filter(({saved:r})=>Object.hasOwn(historicalPins,r.source));
  if(eligible.length){
   if(fiscal)void portfolioFiscalReports(eligible,scope,signal,epoch);
@@ -8018,7 +8037,7 @@ async function portfolioEvidence(p,signal,epoch){
  if(nursing.length){const c=nursing.map(x=>x.cycle),known=c.filter(x=>x.value!==null);app.append(panel("Dated fire survey summary coverage",facts([["Numeric cycle 1 counts",n(known.length)+" of "+n(nursing.length)],["Reported zero",n(known.filter(x=>x.value===0).length)],["Reported positive",n(known.filter(x=>x.value>0).length)],["Unresolved / missing",n(c.length-known.length)],["Reported cycle 1 count sum",known.length?n(known.reduce((s,x)=>s+x.value,0)):"Unavailable"],["Survey processing date",cyclePin.processing]]),node("small",null,"Separate survey-summary measure, not added to historical citation rows or interpreted as current compliance."),link("Investigate saved nursing regulatory records",route("regulatory",{scope:"portfolio",state:p.state||""}),"button secondary")))}
  const headers=["Source","CCN","State","Saved name","Saved release","Current source release","Provider resolution","Published name","Capacity","Capacity unit","Capacity evidence","Health citation rows","Health evidence","Health release","Fire citation rows","Fire evidence","Fire release","Cycle 1 deficiencies","Cycle 1 evidence","Survey release","Survey processing date"];
  const values=rows.map(x=>[x.saved.source,x.saved.ccn,x.saved.state,x.saved.name,x.saved.release,sourcePins[x.saved.source][1],x.resolution,x.record?.name||"",x.capacity,x.unit,x.capacityStatus,x.health.value,x.health.status,x.health.release,x.fire.value,x.fire.status,x.fire.release,x.cycle.value,x.cycle.status,x.cycle.release,x.cycle.processing]);
- const evidenceTable=table(["Provider","Saved edition","Current resolution","Reported capacity","Health citation rows","Fire citation rows","Cycle 1 fire deficiencies"],rows.map(x=>[providerLink(x.saved),x.saved.release,x.resolution,x.capacity===null?x.capacityStatus:n(x.capacity)+" "+x.unit,citationDisplay(x.health),citationDisplay(x.fire),x.cycle.value===null?x.cycle.status:cycleDisplay(x.cycle.value)]));evidenceTable.classList.add("portfolio-evidence-records");
+ const evidenceTable=table(["Provider","Saved edition","Current resolution","Reported capacity","Health citation rows","Fire citation rows","Cycle 1 fire deficiencies"],rows.map(x=>[portfolioEvidenceProviderCell(x),x.saved.release,x.resolution,x.capacity===null?x.capacityStatus:n(x.capacity)+" "+x.unit,citationDisplay(x.health),citationDisplay(x.fire),x.cycle.value===null?x.cycle.status:cycleDisplay(x.cycle.value)]));evidenceTable.classList.add("portfolio-evidence-records");
  app.append(panel("Exact record evidence",add(controls(),button("Export portfolio evidence",()=>csv("facilitysignal-portfolio-evidence.csv",[headers,...values]))),evidenceTable,node("p","small","CSV includes saved and published names, releases, resolution and missingness. No private data or inferred property identities.")))
  appendPortfolioCoverage(rows,reportParams);
  if(nursing.length)await appendPortfolioEnforcement(nursing,p,signal,epoch);
