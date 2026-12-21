@@ -1,4 +1,35 @@
 {
+  "public_fiscal_brief_portable_measure_20261221": {
+    "status": "SCOPED_BROWSER_VERIFIED_NOT_DEPLOYED",
+    "verified_utc": "2026-12-21T09:26:25.699Z",
+    "candidate_runtime": "2cda8a90bf74df1bb0a034cdcdc387ca9373b038",
+    "isolated_parent": "424ffc5ac68359456a4004886c0025f81ca62da2",
+    "main_at_check": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "live_baseline": "316ab1db12b862553b6cd546ab78215c145f8eff",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "parent_mobile_document_scroll_width": 1758,
+    "controls": [
+      "parent-loses-measure-on-back",
+      "wrong-form",
+      "unknown",
+      "duplicate",
+      "wrong-edition",
+      "clear-selection"
+    ],
+    "evidence": "research/public-fiscal-brief-portable-measure-20261221.md",
+    "receipt": "research/public-fiscal-brief-portable-measure-browser-20261221.json",
+    "harness": "scripts/verify_public_fiscal_brief_portable_measure_20261221.cjs",
+    "source_admission": false,
+    "deployed": false
+  },
   "exact_public_accounting_measure_20261221": {
     "verified_utc": "2026-12-21T08:55:46.733Z",
     "candidate_runtime": "54e938aa0c2a2bb3124d79c48306c27f623be63f",

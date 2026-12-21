@@ -1,0 +1,69 @@
+{
+  "runtime": "2cda8a90bf74df1bb0a034cdcdc387ca9373b038",
+  "liveAssets": {
+    "product/index.html": "32dde5b4caa672266cdfb9025416a8b6a8f99535",
+    "product/product.js": "f23dd54feebc92bf97a5baa043658ab0dfea8c3f",
+    "product/client.css": "e116a92009dc94850d6b8097d2fea79bd2de444e",
+    "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0"
+  },
+  "journeys": [
+    {
+      "width": 390,
+      "type": "nursing",
+      "measure": "plant",
+      "tag": null
+    },
+    {
+      "width": 768,
+      "type": "hospital",
+      "measure": "maintenance",
+      "tag": null
+    },
+    {
+      "width": 1024,
+      "type": "nursing",
+      "measure": "plant",
+      "tag": null
+    },
+    {
+      "width": 1440,
+      "type": "hospital",
+      "measure": "maintenance",
+      "tag": "A0000"
+    },
+    {
+      "width": 1920,
+      "type": "nursing",
+      "measure": "plant",
+      "tag": null
+    },
+    {
+      "width": 2560,
+      "type": "hospital",
+      "measure": "maintenance",
+      "tag": null
+    },
+    {
+      "width": 3440,
+      "type": "nursing",
+      "measure": "plant",
+      "tag": null
+    }
+  ],
+  "controls": [
+    "parent-loses-measure-on-back",
+    "wrong-form",
+    "unknown",
+    "duplicate",
+    "wrong-edition",
+    "clear-selection"
+  ],
+  "parent390ScrollWidth": 1758,
+  "checked_utc": "2026-12-21T09:26:25.699Z",
+  "assetBlobs": {
+    "product/index.html": "f6e8375139ad5741d7385ea0c464547d29d89250",
+    "product/product.js": "2d316151daa964da182755574975dfbf940d01bf",
+    "product/client.css": "0d85e4ec199f749c4808d227f067e6e3fa14d74e",
+    "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0"
+  }
+}
