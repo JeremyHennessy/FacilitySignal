@@ -1,4 +1,42 @@
 {
+  "exact_additional_quality_evidence_20261221": {
+    "verified_utc": "2026-12-21T08:24:29.266Z",
+    "candidate_runtime": "5e6b39f7bbd9808a0b5618100881b7a7be944560",
+    "base": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "source_manifest_sha256": {
+      "pch": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
+      "supplemental": "80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973"
+    },
+    "quality_reporting_grains": [
+      "hospital",
+      "state",
+      "national"
+    ],
+    "browser_journeys": 7,
+    "linked_dossier": {
+      "state": "NY",
+      "ccn": "330154",
+      "kind": "pch-hcahps-hospital",
+      "ordinal": 536,
+      "historyBack": true,
+      "sourcePin": "d376ee309974849593690c53b8596b6eb242d2a844bacdb89a51baf75b07e6e6"
+    },
+    "controls": [
+      "stale-edition",
+      "wrong-state",
+      "national-as-state",
+      "duplicate-ordinal",
+      "unknown-ordinal",
+      "selected-shard-503",
+      "independent-benchmark-503-keeps-original"
+    ],
+    "harness": "scripts/verify_exact_additional_quality_evidence_20261221.cjs",
+    "dossier": "scripts/verify_exact_additional_quality_dossier_20261221.cjs",
+    "receipt": "research/exact-additional-quality-browser-receipt-20261221.json",
+    "evidence": "research/exact-additional-quality-evidence-20261221.md",
+    "source_admission": false,
+    "deployed": false
+  },
   "exact_retained_survey_identifier_search_20261221": {
     "verified_utc": "2026-12-21T07:52:56.699Z",
     "candidate_runtime": "b1b9925cc31d074cae754a8cc880b1366c99355a",

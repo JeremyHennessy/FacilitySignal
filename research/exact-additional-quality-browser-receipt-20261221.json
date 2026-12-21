@@ -1,0 +1,109 @@
+{
+  "runtime": "5e6b39f7bbd9808a0b5618100881b7a7be944560",
+  "pins": {
+    "product/index.html": "cd6df3c603e37e26685968752b3d8a1488368c76",
+    "product/product.js": "af6385eb99388b8c7ddee4db2c9044deebb74aa0",
+    "product/client.css": "ff33e9ef7ff978d8e445a7191137f0c66f81f95d",
+    "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0"
+  },
+  "assets": {
+    "product/index.html": "f8f7378b85623376e20436ff641df54e54a13f5921a649d6fc207aec0994d82c",
+    "product/product.js": "932898318f439d7e872cb1179b6a9b29ce6ed338229cc123bf941a1df5cdebb3",
+    "product/client.css": "8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844",
+    "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512"
+  },
+  "liveAssets": {
+    "product/index.html": "32dde5b4caa672266cdfb9025416a8b6a8f99535",
+    "product/product.js": "f23dd54feebc92bf97a5baa043658ab0dfea8c3f",
+    "product/client.css": "e116a92009dc94850d6b8097d2fea79bd2de444e",
+    "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0"
+  },
+  "manifests": {
+    "pch": "91195ba4c1c52f94a75304cb0cfe6ee85814b357a6d0ef0cff29e351946df330",
+    "supplemental": "80d1869940431c4ec4b08e2c0bddb5cca5b156abc57a6a693aceb305eb457973"
+  },
+  "journeys": [
+    {
+      "width": 390,
+      "kind": "pch-hcahps-hospital",
+      "state": "NY",
+      "row": 536,
+      "fieldCount": 21,
+      "exactSource": "web/cms-hospital-pch/shards/pch-hcahps-hospital-matched-NY.json",
+      "sourcePin": "d376ee309974849593690c53b8596b6eb242d2a844bacdb89a51baf75b07e6e6"
+    },
+    {
+      "width": 768,
+      "kind": "pch-hcahps-state",
+      "state": "NY",
+      "row": 3109,
+      "fieldCount": 7,
+      "exactSource": "web/cms-hospital-pch/shards/pch-hcahps-state-all.json",
+      "sourcePin": "bbdf2fbeb555df76b8390f790be30013349af343e46f982bc91ea8d7b821e381"
+    },
+    {
+      "width": 1024,
+      "kind": "pch-hcahps-national",
+      "state": "",
+      "row": 1,
+      "fieldCount": 6,
+      "exactSource": "web/cms-hospital-pch/shards/pch-hcahps-national-all.json",
+      "sourcePin": "074c79471007bcb52ed5b07e0b10ed8e05844f2921f969dee23f099c06407e97"
+    },
+    {
+      "width": 1440,
+      "kind": "supplemental-maternal-hospital",
+      "state": "NY",
+      "row": 10610,
+      "fieldCount": 15,
+      "exactSource": "web/cms-hospital-supplemental/shards/supplemental-maternal-hospital-matched-NY.json",
+      "sourcePin": "31848d6a299fb1f111038a895084581e59b36c0879451260fda783270120e15c"
+    },
+    {
+      "width": 1920,
+      "kind": "pch-hcahps-hospital",
+      "state": "NY",
+      "row": 536,
+      "fieldCount": 21,
+      "exactSource": "web/cms-hospital-pch/shards/pch-hcahps-hospital-matched-NY.json",
+      "sourcePin": "d376ee309974849593690c53b8596b6eb242d2a844bacdb89a51baf75b07e6e6"
+    },
+    {
+      "width": 2560,
+      "kind": "pch-hcahps-state",
+      "state": "NY",
+      "row": 3109,
+      "fieldCount": 7,
+      "exactSource": "web/cms-hospital-pch/shards/pch-hcahps-state-all.json",
+      "sourcePin": "bbdf2fbeb555df76b8390f790be30013349af343e46f982bc91ea8d7b821e381"
+    },
+    {
+      "width": 3440,
+      "kind": "pch-hcahps-national",
+      "state": "",
+      "row": 1,
+      "fieldCount": 6,
+      "exactSource": "web/cms-hospital-pch/shards/pch-hcahps-national-all.json",
+      "sourcePin": "074c79471007bcb52ed5b07e0b10ed8e05844f2921f969dee23f099c06407e97"
+    }
+  ],
+  "controls": [
+    "stale-edition",
+    "wrong-state",
+    "national-as-state",
+    "duplicate-ordinal",
+    "unknown-ordinal",
+    "selected-shard-503",
+    "independent-benchmark-503-keeps-original"
+  ],
+  "dossier": {
+    "state": "NY",
+    "ccn": "330154",
+    "kind": "pch-hcahps-hospital",
+    "ordinal": 536,
+    "historyBack": true,
+    "sourcePin": "d376ee309974849593690c53b8596b6eb242d2a844bacdb89a51baf75b07e6e6"
+  },
+  "verified_utc": "2026-12-21T08:24:29.266Z",
+  "status": "isolated browser verified; not deployed"
+}
