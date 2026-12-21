@@ -1,4 +1,93 @@
 {
+  "public_saved_fiscal_report_coverage_20261221": {
+    "status": "isolated_candidate_verified_not_deployed",
+    "runtime_commit": "e7a84fead176da759e9cbfa3be517c0800456089",
+    "base_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "checked_utc": "2026-12-21T16:52:35.700Z",
+    "widths": [
+      360,
+      390,
+      640,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "controls": [
+      "reports-503-retained-as-unknown",
+      "dir-503-retained-as-unknown",
+      "unknown-filter-no-export"
+    ],
+    "fixtures": [
+      [
+        "hospital",
+        "AZ",
+        "034032",
+        "verified_historical_report",
+        "825083"
+      ],
+      [
+        "hospital",
+        "AZ",
+        "034032",
+        "verified_historical_report",
+        "797633"
+      ],
+      [
+        "hospital",
+        "AK",
+        "02013F",
+        "not_in_cohort",
+        ""
+      ],
+      [
+        "nursing",
+        "AK",
+        "025025",
+        "verified_historical_report",
+        "1440327"
+      ],
+      [
+        "nursing",
+        "AK",
+        "025028",
+        "not_in_cohort",
+        ""
+      ],
+      [
+        "nursing",
+        "AK",
+        "000000",
+        "directory_unmatched",
+        ""
+      ]
+    ],
+    "public_sources": {
+      "hospital": {
+        "hash": "48691c4574b372eed3dd50b17b75b04cbeb48b4c1e03f4789d57c4ce8554e3d5",
+        "dirHash": "222096b1bf7cfbfcb37c4c6375d6ba686c6e3ccdd7af47c542bfb91ad34d621a",
+        "form": "CMS-2552-10",
+        "release": "2026-11-12",
+        "size": 3561
+      },
+      "nursing": {
+        "hash": "fb710c1ad8d8bdc94f0d42717c91b2a5ad7285bcb1cb6e2de9055faf5de3035f",
+        "dirHash": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+        "form": "CMS-2540-10",
+        "release": "2026-10-28",
+        "size": 13408
+      }
+    },
+    "observed_hosted_asset_blobs": {
+      "product/client.css": "e116a92009dc94850d6b8097d2fea79bd2de444e",
+      "product/index.html": "32dde5b4caa672266cdfb9025416a8b6a8f99535",
+      "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+      "product/product.js": "f23dd54feebc92bf97a5baa043658ab0dfea8c3f"
+    },
+    "evidence": "research/public-saved-fiscal-coverage-20261221.md",
+    "scope": "Public FY2024 coverage and follow-up only; no admission of additional financial data",
+    "release_gate": "771 restored-runtime profile allowlist; no release action"
+  },
   "saved_portfolio_regulatory_evidence_review_20261221": {
     "status": "isolated_candidate_verified_not_deployed",
     "runtime_commit": "3fc3b85a38fe5fbcca63758e68a4bd580e953dd8",

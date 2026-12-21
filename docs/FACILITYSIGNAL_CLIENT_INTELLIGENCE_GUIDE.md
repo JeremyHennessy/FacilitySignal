@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-21 · Exact fiscal coverage follow-up, isolated only
+
+[Verified public fiscal coverage review](../research/public-saved-fiscal-coverage-20261221.md) lets a customer export both exact CMS reports and explicit reasons other saved providers could not be linked. Same-period comparisons and the verified-links export are unchanged. Seven Chrome widths passed; production and the protected release prerequisite are unchanged.
+
 ## 2026-12-21 · Portfolio regulatory evidence follow-up, isolated only
 
 [Verified review queue](../research/saved-portfolio-regulatory-evidence-review-20261221.md) distinguishes a source outage, an unmatched identity, a blank historical observation and a genuine published zero from the existing admitted nursing evidence. Customers can filter the follow-up, open an exact source-linked dossier, and export the precise subset. Chromium verified seven widths; main, hosted runtime and the protected #771/#783 release path are unchanged.

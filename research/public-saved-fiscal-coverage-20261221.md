@@ -1,0 +1,13 @@
+# Public historical cost-report coverage and follow-up by saved provider
+
+December 21, 2026 UTC · isolated candidate runtime `e7a84fead176da759e9cbfa3be517c0800456089`. Main `eeffe3b846d93abdf499d26bb8611025989f4524` intact. No production release.
+
+**Previous gap.** The historical report table retained unavailable and unmatched providers, but its only CSV omitted them. A user could download the report links but could not reproduce which saved providers had been checked with no exact report, which identities did not resolve, or whether a source was unavailable. The distinct verified-only export is still present.
+
+**Customer workflow.** In Portfolio evidence, open historical reports, then choose all eligible providers, verified reports, or report follow-up. The same exact scope and filter are retained in the route and browser history. The coverage export preserves the requested source identity, directory edition, actual result, and exact fiscal dates, projection checksum and deep link only for verified reports. It retains each legitimate verified report, not just the latest, and uses one explicit row for an unresolved case instead of replacing it with another report. “No exact report in this cohort” is not “no filing exists.” The difference between an unavailable directory and an unavailable cost-report source is visible and exportable.
+
+**Browser qualification.** The exact candidate ran at 360, 390, 640, 768, 1024, 1440, 1920 px. An independent fixture read and byte-verified the public CMS projections: 3,561 hospital records (CMS-2552-10) and 13,408 nursing records (CMS-2540-10), plus both corresponding directory sources. One Arizona hospital had two legitimate exact reporting keys, 825083 and 797633; both survived the export. Alaska nursing 025025 retained exact key 1440327. Alaska hospital 02013F and nursing 025028 remained outside the selected report cohort, and a synthetic 000000 identity had no directory match and no link. Tests also exercised report source 503 separately from directory source 503, back navigation, filter containment, and no export on an unknown route filter. No real fixture had overlapping reporting periods; the existing ambiguity refusal was preserved, not requalified as if observed on a provider.
+
+Hosted check independently saw the original HTML blob `32dde5b4caa672266cdfb9025416a8b6a8f99535`. No new data, private prices/financial sources, weather/access permissions, Azure writes, releases or workflow dispatch. This is an isolated branch candidate; #771's exact restored-runtime gate and #783's queue ownership remain unchanged.
+
+[Replay](../scripts/check_saved_portfolio_fiscal_coverage_20261221.cjs) · checked 2026-12-21T16:52:35.700Z.
