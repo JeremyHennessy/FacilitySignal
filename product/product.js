@@ -8511,13 +8511,16 @@ async function savedSurveyComparisonPage(p,chosen,signal,epoch){
   x.count===null?"Unavailable":n(x.count),x.latest[0]?.date??"Unavailable",
   x.latest.length?add(controls(),...x.latest.map(q=>mklink(x,q))):"Unavailable"
  ]));records.setAttribute("role","region");records.setAttribute("aria-label","Historical survey comparison");records.tabIndex=0;
- const fields=["directory_source","directory_ccn","reported_state","survey_source","survey_source_sha256","source_evidence_status","qualified_source_groups","latest_qualified_reported_date","survey_event","reported_authority","evidence_path"];
- const values=rows.flatMap(x=>x.latest.length?x.latest.map(q=>[x.saved.source,x.saved.ccn,x.saved.state,x.spec.source,x.spec.edition,x.state,x.count,q.date,q.event,q.reporter||"",route(x.spec.view,q)]):
-  [[x.saved.source,x.saved.ccn,x.saved.state,x.spec?.source||"",x.spec?.edition||"",x.state,null,"","","",""]]);
+ const fields=["directory_source","directory_ccn","reported_state","survey_source","survey_source_sha256","source_evidence_status","qualified_source_groups","latest_qualified_reported_date","survey_event","reported_authority","evidence_path","exact_evidence_url"];
+ const before=location.origin+location.pathname;
+ const values=rows.flatMap(x=>x.latest.length?x.latest.map(q=>{
+  const path=route(x.spec.view,q);
+  return [x.saved.source,x.saved.ccn,x.saved.state,x.spec.source,x.spec.edition,x.state,x.count,q.date,q.event,q.reporter||"",path,new URL(path,before).href]
+ }):[[x.saved.source,x.saved.ccn,x.saved.state,x.spec?.source||"",x.spec?.edition||"",x.state,null,"","","","",""]]);
  const section=panel("Exact published survey evidence",node("p","small","On a narrow screen, scroll within the table to reach the survey links."),records,add(controls(),
   button("Export historical survey comparison",()=>csv("facilitysignal-historical-survey-comparison.csv",[fields,...values]),"secondary"),
   link("Back to saved-record comparison",route("compare",back),"button secondary")),
-  node("p","small","Counts refer to distinct exact keys within each source edition. Do not add them across programs or read missing matches as zero findings. Tied dates retain every qualified group and published authority."));
+  node("p","small","Counts refer to distinct exact keys within each source edition. Do not add them across programs or read missing matches as zero findings. Tied dates retain every qualified group and published authority. Use the exact evidence URL column to reopen a source group from the CSV."));
  section.id="saved-survey-comparison";section.dataset.ready="true";wait.replaceWith(section)
 }
 
