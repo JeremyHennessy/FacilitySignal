@@ -1,4 +1,72 @@
 {
+  "saved_portfolio_regulatory_evidence_review_20261221": {
+    "status": "isolated_candidate_verified_not_deployed",
+    "runtime_commit": "3fc3b85a38fe5fbcca63758e68a4bd580e953dd8",
+    "base_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "checked_utc": "2026-12-21T16:24:03.432Z",
+    "widths": [
+      360,
+      390,
+      640,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "controls": [
+      "fire-503-not-missing-or-zero",
+      "nursing-503-not-missing-or-zero",
+      "unknown-filter-fails-closed"
+    ],
+    "fixtures": [
+      [
+        "nursing",
+        "AK",
+        "025039",
+        "verified"
+      ],
+      [
+        "nursing",
+        "AL",
+        "015174",
+        "incomplete"
+      ],
+      [
+        "nursing",
+        "MD",
+        "215373",
+        "incomplete"
+      ],
+      [
+        "nursing",
+        "AK",
+        "000000",
+        "unmatched"
+      ],
+      [
+        "hospice",
+        "AK",
+        "021500",
+        "other"
+      ]
+    ],
+    "public_source_sha256": {
+      "nursing": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+      "health": "34d86813b4abc6bc6453dbb1cbacec847a0d1d330e0a5de1e622b39f7f4e2707",
+      "fire": "60365b05b5241c289049eaea04c39cecce53ee6aebbfb719b5577a315bdba0f0",
+      "cycle": "7013f208cc98eee164bb67e52b53289012a8a9b004407fda88c5ced255dca5d8",
+      "hospice": "3e1cf8b371d40e78ad387a76da5487115c455279087b7672a21bfdc3847b1bb4"
+    },
+    "observed_hosted_asset_blobs": {
+      "product/client.css": "e116a92009dc94850d6b8097d2fea79bd2de444e",
+      "product/index.html": "32dde5b4caa672266cdfb9025416a8b6a8f99535",
+      "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+      "product/product.js": "f23dd54feebc92bf97a5baa043658ab0dfea8c3f"
+    },
+    "evidence": "research/saved-portfolio-regulatory-evidence-review-20261221.md",
+    "scope": "Existing public nursing directory, citations and cycle evidence gaps; no risk score, no private data",
+    "release_gate": "771 restored-runtime profile allowlist; no release action"
+  },
   "browser_local_provider_backup_20261221": {
     "status": "isolated_candidate_verified_not_deployed",
     "runtime_commit": "8fe2ba46733c1dae3e95e676e76e17201942d4a7",

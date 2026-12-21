@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-21 · Portfolio regulatory evidence follow-up, isolated only
+
+[Verified review queue](../research/saved-portfolio-regulatory-evidence-review-20261221.md) distinguishes a source outage, an unmatched identity, a blank historical observation and a genuine published zero from the existing admitted nursing evidence. Customers can filter the follow-up, open an exact source-linked dossier, and export the precise subset. Chromium verified seven widths; main, hosted runtime and the protected #771/#783 release path are unchanged.
+
 ## 2026-12-21 · Portable browser-local portfolio, isolated only
 
 [Verified public provider backup and preview](../research/browser-local-portfolio-backup-20261221.md) adds an identifier-only, explicit-confirm restore to Portfolio using current pinned CMS directory matches. Both ordinary filtered browsing and seven-width Chrome passed; no server upload, data admission, or production change. The #771 restored-runtime prerequisite and #783 ownership are unchanged.
