@@ -7573,6 +7573,23 @@ function portfolioScope(p){
  return {source,state}
 }
 function portfolioOrigin(p){return portfolioScope({source:p.portfolio_source,state:p.portfolio_state})}
+const portfolioCompareSession="facilitysignal.public.portfolio.compare-selection.v1";
+function portfolioComparisonSelection(rows,scope){
+ try{
+  const raw=sessionStorage.getItem(portfolioCompareSession);
+  if(!raw||raw.length>512)return [];
+  const savedPick=JSON.parse(raw);
+  if(!savedPick||savedPick.source!==scope.source||savedPick.state!==scope.state||!Array.isArray(savedPick.picks)||savedPick.picks.length>4||!savedPick.picks.every(x=>typeof x==="string")||new Set(savedPick.picks).size!==savedPick.picks.length)return [];
+  const visible=new Set(rows.map(key));return savedPick.picks.filter(x=>visible.has(x));
+ }catch{return []}
+}
+function rememberPortfolioComparison(scope,picked){
+ try{
+  if(picked.size)sessionStorage.setItem(portfolioCompareSession,JSON.stringify({...scope,picks:[...picked]}));
+  else sessionStorage.removeItem(portfolioCompareSession);
+  return true;
+ }catch{return false}
+}
 async function portfolio(p,signal,epoch){
  const scope=portfolioScope(p);
  if(p.opo_evidence==="1"){app.append(pagehead("Portfolio / browser-local evidence","OPO survey bookmarks","Return to an exact saved CMS-reported organ procurement organization survey."));await savedOpoPanel(scope,signal,epoch);return}
@@ -7582,9 +7599,29 @@ async function portfolio(p,signal,epoch){
  app.append(pagehead("Portfolio / browser-local research","Your research universe","Save published source records from discovery and organization research. No private accounts, notes or server synchronization."));
  const form=add(node("form","filterbar"),field("Provider category","source",scope.source,srcOpts()),field("Reported jurisdiction","state",scope.state,stateOpts()),node("button",null,"Filter portfolio"),link("Reset portfolio filters",route("portfolio")));
  form.addEventListener("submit",e=>{e.preventDefault();set("portfolio",Object.fromEntries(new FormData(form)))});
- const picked=new Set(),go=button("Compare selected",()=>set("compare",{records:Array.from(picked).join("|"),...origin}));go.disabled=true;
- const status=node("small",null,"Select 2–4 saved records to compare.");
- const data=rows.map(r=>{const check=node("input");check.type="checkbox";check.setAttribute("aria-label","Compare "+r.name);check.addEventListener("change",()=>{if(check.checked&&picked.size===4){check.checked=false;return}if(check.checked)picked.add(key(r));else picked.delete(key(r));go.disabled=picked.size<2;status.textContent=picked.size+" selected"});return [check,providerLink(r),r.state,r.release,button("Remove",()=>{try{localStorage.setItem(storeKey,JSON.stringify(saved().filter(x=>key(x)!==key(r))));render()}catch(e){status.textContent=e.message}},"secondary compact")]});
+ const remembered=portfolioComparisonSelection(rows,scope),picked=new Set(remembered),checks=new Map();
+ const go=button("Compare selected",()=>set("compare",{records:Array.from(picked).join("|"),...origin}));
+ const feedback=node("small");feedback.setAttribute("role","status");
+ const clear=button("Clear selection",()=>{picked.clear();for(const check of checks.values())check.checked=false;sync(true)},"secondary compact");
+ const status=add(node("div","toolbar"),clear,feedback);
+ function sync(write=false,message=""){
+  let kept=true;if(write)kept=rememberPortfolioComparison(scope,picked);
+  go.disabled=picked.size<2;clear.disabled=!picked.size;
+  feedback.textContent=(message||(!picked.size?"Select 2–4 saved records to compare.":picked.size+" selected"))+(kept?"":" · This tab could not remember the selection.");
+ }
+ const data=rows.map(r=>{
+  const id=key(r),check=node("input");check.type="checkbox";check.checked=picked.has(id);checks.set(id,check);
+  check.setAttribute("aria-label","Compare "+r.name);
+  check.addEventListener("change",()=>{
+   if(check.checked&&picked.size===4){check.checked=false;sync(false,"Four providers are already selected. Remove one before adding another.");return}
+   if(check.checked)picked.add(id);else picked.delete(id);sync(true);
+  });
+  return [check,providerLink(r),r.state,r.release,button("Remove",()=>{try{
+   localStorage.setItem(storeKey,JSON.stringify(saved().filter(x=>key(x)!==id)));
+   if(picked.delete(id))rememberPortfolioComparison(scope,picked);render();
+  }catch(e){feedback.textContent=e.message}},"secondary compact")];
+ });
+ sync();
  const exportCompat=button("Export filtered portfolio CSV",()=>csv("facilitysignal-saved-portfolio.csv",[["source","source_identifier","reported_name_at_save","reported_state","saved_source_release","current_published_release","evidence_scope"],...rows.map(r=>[r.source,r.ccn,r.name,r.state,r.release,sourcePins[r.source][1],"Saved public source record; not a unique property or an inferred ownership relationship"])]),"secondary");
  const box=panel(scoped?n(rows.length)+" of "+n(all.length)+" saved records":n(all.length)+" saved records",form,add(controls(),go,status,link("Saved nursing evidence",route("portfolio",{...scope,nursing_evidence:1}),"button secondary"),link("Saved OPO surveys",route("portfolio",{...scope,opo_evidence:1}),"button secondary"),link("Investigate portfolio evidence",route("portfolio-evidence",{...scope,...origin}),"button secondary"),button("Export saved list",()=>csv("facilitysignal-saved-list.csv",[["source","state","ccn","reported_name","saved_release"],...rows.map(r=>[r.source,r.state,r.ccn,r.name,r.release])]),"secondary"),exportCompat,link("Discover facilities",route("directory"),"button secondary")),rows.length?table(["Select","Provider","Reported state","Saved edition","Action"],data):node("p","notice",all.length?"No saved records match these filters.":"No saved provider records. Start in Discover."));
  box.id="portfolio-list";app.append(box)
