@@ -1,0 +1,16 @@
+# Historical CMS notices joined to a verified historical registry row
+
+**State:** isolated candidate, not deployed. Runtime `f3230691e33920c917432bcd7242897f537ce20a`; contemporaneous main `eeffe3b846d93abdf499d26bb8611025989f4524`. Uses the existing FS-181 public edition `2b4e8264d90ce5c9cc3a13d32b37112b68cb1d64f0316661164d40dfa323f825`. No new source, private fields, notices, or provider/property links are served.
+
+An exact notice page previously left the reviewer to find related records manually, except for the distinct CLIA survey flow. It now shows other retained notices with the same reported program and jurisdiction and exact registry type, source ordinal, identifier and state, **only after the current pinned historical registry row has been verified**. Older row-only notice bookmarks still work. Each related row links to its edition-specific notice and the chronology can be exported. The export carries the exact linked registry identity and pin as fields; its registry link is explicitly a lookup, not a new exact-registry route. No change to #791’s reserved registry bookmark work, #775’s CMP routes, or the earlier CLIA feature.
+
+Reported dates are not effective dates. A termination-notice row is not evidence of an effective termination. A later rescission row is not automatically tied to a particular older notice. Repeated same-date/action rows are kept. Registry-only candidates do not become facility matches. No other retained notice does not mean none was issued.
+
+## Replayed public evidence
+
+- Digest-checked notice edition: 382 retained rows, 189 non-CLIA QIES/iQIES candidate rows grouped by exact reported program/state and historical pointer into 177 keys. 11 keys have multiple retained notices. These are source counts, not unique actions or confirmed facilities. Counts were calculated from the complete notice file; only sampled registry rows below were independently opened in the browser.
+- QIES CA `051331` (historical CAH pointer 1510) includes rows 244, 210 and 204: two reported termination notices and a rescission. All three source rows and export fields matched at 390, 768, 1024, 1440, 1920, 2560, and 3440 px. Verified warm reload, old bookmarks, keyboard, ordinary/UTM isolation, complete edition-specific return via browser history, and no document overflow. Mobile and desktop panel screenshots at 390/1440 were inspected; this was not production acceptance.
+- iQIES TX `E21509` (registry-only, notices 46/41) and iQIES CA `B31794` (64/65) matched their registry rows and exported exact links; both CA rows stayed distinct despite same notice date/action. Single-notice row 15 showed the bounded absence statement. Wrong-state and unlinked notices did not trigger registry inference. Simulated registry-shard 503 preserved the selected notice and withheld the chronology CSV. CLIA retained its existing separate path.
+- Existing live assets were hashed but no deployment was triggered. Full restored suite, protected release, and ordinary hosted acceptance are still outstanding. #771 authorization and exact-main lock unchanged; no dispatch retries.
+
+Qualified in the isolated Chromium replay recorded by `tests/check_registry_notice_chronology_candidate_20261221.cjs` at 2026-12-21T12:22:27.568Z.

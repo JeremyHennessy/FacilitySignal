@@ -1,4 +1,64 @@
 {
+  "historical_registry_notice_chronology_20261221": {
+    "checked_utc": "2026-12-21T12:22:27.568Z",
+    "runtime_commit": "f3230691e33920c917432bcd7242897f537ce20a",
+    "public_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "production_asset_pins": {
+      "product/client.css": "e116a92009dc94850d6b8097d2fea79bd2de444e",
+      "product/index.html": "32dde5b4caa672266cdfb9025416a8b6a8f99535",
+      "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+      "product/product.js": "f23dd54feebc92bf97a5baa043658ab0dfea8c3f"
+    },
+    "status": "isolated_scoped_seven_width_checks_passed_not_deployed",
+    "qa_path": "tests/check_registry_notice_chronology_candidate_20261221.cjs",
+    "evidence": "research/cms-registry-notice-chronology-20261221.md",
+    "source_sha256": "2b4e8264d90ce5c9cc3a13d32b37112b68cb1d64f0316661164d40dfa323f825",
+    "source_rows": 382,
+    "notice_rows_pointing_to_qies_iqies": 189,
+    "distinct_qualified_pointer_keys": 177,
+    "keys_with_multiple_notices": 11,
+    "exact_browser_fixtures": [
+      [
+        244,
+        210,
+        204
+      ],
+      [
+        46,
+        41
+      ],
+      [
+        64,
+        65
+      ],
+      [
+        15
+      ]
+    ],
+    "controls": [
+      "iQIES 41",
+      "iQIES 64",
+      "single notice",
+      "registry shard unavailable",
+      "wrong-state notice",
+      "unlinked notice",
+      "CLIA untouched"
+    ],
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "visually_inspected_widths": [
+      390,
+      1440
+    ],
+    "full_production_acceptance": false
+  },
   "exact_cah_source_observation_links_20261221": {
     "checked_utc": "2026-12-21T11:54:11.569Z",
     "runtime_commit": "fdb700c207910ef764a02f963cc05a0e4905f3d5",
