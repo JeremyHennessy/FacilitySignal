@@ -232,3 +232,8 @@
 #portfolio-fiscal-reports,#portfolio-fiscal-pairs,#portfolio-fiscal-selection{min-width:0}
 #portfolio-fiscal-pairs .filterbar{grid-template-columns:minmax(0,1fr)}
 #portfolio-fiscal-pairs .filterbar :is(label,select){min-width:0;max-width:100%}
+
+#water-city-change-review,#water-city-change-rows{min-width:0;max-width:100%}
+#water-city-change-rows select{max-width:100%;min-width:0}
+.city-change-records{padding-inline-start:1.25rem;overflow-wrap:anywhere}
+.city-change-records li{padding:.45rem 0}

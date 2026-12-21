@@ -2801,10 +2801,10 @@ function waterExactDetail(d,r,p){
  const row=waterExactSelection(d,r,p),cols=d.columns[p.family],src=d.sources[p.family];
  const publisher=waterExactPublisher(p.family,src.dataset),sourceLink=publisher?node("a","button secondary","Open current NYC Open Data dataset"):null;
  if(sourceLink){sourceLink.href=publisher;sourceLink.target="_blank";sourceLink.rel="noopener noreferrer"}
- const back=waterRoute({site:r.row,family:p.from_family,page:p.page,other:p.other,back:p.back});
+ const back=waterRoute({site:r.row,family:p.from_family,page:p.page,other:p.other,back:p.back,changes:p.from_changes});
  const scope=buildingScopes[p.family]||(p.family==="FS-094"?"The registration can contain reported test dates, not test results or illness information.":"This is one source row, not a distinct inspection count. A reported code does not establish a hearing outcome or current compliance.");
  const sec=panel(buildingScopes[p.family]?waterFamilies[p.family]+" · Exact source row":"Exact cooling tower source row",
-  link("Return to building records",back,"button secondary"),
+  link(p.from_changes?"Return to building edition comparison":"Return to building records",back,"button secondary"),
   node("p",null,scope),facts([["City care-site record",r.facname],["City care-site source row",r.row],[buildingScopes[p.family]?"Care site building / lot":"Building / lot",r.bin_bbl],
    ["Source family",waterFamilies[p.family]],["NYC Open Data dataset",src.dataset],["Retained source updated",src.rows_updated_utc]]),
   facts(cols.map((col,i)=>[buildingValueLabel(d,p.family,col),row[i]])),
@@ -2828,10 +2828,30 @@ function cityEditionRows(before,after){
  for(const row of remaining)out.push(["December 14 only",row]);
  return out
 }
-function cityChanges(d,r,signal){
+function cityChangedRows(entries){
+ const body=node("div");body.id="water-city-change-rows";
+ body.append(node("h3",null,"Inspect changed source rows"));
+ if(!entries.length){body.append(node("p","notice","No reported row differences in the five compared families. Coverage outside these sources is unknown."));return body}
+ const filters=controls(),sides=field("Edition side","edition_side","",[["","Both sides"],["Current only","Current only"],["December 14 only","December 14 only"]]),
+  families=field("Source family","changed_family","",[["","All compared families"],...[...new Map(entries.map(r=>[r[2],r[3]]))]]);
+ filters.append(sides,families);const side=sides.querySelector("select"),family=families.querySelector("select");
+ const state=node("p","small");state.setAttribute("role","status");const list=node("ul","city-change-records");
+ let start=0;
+ const back=button("Previous changed rows",()=>{start-=20;draw()},"secondary"),next=button("More changed rows",()=>{start+=20;draw()},"secondary");
+ function draw(){
+  const rows=entries.filter(r=>(!side.value||r[4]===side.value)&&(!family.value||r[2]===family.value));
+  state.textContent=rows.length?n(start+1)+"–"+n(Math.min(start+20,rows.length))+" of "+n(rows.length)+" source rows":"No source rows match both filters.";
+  list.replaceChildren(...rows.slice(start,start+20).map(r=>add(node("li"),
+   link(r[4]+" · "+r[3]+" · "+r[5],new URL(r[8]).hash),node("p","small","Publisher edition updated "+(r[6]||"not reported")))));
+  back.disabled=start===0;next.disabled=start+20>=rows.length
+ }
+ for(const input of [side,family])input.addEventListener("change",()=>{start=0;draw()});
+ body.append(filters,state,list,add(controls(),back,next));draw();return body
+}
+function cityChanges(d,r,p,signal){
  const section=node("div"),status=node("p","small","Compare reported fields in five city datasets against December 14. A revision can appear as a row in each edition. A missing row does not establish that a condition ended.");
- status.setAttribute("role","status");
- const show=button("Review building changes",async()=>{
+ section.id="water-city-change-review";status.setAttribute("role","status");
+ const load=async()=>{
   show.disabled=true;status.textContent="Checking the December 14 archive…";
   try{
    const prior=await exact(originalWaterPin.file,originalWaterPin.sha,signal);
@@ -2846,21 +2866,24 @@ function cityChanges(d,r,signal){
     summary.push([waterFamilies[family],n(current),n(changes.length-current)]);
     for(const [side,row] of changes){
      const [edition,pack]=side==="Current only"?[d,waterPin.sha]:[prior,originalWaterPin.sha];
-     const ref={site:r.row,family,record:row[0],pack};
+     const ref={site:r.row,family,record:row[0],pack,from_changes:1,back:p.back,other:p.other};
      waterExactSelection({...edition,measurementDigest:pack},side==="Current only"?r:old,ref);
      exported.push([r.row,r.bin_bbl,family,waterFamilies[family],side,row[0],edition.sources[family].rows_updated_utc,
-      pack,new URL(waterRoute(ref),location.href).href,JSON.stringify(waterValues(row,edition.columns[family])),buildingScopes[family]||waterBoundary])
+      pack,new URL(waterRoute(ref),location.origin+location.pathname).href,JSON.stringify(waterValues(row,edition.columns[family])),buildingScopes[family]||waterBoundary])
     }
    }
    status.textContent="Counts compare reported values, including repeated rows. A change to the row ID alone is ignored. A revised record may count in both editions. Check both editions before drawing conclusions.";
    show.remove();
-   section.append(facts(summary.map(([name,now,old])=>[name,now+" current only · "+old+" December 14 only"])));
+   section.append(facts(summary.map(([name,now,old])=>[name,now+" current only · "+old+" December 14 only"])),cityChangedRows(exported));
    if(exported.length)section.append(button("Export building changes CSV",()=>csv("FacilitySignal-building-changes.csv",[
     ["site","building_lot","family","source","edition","row","source_updated_utc","evidence_sha256","record_url","reported_fields","scope"],...exported]),"secondary"))
   }catch(e){
    if(!signal.aborted){status.textContent="Could not verify both editions. No comparison is available.";show.disabled=false}
   }
- },"secondary");
+ };
+ const show=p.changes==="1"?button("Retry building comparison",load,"secondary"):
+  link("Review building changes",waterRoute({site:r.row,other:p.other,family:p.family,page:p.page,back:p.back,changes:1}),"button secondary");
+ if(p.changes==="1")void load();
  return add(section,show,status)
 }
 function waterSite(d,sites,p,signal){
@@ -2873,7 +2896,7 @@ function waterSite(d,sites,p,signal){
    ["Reported institutional operator",r.reported_organization||"Unknown or withheld"],["Operator type",r.optype],["Oversight",r.overagency],
    ["Reported capacity",r.capacity],["Capacity unit",r.captype],["City facility ID",r.uid],["Source agency record",r.datasource],["Source row",r.row]]),
   node("p","notice",waterSiteBoundary(k)),waterSource(d,"FS-182"));
- if(k&&waterPin.sha!==originalWaterPin.sha)drill.append(cityChanges(d,r,signal));
+ if(k&&waterPin.sha!==originalWaterPin.sha)drill.append(cityChanges(d,r,p,signal));
  app.append(drill,waterComparison(d,sites,r,p));
  const others=k?sites.filter(x=>x.row!==r.row&&x.bin_bbl===k):[];
  if(others.length)drill.append(node("h3",null,"Other records at this building and lot"),add(controls(),others.map(x=>link(x.facname,waterRoute({site:x.row,back:p.back})))));
@@ -3086,12 +3109,13 @@ function waterOutbreaks(data,p){
  app.append(section)
 }
 async function waterResearch(p,signal,epoch){
- const mode=p.site?"detail":p.view||"sites",fields={detail:["site","other","family","page","back","record","pack","from_family"],sites:waterSiteListFields,permits:["view","trade","reason","year","status","q","page","pack","record"],outbreaks:["view","basis"],supply:["view","month","analyte","boro","sample_type","resultstatus","sample_from","sample_to","page","record","pack"],rates:["view","area"]};
+ const mode=p.site?"detail":p.view||"sites",fields={detail:["site","other","family","page","back","record","pack","from_family","changes","from_changes"],sites:waterSiteListFields,permits:["view","trade","reason","year","status","q","page","pack","record"],outbreaks:["view","basis"],supply:["view","month","analyte","boro","sample_type","resultstatus","sample_from","sample_to","page","record","pack"],rates:["view","area"]};
  const params=new URLSearchParams(location.hash.split("?").slice(1).join("?"));
  need(Object.hasOwn(fields,mode)&&Object.keys(p).every(k=>["context",...fields[mode]].includes(k)&&params.getAll(k).length===1&&p[k].length<=(k==="back"?1600:100))&&
   (!p.page||/^[1-9][0-9]{0,3}$/.test(p.page))&&((!p.source&&!p.ccn)||(keys.includes(p.source)&&/^[A-Z0-9]{6}$/.test(p.ccn||""))),
   "Invalid or ambiguous property evidence reference.");
  if(p.back)waterListReturn(p.back);
+ need((!Object.hasOwn(p,"changes")||(p.changes==="1"&&!Object.hasOwn(p,"record")))&&(!Object.hasOwn(p,"from_changes")||(p.from_changes==="1"&&Object.hasOwn(p,"record")&&!p.from_family)),"Invalid building comparison reference.");
  need(Object.hasOwn(p,"record")===Object.hasOwn(p,"pack")&&(!Object.hasOwn(p,"from_family")||(Object.hasOwn(p,"record")&&waterExactFamilies.includes(p.from_family)&&p.from_family===p.family)),"Invalid exact city source reference or return scope.");
  app.append(pagehead("Markets & services","Water and building research","Explore New York City property records, city water measurements and separate CDC population trends."),
   add(controls(),link("City care sites",waterRoute(),"button secondary"),link("Permit history",waterRoute({view:"permits"}),"button secondary"),link("Distribution results",waterRoute({view:"supply"}),"button secondary"),
