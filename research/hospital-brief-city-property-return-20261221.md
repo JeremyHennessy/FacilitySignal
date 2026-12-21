@@ -1,0 +1,9 @@
+# Dossier return from a reported NYC property match
+
+2026-12-21T23:21:00.072Z · isolated review candidate only.
+
+On `9cb48a76271f27129e537166f787189306f65338`, opening the FS-190 building record group from New York hospital 330019’s evidence brief offered “Return to city sites” but no direct return to the hospital brief. A downloaded source link also opened without a route to the associated brief. The new links carry the existing validated city-list scope. A city card or exact retained record offers “Back to hospital evidence brief” only when its own published street-and-ZIP candidate list contains the same NY hospital CCN and exact admitted directory edition. The city results route remains present and scoped. This is not evidence of shared ownership, occupancy, equipment, current condition or compliance.
+
+Chrome checked eight widths, 360 through 3440 px, on existing public evidence: city site `row-anft_d2xr-p9p4`, BIN/BBL `3182231/3067720004`, FS-190 exact records. At 390 and 1440 px a mismatched supplied hospital scope did not produce that return, the exact record and grouped city page preserved context through reload, in-app navigation and browser Back/Forward, and the city source links CSV kept the public hospital key without copying browser tracking parameters. No tested view overflowed or emitted an unhandled browser error.
+
+Browser-tested JS `d406ed3f1e17530d1a4ffd48076044dd80579511`, HTML `51774d63c12502f488ee2049e8d4f1c87c1d3bf7`; independent live Pages asset readback remains JS `f23dd54feebc92bf97a5baa043658ab0dfea8c3f`, HTML `32dde5b4caa672266cdfb9025416a8b6a8f99535`. Guarded main remains `eeffe3b846d93abdf499d26bb8611025989f4524`. No Azure, source admission, protected workflow, merge, deploy, or full hosted acceptance. [Browser replay](../scripts/check_hospital_brief_city_property_return_20261221.cjs).

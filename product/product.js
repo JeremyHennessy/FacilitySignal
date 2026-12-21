@@ -2876,7 +2876,7 @@ function waterExactDetail(d,r,p){
  const back=waterRoute({site:r.row,family:p.from_family,page:p.page,other:p.other,back:p.back,changes:p.from_changes});
  const scope=buildingScopes[p.family]||(p.family==="FS-094"?"The registration can contain reported test dates, not test results or illness information.":"This is one source row, not a distinct inspection count. A reported code does not establish a hearing outcome or current compliance.");
  const sec=panel(buildingScopes[p.family]?waterFamilies[p.family]+" · Exact source row":"Exact cooling tower source row",
-  link(p.from_changes?"Return to building edition comparison":"Return to building records",back,"button secondary"),
+  link(p.from_changes?"Return to building edition comparison":"Return to building records",back,"button secondary"),hospitalBriefFromCitySite(r,p.back),
   node("p",null,scope),facts([["City care-site record",r.facname],["City care-site source row",r.row],[buildingScopes[p.family]?"Care site building / lot":"Building / lot",r.bin_bbl],
    ["Source family",waterFamilies[p.family]],["NYC Open Data dataset",src.dataset],["Retained source updated",src.rows_updated_utc]]),
   facts(cols.map((col,i)=>[buildingValueLabel(d,p.family,col),row[i]])),
@@ -2958,12 +2958,17 @@ function cityChanges(d,r,p,signal){
  if(p.changes==="1")void load();
  return add(section,show,status)
 }
-function waterSite(d,sites,p,signal){
+function hospitalBriefFromCitySite(r,back){
+  const scope=waterListReturn(back);
+  if(scope.source!=="hospital"||!r.address_candidates.some(([source,id,date])=>source==="hospital"&&id===scope.ccn&&date===sourcePins.hospital[1]))return null;
+  return link("Back to hospital evidence brief",route("hospital-brief",{source:"hospital",state:"NY",ccn:scope.ccn}),"button secondary")
+ }
+ function waterSite(d,sites,p,signal){
  const r=sites.find(v=>v.row===p.site);
  need(r,"City site reference unavailable for this edition.");
  const k=r.bin_bbl,[bin,bbl]=k.split("/");
  if(Object.hasOwn(p,"record"))return waterExactDetail(d,r,p);
- const drill=panel(r.facname,link("Return to city sites",waterRoute(waterListReturn(p.back))),
+ const drill=panel(r.facname,link("Return to city sites",waterRoute(waterListReturn(p.back))),hospitalBriefFromCitySite(r,p.back),
   facts([["Reported site type",r.factype],["Building and tax lot check",r.records["FS-188"]?"Confirmed in city building and parcel records":k?"Site record only. Independent match unresolved.":"Identifiers missing or incomplete"],["Reported address",waterSiteLocation(r)],["Building ID (BIN)",bin||"Unresolved"],["Tax lot (BBL)",bbl||"Unresolved"],
    ["Reported institutional operator",r.reported_organization||"Unknown or withheld"],["Operator type",r.optype],["Oversight",r.overagency],
    ["Reported capacity",r.capacity],["Capacity unit",r.captype],["City facility ID",r.uid],["Source agency record",r.datasource],["Source row",r.row]]),
@@ -8312,16 +8317,17 @@ function hospitalPropertyRows(r,d,sites){
  const base={section,href,association,sha:waterPin.sha,reference:null,source:"FS-182 · NYC care sites",metric:"Matching city site rows",unit:"source rows"};
  if(!d)return [{...base,value:null,state:"source_unavailable",period:"Edition unavailable"}];
  const matches=waterFilters(sites,{source:"hospital",ccn:r.ccn});
+ const cityBack=waterListBookmark({source:"hospital",ccn:r.ccn});
  const result=[{...base,value:matches.length||null,state:matches.length?"retained":"no_match",period:d.sources["FS-182"].rows_updated_utc}];
  const pairs=new Map(matches.filter(s=>s.bin_bbl).map(s=>[s.bin_bbl,s]));
  for(const [pair,site] of pairs){
   const checked=Boolean(site.records["FS-188"]?.length===1&&site.records["FS-189"]?.length===1);
-  result.push({...base,reference:pair,href:waterRoute({site:site.row}),source:"FS-182 · NYC care sites",period:d.sources["FS-182"].rows_updated_utc,metric:pair+" · Independent city building/lot check",value:checked?"City building and tax lot match":null,state:checked?"retained":"not_reported",unit:"source status",association:"City building and tax lot evidence only. This does not verify the hospital occupies, owns or operates the property."});
+  result.push({...base,reference:pair,href:waterRoute({site:site.row,back:cityBack}),source:"FS-182 · NYC care sites",period:d.sources["FS-182"].rows_updated_utc,metric:pair+" · Independent city building/lot check",value:checked?"City building and tax lot match":null,state:checked?"retained":"not_reported",unit:"source status",association:"City building and tax lot evidence only. This does not verify the hospital occupies, owns or operates the property."});
   for(const family of ["FS-094","FS-095","FS-183","FS-185","FS-186","FS-188","FS-189","FS-190","FS-191","FS-192","FS-193"]){
    if(["FS-188","FS-189","FS-190"].includes(family)&&!checked)continue;
    const records=site.records[family];
    if(!records?.length)continue;
-   const src=d.sources[family],row={...base,reference:pair,href:waterRoute({site:site.row,family}),source:family+" · "+src.dataset,period:src.rows_updated_utc,state:"retained"};
+   const src=d.sources[family],row={...base,reference:pair,href:waterRoute({site:site.row,family,back:cityBack}),source:family+" · "+src.dataset,period:src.rows_updated_utc,state:"retained"};
    const propertyScope=["FS-188","FS-189","FS-190"].includes(family)?buildingScopes[family]+" "+association:association;
    result.push({...row,association:propertyScope,metric:pair+" · "+waterFamilies[family]+" (rows)",value:records.length});
    if(family==="FS-094"){

@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-21 · Review candidate only: hospital to city evidence and back
+
+[Exact hospital return from NYC building evidence](../research/hospital-brief-city-property-return-20261221.md) passed isolated Chrome checks in eight viewport sizes. The return is restricted to the city record’s existing, exact published address candidate. Production is unchanged and the existing release guard remains in force.
+
 ## 2026-12-21 · Review candidate only: portable correction receipts
 
 [Saved nursing correction CSV links](../research/saved-nursing-correction-export-20261221.md) passed isolated Chrome checks in eight viewport sizes. Recipient links return to a public facility brief without relying on the sender’s saved portfolio. This is not a production release; the existing exact-main guard remains in force.
