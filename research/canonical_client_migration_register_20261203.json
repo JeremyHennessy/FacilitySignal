@@ -1,4 +1,154 @@
 {
+  "retained_public_survey_live_failure_location_20261221": {
+    "observed_utc": "2026-12-21T07:24:40.469Z",
+    "protected_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "served_commit": "316ab1db12b862553b6cd546ab78215c145f8eff",
+    "historical_workflow": 50116239703,
+    "historical_job": 154558481984,
+    "retained_artifact": 17150540673,
+    "historical_suite": "scripts/check_nursing_review.py:194 — initial survey-row assertion",
+    "localized_to": {
+      "width": 1440,
+      "height": 950,
+      "phase": "initial search in one non-first fixture",
+      "remaining_families": [
+        "FS-024",
+        "FS-026",
+        "FS-028",
+        "FS-029",
+        "FS-030"
+      ],
+      "excluded": [
+        "First 1440px FS-027 initial search",
+        "Return-from-detail assertion",
+        "Hospital QCOR lookalike #767",
+        "1920px-and-wider survey fixtures"
+      ],
+      "cause": null
+    },
+    "assets": {
+      "index.html": [
+        200,
+        "c6680763bd8f36919f0483463f9ae7d70d5a44fc3cfd9befecc71d4ddb0c492d"
+      ],
+      "product.js": [
+        200,
+        "53da047d54cb5b48f584cd46c02e16256ebaa23126c668d7ef047f9a233d6161"
+      ],
+      "client.css": [
+        200,
+        "5fd3b54cd318790279287162c6ddb0777d0f1f98f7a403f025afd61603b2b482"
+      ],
+      "product.css": [
+        200,
+        "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512"
+      ]
+    },
+    "current_live_journeys": [
+      {
+        "w": 390,
+        "sid": "FS-027",
+        "ok": true,
+        "n": 3,
+        "traces": 33,
+        "bad": []
+      },
+      {
+        "w": 768,
+        "sid": "FS-027",
+        "ok": true,
+        "n": 3,
+        "traces": 33,
+        "bad": []
+      },
+      {
+        "w": 1024,
+        "sid": "FS-027",
+        "ok": true,
+        "n": 3,
+        "traces": 33,
+        "bad": []
+      },
+      {
+        "w": 1440,
+        "sid": "FS-027",
+        "ok": true,
+        "n": 3,
+        "traces": 33,
+        "bad": []
+      },
+      {
+        "w": 1440,
+        "sid": "FS-024",
+        "ok": true,
+        "n": 6,
+        "traces": 22,
+        "bad": []
+      },
+      {
+        "w": 1440,
+        "sid": "FS-026",
+        "ok": true,
+        "n": 5,
+        "traces": 32,
+        "bad": []
+      },
+      {
+        "w": 1440,
+        "sid": "FS-028",
+        "ok": true,
+        "n": 4,
+        "traces": 31,
+        "bad": []
+      },
+      {
+        "w": 1440,
+        "sid": "FS-029",
+        "ok": true,
+        "n": 3,
+        "traces": 31,
+        "bad": []
+      },
+      {
+        "w": 1440,
+        "sid": "FS-030",
+        "ok": true,
+        "n": 2,
+        "traces": 26,
+        "bad": []
+      },
+      {
+        "w": 1920,
+        "sid": "FS-027",
+        "ok": true,
+        "n": 3,
+        "traces": 33,
+        "bad": []
+      },
+      {
+        "w": 2560,
+        "sid": "FS-027",
+        "ok": true,
+        "n": 3,
+        "traces": 33,
+        "bad": []
+      },
+      {
+        "w": 3440,
+        "sid": "FS-027",
+        "ok": true,
+        "n": 3,
+        "traces": 33,
+        "bad": []
+      }
+    ],
+    "acceptance": "Focused public browser pass only; full guarded restore/live suite not accepted",
+    "candidate_pr": 768,
+    "restored_candidate_admission": null,
+    "production_changed": false,
+    "evidence": "research/retained-public-survey-live-failure-20261221.md",
+    "harness": "scripts/check_public_retained_survey_live_20261221.cjs"
+  },
   "public_nursing_checked_evidence_list_20261221": {
     "status": "isolated browser-verified candidate, not deployed",
     "exact_runtime": "1b1191973fa1787a659a1f6a326371a277255144",
