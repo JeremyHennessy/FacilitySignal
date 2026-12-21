@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "verified_utc": "2026-12-21T03:53:10.241Z",
+  "executable": "7b7faad47c4867b26c99e2befa88bc0b4e1ec663",
+  "base_review": "0ab39e1492dab36f8865f3ec2b43ee5bb9eea020",
+  "protected_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+  "qualification": "scoped sandboxed Chrome only; not deployed",
+  "verified": true,
+  "ref": "7b7faad47c4867b26c99e2befa88bc0b4e1ec663",
+  "chrome": "159.0.8154.108",
+  "assets": {
+    "product/client.css": "8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844",
+    "product/index.html": "3ea6ffe18ca9a2d5b434926c247e5c7b5831208c09e8014d75c929c59bf0ffff",
+    "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+    "product/product.js": "3063578728f0d3687c8f7e5e5f187a5d7dbf04804739d0d3ba58664a4baaec4c"
+  },
+  "journeys": 14,
+  "source": "candidate product assets; all hashed data fetched read-only from verified public production",
+  "live_assets": {
+    "product/index.html": "c6680763bd8f36919f0483463f9ae7d70d5a44fc3cfd9befecc71d4ddb0c492d",
+    "product/product.js": "53da047d54cb5b48f584cd46c02e16256ebaa23126c668d7ef047f9a233d6161",
+    "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+    "product/client.css": "5fd3b54cd318790279287162c6ddb0777d0f1f98f7a403f025afd61603b2b482"
+  },
+  "currently_served_ref": "316ab1db12b862553b6cd546ab78215c145f8eff",
+  "last_fully_accepted": "f4bc59c12181a548c30cb47f88a623b2c3e4ec36",
+  "guarded_latest_main": 50140153775,
+  "reserved_gate": 50148797391,
+  "tag_checks": [
+    {
+      "tagMemoExcluded": true,
+      "width": 390
+    },
+    {
+      "sameTagComparison": true,
+      "width": 390,
+      "health": "F0600",
+      "fire": "K0521",
+      "exactOptions": 9
+    },
+    {
+      "tagAvailabilityHandled": true,
+      "width": 390
+    },
+    {
+      "tagMemoExcluded": true,
+      "width": 768
+    },
+    {
+      "sameTagComparison": true,
+      "width": 768,
+      "health": "F0600",
+      "fire": "K0521",
+      "exactOptions": 9
+    },
+    {
+      "tagMemoExcluded": true,
+      "width": 1024
+    },
+    {
+      "sameTagComparison": true,
+      "width": 1024,
+      "health": "F0600",
+      "fire": "K0521",
+      "exactOptions": 9
+    },
+    {
+      "tagMemoExcluded": true,
+      "width": 1440
+    },
+    {
+      "sameTagComparison": true,
+      "width": 1440,
+      "health": "F0600",
+      "fire": "K0521",
+      "exactOptions": 9
+    },
+    {
+      "tagAvailabilityHandled": true,
+      "width": 1440
+    },
+    {
+      "tagMemoExcluded": true,
+      "width": 1920
+    },
+    {
+      "sameTagComparison": true,
+      "width": 1920,
+      "health": "F0600",
+      "fire": "K0521",
+      "exactOptions": 9
+    },
+    {
+      "tagMemoExcluded": true,
+      "width": 2560
+    },
+    {
+      "sameTagComparison": true,
+      "width": 2560,
+      "health": "F0600",
+      "fire": "K0521",
+      "exactOptions": 9
+    },
+    {
+      "tagMemoExcluded": true,
+      "width": 3440
+    },
+    {
+      "sameTagComparison": true,
+      "width": 3440,
+      "health": "F0600",
+      "fire": "K0521",
+      "exactOptions": 9
+    }
+  ],
+  "hospital_positive": [
+    {
+      "hospitalPositiveTag": true,
+      "ref": "7b7faad47c4867b26c99e2befa88bc0b4e1ec663",
+      "width": 390,
+      "tag": "A2400",
+      "reports": [
+        "030085:808934",
+        "030114:808938"
+      ],
+      "counts": [
+        "1",
+        "1"
+      ],
+      "sharedAcrossBoth": true,
+      "chrome": "159.0.8154.108"
+    },
+    {
+      "hospitalPositiveTag": true,
+      "ref": "7b7faad47c4867b26c99e2befa88bc0b4e1ec663",
+      "width": 1440,
+      "tag": "A2400",
+      "reports": [
+        "030085:808934",
+        "030114:808938"
+      ],
+      "counts": [
+        "1",
+        "1"
+      ],
+      "sharedAcrossBoth": true,
+      "chrome": "159.0.8154.108"
+    }
+  ]
+}

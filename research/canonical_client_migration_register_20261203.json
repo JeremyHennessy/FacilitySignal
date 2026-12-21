@@ -1,4 +1,11 @@
 {
+  "public_fiscal_exact_tag_comparison_20261221": {
+    "status": "isolated scoped product candidate; not admitted or deployed",
+    "executable": "7b7faad47c4867b26c99e2befa88bc0b4e1ec663",
+    "receipt": "research/public-fiscal-exact-tag-comparison-20261221.json",
+    "scope": "Same reported tag within one hospital or nursing source family, exact fiscal period, per-provider availability and exact evidence link, plus independent portable CSV.",
+    "next": "Qualify the exact integrated candidate under protected restored/legacy and live acceptance; no main or live change."
+  },
   "public_fiscal_hospital_quality_context_20261221": {
     "status": "isolated scoped product candidate; not admitted or deployed",
     "executable": "604c702aefe00d0311bdb5f1b93647d2c6bec1b2",
