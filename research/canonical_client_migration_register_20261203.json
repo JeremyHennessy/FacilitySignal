@@ -1,4 +1,173 @@
 {
+  "hospice_dossier_survey_snapshot_20261221": {
+    "status": "isolated exact browser qualification only; not restored, merged or deployed",
+    "checked_utc": "2026-12-21T13:51:29.473Z",
+    "runtime_commit": "23faec9fcb947485200f2441701bf3e7dae9ba99",
+    "base_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "source_scope": "FS-021 admitted historical hospice; pinned CA, TX, FL fixture projections; no source admission or private data",
+    "workflow": "Hospice dossier overview → exact prior survey group or original retained observation details",
+    "QA": {
+      "runtime": "23faec9fcb947485200f2441701bf3e7dae9ba99",
+      "liveAssets": {
+        "product/client.css": "e116a92009dc94850d6b8097d2fea79bd2de444e",
+        "product/index.html": "32dde5b4caa672266cdfb9025416a8b6a8f99535",
+        "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+        "product/product.js": "f23dd54feebc92bf97a5baa043658ab0dfea8c3f"
+      },
+      "widths": [
+        360,
+        390,
+        640,
+        768,
+        1024,
+        1440,
+        1920
+      ],
+      "controls": [
+        "verified-no-record-no-count",
+        "observations-without-qualified-group",
+        "reported-ij-positive-source-literal",
+        "separate-no-reported-tag-measure",
+        "missing-jurisdiction-no-count",
+        "wrong-state-refused",
+        "shard-503-no-count"
+      ],
+      "shards": [
+        [
+          "web/cms-qcor-hospice/shards/TX.json",
+          9572
+        ],
+        [
+          "web/cms-qcor-hospice/shards/CA.json",
+          23669
+        ],
+        [
+          "web/cms-qcor-hospice/shards/FL.json",
+          1076
+        ]
+      ],
+      "tied": {
+        "state": "CA",
+        "ccn": "A01735",
+        "name": "CALIFORNIA HOSPICE SERVICES, INC",
+        "path": "web/cms-qcor-hospice/shards/CA.json",
+        "stats": {
+          "tags": 30,
+          "memos": 5,
+          "no-tag": 0,
+          "reported-ij": 0,
+          "groups": 6,
+          "last": "2026-08-20"
+        },
+        "latest": [
+          {
+            "state": "CA",
+            "ccn": "A01735",
+            "event": "231D5D-H3",
+            "date": "2026-08-20",
+            "reporter": "State Agency",
+            "edition": "a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6"
+          },
+          {
+            "state": "CA",
+            "ccn": "A01735",
+            "event": "236FA9-H2",
+            "date": "2026-08-20",
+            "reporter": "State Agency",
+            "edition": "a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6"
+          }
+        ],
+        "rows": 35
+      },
+      "plain": {
+        "state": "CA",
+        "ccn": "551505",
+        "name": "A & C HEALTH CARE UNLIMITED LLC",
+        "path": "web/cms-qcor-hospice/shards/CA.json",
+        "stats": {
+          "tags": 0,
+          "memos": 0,
+          "no-tag": 0,
+          "reported-ij": 0,
+          "groups": 0,
+          "last": "Unavailable"
+        },
+        "latest": [],
+        "rows": 0
+      },
+      "unqualified": {
+        "state": "TX",
+        "ccn": "741647",
+        "name": "A BETTER HOSPICE",
+        "path": "web/cms-qcor-hospice/shards/TX.json",
+        "stats": {
+          "tags": 9,
+          "memos": 0,
+          "no-tag": 0,
+          "reported-ij": 0,
+          "groups": 0,
+          "last": "Unavailable"
+        },
+        "latest": [],
+        "rows": 9
+      },
+      "absent": [
+        "MP",
+        "661501"
+      ],
+      "positive": {
+        "state": "TX",
+        "ccn": "971593",
+        "name": "ABUNDANT HOSPICE, LLC",
+        "path": "web/cms-qcor-hospice/shards/TX.json",
+        "stats": {
+          "tags": 42,
+          "memos": 2,
+          "no-tag": 3,
+          "reported-ij": 1,
+          "groups": 2,
+          "last": "2026-06-19"
+        },
+        "latest": [
+          {
+            "state": "TX",
+            "ccn": "971593",
+            "event": "2367A2-H1",
+            "date": "2026-06-19",
+            "reporter": "State Agency",
+            "edition": "a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6"
+          }
+        ],
+        "rows": 47
+      },
+      "tagMissing": {
+        "state": "TX",
+        "ccn": "671636",
+        "name": "1ST CHOICE HOSPICE LLC",
+        "path": "web/cms-qcor-hospice/shards/TX.json",
+        "stats": {
+          "tags": 0,
+          "memos": 2,
+          "no-tag": 1,
+          "reported-ij": 0,
+          "groups": 1,
+          "last": "2024-11-06"
+        },
+        "latest": [
+          {
+            "state": "TX",
+            "ccn": "671636",
+            "event": "649ED-H1",
+            "date": "2024-11-06",
+            "reporter": "State Agency",
+            "edition": "a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6"
+          }
+        ],
+        "rows": 3
+      }
+    },
+    "report": "research/hospice-dossier-survey-snapshot-20261221.md"
+  },
   "portfolio_comparison_selection_recovery_20261221": {
     "status": "confirmed navigation defect repaired and independently browser-qualified on isolated candidate; not restored, merged or deployed",
     "checked_utc": "2026-12-21T13:24:16.240Z",
