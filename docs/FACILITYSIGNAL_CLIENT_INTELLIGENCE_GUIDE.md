@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-21 · Portable browser-local portfolio, isolated only
+
+[Verified public provider backup and preview](../research/browser-local-portfolio-backup-20261221.md) adds an identifier-only, explicit-confirm restore to Portfolio using current pinned CMS directory matches. Both ordinary filtered browsing and seven-width Chrome passed; no server upload, data admission, or production change. The #771 restored-runtime prerequisite and #783 ownership are unchanged.
+
 ## 2026-12-21 · Isolated portfolio-to-source rehearsal, not release approval
 
 Candidate-only work on `review/public-qcor-exact-observations-20261221`, runtime `08c8417699b22611901b8ebedf170de19d5803c5`, based on unchanged main `eeffe3b846d93abdf499d26bb8611025989f4524`. [Integrated end-to-end evidence](../research/portfolio-public-evidence-integrated-journey-20261221.md) exercises new hospice summaries, same-date saved survey evidence, restored comparison selections, and exact matched-date fiscal differences in one fresh browser journey at seven widths. Its four providers were saved from real discovery and dossier interactions, not initialized as a fixture portfolio. All data in this rehearsal is from already admitted public CMS projections. The isolated public candidate is not a substitute for the existing #783 combined queue or the #771 recovery branch.

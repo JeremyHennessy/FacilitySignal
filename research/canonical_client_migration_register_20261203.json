@@ -1,4 +1,57 @@
 {
+  "browser_local_provider_backup_20261221": {
+    "status": "isolated_candidate_verified_not_deployed",
+    "runtime_commit": "8fe2ba46733c1dae3e95e676e76e17201942d4a7",
+    "base_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "checked_utc": "2026-12-21T15:54:28.700Z",
+    "widths": [
+      360,
+      390,
+      640,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "controls": [
+      "malformed",
+      "oversize",
+      "wrong-version",
+      "notes-not-admitted",
+      "numeric-id",
+      "duplicate",
+      "unmatched-atomic",
+      "duplicates-idempotent",
+      "capacity-atomic",
+      "source-failure-atomic"
+    ],
+    "fixtures": [
+      {
+        "source": "nursing",
+        "state": "AK",
+        "ccn": "025025"
+      },
+      {
+        "source": "hospice",
+        "state": "CA",
+        "ccn": "A01634"
+      },
+      {
+        "source": "nursing",
+        "state": "NY",
+        "ccn": "335023"
+      }
+    ],
+    "observed_hosted_asset_blobs": {
+      "product/client.css": "e116a92009dc94850d6b8097d2fea79bd2de444e",
+      "product/index.html": "32dde5b4caa672266cdfb9025416a8b6a8f99535",
+      "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+      "product/product.js": "f23dd54feebc92bf97a5baa043658ab0dfea8c3f"
+    },
+    "evidence": "research/browser-local-portfolio-backup-20261221.md",
+    "scope": "Identifier-only browser-local public provider backup and restore; no evidence bookmarks or private data",
+    "release_gate": "771 restored-runtime profile allowlist; no release action"
+  },
   "portfolio_reported_nursing_groups_20261221": {
     "status": "isolated candidate, public exact seven-width browser verification; not restored or deployed",
     "checked_utc": "2026-12-21T15:23:37.243Z",
