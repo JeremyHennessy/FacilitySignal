@@ -1,4 +1,99 @@
 {
+  "saved_portfolio_survey_date_window_20261221": {
+    "status": "isolated seven-width browser candidate; not restored, merged or deployed",
+    "checked_utc": "2026-12-21T12:53:52.882Z",
+    "runtime_commit": "4c7b0335d9d2158a8e1dfcc31e566f29eb928360",
+    "base_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "source_scope": "Pinned three Texas source shards and four directories; no new source admission",
+    "workflow": "Saved comparison; same inclusive reported survey date range; complete CSV and exact source links",
+    "QA": {
+      "runtime": "4c7b0335d9d2158a8e1dfcc31e566f29eb928360",
+      "liveAssets": {
+        "product/client.css": "e116a92009dc94850d6b8097d2fea79bd2de444e",
+        "product/index.html": "32dde5b4caa672266cdfb9025416a8b6a8f99535",
+        "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+        "product/product.js": "f23dd54feebc92bf97a5baa043658ab0dfea8c3f"
+      },
+      "widths": [
+        {
+          "w": 360,
+          "all": 28,
+          "one": 4
+        },
+        {
+          "w": 390,
+          "all": 28,
+          "one": 4
+        },
+        {
+          "w": 640,
+          "all": 28,
+          "one": 4
+        },
+        {
+          "w": 768,
+          "all": 28,
+          "one": 4
+        },
+        {
+          "w": 1024,
+          "all": 28,
+          "one": 4
+        },
+        {
+          "w": 1440,
+          "all": 28,
+          "one": 4
+        },
+        {
+          "w": 1920,
+          "all": 28,
+          "one": 4
+        }
+      ],
+      "old": [
+        390,
+        1440
+      ],
+      "controls": [
+        "isolated-503-no-zero",
+        "invalid-missing-reversed-duplicate-no-fallback",
+        "verified-empty-not-zero-findings"
+      ],
+      "target": "2026-08-19",
+      "fixtures": [
+        [
+          "hospital",
+          "451370",
+          2858,
+          20,
+          "3155a2152874f5b89767de4834b6e500dcaeed78020a6350b6078c824089c386"
+        ],
+        [
+          "home-health",
+          "679141",
+          13641,
+          12,
+          "6595a4aaa3cafe026be88ec94979c8eabfeca8171911381e4e377c0da9940e56"
+        ],
+        [
+          "hospice",
+          "451743",
+          9572,
+          8,
+          "a553bf377fa9a6fb4ec27c11c822bfe4f65c22ca9a5cec84c2010623c9817ef6"
+        ],
+        [
+          "nursing",
+          "676437",
+          null,
+          0,
+          null
+        ]
+      ]
+    },
+    "report": "research/saved-portfolio-survey-date-window-20261221.md"
+  },
   "historical_registry_notice_chronology_20261221": {
     "checked_utc": "2026-12-21T12:22:27.568Z",
     "runtime_commit": "f3230691e33920c917432bcd7242897f537ce20a",
