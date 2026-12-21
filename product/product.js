@@ -2741,7 +2741,7 @@ function waterExactRecordResolver(d,r,p,family){
   for(const v of r.records[family]||[])counts.set(v[index],(counts.get(v[index])||0)+1)
  }
  return id=>typeof id==="string"&&/^[A-Za-z0-9_.~-]{1,100}$/.test(id)&&counts.get(id)===1?
-  waterRoute({site:r.row,family,record:id,pack:waterPin.sha,from_family:p.family,page:p.page,other:p.other,back:p.back}):null
+  waterRoute({site:r.row,family,record:id,pack:d.measurementDigest||waterPin.sha,from_family:p.family,page:p.page,other:p.other,back:p.back}):null
 }
 function waterRecordLinkExport(d,r,p,family,base,resolve=waterExactRecordResolver(d,r,p,family)){
  const rows=r.records[family]||[],index=d.columns[family]?.indexOf("row")??-1,src=d.sources[family];
@@ -2766,6 +2766,37 @@ function waterExactPublisher(family,dataset){
  if(family==="FS-095"&&dataset==="f9wb-g8mb")return "https://data.cityofnewyork.us/Health/NYC-Cooling-Tower-System-Inspection-Results/f9wb-g8mb/data";
  return null
 }
+function waterReportedTowerSystem(d,r,p,anchor){
+ const families=["FS-094","FS-095"];
+ if(!families.includes(p.family))return;
+ const id=String(waterValues(anchor,d.columns[p.family]).system_id??"").trim();
+ const sec=panel("Same reported cooling tower system",
+  node("p","small","Matches require the same reported system ID at this building and tax lot in this retained edition. These are source rows, not distinct inspections, current status, test results or verified equipment ownership."));
+ sec.id="water-reported-tower-system";
+ if(!id||!r.bin_bbl){
+  sec.append(node("p","notice","No related system records can be linked without a reported system ID and a building and lot pair."));
+  app.append(sec);return
+ }
+ sec.append(facts([["Reported system ID",id],["Building / lot",r.bin_bbl]]));
+ const back=p.back, urls=[];
+ for(const family of families){
+  const columns=d.columns[family],dateKey=family==="FS-094"?"date_registered":"inspection_date";
+  const resolve=waterExactRecordResolver(d,r,{family,back,other:p.other},family);
+  const rows=(r.records[family]||[]).map(raw=>waterValues(raw,columns)).filter(row=>String(row.system_id??"").trim()===id);
+  sec.append(node("h3",null,waterFamilies[family]+" · "+n(rows.length)+" source rows"));
+  if(!rows.length){sec.append(node("p","notice","No matching source row in this retained edition. Coverage remains unknown."));continue}
+  rows.sort((a,b)=>String(b[dateKey]||"").localeCompare(String(a[dateKey]||""))||String(a.row).localeCompare(String(b.row)));
+  const values=rows.map(row=>{
+   const href=resolve(row.row),current=family===p.family&&row.row===p.record;
+   if(href)urls.push([id,r.bin_bbl,family,row.row,row[dateKey]||"",d.sources[family].dataset,d.sources[family].rows_updated_utc,d.measurementDigest||waterPin.sha,new URL(href,location.origin+location.pathname).href]);
+   return [row[dateKey]||"Not reported",family==="FS-095"?row.violation_code||"Not reported":row.activeequipment||"Not reported",row.row,current?"Current source row":href?link("Open "+(family==="FS-094"?"registration":"inspection")+" row "+row.row,href):"Exact link unavailable"]
+  });
+  sec.append(namedTable("same-tower-"+family,waterFamilies[family]+" for this reported system",[family==="FS-094"?"Reported registration date":"Reported inspection date",family==="FS-094"?"Active equipment as reported":"Reported violation code","Source row","Evidence"],values))
+ }
+ if(urls.length)sec.append(button("Export links for this reported system",()=>csv("FacilitySignal-reported-cooling-tower-system.csv",[
+  ["system_id","building_lot","source_family","source_row","reported_date","dataset","edition_updated_utc","edition_sha256","exact_record_url"],...urls]),"secondary"));
+ app.append(sec)
+}
 function waterExactDetail(d,r,p){
  const row=waterExactSelection(d,r,p),cols=d.columns[p.family],src=d.sources[p.family];
  const publisher=waterExactPublisher(p.family,src.dataset),sourceLink=publisher?node("a","button secondary","Open current NYC Open Data dataset"):null;
@@ -2780,7 +2811,7 @@ function waterExactDetail(d,r,p){
   sourceLink?add(node("div","notice"),sourceLink,node("p","small","The publisher dataset may have changed since this retained edition. Export the retained row for the exact evidence shown here.")):null,
   button("Export exact city record CSV",()=>waterExport(d,p.family,[row],r.bin_bbl,true),"secondary"),
   waterSource(d,p.family));
- sec.id="water-exact-record";app.append(sec)
+ sec.id="water-exact-record";app.append(sec);waterReportedTowerSystem(d,r,p,row)
 }
 function cityEditionRows(before,after){
  const groups=new Map(),remaining=new Set(before),out=[];
