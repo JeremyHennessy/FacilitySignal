@@ -1,4 +1,64 @@
 {
+  "portfolio_public_evidence_integrated_journey_20261221": {
+    "status": "integrated public original-source customer journey passed at seven widths; not authorized, restored, merged or deployed",
+    "checked_utc": "2026-12-21T14:54:10.472Z",
+    "runtime_commit": "08c8417699b22611901b8ebedf170de19d5803c5",
+    "base_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "report": "research/portfolio-public-evidence-integrated-journey-20261221.md",
+    "qa": "scripts/qa-portfolio-public-evidence-integrated-journey-20261221.cjs",
+    "scope": "Fresh browser, native discovery/dossiers and user-driven portfolio and fiscal comparison",
+    "source_evidence": {
+      "hospice_fixture_count": 5,
+      "posted_nursing_reports": [
+        "1424720",
+        "1426542"
+      ],
+      "verified_exact_difference_usd": 0
+    },
+    "widths": [
+      {
+        "width": 360,
+        "surveyGroups": 5,
+        "amountDelta": "0"
+      },
+      {
+        "width": 390,
+        "surveyGroups": 5,
+        "amountDelta": "0"
+      },
+      {
+        "width": 640,
+        "surveyGroups": 5,
+        "amountDelta": "0"
+      },
+      {
+        "width": 768,
+        "surveyGroups": 5,
+        "amountDelta": "0"
+      },
+      {
+        "width": 1024,
+        "surveyGroups": 5,
+        "amountDelta": "0"
+      },
+      {
+        "width": 1440,
+        "surveyGroups": 5,
+        "amountDelta": "0"
+      },
+      {
+        "width": 1920,
+        "surveyGroups": 5,
+        "amountDelta": "0"
+      }
+    ],
+    "hosted_pins": {
+      "product/client.css": "e116a92009dc94850d6b8097d2fea79bd2de444e",
+      "product/index.html": "32dde5b4caa672266cdfb9025416a8b6a8f99535",
+      "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+      "product/product.js": "f23dd54feebc92bf97a5baa043658ab0dfea8c3f"
+    }
+  },
   "paired_public_fiscal_amount_differences_20261221": {
     "status": "isolated exact browser candidate, not restored, merged or deployed",
     "checked_utc": "2026-12-21T14:24:36.239Z",

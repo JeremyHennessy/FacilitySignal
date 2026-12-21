@@ -1,5 +1,11 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-21 · Isolated portfolio-to-source rehearsal, not release approval
+
+Candidate-only work on `review/public-qcor-exact-observations-20261221`, runtime `08c8417699b22611901b8ebedf170de19d5803c5`, based on unchanged main `eeffe3b846d93abdf499d26bb8611025989f4524`. [Integrated end-to-end evidence](../research/portfolio-public-evidence-integrated-journey-20261221.md) exercises new hospice summaries, same-date saved survey evidence, restored comparison selections, and exact matched-date fiscal differences in one fresh browser journey at seven widths. Its four providers were saved from real discovery and dossier interactions, not initialized as a fixture portfolio. All data in this rehearsal is from already admitted public CMS projections. The isolated public candidate is not a substitute for the existing #783 combined queue or the #771 recovery branch.
+
+The exact protected prerequisite remains [#771 restored qualification](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50148797391), which skipped its qualification job. [Guarded preparation](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50140153775) had already failed on the historical property/clinical tag-family check, before upload or live acceptance. Hosted assets still matched the separately recorded earlier release; nothing here authorizes a main change, runtime promotion, private data access, or a second deployment path. Keep the existing hourly custodian and queue reservations.
+
 ## 2026-12-21 · Browse exact retained regulatory rows inside matched-period fiscal comparisons
 
 Exact isolated executable `d5c76203757ba0a406a2e59ce31c518e2cfec943` adds a per-report observation browser for retained hospital and nursing rows, with source-type separation, paging and exact evidence links. Browser Back restores the selected scope; portable comparison links and existing CSVs stay unchanged. [14 scoped browser journeys and release status](../research/public-fiscal-observation-browser-20261221.md). Not deployed; protected main and restored admission unchanged.
