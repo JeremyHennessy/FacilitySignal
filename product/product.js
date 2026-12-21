@@ -96,10 +96,10 @@ const firePin={payload:"60365b05b5241c289049eaea04c39cecce53ee6aebbfb719b5577a31
 const healthPin={payload:"34d86813b4abc6bc6453dbb1cbacec847a0d1d330e0a5de1e622b39f7f4e2707",release:"2026-10-28",rows:418682,groups:14624};
 const historicalPins={hospital:{form:"hospital",payload:"48691c4574b372eed3dd50b17b75b04cbeb48b4c1e03f4789d57c4ce8554e3d5",rows:3561,providers:3508,fields:["available_beds_at_period_end"],official:"https://data.cms.gov/provider-compliance/cost-reports/hospital-provider-cost-report"},nursing:{form:"snf",payload:"fb710c1ad8d8bdc94f0d42717c91b2a5ad7285bcb1cb6e2de9055faf5de3035f",rows:13408,providers:12894,fields:["available_beds_at_period_end","available_bed_days"],official:"https://data.cms.gov/provider-compliance/cost-reports/skilled-nursing-facility-cost-report"}};
 const evidenceKey=r=>r.state+":"+r.ccn;
-async function citationGroups(kind,signal){
+async function citationGroups(kind,signal,verifiedDirectory){
  need(kind==="fire"||kind==="health","Unsupported citation source");
  const pin=kind==="fire"?firePin:healthPin,source="nursing-"+kind;
- const [pack,rows]=await Promise.all([exact("public-directory/"+source+".json",pin.payload,signal),directory("nursing",signal)]);
+ const [pack,rows]=await Promise.all([exact("public-directory/"+source+".json",pin.payload,signal),verifiedDirectory??directory("nursing",signal)]);
  need(pack.source===source&&pack.release===pin.release&&pack.row_count===pin.rows&&pack.records.length===pin.groups&&baseline.manifest.sources[source].source_rows===pin.rows&&baseline.manifest.sources[source].published_records===pin.groups,"Citation evidence scope mismatch");
  const allowed=new Set(rows.map(evidenceKey)),by=new Map();let total=0;
  for(const r of pack.records){const id=evidenceKey(r);need(allowed.has(id)&&!by.has(id)&&Number.isSafeInteger(r.citation_rows)&&r.citation_rows>0&&r.citation_rows<=pin.rows,"Invalid citation evidence group");by.set(id,r.citation_rows);total+=r.citation_rows}
@@ -1823,8 +1823,8 @@ async function historicalResearch(p,signal,epoch,routeHash){
 }
 // Native regulatory, regional and commercial research. Only existing, qualified public projections.
 const cyclePin={payload:"7013f208cc98eee164bb67e52b53289012a8a9b004407fda88c5ced255dca5d8",dataset:"tbry-pc2d",release:"2026-10-28",processing:"2026-10-01",cycle:1,field:"Total Number of Fire Safety Deficiencies",source:"2aefb25a631161fc060af82bd3fa10923356e08b93d8521f4061051e8271f687",rows:14686,missing:3,zero:2506,positive:12177};
-async function cycleEvidence(signal){
- const p=cyclePin,[rows,d]=await Promise.all([directory("nursing",signal),exact("nursing-cycle1-fire-summary.json",p.payload,signal)]);
+async function cycleEvidence(signal,verifiedDirectory){
+ const p=cyclePin,[rows,d]=await Promise.all([verifiedDirectory??directory("nursing",signal),exact("nursing-cycle1-fire-summary.json",p.payload,signal)]);
  const ids=new Map(rows.map(r=>[r.ccn,r]));need(ids.size===p.rows,"Survey directory identity collision");
  need(exactObjectKeys(d,["format_version","dataset","release","processing_date","cycle","field","source_sha256","public_nursing_sha256","records"])&&d.format_version===1&&d.dataset===p.dataset&&d.release===p.release&&d.processing_date===p.processing&&d.cycle===p.cycle&&d.field===p.field&&d.source_sha256===p.source&&d.public_nursing_sha256===sourcePins.nursing[3]&&d.records&&typeof d.records==="object"&&!Array.isArray(d.records)&&Object.keys(d.records).length===p.rows,"Survey summary lineage mismatch");
  const by=new Map(),counts={missing:0,zero:0,positive:0};for(const [id,value] of Object.entries(d.records)){
@@ -7752,7 +7752,9 @@ async function portfolio(p,signal,epoch){
 }
 async function resolvePortfolioEvidence(chosen,signal){
  const dirs=new Map(),citations=new Map(),sources=[...new Set(chosen.map(r=>r.source))];let survey=null;
- await Promise.all([...sources.map(async source=>{try{dirs.set(source,{available:true,records:new Map((await directory(source,signal)).map(r=>[key(r),r]))})}catch(e){dirs.set(source,{available:false})}}),...(sources.includes("nursing")?[...["health","fire"].map(async kind=>{try{citations.set(kind,{available:true,groups:await citationGroups(kind,signal)})}catch(e){citations.set(kind,{available:false})}}),(async()=>{try{survey=await cycleEvidence(signal)}catch(e){survey=null}})()]:[])]);
+ // Share only this report’s verified directory reads, not abortable promises across navigations.
+ const reads=new Map(sources.map(source=>[source,directory(source,signal)])),nursingDirectory=reads.get("nursing");
+ await Promise.all([...sources.map(async source=>{try{dirs.set(source,{available:true,records:new Map((await reads.get(source)).map(r=>[key(r),r]))})}catch(e){dirs.set(source,{available:false})}}),...(sources.includes("nursing")?[...["health","fire"].map(async kind=>{try{citations.set(kind,{available:true,groups:await citationGroups(kind,signal,nursingDirectory)})}catch(e){citations.set(kind,{available:false})}}),(async()=>{try{survey=await cycleEvidence(signal,nursingDirectory)}catch(e){survey=null}})()]:[])]);
  return chosen.map(s=>{
  const d=dirs.get(s.source),r=d?.available?d.records.get(key(s)):null,resolution=!d?.available?"Source unavailable":r?"Exact source record":"No matching record",unit=sourcePins[s.source][5]||"",capacity=r&&unit?cap(r):null,capacityStatus=!unit?"Not applicable":!r?"Provider unresolved":capacity===null?"Not reported / nonnumeric":"Reported";
  const lookup=kind=>{const pin=kind==="health"?healthPin:firePin,pack=citations.get(kind);if(s.source!=="nursing")return {value:null,status:"Not applicable",release:""};if(!r)return {value:null,status:"Provider unresolved",release:pin.release};if(!pack?.available)return {value:null,status:"Source unavailable",release:pin.release};const value=pack.groups.get(evidenceKey(r));return {value:value===undefined?null:value,status:value===undefined?"No matching historical group":"Matched historical group",release:pin.release}};
