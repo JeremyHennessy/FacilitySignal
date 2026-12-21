@@ -154,5 +154,747 @@
     "source_failure_behavior": "Only the affected peer lost its regulatory counts and exact row URL; the other verified row and both accounting values remained.",
     "identity_behavior": "Wrong-state peer refused without substitution; exact source-row route and browser Back restored comparison.",
     "scope": "Isolated Chrome using candidate product bytes and independently rehashed live public source objects, not restored or full production acceptance. No Azure or deployment change."
+  },
+  "reported_affiliation_verification": {
+    "verified_at_utc": "2026-12-21T05:53:36.841Z",
+    "runtime_commit": "f931027710fd491eba95809b7e04a07434636872",
+    "main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "hosted_runtime": "316ab1db12b862553b6cd546ab78215c145f8eff",
+    "live": false,
+    "browser": "Chrome sandboxed via Playwright",
+    "scope": "Exact candidate product blobs with rehashed hosted public source bytes. Not full guarded/restored/legacy or live acceptance.",
+    "assets": [
+      {
+        "asset": "product/product.js",
+        "candidate": "e4c4fd5d194cbc66ae1b4b04580d0f41e0e637a8",
+        "sha256": "d82c76c13edf10aa94e698c3e1202e6b7b95b77625f250ab258b36dbb4d4e1b4",
+        "live": "f23dd54feebc92bf97a5baa043658ab0dfea8c3f"
+      },
+      {
+        "asset": "product/client.css",
+        "candidate": "ff33e9ef7ff978d8e445a7191137f0c66f81f95d",
+        "sha256": "8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844",
+        "live": "e116a92009dc94850d6b8097d2fea79bd2de444e"
+      },
+      {
+        "asset": "product/product.css",
+        "candidate": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+        "sha256": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+        "live": "8d928d6f977fd942e991ef088c6884f85d0d84f0"
+      }
+    ],
+    "public_affiliation_projection": {
+      "path": "web/nursing-chain-evidence.json",
+      "sha256": "93c9c581f78511e79a22255524c14f2b34a62545598a8633eea6bb6efab22322",
+      "edition": "2026-10-28",
+      "reported_member_rows": 14686,
+      "assigned_rows": 10227,
+      "groups": 612
+    },
+    "browser_journeys": [
+      {
+        "kind": "hospital",
+        "width": 390,
+        "refs": [
+          "AZ:030030:817892",
+          "AR:041328:817640"
+        ],
+        "reportDates": [
+          [
+            "2024-04-01",
+            "2025-03-31"
+          ],
+          [
+            "2024-04-01",
+            "2025-03-31"
+          ]
+        ],
+        "amounts": [
+          [
+            "41074333",
+            "reported_positive"
+          ],
+          [
+            "7791979",
+            "reported_positive"
+          ]
+        ],
+        "retained": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "affiliations": [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "affiliationDrillAndLossTest": false,
+        "failureAndWrongStateChecked": true
+      },
+      {
+        "kind": "nursing",
+        "width": 390,
+        "refs": [
+          "AZ:035070:1421179",
+          "VA:495140:1420978"
+        ],
+        "reportDates": [
+          [
+            "2024-01-01",
+            "2024-12-31"
+          ],
+          [
+            "2024-01-01",
+            "2024-12-31"
+          ]
+        ],
+        "amounts": [
+          [
+            "575050",
+            "reported_positive"
+          ],
+          [
+            "447249",
+            "reported_positive"
+          ]
+        ],
+        "retained": [
+          [
+            8,
+            4
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "affiliations": [
+          [
+            "507",
+            "THE ENSIGN GROUP"
+          ],
+          [
+            "528",
+            "TRIO HEALTHCARE"
+          ]
+        ],
+        "affiliationDrillAndLossTest": true,
+        "failureAndWrongStateChecked": true
+      },
+      {
+        "kind": "hospital",
+        "width": 768,
+        "refs": [
+          "AZ:030030:817892",
+          "AR:041328:817640"
+        ],
+        "reportDates": [
+          [
+            "2024-04-01",
+            "2025-03-31"
+          ],
+          [
+            "2024-04-01",
+            "2025-03-31"
+          ]
+        ],
+        "amounts": [
+          [
+            "41074333",
+            "reported_positive"
+          ],
+          [
+            "7791979",
+            "reported_positive"
+          ]
+        ],
+        "retained": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "affiliations": [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "affiliationDrillAndLossTest": false,
+        "failureAndWrongStateChecked": false
+      },
+      {
+        "kind": "nursing",
+        "width": 768,
+        "refs": [
+          "AZ:035070:1421179",
+          "VA:495140:1420978"
+        ],
+        "reportDates": [
+          [
+            "2024-01-01",
+            "2024-12-31"
+          ],
+          [
+            "2024-01-01",
+            "2024-12-31"
+          ]
+        ],
+        "amounts": [
+          [
+            "575050",
+            "reported_positive"
+          ],
+          [
+            "447249",
+            "reported_positive"
+          ]
+        ],
+        "retained": [
+          [
+            8,
+            4
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "affiliations": [
+          [
+            "507",
+            "THE ENSIGN GROUP"
+          ],
+          [
+            "528",
+            "TRIO HEALTHCARE"
+          ]
+        ],
+        "affiliationDrillAndLossTest": false,
+        "failureAndWrongStateChecked": false
+      },
+      {
+        "kind": "hospital",
+        "width": 1024,
+        "refs": [
+          "AZ:030030:817892",
+          "AR:041328:817640"
+        ],
+        "reportDates": [
+          [
+            "2024-04-01",
+            "2025-03-31"
+          ],
+          [
+            "2024-04-01",
+            "2025-03-31"
+          ]
+        ],
+        "amounts": [
+          [
+            "41074333",
+            "reported_positive"
+          ],
+          [
+            "7791979",
+            "reported_positive"
+          ]
+        ],
+        "retained": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "affiliations": [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "affiliationDrillAndLossTest": false,
+        "failureAndWrongStateChecked": false
+      },
+      {
+        "kind": "nursing",
+        "width": 1024,
+        "refs": [
+          "AZ:035070:1421179",
+          "VA:495140:1420978"
+        ],
+        "reportDates": [
+          [
+            "2024-01-01",
+            "2024-12-31"
+          ],
+          [
+            "2024-01-01",
+            "2024-12-31"
+          ]
+        ],
+        "amounts": [
+          [
+            "575050",
+            "reported_positive"
+          ],
+          [
+            "447249",
+            "reported_positive"
+          ]
+        ],
+        "retained": [
+          [
+            8,
+            4
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "affiliations": [
+          [
+            "507",
+            "THE ENSIGN GROUP"
+          ],
+          [
+            "528",
+            "TRIO HEALTHCARE"
+          ]
+        ],
+        "affiliationDrillAndLossTest": false,
+        "failureAndWrongStateChecked": false
+      },
+      {
+        "kind": "hospital",
+        "width": 1440,
+        "refs": [
+          "AZ:030030:817892",
+          "AR:041328:817640"
+        ],
+        "reportDates": [
+          [
+            "2024-04-01",
+            "2025-03-31"
+          ],
+          [
+            "2024-04-01",
+            "2025-03-31"
+          ]
+        ],
+        "amounts": [
+          [
+            "41074333",
+            "reported_positive"
+          ],
+          [
+            "7791979",
+            "reported_positive"
+          ]
+        ],
+        "retained": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "affiliations": [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "affiliationDrillAndLossTest": false,
+        "failureAndWrongStateChecked": true
+      },
+      {
+        "kind": "nursing",
+        "width": 1440,
+        "refs": [
+          "AZ:035070:1421179",
+          "VA:495140:1420978"
+        ],
+        "reportDates": [
+          [
+            "2024-01-01",
+            "2024-12-31"
+          ],
+          [
+            "2024-01-01",
+            "2024-12-31"
+          ]
+        ],
+        "amounts": [
+          [
+            "575050",
+            "reported_positive"
+          ],
+          [
+            "447249",
+            "reported_positive"
+          ]
+        ],
+        "retained": [
+          [
+            8,
+            4
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "affiliations": [
+          [
+            "507",
+            "THE ENSIGN GROUP"
+          ],
+          [
+            "528",
+            "TRIO HEALTHCARE"
+          ]
+        ],
+        "affiliationDrillAndLossTest": true,
+        "failureAndWrongStateChecked": true
+      },
+      {
+        "kind": "hospital",
+        "width": 1920,
+        "refs": [
+          "AZ:030030:817892",
+          "AR:041328:817640"
+        ],
+        "reportDates": [
+          [
+            "2024-04-01",
+            "2025-03-31"
+          ],
+          [
+            "2024-04-01",
+            "2025-03-31"
+          ]
+        ],
+        "amounts": [
+          [
+            "41074333",
+            "reported_positive"
+          ],
+          [
+            "7791979",
+            "reported_positive"
+          ]
+        ],
+        "retained": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "affiliations": [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "affiliationDrillAndLossTest": false,
+        "failureAndWrongStateChecked": false
+      },
+      {
+        "kind": "nursing",
+        "width": 1920,
+        "refs": [
+          "AZ:035070:1421179",
+          "VA:495140:1420978"
+        ],
+        "reportDates": [
+          [
+            "2024-01-01",
+            "2024-12-31"
+          ],
+          [
+            "2024-01-01",
+            "2024-12-31"
+          ]
+        ],
+        "amounts": [
+          [
+            "575050",
+            "reported_positive"
+          ],
+          [
+            "447249",
+            "reported_positive"
+          ]
+        ],
+        "retained": [
+          [
+            8,
+            4
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "affiliations": [
+          [
+            "507",
+            "THE ENSIGN GROUP"
+          ],
+          [
+            "528",
+            "TRIO HEALTHCARE"
+          ]
+        ],
+        "affiliationDrillAndLossTest": false,
+        "failureAndWrongStateChecked": false
+      },
+      {
+        "kind": "hospital",
+        "width": 2560,
+        "refs": [
+          "AZ:030030:817892",
+          "AR:041328:817640"
+        ],
+        "reportDates": [
+          [
+            "2024-04-01",
+            "2025-03-31"
+          ],
+          [
+            "2024-04-01",
+            "2025-03-31"
+          ]
+        ],
+        "amounts": [
+          [
+            "41074333",
+            "reported_positive"
+          ],
+          [
+            "7791979",
+            "reported_positive"
+          ]
+        ],
+        "retained": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "affiliations": [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "affiliationDrillAndLossTest": false,
+        "failureAndWrongStateChecked": false
+      },
+      {
+        "kind": "nursing",
+        "width": 2560,
+        "refs": [
+          "AZ:035070:1421179",
+          "VA:495140:1420978"
+        ],
+        "reportDates": [
+          [
+            "2024-01-01",
+            "2024-12-31"
+          ],
+          [
+            "2024-01-01",
+            "2024-12-31"
+          ]
+        ],
+        "amounts": [
+          [
+            "575050",
+            "reported_positive"
+          ],
+          [
+            "447249",
+            "reported_positive"
+          ]
+        ],
+        "retained": [
+          [
+            8,
+            4
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "affiliations": [
+          [
+            "507",
+            "THE ENSIGN GROUP"
+          ],
+          [
+            "528",
+            "TRIO HEALTHCARE"
+          ]
+        ],
+        "affiliationDrillAndLossTest": false,
+        "failureAndWrongStateChecked": false
+      },
+      {
+        "kind": "hospital",
+        "width": 3440,
+        "refs": [
+          "AZ:030030:817892",
+          "AR:041328:817640"
+        ],
+        "reportDates": [
+          [
+            "2024-04-01",
+            "2025-03-31"
+          ],
+          [
+            "2024-04-01",
+            "2025-03-31"
+          ]
+        ],
+        "amounts": [
+          [
+            "41074333",
+            "reported_positive"
+          ],
+          [
+            "7791979",
+            "reported_positive"
+          ]
+        ],
+        "retained": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "affiliations": [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "affiliationDrillAndLossTest": false,
+        "failureAndWrongStateChecked": false
+      },
+      {
+        "kind": "nursing",
+        "width": 3440,
+        "refs": [
+          "AZ:035070:1421179",
+          "VA:495140:1420978"
+        ],
+        "reportDates": [
+          [
+            "2024-01-01",
+            "2024-12-31"
+          ],
+          [
+            "2024-01-01",
+            "2024-12-31"
+          ]
+        ],
+        "amounts": [
+          [
+            "575050",
+            "reported_positive"
+          ],
+          [
+            "447249",
+            "reported_positive"
+          ]
+        ],
+        "retained": [
+          [
+            8,
+            4
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "affiliations": [
+          [
+            "507",
+            "THE ENSIGN GROUP"
+          ],
+          [
+            "528",
+            "TRIO HEALTHCARE"
+          ]
+        ],
+        "affiliationDrillAndLossTest": false,
+        "failureAndWrongStateChecked": false
+      }
+    ],
+    "absence_and_independence": "At 390 and 1440, exact known unassigned nursing records retained the directory edition and fingerprint with no group ID or link. An injected affiliation source 503 left both exact fiscal values and citation counts intact, with no affiliation claim. A regulatory peer 503 preserved each independently verified affiliation.",
+    "limits": "Reported assignment in a separate directory edition only; not fiscal-period membership, ownership, current compliance, or expense attribution. No new serving permission, data objects, workflow dispatch, deployment or Azure change.",
+    "test": "scripts/verify_public_fiscal_affiliation_brief_20261221.cjs"
   }
 }
