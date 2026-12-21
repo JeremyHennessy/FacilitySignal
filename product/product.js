@@ -461,7 +461,20 @@ async function appendOrganizationHistorical(group,rows,p,signal,epoch){
   if(period){const totals=table(["Reported measure","Numeric reports","Missing measure","Sum of numeric reports"],evidence.measures.map(m=>[historicalFieldLabels[m.field],n(m.reported),n(m.missing),m.total===null?"Unavailable":n(m.total)]));totals.id="organization-historical-totals";sec.append(totals,node("p","small","Sums cover only matching numeric reports for the exact selected period, not all scoped members or current beds."))}else sec.append(node("p","small","Select an exact fiscal period to calculate comparable reported totals. All-period results retain separate report records."));
   const expense=await publicExpense("nursing",signal,sec);if(epoch!==serial||signal.aborted)return;
   sec.append(add(controls(),button("Export historical member evidence (CSV)",()=>csv("facilitysignal-organization-historical-"+group.id+".csv",organizationHistoricalExportRows(group,p.state,evidence,expense)),"secondary")));
-  if(subset.length){const results=table(["Member provider","Report key","Fiscal period",...historicalPins.nursing.fields.map(f=>historicalFieldLabels[f]),...expenseHeading(expense)],subset.map(({provider:r,report:x})=>[providerLink(r),reportLink(r,x),x.period_begin+" to "+x.period_end,...historicalPins.nursing.fields.map(f=>historicalValue(x.measures[f])),...expenseCells(expense,r,x)]));results.id="organization-historical-reports";sec.append(results)}else sec.append(node("p","notice","No matching historical reports for these members."));
+  const eligible=period&&subset.length>=2&&snfPublic(), peer=eligible?publicFiscalPeerControls(subset,"nursing",null,null):null;
+  if(peer){
+   peer.panel.id="organization-fiscal-comparison";
+   peer.panel.append(node("p","small","Only verified member reports on this page are selectable. The comparison preserves individual reports; it does not establish group financial totals or historical affiliation."));
+   sec.append(peer.panel);
+  }else if(snfPublic()){
+   const inactive=node("p","small",period?"At least two exact member reports on this page are needed to start a comparison.":"Choose an exact fiscal period to compare member reports.");
+   inactive.id="organization-fiscal-comparison-unavailable";sec.append(inactive);
+  }
+  if(subset.length){
+   const headers=["Member provider","Report key","Fiscal period",...historicalPins.nursing.fields.map(f=>historicalFieldLabels[f]),...expenseHeading(expense)];
+   const values=subset.map(({provider:r,report:x})=>[providerLink(r),reportLink(r,x),x.period_begin+" to "+x.period_end,...historicalPins.nursing.fields.map(f=>historicalValue(x.measures[f])),...expenseCells(expense,r,x),...(peer?[peer.checkbox(r,x)]:[])]);
+   const results=table([...headers,...(peer?["Compare"]:[])],values);results.id="organization-historical-reports";sec.append(results);
+  }else sec.append(node("p","notice","No matching historical reports for these members."));
   const pager=add(node("div","pager"),node("span","page-count","Historical reports page "+page+" of "+Math.max(1,Math.ceil(evidence.items.length/limit))));if(page>1)pager.append(link("Previous historical reports",route("organizations",{...p,histpage:page-1}),"button secondary"));if(page*limit<evidence.items.length)pager.append(link("Next historical reports",route("organizations",{...p,histpage:page+1}),"button secondary"));sec.append(pager);sec.dataset.ready="true";
  }catch(e){if(epoch!==serial||signal.aborted)return;sec.replaceChildren(node("h2",null,heading),note,node("p","notice","Verified historical evidence unavailable or ambiguous. No substitute values or partial export shown."));sec.dataset.ready="error"}
 }
