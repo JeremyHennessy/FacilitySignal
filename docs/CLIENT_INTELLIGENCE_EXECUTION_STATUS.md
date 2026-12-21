@@ -1,74 +1,8 @@
 # FacilitySignal — rolling client intelligence execution status
 
-## December 21 · Integrated public research journeys, isolated candidate
+## 2026-12-21 · Review candidate only: portable correction receipts
 
-[Same-candidate browser acceptance](../research/public-evidence-candidate-integration-20261221.md) fixed return to the originating exact nursing comparison and retested finance and property evidence in the same browser session across eight widths. Pages bytes and guard are unchanged; not restored-qualified or published.
-
-## December 21 · Reported nursing correction dates, isolated candidate
-
-[Nursing correction evidence](../research/nursing-brief-reported-corrections-20261221.md) adds separately qualified health and fire correction counts and dates with exact chronology links in provider briefs. The public report passed focused screens and exports; no restored qualification or promotion.
-
-## December 21 · Historical hospital maintenance and capacity, isolated candidate
-
-[Exact hospital report context](../research/public-hospital-maintenance-capacity-20261221.md) links the existing adjusted-maintenance cost and period-end beds for the same verified FY2024 hospital report, retaining original evidence, reasons and a separate CSV. Desktop/mobile and a public source-unavailable fixture passed. No restored qualification or production promotion.
-
-## December 21 · NYC hospital property context, isolated candidate
-
-[Hospital brief property context](../research/hospital-brief-city-property-context-20261221.md) connects the retained city building, parcel and annual benchmark families to the NYC address-candidate section. Exact public data, tested counts, CSV evidence and browser navigation were verified in isolation. No restored-runner qualification or production change. Keep the guarded main sequence and all source holds unchanged.
-
-## 2026-12-21 · Compare historical registry records in combined reports
-
-[Verified candidate comparison](../research/combined-facility-historical-registry-20261221.md) connects exact hospital, home-health and hospice registry rows in one report while preserving source states, dates, status codes and limitations. Three raw records and CSV parity passed across eight Chrome widths; injected hospital registry failure isolated cleanly and retry recovered the exact record. Candidate only; production and protected qualification unchanged.
-
-## 2026-12-21 · Filter evidence gaps in combined reports
-
-[Verified candidate filter](../research/combined-facility-evidence-follow-up-filter-20261221.md) separates retained entries, no match in the retained edition, and items needing follow-up without changing the full CSV or linking sources together. Exact matches and links for 145 entries passed eight Chrome widths; the injected home-health source failure left the other providers unchanged. Candidate only; protected qualification and production unchanged.
-
-## 2026-12-21 · Browse older exact survey evidence in saved date comparisons
-
-[Verified in-app older survey evidence](../research/saved-survey-date-range-older-groups-20261221.md) makes the complete retained date-range result browseable in twelve-group pages. Customers can open the exact source and return with each provider page intact. 105 independently matched Florida groups and the unchanged 106-row CSV passed at eight widths. Isolated candidate only; production and protected qualification remain unchanged.
-
-## 2026-12-21 · Open exact survey evidence from saved comparison downloads
-
-[Verified portable saved survey links](../research/saved-survey-comparison-portable-evidence-20261221.md) keep the original CSV route field and add a complete evidence URL for each verified record. Three publisher-pinned CAH, home health and hospice survey groups reopened from a fresh browser without a saved portfolio; eight viewport widths passed. Missing and unavailable records have no replacement links. Isolated candidate only; protected qualification and live hosting are unchanged.
-
-## 2026-12-21 · Preserve exact saved cost-report selections, isolated only
-
-[Verified saved fiscal return](../research/public-portfolio-fiscal-selection-return-20261221.md) retains the matched CMS form, exact period and source report selections on Browser Back or reload while rechecking against the current qualified rows. Eight isolated Chromium widths passed. Protected release and production are unchanged.
-
-## 2026-12-21 · Recover exact saved-provider evidence after directory outages, isolated only
-
-[Verified correction](../research/public-portfolio-directory-recovery-20261221.md) removes dossier links when identity cannot be verified, distinguishes an unavailable directory from a missing published match, and retries the same filtered report without a history change. Candidate Chromium verified all seven prescribed widths plus 360 px; production and the protected release prerequisite are unchanged.
-
-## 2026-12-21 · Isolated portfolio-to-source rehearsal, not release approval
-
-Candidate-only work on `review/public-qcor-exact-observations-20261221`, runtime `08c8417699b22611901b8ebedf170de19d5803c5`, based on unchanged main `eeffe3b846d93abdf499d26bb8611025989f4524`. [Integrated end-to-end evidence](../research/portfolio-public-evidence-integrated-journey-20261221.md) exercises new hospice summaries, same-date saved survey evidence, restored comparison selections, and exact matched-date fiscal differences in one fresh browser journey at seven widths. Its four providers were saved from real discovery and dossier interactions, not initialized as a fixture portfolio. All data in this rehearsal is from already admitted public CMS projections. The isolated public candidate is not a substitute for the existing #783 combined queue or the #771 recovery branch.
-
-The exact protected prerequisite remains [#771 restored qualification](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50148797391), which skipped its qualification job. [Guarded preparation](https://github.com/JeremyHennessy/FacilitySignal/actions/runs/50140153775) had already failed on the historical property/clinical tag-family check, before upload or live acceptance. Hosted assets still matched the separately recorded earlier release; nothing here authorizes a main change, runtime promotion, private data access, or a second deployment path. Keep the existing hourly custodian and queue reservations.
-
-## 2026-12-21 · Browse exact retained regulatory rows inside matched-period fiscal comparisons
-
-Exact isolated executable `d5c76203757ba0a406a2e59ce31c518e2cfec943` adds a per-report observation browser for retained hospital and nursing rows, with source-type separation, paging and exact evidence links. Browser Back restores the selected scope; portable comparison links and existing CSVs stay unchanged. [14 scoped browser journeys and release status](../research/public-fiscal-observation-browser-20261221.md). Not deployed; protected main and restored admission unchanged.
-
-## 2026-12-21 · Compare matched-period reports directly from an organization
-
-Exact isolated executable `4c59c3ab41c775289694a96ffb1c6c8578f0a909` lets a user select two to four public cost reports for the same fiscal dates from the current organization page, reopen the exact comparison and follow its qualified group chronology. Verified seven browser widths against the known 37-report affiliate cohort; exports and no-substitute states preserved. [Evidence, limits and release status](../research/organization-matched-fiscal-comparison-20261221.md). Still not deployed; protected #771 remains untouched.
-
-## 2026-12-21 · Exact nursing cost report to reported group chronology
-
-Public-only executable `1e545b2d47e0b93bd947329a82f66d7989be7a91` joins each selected nursing report to its exact publisher-reported affiliation using the existing pinned state/CCN index. The native regulatory chronology opens with the exact fiscal dates (association edition remains separate). [Scope and actual Chrome evidence](../research/public-fiscal-reported-affiliation-chronology-20261221.md): seven viewport widths, 116 exact exported CMS rows independently matched at mobile and desktop, and missing/unassigned cases fail closed. No restored qualification or deployment; protected main and #771 unchanged.
-
-## 2026-12-21 · Combined public facility diligence candidate
-
-The isolated public-only executable `00cbf2c47567813a48ca50713b098aba2e238468` combines exact six-family survey observations, public quality, organization chronology and fiscal reports on one product tree, with 98 scoped browser journeys across seven widths and cross-family history tested at mobile and desktop sizes. [Evidence and next gate](../research/composed-public-facility-diligence-20261221.md). Main and the protected #771 restored gate are untouched; actual production remains `316ab1db12b862553b6cd546ab78215c145f8eff`, not fully accepted for that revision. Reconcile the independent shared-router change in #783 before any combined promotion.
-
-## December 21 — Exact individual observation links in the six public QCOR survey browsers
-
-[Isolated executable evidence](../research/public-qcor-exact-observations-20261221.md) pins `48e4df7c86dbd6b7d67321d00e1a9d4d82c07bea`, continuing the combined public candidate. All six source families and seven widths passed; the 23 sampled retained rows export unchanged original fields with exact per-observation links in a separate CSV. Original cohort and group CSV schemas are preserved. No source admission, main or production changed; #771 and the guarded release remain separate.
-
-## December 20 — Combined public regulatory and quality evidence (isolated)
-
-[Candidate evidence](../research/composed-public-regulatory-quality-20261220.md) pins `c0b477f071e0c1022e29a34e10111013bacff983`: retained ICF-IID chronology (181 exact groups), psychiatric evidence (78 fields), and patient-safety rate availability with source-faithful missingness. All seven desktop/mobile widths and cross-route history passed against admitted public evidence. No source, style, main or deployment change. Observed Pages HTML/JS/CSS still match `316ab1db12b862553b6cd546ab78215c145f8eff` (deploy succeeded but full live gate failed); the prior full-acceptance recovery reference remains `f4bc59c12181a548c30cb47f88a623b2c3e4ec36`. Scoped public survey-route recheck passed but does not promote either candidate.
+[Saved nursing correction CSV links](../research/saved-nursing-correction-export-20261221.md) passed isolated Chrome checks in eight viewport sizes. Recipient links return to a public facility brief without relying on the sender’s saved portfolio. This is not a production release; the existing exact-main guard remains in force.
 
 ## 2026-12-17 · Facility profile topics and infection control
 

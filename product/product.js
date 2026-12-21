@@ -7560,8 +7560,18 @@ function nursingBriefRows(r,reg,affiliation,reports,cycle,financial,includePriva
  return rows;
 }
 function nursingBriefExportRows(r,rows,base){
+ const portableCorrectionUrl=x=>{
+  const u=new URL(x.href,location.origin+location.pathname),i=u.hash.indexOf("?"),p=new URLSearchParams(u.hash.slice(i+1));
+  const back=p.get("return");
+  // A saved-origin return works in its browser only. Do not export the other saved members.
+  if(back?.startsWith("#compare?")&&new URLSearchParams(back.slice("#compare?".length)).has("records")){
+   p.set("return",nursingBriefHref(r,"facility-brief"));
+   u.hash=u.hash.slice(0,i+1)+p.toString();
+  }
+  return u.href
+ };
  const headers=["directory_source","directory_edition","directory_ccn","directory_state","published_provider","evidence_section","metric","value","unit","evidence_state","source_edition_or_fiscal_period","source_dataset_or_form","source_or_qualified_pack_sha256","association","source_reference","facilitysignal_url"];
- return [headers,...rows.map(x=>[r.source,r.release,r.ccn,r.state,r.name,x.section,x.metric,x.value,x.unit,x.state,x.period,x.source,x.sha,x.association,x.reference,new URL(x.href,x.section==="Reported correction evidence"?location.origin+location.pathname:base).href])];
+ return [headers,...rows.map(x=>[r.source,r.release,r.ccn,r.state,r.name,x.section,x.metric,x.value,x.unit,x.state,x.period,x.source,x.sha,x.association,x.reference,x.section==="Reported correction evidence"?portableCorrectionUrl(x):new URL(x.href,base).href])];
 }
 async function nursingFacilityBrief(p,signal,epoch){
  need(p.source==="nursing"&&baseline.manifest.jurisdictions.includes(p.state)&&/^[A-Z0-9]{6}$/.test(p.ccn||""),"Invalid exact nursing brief identity");
