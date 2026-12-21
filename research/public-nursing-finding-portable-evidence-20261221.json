@@ -1,0 +1,55 @@
+{
+  "runtime": "bbdf5b7b5e152691fc72e88eb6f8196c9fd2736e",
+  "assets": {
+    "product/index.html": "0ec676613d615a5d4a5a79a414b6f3ebdea082e8c55af819e2bf88e4cccecb81",
+    "product/product.js": "c1b5ac873e38b8d2b047f42a0a5d58f27998c827cb94d9b596b45700b374b739",
+    "product/client.css": "8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844",
+    "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512"
+  },
+  "pins": {
+    "product/index.html": "f147f3d9750e1c810c434a7b7069ca0a33048242",
+    "product/product.js": "36a360ba558c6e7b1234f79ee72acd40b78417ca",
+    "product/client.css": "ff33e9ef7ff978d8e445a7191137f0c66f81f95d",
+    "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0"
+  },
+  "liveAssets": {
+    "product/index.html": "32dde5b4caa672266cdfb9025416a8b6a8f99535",
+    "product/product.js": "f23dd54feebc92bf97a5baa043658ab0dfea8c3f",
+    "product/client.css": "e116a92009dc94850d6b8097d2fea79bd2de444e",
+    "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0"
+  },
+  "publicManifest": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+  "fixtures": [
+    {
+      "state": "AZ",
+      "ccn": "035070",
+      "family": "health_citations",
+      "position": 3,
+      "second": 5,
+      "tag": "F0600",
+      "path": "web/cms-nursing-regulatory/shards/AZ-7.json",
+      "pin": "3440c283b03e11729ff975831dd6a2853eb31effa249336da74235f66e87fcfb",
+      "dates": [
+        "2026-04-14",
+        "2025-06-21"
+      ]
+    },
+    {
+      "state": "AZ",
+      "ccn": "035070",
+      "family": "fire_citations",
+      "position": 2,
+      "second": 4,
+      "tag": "K0363",
+      "path": "web/cms-nursing-regulatory/shards/AZ-7.json",
+      "pin": "3440c283b03e11729ff975831dd6a2853eb31effa249336da74235f66e87fcfb",
+      "dates": [
+        "2026-05-22",
+        "2024-03-28"
+      ]
+    }
+  ],
+  "journeys": 14,
+  "roundTrips": 4,
+  "negative": 12
+}

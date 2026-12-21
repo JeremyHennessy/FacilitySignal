@@ -1,0 +1,11 @@
+# Public nursing citations: reopen the exact evidence from CSV
+
+Candidate runtime: `bbdf5b7b5e152691fc72e88eb6f8196c9fd2736e`. Verification date: 2026-12-21 UTC. Isolated candidate, not live or fully restored-runtime qualified.
+
+**Problem.** The single-finding and two-row comparison CSVs contained IDs and one-based pack positions, but no direct links. A recipient outside the original browser session could not reopen either row or the comparison by clicking from the file.
+
+**Change.** Append one durable link column for an individual row and three for a comparison (each row, plus the original ordered comparison). Links are self-contained and host-relative as absolute URLs, pin the actual CMS edition and manifest, retain exact state/CCN/family/position, and carry the exact tag when qualified. Visit filters, campaign query parameters, account state, and browser-local notes are not carried into the file. Existing CSV columns, row ordering, raw values and historic source qualifiers are unchanged. Different rows for the same CMS tag are historical retained citations, not independent confirmation of a repeat violation, a correction, current compliance, or a property assertion.
+
+**Browser verification.** Existing sandboxed Chrome with the exact rehashed candidate runtime and published, independently rehashed CMS manifest/shard. Fourteen candidate journeys at widths 390, 768, 1024, 1440, 1920, 2560, 3440 matched every value in each 10-field comparison and the single finding; four open-peer-and-Back round trips; twelve deliberate invalid identity/edition-tag and cold-source-outage checks. Duplicate positions, tag mismatch and a shard 503 never yielded another evidence record. Fixtures: AZ 035070 health F0600 rows 3/5 (2026-04-14 and 2025-06-21); fire K0363 rows 2/4 (2026-05-22 and 2024-03-28). The first source-outage test used a warm app that had already loaded the shard; then a cold reload was used before asserting the actual failure. Playback script and exact input/output hashes are adjacent.
+
+**Release boundary.** Last live runtime asset hashes remain those of 316ab1db12b862553b6cd546ab78215c145f8eff. The protected prepare job and #771 restored admission remain separate. No merge, deploy, source admission, private data access, or protected release change.

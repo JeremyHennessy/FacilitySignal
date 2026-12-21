@@ -1,4 +1,22 @@
 {
+  "public_nursing_finding_portable_evidence_20261221": {
+    "status": "isolated browser-verified candidate, not deployed",
+    "exact_runtime": "bbdf5b7b5e152691fc72e88eb6f8196c9fd2736e",
+    "evidence": "research/public-nursing-finding-portable-evidence-20261221.json",
+    "public_manifest_sha256": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948",
+    "tested_widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "candidate_journeys": 14,
+    "negative_cases": 12,
+    "public_only": true
+  },
   "public_fiscal_financial_regulatory_brief_20261221": {
     "status": "isolated review candidate, not deployed",
     "exact_runtime": "79aa0c23113d22f726c7c1c7c4d0b77f1a93ff6d",
