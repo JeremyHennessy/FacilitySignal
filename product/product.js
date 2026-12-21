@@ -3588,7 +3588,41 @@ function nursingEvidenceSaveActions(label,b){
  }catch(e){status.textContent=e instanceof Error&&/storage unchanged|limit reached|Invalid nursing evidence/.test(e.message)?e.message:"Browser storage unavailable; evidence was not saved."}},"secondary"),
  link("View saved nursing evidence",route("portfolio",{nursing_evidence:1})),status);
 }
-function savedNursingEvidencePanel(scope={}){
+async function checkedNursingReadingList(entries,signal){
+ let roster;
+ if(entries.some(b=>nursingEvidenceBookmarkLink(b,"2026-10-28",nursingRegulatoryPin))){
+  try{roster=new Map((await directory("nursing",signal)).map(r=>[r.state+":"+r.ccn,r]));}catch(e){signal.throwIfAborted()}
+ }
+ const out=Array(entries.length),byProvider=new Map();let next=0;
+ async function worker(){
+  while(next<entries.length){
+   signal.throwIfAborted();
+   const i=next++,b=entries[i],current=nursingEvidenceBookmarkLink(b,"2026-10-28",nursingRegulatoryPin),key=b.state+":"+b.ccn;
+   let status="edition_unavailable",selected=null,peer=null;
+   if(current){
+    const r=roster?.get(key);
+    status=roster?"identity_mismatch":"source_unavailable";
+    if(r){
+     try{
+      if(!byProvider.has(key))byProvider.set(key,loadNursingRegulatory(r,signal));
+      const {records}=await byProvider.get(key),raw=records[b.family],row=raw[b.position-1],comp=b.compare_position?raw[b.compare_position-1]:null;
+      if(row?.[2]===b.tag&&(!b.compare_position||nursingFindingComparison(raw,b.position,b.compare_position))){
+       status="verified";selected=row;peer=comp;
+      }
+     }catch(e){signal.throwIfAborted();status="source_unavailable"}
+    }
+   }
+   const packed=pos=>exactPublicNursingEvidenceURL({...b,position:pos});
+   out[i]=[b.state,b.ccn,b.family,b.tag,b.edition,b.pack,b.position,b.compare_position||"",status,
+    selected?.[0]??"",selected?.[5]??"",peer?.[0]??"",peer?.[5]??"",
+    selected?packed(b.position):"",peer?packed(b.compare_position):"",
+    peer?exactPublicNursingEvidenceURL({...b,compare:b.compare_position}):""];
+  }
+ }
+ await Promise.all(Array.from({length:Math.min(3,entries.length)},worker));
+ return out;
+}
+function savedNursingEvidencePanel(scope={},signal){
  const sec=panel("Saved nursing evidence",node("p","small","These browser-local bookmarks point to exact published historical rows, not current findings, compliance or saved facility records. No notes or account are stored."),
   link("Back to saved facilities",route("portfolio",scope)));
  sec.id="portfolio-nursing-evidence";const status=node("p","small");status.setAttribute("role","status");
@@ -3598,13 +3632,26 @@ function savedNursingEvidencePanel(scope={}){
   const rows=entries.map(b=>{
    const href=nursingEvidenceBookmarkLink(b,"2026-10-28",nursingRegulatoryPin),kind=b.compare_position?"Rows "+b.position+" and "+b.compare_position:"Row "+b.position;
    const target=href?link((b.compare_position?"Open comparison ":"Open finding ")+b.tag,href):node("span","small","Saved edition unavailable; no replacement used");
-   const remove=button("Remove",()=>{try{removeNursingEvidenceBookmark(localStorage,regions,b);const replacement=savedNursingEvidencePanel(scope);sec.replaceWith(replacement);replacement.querySelector("h2").tabIndex=-1;replacement.querySelector("h2").focus();}catch{status.textContent="The bookmark could not be removed; storage was not cleared."}},"secondary compact");
+   const remove=button("Remove",()=>{try{removeNursingEvidenceBookmark(localStorage,regions,b);const replacement=savedNursingEvidencePanel(scope,signal);sec.replaceWith(replacement);replacement.querySelector("h2").tabIndex=-1;replacement.querySelector("h2").focus();}catch{status.textContent="The bookmark could not be removed; storage was not cleared."}},"secondary compact");
    remove.setAttribute("aria-label","Remove saved "+(b.compare_position?"comparison ":"finding ")+b.tag+" for "+b.ccn+", "+kind);
    return [target,b.ccn+" ("+b.state+")",nursingRegulatoryLabels[b.family],b.tag+" · "+kind,b.edition,remove];
   });
   const tableBox=table(["Open evidence","Provider","Citation family","Retained row","Saved CMS edition","Action"],rows);
   tableBox.setAttribute("role","region");tableBox.setAttribute("aria-label","Saved exact nursing findings and comparisons");tableBox.tabIndex=0;
-  sec.append(node("p","small","Open a saved item from the first column. On a narrow screen, scroll the table right to see the edition or Remove."),tableBox,status);
+  const download=button("Download checked evidence list CSV",async()=>{
+   download.disabled=true;status.textContent="Checking saved links against the published CMS edition…";
+   try{
+    const snapshot=readNursingEvidenceBookmarks(localStorage,regions);
+    const rows=await checkedNursingReadingList(snapshot,signal);
+    if(signal.aborted||!sec.isConnected)return;
+    const checked=rows.filter(x=>x[8]==="verified").length;
+    if(!rows.length){status.textContent="No nursing evidence is saved.";return}
+    csv("facilitysignal-checked-nursing-evidence-list.csv",[["state","ccn","citation_family","saved_tag","saved_edition","pack_manifest_sha256","selected_retained_position","compared_retained_position","verification","selected_survey_date","selected_scope_severity","compared_survey_date","compared_scope_severity","selected_exact_finding_url","compared_exact_finding_url","exact_comparison_url"],...rows]);
+    status.textContent=n(checked)+" of "+n(rows.length)+" bookmarks verified. Unverified entries have no evidence links in the CSV.";
+   }catch(e){if(!signal.aborted&&sec.isConnected)status.textContent="Could not check saved evidence. No file was downloaded."}
+   finally{download.disabled=false;}
+  },"secondary");
+  sec.append(node("p","small","Open a saved item from the first column. On a narrow screen, scroll the table right to see the edition or Remove."),download,tableBox,status);
  }catch{sec.append(node("p","notice","Saved nursing evidence could not be verified. No bookmarks were opened or changed."))}
  return sec;
 }
@@ -7278,7 +7325,7 @@ function portfolioOrigin(p){return portfolioScope({source:p.portfolio_source,sta
 async function portfolio(p,signal,epoch){
  const scope=portfolioScope(p);
  if(p.opo_evidence==="1"){app.append(pagehead("Portfolio / browser-local evidence","OPO survey bookmarks","Return to an exact saved CMS-reported organ procurement organization survey."));await savedOpoPanel(scope,signal,epoch);return}
- if(p.nursing_evidence==="1"){app.append(pagehead("Portfolio / browser-local evidence","Nursing evidence bookmarks","Return to the exact saved CMS finding or two-row comparison."),savedNursingEvidencePanel(scope));return}
+ if(p.nursing_evidence==="1"){app.append(pagehead("Portfolio / browser-local evidence","Nursing evidence bookmarks","Return to the exact saved CMS finding or two-row comparison."),savedNursingEvidencePanel(scope,signal));return}
  const all=saved(),rows=all.filter(r=>(!scope.source||r.source===scope.source)&&(!scope.state||r.state===scope.state)),scoped=Boolean(scope.source||scope.state);
  const origin={portfolio_source:scope.source,portfolio_state:scope.state};
  app.append(pagehead("Portfolio / browser-local research","Your research universe","Save published source records from discovery and organization research. No private accounts, notes or server synchronization."));
