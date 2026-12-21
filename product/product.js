@@ -7521,6 +7521,19 @@ function nursingBriefRows(r,reg,affiliation,reports,cycle,financial,includePriva
    put("Historical regulatory evidence","Most recent retained: "+label.toLowerCase(),latest,"source date",records===null?"source_unavailable":!records.length?"no_retained_rows":latest?"reported":"date_not_reported",reg?.manifest.release??sourcePins.nursing[1],source,sha,nursingRegulatoryLinks[association],field,dateLink);
   }
  }
+ for(const axis of nursingCorrectionDateAxes){
+  const [family,field]=axis,[source,sha,association,,fields]=nursingRegulatorySources[family];
+  const rows=reg?.records[family]??null,index=fields.indexOf(field),kind=family==="health_citations"?"Health":"Fire and emergency";
+  const dates=rows?.map(row=>row[index]).filter(fiscalDate)??[];
+  const latest=dates.reduce((best,date)=>!best||date>best?date:best,null);
+  const evidence=nursingRegulatoryLinks[association]+"; reported correction date only. Not verified remediation, inspection date, enforcement closure or present-day compliance.";
+  const opts={regulatory_source:family,regulatory_focus:1,nursing_chronology:1,nc_axis:nursingDateAxisKey(axis),return:nursingBriefHref(r,"facility-brief")};
+  const routeFor=(date)=>nursingBriefHref(r,"facility",{...opts,nc_from:date||"",nc_to:date||""});
+  const countState=rows===null?"source_unavailable":!rows.length?"no_retained_rows":dates.length?"retained":"reported_zero";
+  const dateState=rows===null?"source_unavailable":!rows.length?"no_retained_rows":latest?"reported":"date_not_reported";
+  put("Reported correction evidence",kind+" finding rows with a reported correction date",rows?.length?dates.length:null,"source rows",countState,reg?.manifest.release??sourcePins.nursing[1],source,sha,evidence,family,routeFor(null));
+  put("Reported correction evidence",kind+" latest reported correction date",latest,"reported correction date",dateState,reg?.manifest.release??sourcePins.nursing[1],source,sha,evidence,field,routeFor(latest));
+ }
  // The cycle loader validates the pinned source and its exact directory association.
  const cycleOk=cycle===null||Number.isSafeInteger(cycle)&&cycle>=0;
  const cycleDataset="CMS Survey Summary · "+cyclePin.dataset;
@@ -7548,7 +7561,7 @@ function nursingBriefRows(r,reg,affiliation,reports,cycle,financial,includePriva
 }
 function nursingBriefExportRows(r,rows,base){
  const headers=["directory_source","directory_edition","directory_ccn","directory_state","published_provider","evidence_section","metric","value","unit","evidence_state","source_edition_or_fiscal_period","source_dataset_or_form","source_or_qualified_pack_sha256","association","source_reference","facilitysignal_url"];
- return [headers,...rows.map(x=>[r.source,r.release,r.ccn,r.state,r.name,x.section,x.metric,x.value,x.unit,x.state,x.period,x.source,x.sha,x.association,x.reference,new URL(x.href,base).href])];
+ return [headers,...rows.map(x=>[r.source,r.release,r.ccn,r.state,r.name,x.section,x.metric,x.value,x.unit,x.state,x.period,x.source,x.sha,x.association,x.reference,new URL(x.href,x.section==="Reported correction evidence"?location.origin+location.pathname:base).href])];
 }
 async function nursingFacilityBrief(p,signal,epoch){
  need(p.source==="nursing"&&baseline.manifest.jurisdictions.includes(p.state)&&/^[A-Z0-9]{6}$/.test(p.ccn||""),"Invalid exact nursing brief identity");

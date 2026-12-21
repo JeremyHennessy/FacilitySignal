@@ -1,4 +1,79 @@
 {
+  "nursing_brief_reported_corrections_20261221": {
+    "checked_utc": "2026-12-21T21:53:28.396Z",
+    "status": "isolated_candidate_only",
+    "base_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "branch_base": "66bfbc39fffb4672862ed7b032e32407f4a55196",
+    "report": "research/nursing-brief-reported-corrections-20261221.md",
+    "qa": "scripts/check_nursing_brief_reported_corrections_20261221.cjs",
+    "fixture": {
+      "widths": [
+        360,
+        390,
+        768,
+        1024,
+        1440,
+        1920,
+        2560,
+        3440
+      ],
+      "expected": [
+        {
+          "state": "NY",
+          "ccn": "335148",
+          "path": "web/cms-nursing-regulatory/shards/NY-0.json",
+          "by": [
+            {
+              "family": "health_citations",
+              "label": "Health",
+              "count": 30,
+              "all": 30,
+              "date": "2026-04-22",
+              "sha": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473"
+            },
+            {
+              "family": "fire_citations",
+              "label": "Fire and emergency",
+              "count": 25,
+              "all": 25,
+              "date": "2026-04-24",
+              "sha": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7"
+            }
+          ]
+        },
+        {
+          "state": "AZ",
+          "ccn": "035070",
+          "path": "web/cms-nursing-regulatory/shards/AZ-7.json",
+          "by": [
+            {
+              "family": "health_citations",
+              "label": "Health",
+              "count": 19,
+              "all": 19,
+              "date": "2026-05-25",
+              "sha": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473"
+            },
+            {
+              "family": "fire_citations",
+              "label": "Fire and emergency",
+              "count": 6,
+              "all": 6,
+              "date": "2026-03-09",
+              "sha": "54a18c6409013e2bdcac2da315ddc4557430a993fd324abecd34d7d071c70cb7"
+            }
+          ]
+        }
+      ],
+      "failed": "web/cms-nursing-regulatory/shards/NY-0.json"
+    },
+    "assets": {
+      "stamp": "2e822b5c66a94599",
+      "js": "b21c665a039d77eb5ae6a90356865c09ffe3b69f",
+      "html": "ba950004944bc00ae7eba6e1b32869ae31357f1d"
+    },
+    "production_unchanged": true
+  },
   "public_hospital_maintenance_capacity_20261221": {
     "checked_utc": "2026-12-21T21:21:30.043Z",
     "status": "isolated_candidate_only",

@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 21 · Reported nursing correction dates, isolated candidate
+
+[Nursing correction evidence](../research/nursing-brief-reported-corrections-20261221.md) adds separately qualified health and fire correction counts and dates with exact chronology links in provider briefs. The public report passed focused screens and exports; no restored qualification or promotion.
+
 ## December 21 · Historical hospital maintenance and capacity, isolated candidate
 
 [Exact hospital report context](../research/public-hospital-maintenance-capacity-20261221.md) links the existing adjusted-maintenance cost and period-end beds for the same verified FY2024 hospital report, retaining original evidence, reasons and a separate CSV. Desktop/mobile and a public source-unavailable fixture passed. No restored qualification or production promotion.
