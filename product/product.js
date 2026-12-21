@@ -1452,6 +1452,16 @@ function publicFiscalShareButton(picked,source){
  },"secondary");
  btn.disabled=true;return btn;
 }
+const fiscalAffiliationStates={pending:"Checking CMS affiliation",reported:"Reported CMS group",not_assigned_in_edition:"No group reported in this edition",source_unavailable:"Affiliation source unavailable"};
+const fiscalAffiliationEmpty=status=>({status,id:"",name:"",edition:"",sha:"",href:""});
+function fiscalAffiliationFor(r,x,{membership,groups}){
+ const id=membership.get(evidenceKey(r)),group=groups.get(id);
+ if(!group&&id!==null)return fiscalAffiliationEmpty("source_unavailable");
+ const provenance={edition:sourcePins.nursing[1],sha:pins["nursing-chain-evidence.json"]};
+ if(id===null)return {...fiscalAffiliationEmpty("not_assigned_in_edition"),...provenance};
+ return {status:"reported",id:group.id,name:group.name,...provenance,
+  href:route("organizations",{id:group.id,state:r.state,regulatory:"1",orgdates:"1",od_axis:"health_citations:survey_date",od_from:x.period_begin,od_to:x.period_end})};
+}
 async function publicFiscalOrganizationPanel(items,signal,epoch){
  const heading=node("h3",null,"Reported nursing affiliations");
  const status=node("p","small","Checking the published CMS nursing affiliation edition…");status.setAttribute("role","status");
@@ -1459,18 +1469,19 @@ async function publicFiscalOrganizationPanel(items,signal,epoch){
  try{
   const {groups,membership}=await chains(signal);
   if(epoch!==serial||signal.aborted)return;
-  const rows=items.map(({provider:r,report:x})=>{
-   const id=membership.get(evidenceKey(r)),group=groups.get(id);
-   if(!group)return [providerLink(r),r.state+" "+r.ccn,x.report_key,id===null?"No group reported in this edition":"Affiliation unavailable","No organization link"];
-   const target=route("organizations",{id:group.id,state:r.state,regulatory:"1",orgdates:"1",od_axis:"health_citations:survey_date",od_from:x.period_begin,od_to:x.period_end});
-   const a=link("Open same-date member chronology",target);a.setAttribute("aria-label","Open same-date member chronology for "+r.name+" ("+r.state+" "+r.ccn+")");
+  const affiliations=items.map(({provider:r,report:x})=>fiscalAffiliationFor(r,x,{membership,groups}));
+  const rows=items.map(({provider:r,report:x},i)=>{
+   const group=affiliations[i];
+   if(!group.href)return [providerLink(r),r.state+" "+r.ccn,x.report_key,fiscalAffiliationStates[group.status],"No organization link"];
+   const a=link("Open same-date member chronology",group.href);a.setAttribute("aria-label","Open same-date member chronology for "+r.name+" ("+r.state+" "+r.ccn+")");
    return [providerLink(r),r.state+" "+r.ccn,x.report_key,group.name+" · CMS group "+group.id,a];
   });
   const scope=node("p","small","The CMS affiliation edition is "+sourcePins.nursing[1]+", separate from the fiscal dates above. A link opens the reported group’s members in this jurisdiction and filters retained health citation survey dates to the report dates. It does not establish affiliation during that fiscal period, ownership, or an expense connection.");
-  sec.replaceChildren(heading,scope,namedTable("public-fiscal-organization-members","Reported CMS affiliation by provider",["Provider","Published identifier","Report key","Reported group","Regulatory follow-up"],rows));sec.dataset.ready="true";
+  sec.replaceChildren(heading,scope,namedTable("public-fiscal-organization-members","Reported CMS affiliation by provider",["Provider","Published identifier","Report key","Reported group","Regulatory follow-up"],rows));sec.dataset.ready="true";return affiliations;
  }catch(e){
   if(epoch!==serial||signal.aborted)return;
   sec.dataset.ready="unavailable";status.textContent="The published affiliation edition could not be verified. No organization links are shown. The fiscal report is still available.";
+  return items.map(()=>fiscalAffiliationEmpty("source_unavailable"));
  }
 }
 function publicFiscalHospitalQualityPanel(items,providers,signal,epoch,routeHash){
@@ -1516,12 +1527,17 @@ function publicFiscalHospitalQualityPanel(items,providers,signal,epoch,routeHash
  },"secondary");
  sec.append(add(controls(),action),status);return sec;
 }
-function publicFiscalEvidenceBrief(items,source,financial,regulatory,routeHash){
+function publicFiscalEvidenceBrief(items,source,financial,regulatory,routeHash,affiliationPromise){
  const hospital=source==="hospital",pin=historicalPins[source],meta=nursingStatementPin.header;
  const catalog=hospital?fiscalMeasures:nursingCostIDs.map((id,i)=>[id,meta.labels[i],"As filed for this reporting complex"]);
  const section=panel("Download a financial and regulatory evidence brief",
   node("p","small","Choose one public accounting measure. The download places that measure alongside independently retained regulatory rows for the same provider and fiscal dates. It does not attribute a finding to a cost, determine current compliance, or infer an expense when it was not reported."));
  section.id="public-fiscal-evidence-brief";
+ let affiliations=items.map(()=>fiscalAffiliationEmpty("pending"));
+ if(!hospital){
+  section.dataset.affiliation="pending";
+  section.append(node("p","small","The October 2026 CMS directory affiliation is shown separately. It is not proof of ownership or membership during the report period."));
+ }
  const box=field("Accounting measure to include","fiscal_brief_measure","",[
   ["","Choose a reported measure"],...catalog.map(([id,label],i)=>[id,label+(hospital?" · "+hospitalCoordinate(i):" · "+meta.coordinates[i].join(" / "))])]);
  const select=box.querySelector("select");
@@ -1548,7 +1564,7 @@ function publicFiscalEvidenceBrief(items,source,financial,regulatory,routeHash){
  const draw=()=>{
   const i=catalog.findIndex(m=>m[0]===select.value);
   if(i<0){summary.replaceChildren();status.textContent="Choose a measure to preview the briefs.";return;}
-  const [id,label,basis]=catalog[i], rows=items.map((item,index)=>({...item,...detail(item,i),regulated:regulatory.results[index]}));
+  const [id,label,basis]=catalog[i], rows=items.map((item,index)=>({...item,...detail(item,i),regulated:regulatory.results[index],affiliation:affiliations[index]}));
   const hrefReport=({provider:r,report:x})=>route("historical-report",{source,state:r.state,ccn:r.ccn,report:x.report_key,return:routeHash});
   const kind=v=>!v?"":hospital?(v.kind==="memo"?"hospital_memo_not_a_citation":"hospital_qcor_tag"):v.family;
   const displayCount=(p,j)=>p.counts[j]===null?"Not established":n(p.counts[j]);
@@ -1556,21 +1572,26 @@ function publicFiscalEvidenceBrief(items,source,financial,regulatory,routeHash){
   const download=button("Download evidence brief CSV",()=>{
    if(!section.isConnected||location.hash!==routeHash)return;
    csv("facilitysignal-"+source+"-"+id+"-public-evidence-brief.csv",[
-    ["source","cms_form","state","ccn","provider","report_key","period_begin","period_end","fiscal_cohort_sha256","measure_id","measure_label","measure_basis","cms_coordinate","amount_usd","amount_state","accounting_projection_sha256","regulatory_edition","regulatory_coverage","regulatory_manifest_sha256",...counts,"latest_regulatory_source_date","latest_regulatory_row_kind","latest_exact_source_row_url","exact_cost_report_url","exact_comparison_url","association_limit"],
-    ...rows.map(row=>{const {provider:r,report:x,regulated:p}=row,v=p.latest,href=fiscalRegulatoryHref(r,x,v,routeHash);
-     return [source,pin.form,r.state,r.ccn,r.name,x.report_key,x.period_begin,x.period_end,pin.payload,id,label,basis,row.coordinate,row.value,row.state,row.pin,regulatory.edition,p.status,regulatory.pin,...p.counts,v?.date||"",kind(v),href?publicFiscalAddress(href):"",publicFiscalAddress(hrefReport(row)),publicFiscalAddress(routeHash),"Reported provider and identical date overlap only. Not cost attribution or current compliance."];
+    ["source","cms_form","state","ccn","provider","report_key","period_begin","period_end","fiscal_cohort_sha256","measure_id","measure_label","measure_basis","cms_coordinate","amount_usd","amount_state","accounting_projection_sha256","regulatory_edition","regulatory_coverage","regulatory_manifest_sha256",...counts,"latest_regulatory_source_date","latest_regulatory_row_kind","latest_exact_source_row_url","exact_cost_report_url","exact_comparison_url","association_limit",...(!hospital?["affiliation_status","affiliation_directory_edition","affiliation_projection_sha256","cms_reported_group_id","cms_reported_group_label","group_chronology_url","affiliation_limit"]:[])],
+    ...rows.map(row=>{const {provider:r,report:x,regulated:p,affiliation:g}=row,v=p.latest,href=fiscalRegulatoryHref(r,x,v,routeHash);
+     return [source,pin.form,r.state,r.ccn,r.name,x.report_key,x.period_begin,x.period_end,pin.payload,id,label,basis,row.coordinate,row.value,row.state,row.pin,regulatory.edition,p.status,regulatory.pin,...p.counts,v?.date||"",kind(v),href?publicFiscalAddress(href):"",publicFiscalAddress(hrefReport(row)),publicFiscalAddress(routeHash),"Reported provider and identical date overlap only. Not cost attribution or current compliance.",...(!hospital?[g.status,g.edition,g.sha,g.id,g.name,g.href?publicFiscalAddress(g.href):"","Separate CMS directory edition. Not ownership or historical affiliation."]:[])];
     })
    ]);
   },"secondary");
   const countHeaders=hospital?["Reported tag rows","Memo rows (not citations)"]:["Health citation rows","Fire and emergency citation rows"];
   status.textContent=label+" · "+n(rows.filter(row=>row.value!==null).length)+" of "+n(rows.length)+" reports have a verified amount.";
   summary.replaceChildren(namedTable("public-fiscal-evidence-brief-rows","Evidence brief by exact fiscal report",
-   ["Provider","Report key","Public amount (USD)","Amount status","Regulatory coverage",...countHeaders,"Latest exact regulatory row","Cost report"],
-   rows.map(row=>{const {provider:r,report:x,regulated:p}=row,v=p.latest,href=fiscalRegulatoryHref(r,x,v,routeHash);
-    return [providerLink(r,routeHash),x.report_key,row.value===null?"Not established":showHospitalAmount(row.value),states[row.state],fiscalRegulatoryStatuses[p.status],...countHeaders.map((_,k)=>displayCount(p,k+(hospital?1:0))),href?link(v.kind==="memo"?"Open memo (not a citation)":"Open source row",href):"No row link",link("Open cost report",hrefReport(row))];})),
+   ["Provider","Report key","Public amount (USD)","Amount status","Regulatory coverage",...countHeaders,"Latest exact regulatory row","Cost report",...(!hospital?["Separate CMS directory affiliation"]:[])],
+   rows.map(row=>{const {provider:r,report:x,regulated:p,affiliation:g}=row,v=p.latest,href=fiscalRegulatoryHref(r,x,v,routeHash);
+    return [providerLink(r,routeHash),x.report_key,row.value===null?"Not established":showHospitalAmount(row.value),states[row.state],fiscalRegulatoryStatuses[p.status],...countHeaders.map((_,k)=>displayCount(p,k+(hospital?1:0))),href?link(v.kind==="memo"?"Open memo (not a citation)":"Open source row",href):"No row link",link("Open cost report",hrefReport(row)),...(!hospital?[g.href?link(g.name+" · CMS "+g.id,g.href):fiscalAffiliationStates[g.status]]:[])];})),
    add(controls(),download));
  };
- select.addEventListener("change",draw);section.append(add(node("div","filterbar"),box),status,summary);return section;
+ select.addEventListener("change",draw);section.append(add(node("div","filterbar"),box),status,summary);
+ if(!hospital)affiliationPromise.then(result=>{
+  if(!result||!section.isConnected||location.hash!==routeHash)return;
+  affiliations=result;section.dataset.affiliation=result.every(g=>g.status==="source_unavailable")?"unavailable":"verified";draw();
+ });
+ return section;
 }
 async function publicFiscalEvidence(signal,epoch,routeHash){
  need(snfPublic(),"Public fiscal comparison is only available in the published product");
@@ -1601,7 +1622,7 @@ async function publicFiscalEvidence(signal,epoch,routeHash){
  }else financial=await addNursingStatement(app,items,signal,epoch);
  if(epoch===serial&&!signal.aborted){
   const regulatory=await publicFiscalRegulatoryPanel(items,source,signal,epoch,routeHash,selection.tagSelection);
-  if(regulatory&&epoch===serial&&!signal.aborted)app.append(publicFiscalEvidenceBrief(items,source,financial,regulatory,routeHash));
+  if(regulatory&&epoch===serial&&!signal.aborted)app.append(publicFiscalEvidenceBrief(items,source,financial,regulatory,routeHash,followUp));
  }
  await followUp;
 }
