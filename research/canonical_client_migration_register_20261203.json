@@ -1,4 +1,268 @@
 {
+  "paired_public_fiscal_amount_differences_20261221": {
+    "status": "isolated exact browser candidate, not restored, merged or deployed",
+    "checked_utc": "2026-12-21T14:24:36.239Z",
+    "runtime_commit": "32355eb915c18149ca256d6fa18535c9a58e08f2",
+    "base_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "scope": "Already public FY2024 hospital and nursing accounting projections; same-report-coordinate signed differences with no new data access",
+    "QA": {
+      "runtime": "32355eb915c18149ca256d6fa18535c9a58e08f2",
+      "liveAssets": {
+        "product/client.css": "e116a92009dc94850d6b8097d2fea79bd2de444e",
+        "product/index.html": "32dde5b4caa672266cdfb9025416a8b6a8f99535",
+        "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+        "product/product.js": "f23dd54feebc92bf97a5baa043658ab0dfea8c3f"
+      },
+      "widths": [
+        360,
+        390,
+        640,
+        768,
+        1024,
+        1440,
+        1920
+      ],
+      "controls": [
+        "hospital-verified-zero-difference",
+        "nursing-verified-zero-difference",
+        "blank-reference-and-direction",
+        "wrong-period-and-measure-no-fallback",
+        "nursing-503-no-delta"
+      ],
+      "verified": {
+        "hospital": [
+          [
+            "812646",
+            "calculated",
+            -10215444
+          ],
+          [
+            "799329",
+            "peer_amount_unavailable",
+            null
+          ]
+        ],
+        "nursing": [
+          [
+            "1423564",
+            "calculated",
+            -104188
+          ],
+          [
+            "1434731",
+            "peer_amount_unavailable",
+            null
+          ],
+          [
+            "1405650",
+            "peer_amount_unavailable",
+            null
+          ]
+        ]
+      },
+      "cases": {
+        "hospital": {
+          "t": "hospital",
+          "rows": [
+            {
+              "r": "808136",
+              "ccn": "180035",
+              "st": "KY",
+              "begin": "2024-01-01",
+              "end": "2024-12-31",
+              "value": "10211881",
+              "status": "reported_positive",
+              "name": "ST ELIZABETH EDGEWOOD"
+            },
+            {
+              "r": "812646",
+              "ccn": "150058",
+              "st": "IN",
+              "begin": "2024-01-01",
+              "end": "2024-12-31",
+              "value": "-3563",
+              "status": "reported_negative",
+              "name": "MEMORIAL HOSPITAL OF SOUTH BEND"
+            },
+            {
+              "r": "799329",
+              "ccn": "060071",
+              "st": "CO",
+              "begin": "2024-01-01",
+              "end": "2024-12-31",
+              "value": null,
+              "status": "not_reported",
+              "name": "DELTA COUNTY MEMORIAL HOSPITAL"
+            }
+          ],
+          "equal": [
+            {
+              "r": "813131",
+              "ccn": "360137",
+              "st": "OH",
+              "begin": "2024-01-01",
+              "end": "2024-12-31",
+              "value": "35408066",
+              "status": "reported_positive",
+              "name": "UH CLEVELAND MEDICAL CENTER"
+            },
+            {
+              "r": "813169",
+              "ccn": "363302",
+              "st": "OH",
+              "begin": "2024-01-01",
+              "end": "2024-12-31",
+              "value": "35408066",
+              "status": "reported_positive",
+              "name": "RAINBOW BABIES AND CHILDRENS HOSPITAL"
+            }
+          ],
+          "formID": "CMS-2552-10",
+          "ed": "48691c4574b372eed3dd50b17b75b04cbeb48b4c1e03f4789d57c4ce8554e3d5.b4aa66f4d1d3022a2edef36ef2c971ca6b5f042f04166fd405e9b59f3faf11d4.6a4aacb73dfd4fb9e1e4c7036869fc4e56b7981206c2ab7bafc38a98993a1b36",
+          "missing": [
+            {
+              "r": "799329",
+              "ccn": "060071",
+              "st": "CO",
+              "begin": "2024-01-01",
+              "end": "2024-12-31",
+              "value": null,
+              "status": "not_reported",
+              "name": "DELTA COUNTY MEMORIAL HOSPITAL"
+            },
+            {
+              "r": "808136",
+              "ccn": "180035",
+              "st": "KY",
+              "begin": "2024-01-01",
+              "end": "2024-12-31",
+              "value": "10211881",
+              "status": "reported_positive",
+              "name": "ST ELIZABETH EDGEWOOD"
+            }
+          ],
+          "otherPeriod": {
+            "r": "775808",
+            "ccn": "050855",
+            "st": "CA",
+            "begin": "2023-10-11",
+            "end": "2023-12-31",
+            "value": null,
+            "status": "not_reported",
+            "name": "KAISER FOUNDATION HOSPITAL - SAN MARCOS"
+          },
+          "kind": "maintenance",
+          "sha": "b4aa66f4d1d3022a2edef36ef2c971ca6b5f042f04166fd405e9b59f3faf11d4",
+          "sourceRows": 3561
+        },
+        "nursing": {
+          "t": "nursing",
+          "rows": [
+            {
+              "r": "1404694",
+              "ccn": "435038",
+              "st": "SD",
+              "begin": "2024-01-01",
+              "end": "2024-12-31",
+              "value": 89159,
+              "status": "reported_positive",
+              "name": "TEKAKWITHA LIVING CENTER"
+            },
+            {
+              "r": "1423564",
+              "ccn": "175414",
+              "st": "KS",
+              "begin": "2024-01-01",
+              "end": "2024-12-31",
+              "value": -15029,
+              "status": "reported_negative",
+              "name": "PINE VILLAGE"
+            },
+            {
+              "r": "1434731",
+              "ccn": "315262",
+              "st": "NJ",
+              "begin": "2024-01-01",
+              "end": "2024-12-31",
+              "value": null,
+              "status": "split_category_withheld",
+              "name": "Harrogate Village"
+            },
+            {
+              "r": "1405650",
+              "ccn": "345199",
+              "st": "NC",
+              "begin": "2024-01-01",
+              "end": "2024-12-31",
+              "value": null,
+              "status": "not_reported",
+              "name": "Carol Woods"
+            }
+          ],
+          "equal": [
+            {
+              "r": "1424720",
+              "ccn": "525313",
+              "st": "WI",
+              "begin": "2024-01-01",
+              "end": "2024-12-31",
+              "value": 114,
+              "status": "reported_positive",
+              "name": "Avina of Sun Prairie"
+            },
+            {
+              "r": "1426542",
+              "ccn": "525522",
+              "st": "WI",
+              "begin": "2024-01-01",
+              "end": "2024-12-31",
+              "value": 114,
+              "status": "reported_positive",
+              "name": "Avina on Division"
+            }
+          ],
+          "formID": "CMS-2540-10",
+          "ed": "fb710c1ad8d8bdc94f0d42717c91b2a5ad7285bcb1cb6e2de9055faf5de3035f.f3d7547a84713553d25f863c07eb4e00ac8561d8e84a69b83c1762794ca4ffc7",
+          "missing": [
+            {
+              "r": "1405650",
+              "ccn": "345199",
+              "st": "NC",
+              "begin": "2024-01-01",
+              "end": "2024-12-31",
+              "value": null,
+              "status": "not_reported",
+              "name": "Carol Woods"
+            },
+            {
+              "r": "1404694",
+              "ccn": "435038",
+              "st": "SD",
+              "begin": "2024-01-01",
+              "end": "2024-12-31",
+              "value": 89159,
+              "status": "reported_positive",
+              "name": "TEKAKWITHA LIVING CENTER"
+            }
+          ],
+          "otherPeriod": {
+            "r": "1381747",
+            "ccn": "105402",
+            "st": "FL",
+            "begin": "2023-10-01",
+            "end": "2023-12-31",
+            "value": null,
+            "status": "not_reported",
+            "name": "BRIDGEVIEW CENTER"
+          },
+          "kind": "equipment",
+          "sha": "f3d7547a84713553d25f863c07eb4e00ac8561d8e84a69b83c1762794ca4ffc7",
+          "sourceRows": 13408
+        }
+      }
+    },
+    "report": "research/paired-public-fiscal-amount-differences-20261221.md"
+  },
   "hospice_dossier_survey_snapshot_20261221": {
     "status": "isolated exact browser qualification only; not restored, merged or deployed",
     "checked_utc": "2026-12-21T13:51:29.473Z",
