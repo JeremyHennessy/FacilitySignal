@@ -5010,19 +5010,41 @@ function cahSurveyRowRef(x){
  return cahSurveyRef(new URLSearchParams({state:x[4],ccn:x[1],event:x[2],date:x[3],edition:cahSource}))
 }
 function cahSurveyMatches(x,p){const q=cahSurveyRowRef(x);return !!q&&cahSurveyKeys.every(k=>q[k]===p[k])}
+function cahObservationRoute(x){
+ const g=cahSurveyRowRef(x);
+ return g?route("cah-regulatory",{...g,row:x[0]}):"";
+}
+function cahObservationURL(x){
+ const path=cahObservationRoute(x);
+ return path?new URL(path,location.origin+location.pathname).href:"";
+}
+function cahObservationPanel(m,key,row){
+ const observationURL=cahObservationURL(row);
+ const section=panel("Exact reported CAH source observation",
+  node("p","small","One original structured row, not a count of separate inspections or proof of a violation, correction, physical property identity or current compliance. A blank source field means no admitted value was retained."),
+  facts(["Source row number","Reported CMS certification number (CCN)","Reported survey event","Reported survey date","Reported jurisdiction","Jurisdiction source status","Survey type","Survey type source status","Deficiency tag","Reported tag type","Tag type source status","Row classification","Historical directory association","Candidate directory jurisdiction"].map((name,i)=>[name,row[i]??"Not retained"])),
+  add(controls(),link("Open complete reported CAH survey",route("cah-regulatory",key),"button secondary"),
+   button("Export this CAH observation",()=>csv("facilitysignal-cah-observation-"+row[0]+".csv",[
+     ["source_id","source_sha256","source_capture","prior_reduced_source_sha256",...cahFields,"Exact FacilitySignal evidence URL"],
+     [m.source.source_id,m.source.source_sha256,m.source.source_capture,m.source.prior_reduced_source_sha256,...row,observationURL]
+   ]),"secondary")));
+ section.id="cah-exact-observation";return section;
+}
 function cahResults(detail,m,rows,p,dossier=false,exactSurvey=false){
  const q=String(p.q||p.ccn||"").trim().toUpperCase(),type=p.type||"all",kind=p.kind||"all",association=p.association||"all",lo=p.from||"",hi=p.to||"";
  if((lo&&!fiscalDate(lo))||(hi&&!fiscalDate(hi))||(lo&&hi&&lo>hi)){detail.replaceChildren(node("p","notice","Enter a valid survey date range."));return}
  need((type==="all"||Object.hasOwn(cahTypes,type))&&(kind==="all"||Object.hasOwn(cahKinds,kind))&&(association==="all"||Object.hasOwn(cahAssociations,association)),"Invalid CAH filter");
  const matches=rows.filter(x=>(!q||[String(x[0]),x[1],x[2],x[8]].includes(q))&&(type==="all"||(x[6]??x[7])===type)&&(kind==="all"||x[11]===kind)&&(association==="all"||x[12]===association)&&(!lo||x[3]>=lo)&&(!hi||x[3]<=hi)).sort((a,b)=>b[3].localeCompare(a[3])||a[0]-b[0]);
  const a=cahCounts(matches),max=Math.max(1,Math.ceil(matches.length/25));let page=1;
- const out=button("Export matching CAH observations",()=>csv("facilitysignal-cah-surveys.csv",[["source_id","source_sha256","source_capture","prior_reduced_source_sha256",...cahFields],...matches.map(x=>["FS-023",cahSource,m.source.source_capture,m.source.prior_reduced_source_sha256,...x])]),"secondary");out.disabled=!matches.length;
+ const out=button("Export matching CAH observations",()=>csv("facilitysignal-cah-surveys.csv",[["source_id","source_sha256","source_capture","prior_reduced_source_sha256",...cahFields,"Exact FacilitySignal evidence URL"],...matches.map(x=>["FS-023",cahSource,m.source.source_capture,m.source.prior_reduced_source_sha256,...x,cahObservationURL(x)])]),"secondary");out.disabled=!matches.length;
  function draw(){
   const pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+max));if(page>1)pager.append(button("Previous",()=>{page--;draw()},"secondary"));if(page<max)pager.append(button("Next",()=>{page++;draw()},"secondary"));
   const records=matches.slice((page-1)*25,page*25).map(x=>{
    const key=exactSurvey?null:cahSurveyRowRef(x),event=key?link(x[2],route("cah-regulatory",key)):x[2];
    if(key)event.setAttribute("aria-label","Open reported CAH survey "+key.event+" dated "+key.date);
-   return [x[0],!dossier&&x[12]==="one_exact_ccn_state_candidate"?link(x[1],route("facility",{source:"hospital",state:x[4],ccn:x[1],return:location.hash})):x[1],x[4],event,x[3],cahTypes[x[6]??x[7]],x[8],x[9],cahKinds[x[11]],cahAssociations[x[12]]]
+   const target=cahObservationRoute(x),identity=target?link(String(x[0]),target):x[0];
+   if(target)identity.setAttribute("aria-label","Inspect CAH source row "+x[0]);
+   return [identity,!dossier&&x[12]==="one_exact_ccn_state_candidate"?link(x[1],route("facility",{source:"hospital",state:x[4],ccn:x[1],return:location.hash})):x[1],x[4],event,x[3],cahTypes[x[6]??x[7]],x[8],x[9],cahKinds[x[11]],cahAssociations[x[12]]]
   });
   detail.replaceChildren(node("p","notice",n(a.observations)+" matching historical CAH observations."),facts([["Source CCNs",n(a.providers)],["Source-scoped survey event keys",n(a.events)],["Event keys with non-memo tags in filtered rows",n(a.tagged)],["Memo rows",n(a.kinds.memo||0)],["Non-memo tag rows",n(a.kinds.nonmemo_tag||0)],["Historical candidate keys",n(a.candidates)]]),add(controls(),out),records.length?table(["Source row","Reported CCN","Reported state","Survey event ID","Survey date","Survey type","Deficiency tag","Tag type","Row kind","Directory association"],records):node("p","notice","No retained CAH observations match this scope; not evidence of compliance."),pager)
  }
@@ -5088,15 +5110,22 @@ async function cahResearch(p,signal,epoch){
  app.append(pagehead("Discover / historical regulatory evidence","Critical access hospital survey research","Search enriched CMS survey and deficiency observations, with exact historical directory-candidate navigation."),panel("Related research",link("Prior reduced CAH edition",route("additional-regulatory",{sid:"FS-023",ccn:p.ccn||""}),"button secondary"),link("Hospital QCOR research",route("hospital-regulatory"),"button secondary")));
  const sec=panel(cahTitle,node("p","loading","Checking qualified historical CAH records…"));sec.id="cah-history";app.append(sec);
  try{
- const params=new URLSearchParams(location.hash.split("?").slice(1).join("?")),key=cahSurveyRef(params);
- const invalid=()=>{sec.replaceChildren(node("h2",null,cahTitle),node("p","notice","This link does not identify a retained CAH survey group. No broader results or compliance status are inferred."),link("Search all CAH observations",route("cah-regulatory"),"button secondary"));sec.dataset.ready="invalid"};
- if(key===null){invalid();return}
+ const params=new URLSearchParams(location.hash.split("?").slice(1).join("?")),rowTokens=params.getAll("row"),rowRequested=rowTokens.length>0;
+ if(rowRequested)params.delete("row");
+ const key=cahSurveyRef(params),ordinal=rowRequested&&rowTokens.length===1&&/^[1-9][0-9]{0,4}$/.test(rowTokens[0])?Number(rowTokens[0]):null;
+ const invalid=()=>{sec.replaceChildren(node("h2",null,cahTitle),node("p","notice",rowRequested?"This link does not identify a retained CAH source row under the complete survey key. No broader results were substituted.":"This link does not identify a retained CAH survey group. No broader results or compliance status are inferred."),link("Search all CAH observations",route("cah-regulatory"),"button secondary"));sec.dataset.ready="invalid"};
+ if(key===null||(rowRequested&&(!key||ordinal===null||ordinal<2||ordinal>56227))){invalid();return}
  const m=await cahManifest(signal);if(epoch!==serial||signal.aborted)return;
  if(key){
   if(!Object.hasOwn(m.shards,key.state)){invalid();return}
   const stateRows=await cahLoadRows(m,[key.state],signal),rows=stateRows.filter(x=>cahSurveyMatches(x,key));
   if(epoch!==serial||signal.aborted)return;
   if(!rows.length){invalid();return}
+  if(rowRequested){
+   const exactRow=rows.find(x=>x[0]===ordinal);
+   if(!exactRow){invalid();return}
+   sec.replaceChildren(cahObservationPanel(m,key,exactRow),provenance("CMS CAH 2567 structured workbook",m.source.source_url));sec.dataset.ready="true";return;
+  }
   const detail=node("div","panel");detail.id="cah-results";detail.setAttribute("aria-live","polite");
   const supported=rows.every(x=>x[12]==="one_exact_ccn_state_candidate"&&x[13]===key.state);
   const distinct=Array.from(new Set(rows.map(x=>cahTypes[x[6]??x[7]]))).join(", ");
