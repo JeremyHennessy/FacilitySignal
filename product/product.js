@@ -1477,6 +1477,7 @@ function publicFiscalSelection(query){
  const keys=["source","edition","reports"],source=query.get("source"),packed=query.get("reports")||"";
  const requestsTag=query.has("tag_family")||query.has("tag");
  if(requestsTag)keys.push("tag_family","tag");
+ if(query.has("brief_measure"))keys.push("brief_measure");
  need([...query.keys()].length===keys.length&&keys.every(k=>query.getAll(k).length===1)&&Object.hasOwn(historicalPins,source)&&packed.length<=124,"Invalid exact fiscal comparison link");
  const tagSelection=requestsTag?publicFiscalTagSelection(source,query.get("tag_family"),query.get("tag")):null;
  need(query.get("edition")===publicFiscalEdition(source),"This edition of the fiscal comparison is not available. No substitute edition selected.");
@@ -1486,7 +1487,9 @@ function publicFiscalSelection(query){
   return {state:m[1],ccn:m[2],id:m[3]};
  });
  need(refs.length>=2&&refs.length<=4&&new Set(refs.map(x=>x.ccn)).size===refs.length&&new Set(refs.map(x=>x.id)).size===refs.length,"Choose two to four distinct exact provider reports");
- return {source,refs,tagSelection};
+ const briefMeasure=query.get("brief_measure");
+ need(briefMeasure===null||publicAccountingCatalog(source).some(([id])=>id===briefMeasure),"This accounting measure is not available for the selected comparison form. No substitute measure selected.");
+ return {source,refs,tagSelection,briefMeasure};
 }
 function publicFiscalItems(selection,reports,providers){
  const byProvider=new Map(providers.map(r=>[evidenceKey(r),r]));
@@ -1500,10 +1503,10 @@ function publicFiscalItems(selection,reports,providers){
  need(nursingSharedPeriod(items),"Different fiscal periods are not compared. No substitute period selected.");
  return items;
 }
-function publicFiscalLink(items,source,tagSelection=null){
+function publicFiscalLink(items,source,tagSelection=null,briefMeasure=null){
  need(nursingSharedPeriod(items)&&items.every(({provider:r,report:x})=>r.source===source&&r.state===x.state&&r.ccn===x.ccn),"Choose two to four exact reports with identical fiscal dates");
  const tag=tagSelection?publicFiscalTagSelection(source,tagSelection.family,tagSelection.tag):null;
- return route("fiscal-evidence",{source,edition:publicFiscalEdition(source),reports:items.map(({provider:r,report:x})=>r.state+":"+r.ccn+":"+x.report_key).join("|"),tag_family:tag?.family,tag:tag?.tag});
+ return route("fiscal-evidence",{source,edition:publicFiscalEdition(source),reports:items.map(({provider:r,report:x})=>r.state+":"+r.ccn+":"+x.report_key).join("|"),tag_family:tag?.family,tag:tag?.tag,brief_measure:briefMeasure});
 }
 function publicFiscalShareButton(picked,source){
  const btn=button("Open shareable fiscal comparison",()=>{
@@ -1586,7 +1589,8 @@ function publicFiscalHospitalQualityPanel(items,providers,signal,epoch,routeHash
  },"secondary");
  sec.append(add(controls(),action),status);return sec;
 }
-function publicFiscalEvidenceBrief(items,source,financial,regulatory,routeHash,affiliationPromise){
+let fiscalBriefFocus=null;
+function publicFiscalEvidenceBrief(items,source,financial,regulatory,routeHash,affiliationPromise,selection){
  const hospital=source==="hospital",pin=historicalPins[source],meta=nursingStatementPin.header;
  const catalog=hospital?fiscalMeasures:nursingCostIDs.map((id,i)=>[id,meta.labels[i],"As filed for this reporting complex"]);
  const section=panel("Download a financial and regulatory evidence brief",
@@ -1597,7 +1601,7 @@ function publicFiscalEvidenceBrief(items,source,financial,regulatory,routeHash,a
   section.dataset.affiliation="pending";
   section.append(node("p","small","The October 2026 CMS directory affiliation is shown separately. It is not proof of ownership or membership during the report period."));
  }
- const box=field("Accounting measure to include","fiscal_brief_measure","",[
+ const box=field("Accounting measure to include","fiscal_brief_measure",selection.briefMeasure??"",[
   ["","Choose a reported measure"],...catalog.map(([id,label],i)=>[id,label+(hospital?" · "+hospitalCoordinate(i):" · "+meta.coordinates[i].join(" / "))])]);
  const select=box.querySelector("select");
  const summary=node("div");summary.id="public-fiscal-evidence-brief-summary";
@@ -1645,7 +1649,14 @@ function publicFiscalEvidenceBrief(items,source,financial,regulatory,routeHash,a
     return [providerLink(r,routeHash),x.report_key,row.value===null?"Not established":showHospitalAmount(row.value),states[row.state],fiscalRegulatoryStatuses[p.status],...countHeaders.map((_,k)=>displayCount(p,k+(hospital?1:0))),href?link(v.kind==="memo"?"Open memo (not a citation)":"Open source row",href):"No row link",row.pin?link("Open exact accounting measure",publicAccountingEvidenceHref(r,x,id)):"Source not verified",link("Open cost report",hrefReport(row)),...(!hospital?[g.href?link(g.name+" · CMS "+g.id,g.href):fiscalAffiliationStates[g.status]]:[])];})),
    add(controls(),download));
  };
- select.addEventListener("change",draw);section.append(add(node("div","filterbar"),box),status,summary);
+ select.addEventListener("change",()=>{
+  if(!section.isConnected||location.hash!==routeHash)return;
+  const next=publicFiscalLink(items,source,selection.tagSelection,select.value||null);
+  if(next===routeHash)return;
+  fiscalBriefFocus=next;location.hash=next;
+ });
+ section.append(add(node("div","filterbar"),box),status,summary);draw();
+ if(fiscalBriefFocus===routeHash){fiscalBriefFocus=null;queueMicrotask(()=>{if(section.isConnected&&location.hash===routeHash)select.focus()});}
  if(!hospital)affiliationPromise.then(result=>{
   if(!result||!section.isConnected||location.hash!==routeHash)return;
   affiliations=result;section.dataset.affiliation=result.every(g=>g.status==="source_unavailable")?"unavailable":"verified";draw();
@@ -1659,7 +1670,7 @@ async function publicFiscalEvidence(signal,epoch,routeHash){
  if(epoch!==serial||signal.aborted)return;
  const items=publicFiscalItems(selection,reports,providers),period=nursingSharedPeriod(items),pin=historicalPins[source];
  const form=source==="hospital"?"CMS-2552-10":"CMS-2540-10";
- const address=node("input");address.readOnly=true;address.type="url";address.value=new URL(publicFiscalLink(items,source),location.origin+location.pathname).href;
+ const address=node("input");address.readOnly=true;address.type="url";address.value=new URL(publicFiscalLink(items,source,selection.tagSelection,selection.briefMeasure),location.origin+location.pathname).href;
  const holder=node("label","fiscal-share-address","Exact public comparison link");holder.append(address);
  const feedback=node("p","small","Anyone with this link can reopen these public reports. It does not save anything to a portfolio.");feedback.setAttribute("role","status");
  const share=button("Copy exact comparison link",async()=>{
@@ -1681,7 +1692,7 @@ async function publicFiscalEvidence(signal,epoch,routeHash){
  }else financial=await addNursingStatement(app,items,signal,epoch);
  if(epoch===serial&&!signal.aborted){
   const regulatory=await publicFiscalRegulatoryPanel(items,source,signal,epoch,routeHash,selection.tagSelection);
-  if(regulatory&&epoch===serial&&!signal.aborted)app.append(publicFiscalEvidenceBrief(items,source,financial,regulatory,routeHash,followUp));
+  if(regulatory&&epoch===serial&&!signal.aborted)app.append(publicFiscalEvidenceBrief(items,source,financial,regulatory,routeHash,followUp,selection));
  }
  await followUp;
 }
