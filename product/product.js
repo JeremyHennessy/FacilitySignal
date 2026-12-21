@@ -5508,16 +5508,47 @@ async function hospiceSurveyResearch(p,signal,epoch){
  }catch(e){if(epoch===serial&&!signal.aborted)hospiceSurveyUnavailable(sec)}
 }
 async function appendHospiceSurvey(r,signal,epoch){
- if(r.source!=="hospice")return;
+ if(r.source!=="hospice")return null;
  const sec=panel(hospiceSurveyTitle,node("p","loading","Checking historical hospice observations…"));sec.id="hospice-regulatory-history";app.append(sec);
  try{
-  const m=await hospiceSurveyManifest(signal),source=Object.hasOwn(m.shards,r.state)?await hospiceSurveyShard(m,r.state,signal):[],rows=source.filter(x=>x[28]===true&&x[4]===r.ccn&&x[1]===r.state);
+  const m=await hospiceSurveyManifest(signal),hasState=Object.hasOwn(m.shards,r.state),source=hasState?await hospiceSurveyShard(m,r.state,signal):[],rows=source.filter(x=>x[28]===true&&x[4]===r.ccn&&x[1]===r.state);
   if(epoch!==serial||signal.aborted)return;
   sec.replaceChildren(node("h2",null,hospiceSurveyTitle),hospiceSurveyLimit(),node("p","small","Only observations with the qualified directory candidate, exact CCN and reported jurisdiction are included."),link("Search all hospice observations",route("hospice-regulatory",{state:r.state,q:r.ccn}),"button secondary"));
   const recent=rows.slice().sort((a,b)=>b[9].localeCompare(a[9])||a[0]-b[0]).map(hospiceSurveyRowRef).find(Boolean);
   if(recent)sec.append(link("Open a recent hospice survey group",route("hospice-regulatory",recent),"button secondary"));
-  renderHospiceSurveyRows(sec,m,rows,{dossier:true});sec.append(provenance("CMS QCOR published hospice structured survey workbook",m.source.report_url));sec.dataset.ready="true"
- }catch(e){if(epoch===serial&&!signal.aborted)hospiceSurveyUnavailable(sec)}
+  renderHospiceSurveyRows(sec,m,rows,{dossier:true});sec.append(provenance("CMS QCOR published hospice structured survey workbook",m.source.report_url));sec.dataset.ready="true";
+  return !hasState?{state:"jurisdiction_absent"}:{...homeCareSurveyGroups(r,m,rows),rows};
+ }catch(e){if(epoch===serial&&!signal.aborted)hospiceSurveyUnavailable(sec);return {state:"source_unavailable"}}
+}
+
+
+function showHospiceDossierSummary(snapshot,review){
+ if(!review)return;
+ const host=snapshot.querySelector(".client-summary-notes");
+ if(!host)return;
+ const draft=add(node("section","client-summary-detail"),node("h3",null,"Historical hospice survey snapshot"));
+ draft.id="hospice-dossier-summary";draft.dataset.state=review.state;
+ if(!review.rows?.length){
+  draft.append(node("p","notice",savedSurveyStatus[review.state]+". No finding count or current compliance conclusion inferred."));host.prepend(draft);return;
+ }
+ const rows=review.rows,groups=review.groups;
+ const tag=rows.filter(x=>x[23]==="nonmemo_tag").length,memos=rows.filter(x=>x[23]==="memo").length;
+ const reportedYes=rows.filter(x=>String(x[21]??"").trim().toLowerCase()==="yes").length;
+ const last=groups[0]?.ref?.date,latest=last?groups.filter(x=>x.ref.date===last):[];
+ const fields=[["Non-memo tag observations",n(tag),"tags"],["Memo observations",n(memos),"memos"],
+     ["Observations without a reported tag",n(rows.length-tag-memos),"no-tag"],["Immediate jeopardy reported yes",n(reportedYes),"reported-ij"],
+     ["Exact retained survey groups",groups.length?n(groups.length):"No qualified event key","groups"],["Latest date among exact groups",last??"Unavailable","last"]];
+ const values=facts(fields.map(([name,value])=>[name,value]));
+ [...values.children].forEach((cell,i)=>{cell.dataset.hospiceMetric=fields[i][2]});
+ draft.append(values);
+ if(latest.length){
+  const ul=node("ul");
+  for(const {ref} of latest)ul.append(add(node("li"),link(ref.event+" · "+ref.reporter,route("hospice-regulatory",ref))));
+  draft.append(node("p",null,"Open every exact group on the latest qualified date:"),ul)
+ }
+ draft.append(node("p","small","Counts describe retained historical observations, not separate inspections or current violations. Memo rows are not citations. Only observed yes values are counted; missing jeopardy values are not interpreted as no."),
+   topicJump("Open the underlying hospice source observations","hospice-regulatory-history"));
+ host.prepend(draft);
 }
 
 /* Source-scoped, separately admitted CMS home-health historical factual records. */
@@ -7557,11 +7588,12 @@ async function facility(p,signal,epoch){need(keys.includes(p.source)&&baseline.m
  await appendCertification(r,signal,epoch);if(epoch!==serial)return;
  await appendPublicNotices(r,signal,epoch);if(epoch!==serial)return;
  await appendHospitalObservationTimeline(r,signal,epoch,p);if(epoch!==serial||signal.aborted)return;
- await appendHospiceSurvey(r,signal,epoch);if(epoch!==serial||signal.aborted)return;
+ const hospiceReview=await appendHospiceSurvey(r,signal,epoch);if(epoch!==serial||signal.aborted)return;
  const hhaRows=await appendHhaSurvey(r,signal,epoch);if(epoch!==serial||signal.aborted)return;
  if(r.source==="nursing"&&snfPublic())appendProviderRoles(r,rows,signal,epoch);
  if(epoch!==serial||signal.aborted)return;
  await fillFacilitySummary(snapshot,r,p,signal,epoch,hhaRows);
+ if(epoch===serial&&!signal.aborted&&r.source==="hospice")showHospiceDossierSummary(snapshot,hospiceReview);
  if(epoch===serial&&!signal.aborted&&r.source==="nursing"&&p.cycle1_focus==="1")document.getElementById("nursing-cycle1-fire-summary")?.scrollIntoView();
  else if(epoch===serial&&!signal.aborted&&r.source==="nursing"&&p.regulatory_focus==="1")document.getElementById(p.nursing_chronology==="1"?"nursing-chronology":"nursing-regulatory-history")?.scrollIntoView();
  if(epoch===serial&&!signal.aborted&&p.timeline_focus==="1")document.getElementById("hospital-observation-timeline")?.scrollIntoView();
