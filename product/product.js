@@ -7846,12 +7846,49 @@ async function portfolioFiscalReports(eligible,scope,signal,epoch){
  if(snfPublic())sec.append(portfolioFiscalPairs(confirmed));
  sec.dataset.ready="true";
 }
+async function appendPortfolioAffiliations(rows,params,signal,epoch){
+ const sec=panel("Reported CMS nursing groups in this portfolio",node("p","small","Reported groups come from the pinned CMS nursing directory edition. These are not verified owners, managers, properties or affiliations during a historical survey or cost-report period."));
+ sec.id="portfolio-affiliations";sec.dataset.ready="loading";
+ const loading=node("p","loading","Checking the exact provider and group records…");sec.append(loading);app.append(sec);
+ let pack;
+ try{if(rows.some(x=>x.record))pack=await chains(signal)}catch(e){if(signal.aborted)return}
+ if(epoch!==serial||signal.aborted||!sec.isConnected)return;
+ loading.remove();
+ const mk=x=>{
+  if(!x.record)return {...x,group:null,state:x.resolution==="Source unavailable"?"directory_unavailable":"no_exact_directory_match"};
+  if(!pack)return {...x,group:null,state:"group_source_unavailable"};
+  const id=pack.membership.get(evidenceKey(x.record)),g=id===null?null:pack.groups.get(id);
+  return {...x,group:g??null,state:g?"reported_group":id===null?"no_group_reported":"group_record_unverified"};
+ };
+ const states={reported_group:"Reported CMS group",no_group_reported:"No group reported in this edition",directory_unavailable:"Provider directory unavailable",no_exact_directory_match:"No exact current directory match",group_source_unavailable:"CMS group source unavailable",group_record_unverified:"Group identity not verified"};
+ const entries=rows.map(mk),rank=new Map(),href=g=>route("organizations",{id:g.id});
+ for(const e of entries){
+  if(!e.group)continue;
+  if(!rank.has(e.group.id))rank.set(e.group.id,{g:e.group,n:0});
+  rank.get(e.group.id).n++;
+ }
+ const groups=[...rank.values()].sort((a,b)=>b.n-a.n||a.g.name.localeCompare(b.g.name)||String(a.g.id).localeCompare(String(b.g.id)));
+ if(groups.length)sec.append(namedTable("portfolio-affiliation-groups","Reported groups among saved providers",
+  ["CMS group","Exact saved providers in this scope","Provider records in CMS group edition"],
+  groups.map(({g,n:count})=>[link(g.name+" · CMS "+g.id,href(g)),n(count),n(g.size)])));
+ else sec.append(node("p","notice","No reported groups were established for this scope. See each provider’s evidence status below."));
+ const at=location.origin+location.pathname,edition=sourcePins.nursing[1],sha=pins["nursing-chain-evidence.json"];
+ const records=entries.map(x=>[x.saved.state,x.saved.ccn,x.saved.name,x.record?.name??"",edition,x.state,pack?sha:"",
+  x.group?.id??"",x.group?.name??"",x.group?rank.get(x.group.id).n:null,x.group?.size??null,x.group?new URL(href(x.group),at).href:""]);
+ sec.append(namedTable("portfolio-affiliation-providers","Exact provider status for reported CMS groups",
+   ["Saved nursing provider and evidence status","Reported state","CMS reported group"],entries.map(x=>[add(node("div"),x.record?providerLink(x.record):node("span",null,x.saved.name),node("small","notice",states[x.state])),x.saved.state,x.group?link(x.group.name,href(x.group)):"Not established"])),
+   add(controls(),button("Export reported nursing groups",()=>csv("facilitysignal-portfolio-reported-groups.csv",
+    [["reported_state","directory_ccn","saved_name","verified_published_name","cms_directory_edition","affiliation_evidence_status","group_projection_sha256","cms_reported_group_id","cms_reported_group_name","exact_saved_provider_records","publisher_group_provider_records","group_research_url"],...records]),"secondary"),
+    link("Hide reported groups",route("portfolio-evidence",{...params,affiliations:undefined}),"button secondary")),
+   node("p","small","Saved counts count exact provider records in the selected scope. Publisher totals count that group in the pinned national edition. Missing evidence is not a statement of independent ownership."));
+ sec.dataset.ready="true";
+}
 async function portfolioEvidence(p,signal,epoch){
  need(!p.source||keys.includes(p.source),"Invalid portfolio category");need(!p.state||baseline.manifest.jurisdictions.includes(p.state),"Invalid portfolio jurisdiction");
- const origin=portfolioOrigin(p),fiscal=p.fiscal==="1",scope={source:p.source,state:p.state,portfolio_source:origin.source,portfolio_state:origin.state,fiscal:"1"},list=saved().filter(r=>(!p.source||r.source===p.source)&&(!p.state||r.state===p.state));
+ const origin=portfolioOrigin(p),fiscal=p.fiscal==="1",affiliations=p.affiliations==="1",reportParams={source:p.source,state:p.state,portfolio_source:origin.source,portfolio_state:origin.state,fiscal:fiscal?"1":undefined,affiliations:affiliations?"1":undefined},scope={...reportParams,fiscal:"1"},list=saved().filter(r=>(!p.source||r.source===p.source)&&(!p.state||r.state===p.state));
  app.append(pagehead("Portfolio / source evidence","Portfolio evidence report","Investigate exact saved source records, reported capacity and dated citation coverage. Missing or unavailable evidence is not zero or a risk conclusion."));
  const form=add(node("form","filterbar"),field("Provider category","source",p.source||"",srcOpts()),field("Reported jurisdiction","state",p.state||"",stateOpts()),node("button",null,"Apply scope"));
- form.addEventListener("submit",e=>{e.preventDefault();set("portfolio-evidence",{...Object.fromEntries(new FormData(form)),portfolio_source:origin.source,portfolio_state:origin.state,fiscal:fiscal?"1":undefined})});
+ form.addEventListener("submit",e=>{e.preventDefault();set("portfolio-evidence",{...reportParams,...Object.fromEntries(new FormData(form))})});
  app.append(panel("Report scope",form,link("Back to saved portfolio",route("portfolio",origin),"button secondary"),node("p","small",n(list.length)+" saved source records in this scope.")));
  if(!list.length){app.append(node("p","notice","No saved records match this report scope."));return}
  const status=node("p","loading","Resolving exact source records and qualified citation groups…");app.append(status);
@@ -7867,6 +7904,10 @@ async function portfolioEvidence(p,signal,epoch){
  app.append(panel("Coverage and capacity",summary,node("p","small","Each source-specific capacity unit is reported separately. These sums are not distinct buildings or verified installed equipment.")));
  app.append(panel("Geographic concentration",table(["Reported jurisdiction","Saved records","Exact matches"],[...geo].sort(([a],[b])=>a.localeCompare(b)).map(([st,g])=>[st,...g.map(n)]))));
  const nursing=rows.filter(x=>x.saved.source==="nursing");
+ if(nursing.length){
+  if(affiliations)void appendPortfolioAffiliations(nursing,reportParams,signal,epoch);
+  else app.append(panel("Reported nursing groups",node("p","small","See which exact saved providers share a CMS-reported group. A reported group is not property ownership."),link("Check reported nursing groups",route("portfolio-evidence",{...reportParams,affiliations:"1"}),"button secondary")));
+ }else if(affiliations)app.append(node("p","notice","This report scope includes no saved nursing directory records. No nursing groups were checked."));
  if(nursing.length){const ct=table(["Historical evidence","Source edition","Matched groups","Unresolved / missing","Matched citation rows"],["health","fire"].map(kind=>{const known=nursing.filter(x=>x[kind].value!==null);return [kind==="health"?"Nursing health citations":"Nursing fire citations",kind==="health"?healthPin.release:firePin.release,n(known.length)+" of "+n(nursing.length),n(nursing.length-known.length),known.length?n(known.reduce((s,x)=>s+x[kind].value,0)):"Unavailable"]}));ct.classList.add("portfolio-evidence-citations");app.append(panel("Historical nursing citation coverage",ct,node("p","small","Only exact matched historical groups contribute to counts. Missing groups are unknown, not zero. Counts are not outstanding violations."),add(controls(),provenance("CMS health citation source","https://data.cms.gov/provider-data/dataset/r5ix-sfxw"),provenance("CMS fire citation source","https://data.cms.gov/provider-data/dataset/ifjz-ge4w"))))}
  if(nursing.length){const c=nursing.map(x=>x.cycle),known=c.filter(x=>x.value!==null);app.append(panel("Dated fire survey summary coverage",facts([["Numeric cycle 1 counts",n(known.length)+" of "+n(nursing.length)],["Reported zero",n(known.filter(x=>x.value===0).length)],["Reported positive",n(known.filter(x=>x.value>0).length)],["Unresolved / missing",n(c.length-known.length)],["Reported cycle 1 count sum",known.length?n(known.reduce((s,x)=>s+x.value,0)):"Unavailable"],["Survey processing date",cyclePin.processing]]),node("small",null,"Separate survey-summary measure, not added to historical citation rows or interpreted as current compliance."),link("Investigate saved nursing regulatory records",route("regulatory",{scope:"portfolio",state:p.state||""}),"button secondary")))}
  const headers=["Source","CCN","State","Saved name","Saved release","Current source release","Provider resolution","Published name","Capacity","Capacity unit","Capacity evidence","Health citation rows","Health evidence","Health release","Fire citation rows","Fire evidence","Fire release","Cycle 1 deficiencies","Cycle 1 evidence","Survey release","Survey processing date"];
