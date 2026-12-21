@@ -1,4 +1,11 @@
 {
+  "public_fiscal_financial_regulatory_brief_20261221": {
+    "status": "isolated review candidate, not deployed",
+    "exact_runtime": "79aa0c23113d22f726c7c1c7c4d0b77f1a93ff6d",
+    "evidence": "research/public-fiscal-financial-regulatory-brief-20261221.json",
+    "only_public_data": true,
+    "seven_width_browser_qa": true
+  },
   "public_fiscal_portable_tag_links_20261221": {
     "status": "isolated review candidate, not deployed",
     "exact_runtime": "c292595dabde665b684b129ea4882fc611f78452",

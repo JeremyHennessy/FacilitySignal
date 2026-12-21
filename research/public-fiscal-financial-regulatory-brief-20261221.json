@@ -1,0 +1,84 @@
+{
+  "candidate": "79aa0c23113d22f726c7c1c7c4d0b77f1a93ff6d",
+  "product_blobs": {
+    "product/client.css": "ff33e9ef7ff978d8e445a7191137f0c66f81f95d",
+    "product/index.html": "27cb5376c44ed2a7622173e20342b29095cf241b",
+    "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+    "product/product.js": "99ef071798b0a283a0097ba912cd525b29bad598"
+  },
+  "verified_at_utc": "2026-12-21T04:55:14.214Z",
+  "chrome": "159.0.8154.108",
+  "widths": [
+    390,
+    768,
+    1024,
+    1440,
+    1920,
+    2560,
+    3440
+  ],
+  "general_journeys": 14,
+  "additional_positive_and_split_journeys": 4,
+  "real_cases": {
+    "hospital": {
+      "measure": "salaries",
+      "keys": [
+        "AZ:030030:817892",
+        "AZ:030094:817798"
+      ],
+      "usd": [
+        41074333,
+        120796629
+      ]
+    },
+    "nursing": {
+      "measure": "plant",
+      "keys": [
+        "AZ:035070:1421179",
+        "AZ:035083:1421187"
+      ],
+      "usd": [
+        575050,
+        322303
+      ]
+    },
+    "nursing_split": {
+      "measure": "plant",
+      "key": "VA:495096:1404701",
+      "status": "split_category_withheld"
+    }
+  },
+  "captured_checks": [
+    "exact public accounting values and regulatory source records; source files and asset stamps rehashed",
+    "same-period identity and portable links",
+    "missing amount vs unavailable financial projection",
+    "regulatory source outage leaves verified financial values",
+    "withheld nursing split amount stays blank",
+    "separate memo, tag, health and fire fields",
+    "retained regulatory and quality navigation regressions"
+  ],
+  "production_assets_match": "316ab1db12b862553b6cd546ab78215c145f8eff",
+  "last_fully_accepted": "f4bc59c12181a548c30cb47f88a623b2c3e4ec36",
+  "release_status": "isolated review candidate, not deployed",
+  "protected_guard": {
+    "id": 50140153775,
+    "jobs": [
+      [
+        "qualify",
+        "success"
+      ],
+      [
+        "prepare",
+        "failure"
+      ],
+      [
+        "deploy",
+        "skipped"
+      ],
+      [
+        "live",
+        "skipped"
+      ]
+    ]
+  }
+}
