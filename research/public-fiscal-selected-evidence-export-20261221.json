@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "verified_utc": "2026-12-21T02:52:44.823Z",
+  "executable": "2aa2755169c0453f4e4969a00d665889a2538397",
+  "base_review": "44d59bff7959a8911db894ca8b6dd9d6fbd1d881",
+  "protected_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+  "qualification": "scoped sandboxed Chrome only; not deployed",
+  "verified": true,
+  "ref": "2aa2755169c0453f4e4969a00d665889a2538397",
+  "chrome": "159.0.8154.108",
+  "assets": {
+    "product/client.css": "8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844",
+    "product/index.html": "69b77dbf51be753f900c72fcec9696f509907ccfc0bb74a989823f368c47db86",
+    "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+    "product/product.js": "68dd5420b892e2c032d00e1a6f753f8f894a3214cf855616d7d780465ce96e4f"
+  },
+  "journeys": 14,
+  "source": "candidate product assets; all hashed data fetched read-only from verified public production",
+  "currently_served_ref": "316ab1db12b862553b6cd546ab78215c145f8eff",
+  "live_assets": {
+    "product/index.html": "c6680763bd8f36919f0483463f9ae7d70d5a44fc3cfd9befecc71d4ddb0c492d",
+    "product/product.js": "53da047d54cb5b48f584cd46c02e16256ebaa23126c668d7ef047f9a233d6161",
+    "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+    "product/client.css": "5fd3b54cd318790279287162c6ddb0777d0f1f98f7a403f025afd61603b2b482"
+  },
+  "last_fully_accepted": "f4bc59c12181a548c30cb47f88a623b2c3e4ec36",
+  "observations": [
+    {
+      "observationBrowser": true,
+      "width": 390,
+      "source": "hospital",
+      "verifiedRows": [
+        1,
+        0
+      ],
+      "filteredRows": 1,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 390,
+      "source": "nursing",
+      "verifiedRows": [
+        12,
+        1
+      ],
+      "filteredRows": 4,
+      "backState": true
+    },
+    {
+      "unavailableFailClosed": true,
+      "width": 390,
+      "coverage": "partial"
+    },
+    {
+      "observationBrowser": true,
+      "width": 768,
+      "source": "hospital",
+      "verifiedRows": [
+        1,
+        0
+      ],
+      "filteredRows": 1,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 768,
+      "source": "nursing",
+      "verifiedRows": [
+        12,
+        1
+      ],
+      "filteredRows": 4,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 1024,
+      "source": "hospital",
+      "verifiedRows": [
+        1,
+        0
+      ],
+      "filteredRows": 1,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 1024,
+      "source": "nursing",
+      "verifiedRows": [
+        12,
+        1
+      ],
+      "filteredRows": 4,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 1440,
+      "source": "hospital",
+      "verifiedRows": [
+        1,
+        0
+      ],
+      "filteredRows": 1,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 1440,
+      "source": "nursing",
+      "verifiedRows": [
+        12,
+        1
+      ],
+      "filteredRows": 4,
+      "backState": true
+    },
+    {
+      "unavailableFailClosed": true,
+      "width": 1440,
+      "coverage": "none"
+    },
+    {
+      "observationBrowser": true,
+      "width": 1920,
+      "source": "hospital",
+      "verifiedRows": [
+        1,
+        0
+      ],
+      "filteredRows": 1,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 1920,
+      "source": "nursing",
+      "verifiedRows": [
+        12,
+        1
+      ],
+      "filteredRows": 4,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 2560,
+      "source": "hospital",
+      "verifiedRows": [
+        1,
+        0
+      ],
+      "filteredRows": 1,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 2560,
+      "source": "nursing",
+      "verifiedRows": [
+        12,
+        1
+      ],
+      "filteredRows": 4,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 3440,
+      "source": "hospital",
+      "verifiedRows": [
+        1,
+        0
+      ],
+      "filteredRows": 1,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 3440,
+      "source": "nursing",
+      "verifiedRows": [
+        12,
+        1
+      ],
+      "filteredRows": 4,
+      "backState": true
+    }
+  ],
+  "guarded_latest_main": 50140153775,
+  "reserved_gate": 50148797391
+}
