@@ -1,0 +1,449 @@
+{
+  "tested_commit": "48e4df7c86dbd6b7d67321d00e1a9d4d82c07bea",
+  "parent_reviewed_bundle": "bf24d2db33e7b14efe2d5658ee8ef7d4a2a3ef41",
+  "protected_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+  "isolated": true,
+  "read_only_public_sources": true,
+  "scope": "Six already-admitted QCOR browse families",
+  "browser": {
+    "results": [
+      {
+        "width": 390,
+        "families": 6,
+        "linkedRows": 23,
+        "sourceOnly": true,
+        "history": true,
+        "reload": true,
+        "keyboard": true,
+        "refused": 5
+      },
+      {
+        "width": 768,
+        "families": 6,
+        "linkedRows": 23,
+        "sourceOnly": true,
+        "history": true,
+        "reload": true,
+        "keyboard": true,
+        "refused": 5
+      },
+      {
+        "width": 1024,
+        "families": 6,
+        "linkedRows": 23,
+        "sourceOnly": true,
+        "history": true,
+        "reload": true,
+        "keyboard": true,
+        "refused": 5
+      },
+      {
+        "width": 1440,
+        "families": 6,
+        "linkedRows": 23,
+        "sourceOnly": true,
+        "history": true,
+        "reload": true,
+        "keyboard": true,
+        "refused": 5
+      },
+      {
+        "width": 1920,
+        "families": 6,
+        "linkedRows": 23,
+        "sourceOnly": true,
+        "history": true,
+        "reload": true,
+        "keyboard": true,
+        "refused": 5
+      },
+      {
+        "width": 2560,
+        "families": 6,
+        "linkedRows": 23,
+        "sourceOnly": true,
+        "history": true,
+        "reload": true,
+        "keyboard": true,
+        "refused": 5
+      },
+      {
+        "width": 3440,
+        "families": 6,
+        "linkedRows": 23,
+        "sourceOnly": true,
+        "history": true,
+        "reload": true,
+        "keyboard": true,
+        "refused": 5
+      }
+    ],
+    "assets": {
+      "product/index.html": "7b49704bc814dfa6158ceec410ac7faa3120d36d7fde2ec72b4f7124b4fd8d66",
+      "product/product.js": "82334820fddbdbf6a893a21524294f8a641d99e036ab7c65c6fb5cc7e0aef757",
+      "product/client.css": "8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844",
+      "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512"
+    },
+    "chrome": "159.0.8154.108",
+    "manifestSha": "4f056c74aee5d710400dda02cff06c3350f48fa571c883431c9249439d09afe5",
+    "groups": [
+      {
+        "sid": "FS-027",
+        "ccn": "191856",
+        "event": "34245B-H1",
+        "day": "2026-08-26",
+        "count": 3,
+        "ordinals": [
+          279,
+          280,
+          281
+        ]
+      },
+      {
+        "sid": "FS-024",
+        "ccn": "019801",
+        "event": "BHEW11",
+        "day": "2013-05-01",
+        "count": 6,
+        "ordinals": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "sid": "FS-026",
+        "ccn": "013401",
+        "event": "GS0K11",
+        "day": "2023-03-01",
+        "count": 5,
+        "ordinals": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "sid": "FS-028",
+        "ccn": "05X0010073",
+        "event": "341FC4-H1",
+        "day": "2026-02-03",
+        "count": 4,
+        "ordinals": [
+          100,
+          101,
+          102,
+          103
+        ]
+      },
+      {
+        "sid": "FS-029",
+        "ccn": "16L008",
+        "event": "31CC84-H1",
+        "day": "2026-08-13",
+        "count": 3,
+        "ordinals": [
+          791,
+          792,
+          793
+        ]
+      },
+      {
+        "sid": "FS-030",
+        "ccn": "234509",
+        "event": "4EQS-H2",
+        "day": "2026-03-23",
+        "count": 2,
+        "ordinals": [
+          352,
+          353
+        ]
+      }
+    ]
+  },
+  "observation_checks": 42,
+  "source_export_row_appearances": 161,
+  "strict_refusal_cases_per_width": 5,
+  "provider_property_identity_inferred": false,
+  "full_restored_greenfield_or_hosted_release": false,
+  "regressions": [
+    {
+      "results": [
+        {
+          "width": 390,
+          "bulk": 32,
+          "records": [
+            "69",
+            "93"
+          ],
+          "fields": 78,
+          "wrongState": true,
+          "wrongSource": true,
+          "missingShard": true,
+          "history": true
+        },
+        {
+          "width": 768,
+          "bulk": 32,
+          "records": [
+            "69",
+            "93"
+          ],
+          "fields": 78,
+          "wrongState": true,
+          "wrongSource": true,
+          "missingShard": true,
+          "history": true
+        },
+        {
+          "width": 1024,
+          "bulk": 32,
+          "records": [
+            "69",
+            "93"
+          ],
+          "fields": 78,
+          "wrongState": true,
+          "wrongSource": true,
+          "missingShard": true,
+          "history": true
+        },
+        {
+          "width": 1440,
+          "bulk": 32,
+          "records": [
+            "69",
+            "93"
+          ],
+          "fields": 78,
+          "wrongState": true,
+          "wrongSource": true,
+          "missingShard": true,
+          "history": true
+        },
+        {
+          "width": 1920,
+          "bulk": 32,
+          "records": [
+            "69",
+            "93"
+          ],
+          "fields": 78,
+          "wrongState": true,
+          "wrongSource": true,
+          "missingShard": true,
+          "history": true
+        },
+        {
+          "width": 2560,
+          "bulk": 32,
+          "records": [
+            "69",
+            "93"
+          ],
+          "fields": 78,
+          "wrongState": true,
+          "wrongSource": true,
+          "missingShard": true,
+          "history": true
+        },
+        {
+          "width": 3440,
+          "bulk": 32,
+          "records": [
+            "69",
+            "93"
+          ],
+          "fields": 78,
+          "wrongState": true,
+          "wrongSource": true,
+          "missingShard": true,
+          "history": true
+        }
+      ],
+      "assets": {
+        "product/index.html": "7b49704bc814dfa6158ceec410ac7faa3120d36d7fde2ec72b4f7124b4fd8d66",
+        "product/product.js": "82334820fddbdbf6a893a21524294f8a641d99e036ab7c65c6fb5cc7e0aef757",
+        "product/client.css": "8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844",
+        "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512"
+      },
+      "chrome": "159.0.8154.108",
+      "source": "4fd4cb5df839f1ee32e6bf8df297a1563b0bb8589c6c68681d67e4b8a99b4917",
+      "manifest": "82edece9f03c1d5164ca1a9788799059cd4c7a16c94b196ec5303f8e521812f3"
+    },
+    {
+      "results": [
+        {
+          "width": 390,
+          "groups": 181,
+          "rawRows": 251,
+          "excluded": 0,
+          "rowsInTwoGroups": 8,
+          "history": true,
+          "wrongEdition": true,
+          "missingShard": true
+        },
+        {
+          "width": 768,
+          "groups": 181,
+          "rawRows": 251,
+          "excluded": 0,
+          "rowsInTwoGroups": 8,
+          "history": true,
+          "wrongEdition": true,
+          "missingShard": true
+        },
+        {
+          "width": 1024,
+          "groups": 181,
+          "rawRows": 251,
+          "excluded": 0,
+          "rowsInTwoGroups": 8,
+          "history": true,
+          "wrongEdition": true,
+          "missingShard": true
+        },
+        {
+          "width": 1440,
+          "groups": 181,
+          "rawRows": 251,
+          "excluded": 0,
+          "rowsInTwoGroups": 8,
+          "history": true,
+          "wrongEdition": true,
+          "missingShard": true
+        },
+        {
+          "width": 1920,
+          "groups": 181,
+          "rawRows": 251,
+          "excluded": 0,
+          "rowsInTwoGroups": 8,
+          "history": true,
+          "wrongEdition": true,
+          "missingShard": true
+        },
+        {
+          "width": 2560,
+          "groups": 181,
+          "rawRows": 251,
+          "excluded": 0,
+          "rowsInTwoGroups": 8,
+          "history": true,
+          "wrongEdition": true,
+          "missingShard": true
+        },
+        {
+          "width": 3440,
+          "groups": 181,
+          "rawRows": 251,
+          "excluded": 0,
+          "rowsInTwoGroups": 8,
+          "history": true,
+          "wrongEdition": true,
+          "missingShard": true
+        }
+      ],
+      "assets": {
+        "product/index.html": "7b49704bc814dfa6158ceec410ac7faa3120d36d7fde2ec72b4f7124b4fd8d66",
+        "product/product.js": "82334820fddbdbf6a893a21524294f8a641d99e036ab7c65c6fb5cc7e0aef757",
+        "product/client.css": "8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844",
+        "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512"
+      },
+      "chrome": "159.0.8154.108",
+      "ccn": "05G022",
+      "manifestSha": "4f056c74aee5d710400dda02cff06c3350f48fa571c883431c9249439d09afe5",
+      "edition": "4522aff6cf8242a7315814d1629c58729c2a17971038b51a3e717780ca8e4dda",
+      "shard": "2511d76287d67f889b560d78343b7cc0855a37e474f112a6cd721d9d698afcbd"
+    },
+    {
+      "results": [
+        {
+          "width": 390,
+          "numeric": 63,
+          "nonnumeric": 24,
+          "blank": 0,
+          "fields": 13,
+          "reload": true,
+          "invalidRefused": true,
+          "crossRouteHistory": true
+        },
+        {
+          "width": 768,
+          "numeric": 63,
+          "nonnumeric": 24,
+          "blank": 0,
+          "fields": 13,
+          "reload": true,
+          "invalidRefused": true,
+          "crossRouteHistory": true
+        },
+        {
+          "width": 1024,
+          "numeric": 63,
+          "nonnumeric": 24,
+          "blank": 0,
+          "fields": 13,
+          "reload": true,
+          "invalidRefused": true,
+          "crossRouteHistory": true
+        },
+        {
+          "width": 1440,
+          "numeric": 63,
+          "nonnumeric": 24,
+          "blank": 0,
+          "fields": 13,
+          "reload": true,
+          "invalidRefused": true,
+          "crossRouteHistory": true
+        },
+        {
+          "width": 1920,
+          "numeric": 63,
+          "nonnumeric": 24,
+          "blank": 0,
+          "fields": 13,
+          "reload": true,
+          "invalidRefused": true,
+          "crossRouteHistory": true
+        },
+        {
+          "width": 2560,
+          "numeric": 63,
+          "nonnumeric": 24,
+          "blank": 0,
+          "fields": 13,
+          "reload": true,
+          "invalidRefused": true,
+          "crossRouteHistory": true
+        },
+        {
+          "width": 3440,
+          "numeric": 63,
+          "nonnumeric": 24,
+          "blank": 0,
+          "fields": 13,
+          "reload": true,
+          "invalidRefused": true,
+          "crossRouteHistory": true
+        }
+      ],
+      "chrome": "159.0.8154.108",
+      "assets": {
+        "product/index.html": "7b49704bc814dfa6158ceec410ac7faa3120d36d7fde2ec72b4f7124b4fd8d66",
+        "product/product.js": "82334820fddbdbf6a893a21524294f8a641d99e036ab7c65c6fb5cc7e0aef757",
+        "product/client.css": "8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844",
+        "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512"
+      },
+      "edition": "238b483415f7d947d111ef8b6e82ad337863c3623908de589aef63da2eecd7d6",
+      "shard": "bf9d96f4993c8ae533337d07a6f86d8526ca356157db3c4381cfd6879176e0a2",
+      "manifestSha": "29cc4cce39e7a4f1a10c07d00b58473cf9e208f2ba6b787f927134b3fff93c0c"
+    }
+  ]
+}

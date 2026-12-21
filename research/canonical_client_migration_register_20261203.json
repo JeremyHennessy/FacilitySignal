@@ -1,4 +1,22 @@
 {
+  "public_qcor_observation_links_20261221": {
+    "candidate": "48e4df7c86dbd6b7d67321d00e1a9d4d82c07bea",
+    "parent_bundle": "bf24d2db33e7b14efe2d5658ee8ef7d4a2a3ef41",
+    "receipt": "research/public-qcor-exact-observations-20261221.json",
+    "validated_widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "families": 6,
+    "representative_rows": 23,
+    "production_changed": false,
+    "source_admission": false
+  },
   "combined_public_regulatory_quality_20261220": {
     "candidate": "c0b477f071e0c1022e29a34e10111013bacff983",
     "source_receipt": "research/composed-public-regulatory-quality-20261220.json",

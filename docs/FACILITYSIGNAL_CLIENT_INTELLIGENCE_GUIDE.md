@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 21 — Exact individual observation links in the six public QCOR survey browsers
+
+[Isolated executable evidence](../research/public-qcor-exact-observations-20261221.md) pins `48e4df7c86dbd6b7d67321d00e1a9d4d82c07bea`, continuing the combined public candidate. All six source families and seven widths passed; the 23 sampled retained rows export unchanged original fields with exact per-observation links in a separate CSV. Original cohort and group CSV schemas are preserved. No source admission, main or production changed; #771 and the guarded release remain separate.
+
 ## December 20 — Combined public regulatory and quality evidence (isolated)
 
 [Candidate evidence](../research/composed-public-regulatory-quality-20261220.md) pins `c0b477f071e0c1022e29a34e10111013bacff983`: retained ICF-IID chronology (181 exact groups), psychiatric evidence (78 fields), and patient-safety rate availability with source-faithful missingness. All seven desktop/mobile widths and cross-route history passed against admitted public evidence. No source, style, main or deployment change. Observed Pages HTML/JS/CSS still match `316ab1db12b862553b6cd546ab78215c145f8eff` (deploy succeeded but full live gate failed); the prior full-acceptance recovery reference remains `f4bc59c12181a548c30cb47f88a623b2c3e4ec36`. Scoped public survey-route recheck passed but does not promote either candidate.
