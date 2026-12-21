@@ -1,4 +1,74 @@
 {
+  "portfolio_matched_fiscal_comparison_20261221": {
+    "state": "isolated_rendered_candidate_not_admitted_or_live",
+    "checked_utc": "2026-12-21T10:24:28.594Z",
+    "runtime_commit": "eceaa2d710424f2fffc01e25518c63d885cc00be",
+    "asset_blobs": {
+      "product/client.css": "c8762ab123710f51a6f48451d986ef1897e9dff0",
+      "product/index.html": "e77e30db5b333a24a9c0868310a2834feab6ac49",
+      "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+      "product/product.js": "ec4a258b4226290488cf4cbbf267c8a6daec582c"
+    },
+    "live_asset_blobs": {
+      "product/client.css": "e116a92009dc94850d6b8097d2fea79bd2de444e",
+      "product/index.html": "32dde5b4caa672266cdfb9025416a8b6a8f99535",
+      "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+      "product/product.js": "f23dd54feebc92bf97a5baa043658ab0dfea8c3f"
+    },
+    "evidence": "research/portfolio-matched-fiscal-comparison-20261221.md",
+    "reproduction": "research/verify-portfolio-matched-fiscal-comparison-20261221.cjs",
+    "browser_widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "report_examples": {
+      "nursing": [
+        [
+          "PA",
+          "395783",
+          "1401848",
+          "2023-10-01",
+          "2024-09-30"
+        ],
+        [
+          "MN",
+          "245589",
+          "1422005",
+          "2023-10-01",
+          "2024-09-30"
+        ]
+      ],
+      "hospital": [
+        [
+          "FL",
+          "100019",
+          "839263",
+          "2023-10-01",
+          "2024-09-30"
+        ],
+        [
+          "KY",
+          "180043",
+          "838243",
+          "2023-10-01",
+          "2024-09-30"
+        ]
+      ]
+    },
+    "controls": [
+      "four-provider-limit",
+      "shared-link-no-local-portfolio",
+      "cross-form-or-period-never-pairs",
+      "one-source-outage-keeps-other-form"
+    ],
+    "scope": "Same-form same-date fiscal comparison for two to four distinct saved hospital or nursing providers. Reuses exact public admissions, no new fields or Azure writes.",
+    "remaining": "Still requires guarded restored, prepared and hosted release acceptance; no change to main, reservations or release policy."
+  },
   "portfolio_historical_report_discovery_20261221": {
     "state": "isolated_rendered_candidate_not_admitted_or_live",
     "checked_utc": "2026-12-21T09:51:49.651Z",
