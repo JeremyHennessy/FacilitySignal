@@ -1590,6 +1590,46 @@ function publicFiscalHospitalQualityPanel(items,providers,signal,epoch,routeHash
  sec.append(add(controls(),action),status);return sec;
 }
 let fiscalBriefFocus=null;
+function publicFiscalMeasureDifferences(rows,source,{id,label,routeHash}){
+ const [basis,...peers]=rows, br=basis.provider,bx=basis.report;
+ const valid=row=>Number.isSafeInteger(row.value)&&["reported_zero","reported_positive","reported_negative"].includes(row.state)&&/^[a-f0-9]{64}$/.test(row.pin);
+ const limit="Difference = peer amount minus reference amount, in whole US dollars. Both amounts must be verified for the same measure, CMS form and exact fiscal dates. Not adjusted for provider size, services or case mix; not a cost, efficiency or compliance rating.";
+ const data=peers.map(row=>{
+  const rr=row.report;
+  if(!valid(basis))return {row,delta:null,state:"reference_amount_unavailable"};
+  if(!valid(row))return {row,delta:null,state:"peer_amount_unavailable"};
+  if(rr.period_begin!==bx.period_begin||rr.period_end!==bx.period_end||row.pin!==basis.pin||row.coordinate!==basis.coordinate||row.provider.source!==source||br.source!==source)return {row,delta:null,state:"not_exactly_comparable"};
+  const delta=row.value-basis.value;
+  return Number.isSafeInteger(delta)?{row,delta,state:"calculated"}:{row,delta:null,state:"outside_exact_range"};
+ });
+ const stateText={calculated:"Calculated from two reported amounts",reference_amount_unavailable:"Reference amount unavailable",peer_amount_unavailable:"Peer amount unavailable",not_exactly_comparable:"Exact measure or period mismatch",outside_exact_range:"Difference outside exact numeric range"};
+ const display=v=>v===null?"Not calculable":(v>0?"+":"")+showHospitalAmount(v);
+ const safeValue=row=>valid(row)?row.value:null;
+ const measureLink=row=>publicAccountingEvidenceHref(row.provider,row.report,id);
+ const roll=namedTable("public-fiscal-measure-difference-rows","Reported amount differences from the first exact report",
+   ["Compared provider","Report key","Peer amount (USD)","Peer minus reference (USD)","Calculation status","Accounting evidence"],
+   data.map(({row,delta,state})=>[providerLink(row.provider,routeHash),row.report.report_key,valid(row)?showHospitalAmount(row.value):"Not established",display(delta),stateText[state],
+    row.pin?link("Open exact accounting measure",measureLink(row)):"Source not verified"]));
+ const box=panel("Compare reported amounts against the first report",
+   node("p","small",limit),node("p",null,label+" · Reference: "+br.name+" ("+br.state+" "+br.ccn+"), report "+bx.report_key),
+   node("p",null,valid(basis)?"Reference amount: "+showHospitalAmount(basis.value):"Reference amount unavailable. No different report was substituted."),
+   basis.pin?link("Open reference accounting evidence",measureLink(basis),"button secondary"):null,roll);
+ box.id="public-fiscal-measure-differences";
+ const btn=button("Export reported amount differences",()=>{
+   if(!box.isConnected||location.hash!==routeHash)return;
+   csv("facilitysignal-"+source+"-"+id+"-amount-differences.csv",[
+    ["cms_form","period_begin","period_end","measure_id","measure_label","cms_coordinate","projection_sha256",
+    "reference_state","reference_ccn","reference_report_key","reference_amount_status","reference_amount_usd","reference_accounting_url",
+    "peer_state","peer_ccn","peer_report_key","peer_amount_status","peer_amount_usd","peer_accounting_url",
+    "peer_minus_reference_usd","calculation_status","exact_comparison_url","interpretation_limit"],
+    ...data.map(({row,delta,state})=>[source==="hospital"?"CMS-2552-10":"CMS-2540-10",bx.period_begin,bx.period_end,id,label,basis.coordinate,basis.pin||row.pin,
+     br.state,br.ccn,bx.report_key,basis.state,safeValue(basis),basis.pin?publicFiscalAddress(measureLink(basis)):"",
+     row.provider.state,row.provider.ccn,row.report.report_key,row.state,safeValue(row),row.pin?publicFiscalAddress(measureLink(row)):"",
+     delta,state,publicFiscalAddress(routeHash),limit])
+   ]);
+ },"secondary");
+ box.append(btn);return box;
+}
 function publicFiscalEvidenceBrief(items,source,financial,regulatory,routeHash,affiliationPromise,selection){
  const hospital=source==="hospital",pin=historicalPins[source],meta=nursingStatementPin.header;
  const catalog=hospital?fiscalMeasures:nursingCostIDs.map((id,i)=>[id,meta.labels[i],"As filed for this reporting complex"]);
@@ -1647,7 +1687,7 @@ function publicFiscalEvidenceBrief(items,source,financial,regulatory,routeHash,a
    ["Provider","Report key","Public amount (USD)","Amount status","Regulatory coverage",...countHeaders,"Latest exact regulatory row","Accounting evidence","Cost report",...(!hospital?["Separate CMS directory affiliation"]:[])],
    rows.map(row=>{const {provider:r,report:x,regulated:p,affiliation:g}=row,v=p.latest,href=fiscalRegulatoryHref(r,x,v,routeHash);
     return [providerLink(r,routeHash),x.report_key,row.value===null?"Not established":showHospitalAmount(row.value),states[row.state],fiscalRegulatoryStatuses[p.status],...countHeaders.map((_,k)=>displayCount(p,k+(hospital?1:0))),href?link(v.kind==="memo"?"Open memo (not a citation)":"Open source row",href):"No row link",row.pin?link("Open exact accounting measure",publicAccountingEvidenceHref(r,x,id)):"Source not verified",link("Open cost report",hrefReport(row)),...(!hospital?[g.href?link(g.name+" · CMS "+g.id,g.href):fiscalAffiliationStates[g.status]]:[])];})),
-   add(controls(),download));
+   add(controls(),download),publicFiscalMeasureDifferences(rows,source,{id,label,routeHash}));
  };
  select.addEventListener("change",()=>{
   if(!section.isConnected||location.hash!==routeHash)return;
