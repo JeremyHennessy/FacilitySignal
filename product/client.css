@@ -224,3 +224,6 @@
 .dossier-answer:not([hidden]){display:grid;gap:14px;min-width:0;grid-template-columns:minmax(0,1fr)}
 .dossier-answer>div{min-width:0}
 .dossier-answer:focus-visible,.dossier-topics button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* Keep wide accounting evidence inside its own scroll region. */
+#public-fiscal-evidence-brief{grid-template-columns:minmax(0,1fr)}
