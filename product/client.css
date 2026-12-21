@@ -263,3 +263,7 @@ main:has(>#portfolio-coverage-review){grid-template-columns:minmax(0,1fr)}
 .portfolio-gap-list>li small{display:block;margin-top:3px}
 .portfolio-gap-list>li ul{padding-left:19px;margin:4px 0}
 @media(max-width:650px){#portfolio-coverage-review .filterbar{grid-template-columns:minmax(0,1fr)}}
+
+#portfolio-fiscal-reports .filterbar{grid-template-columns:minmax(0,23rem) auto;justify-content:start}
+#portfolio-fiscal-reports .filterbar select{width:100%;min-width:0}
+@media(max-width:650px){#portfolio-fiscal-reports .filterbar{grid-template-columns:minmax(0,1fr)}}
