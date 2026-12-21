@@ -6171,6 +6171,35 @@ async function appendCliaNoticeSurveys(app,notice,signal,epoch){
     provenance("CMS historical CLIA survey source",m.source.source_url))
  }catch(e){attach("error",node("p","notice","Verified historical survey evidence is unavailable. The original notice remains available above."))}
 }
+function sameRegistryNotice(a,b){
+ return !!a?.[7]&&!!b?.[7]&&a[2]===b[2]&&a[3]===b[3]&&a[7].every((value,i)=>value===b[7][i]);
+}
+async function appendRegistryNoticeChronology(anchor,m,rows,signal,epoch){
+ const title="Other CMS notices for this historical registry record";
+ const sec=panel(title,node("p","loading","Verifying the historical registry pointer…"));sec.id="public-notice-chronology";app.append(sec);
+ const setState=(status,...children)=>{
+  if(epoch!==serial||signal.aborted||!sec.isConnected)return;
+  sec.replaceChildren(node("h2",null,title),node("p","small","These notices point to one record in a fixed CMS registry edition. Dates are reported notice dates, not effective dates. A rescission is a reported notice action; this list does not match it to a specific earlier action or establish current certification, property identity, or compliance."),...children);
+  sec.dataset.ready=status;
+ };
+ try{
+  const [registry,ordinal,id,state]=anchor[7],{item,source}=await loadCertification(registry,id,signal);
+  if(epoch!==serial||signal.aborted)return;
+  if(!item||source.source_sha256!==certificationSources[registry][1]||source.period!==m.source.certification_period||item.record[0]!==ordinal||item.record[1]!==state){setState("unverified",node("p","notice","The historical registry pointer could not be verified. The selected notice is still available."));return}
+  const lookup=route("certification-registry",{registry,key:id}),
+        abs=path=>new URL(path,location.origin+location.pathname).href;
+  const matched=rows.filter(row=>sameRegistryNotice(anchor,row)).sort((a,b)=>a[1].localeCompare(b[1])||a[0]-b[0]);
+  const controlsRow=add(controls(),link("Open historical registry lookup",lookup,"button secondary"));
+  if(matched.length===1){setState("not_found",node("p","notice","No other matching notice is retained here. This is not evidence that CMS issued none."),controlsRow);return}
+  const fields=["notice_source_id","notice_source_sha256","notice_source_ordinal","notice_date","reported_provider_type","reported_state","qualified_action","association_state","registry_type","registry_source_sha256","registry_period","registry_source_ordinal","registry_identifier","exact_notice_url","registry_lookup_url"];
+  const data=matched.map(x=>[m.source.source_id,m.source.source_sha256,...x.slice(0,5),x[6],registry,source.source_sha256,source.period,ordinal,id,abs(noticeEditionPath(x,publicNoticeSource)),abs(lookup)]);
+  controlsRow.append(button("Export registry-linked notice chronology",()=>csv("facilitysignal-cms-notice-chronology-"+registry+"-"+ordinal+".csv",[fields,...data]),"secondary"));
+  setState("true",node("p","small",n(matched.length)+" historical source rows, including the selected notice. Separate rows are kept even if they share a date and action."),controlsRow,
+   namedTable("public-notice-chronology-table","Publication history for this exact historical registry record",["Reported notice date","Reported action","Source row"],
+    matched.map(x=>[x[1],x[4]??"Unresolved action",x[0]===anchor[0]?node("span",null,"Selected row "+x[0]):link("Open CMS notice row "+x[0],noticeEditionPath(x,publicNoticeSource))])),
+   provenance("CMS public certification and termination notices",m.source.source_url));
+ }catch(e){setState("error",node("p","notice","Verified registry-linked notice history is unavailable. The selected notice is still available."))}
+}
 function publicNoticeUnavailable(sec){sec.replaceChildren(node("h2",null,publicNoticeTitle),node("p","notice","Verified historical legal notices unavailable. No certification or compliance status inferred."));sec.dataset.ready="error"}
 async function publicNoticeResearch(p,signal,epoch){
  app.append(pagehead("Discover / historical regulatory notices","CMS legal notice research","Search qualified historical notices separately from the certification registry. Notice dates are not effective termination dates."),panel("Related research",link("CMS certification registry research",route("certification-registry"),"button secondary")));
@@ -6183,6 +6212,7 @@ async function publicNoticeResearch(p,signal,epoch){
   }
   renderPublicNotices(sec,scoped,m,null,query.getAll("notice_return").length>1?{...p,notice_return:undefined}:p);
   if(p.row&&p.edition===publicNoticeSource&&p.state===scoped[0]?.[3]&&scoped[0]?.[6]==="clia_registry_candidate")await appendCliaNoticeSurveys(app,scoped[0],signal,epoch);
+  if(p.row&&["qies","iqies"].includes(scoped[0]?.[7]?.[0]))await appendRegistryNoticeChronology(scoped[0],m,rows,signal,epoch);
  }catch(e){if(epoch===serial&&!signal.aborted)publicNoticeUnavailable(sec)}
 }
 async function appendPublicNotices(r,signal,epoch){
