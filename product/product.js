@@ -6564,8 +6564,20 @@ async function additionalQualityRefs(m,k,signal){let footnotes;try{footnotes=awa
  const refs=additionalQualityHospital(k)?[k.replace(/-hospital$/,"-state"),k.replace(/-hospital$/,"-national")].filter(b=>Object.hasOwn(additionalQualitySpecs,b)):[];
  return {footnotes,benchmarks:await Promise.all(refs.map(async b=>[b,await additionalQualityRows(m,b,"",signal)]))}
 }
-function additionalQualityDetails(m,k,row,refs){
+function additionalQualityObservationState(k,v){return additionalQualitySpecs[k].fields.includes("State")?additionalQualityGet(k,v,"State").trim().toUpperCase():""}
+function additionalQualityObservationRoute(k,row){
+ const [o,v]=row,s=additionalQualitySpecs[k],state=additionalQualityObservationState(k,v);
+ if(s.fields.includes("State")&&!baseline.manifest.jurisdictions.includes(state))return "";
+ return route("hospital-additional-quality",{kind:k,state,quality_row:o,quality_pin:s.sha});
+}
+function exportAdditionalQualityObservation(k,row){
+ const href=additionalQualityObservationRoute(k,row),s=additionalQualitySpecs[k];need(href,"Unverified quality observation scope");
+ csv("facilitysignal-"+k+"-row-"+row[0]+".csv",[["Source edition","Dataset ID","Source SHA-256","Source ordinal",...s.fields,"Exact FacilitySignal evidence"],["2026-11-12",s.id,s.sha,row[0],...row[1],"https://jeremyhennessy.github.io/FacilitySignal/product/"+href]]);
+}
+function additionalQualityDetails(m,k,row,refs,standalone=false){
  const [o,v]=row,s=additionalQualitySpecs[k],src=m.sources[k],sec=add(node("section","panel"),node("h3",null,"Additional quality source record "+o));
+ const exactRoute=additionalQualityObservationRoute(k,row);
+ if(exactRoute)sec.append(add(controls(),standalone?null:link("Open shareable quality evidence",exactRoute,"button secondary"),button("Export this quality evidence row (CSV)",()=>exportAdditionalQualityObservation(k,row),"secondary")));
  sec.append(table(["Source metadata","Publisher context"],[["Source edition",src.edition],["Dataset ID",s.id],["Source SHA-256",s.sha],["Reporting grain",src.grain],["Association",additionalQualityHospital(k)?"Exact reported CCN/state candidate":"Separate benchmark population"]]));
  const fields=table(["Original source field","Published value","Source field unit / semantics","Footnote definition"],src.fields.map((f,i)=>[f.field,generalValue(v[i]),f.unit,f.field.toLowerCase().includes("footnote")?footnoteMeaning(v[i],refs.footnotes):""]));fields.classList.add("additional-quality-fields");sec.append(fields);
  for(const [bk,rs] of refs.benchmarks){const survey=k==="pch-hcahps-hospital",measureField=survey?"HCAHPS Measure ID":"Measure ID",same=(x)=>additionalQualityGet(k,v,measureField)===additionalQualityGet(bk,x[1],"Measure ID")&&["Start Date","End Date",...(survey?["HCAHPS Question","HCAHPS Answer Description"]:[]),...(s.fields.includes("Condition")&&additionalQualitySpecs[bk].fields.includes("Condition")?["Condition"]:[])].every(f=>additionalQualityGet(k,v,f)===additionalQualityGet(bk,x[1],f))&&(!bk.endsWith("-state")||additionalQualityGet(k,v,"State")===additionalQualityGet(bk,x[1],"State"));
@@ -6784,7 +6796,35 @@ async function appendHospitalCatalog(r,signal,epoch){
  }catch(e){if(epoch!==serial||signal.aborted)return;sec.replaceChildren(node("h2",null,"CMS inpatient psychiatric facility quality"),node("p","notice","Verified psychiatric quality source unavailable; no value inferred."));sec.dataset.ready="error"}
 }
 
+async function exactAdditionalQualityObservation(q,signal,epoch){
+ const p=Object.fromEntries(q),{kind:k,state="",quality_row:o="",quality_pin:pin=""}=p;
+ const unavailable=()=>app.append(node("p","notice","This exact quality evidence could not be verified; no other row was substituted."));
+ const s=Object.hasOwn(additionalQualitySpecs,k)?additionalQualitySpecs[k]:null;
+ const scoped=Boolean(s?.fields.includes("State")),validState=baseline.manifest.jurisdictions.includes(state);
+ app.append(pagehead("Discover / CMS historical quality evidence","Exact CMS quality evidence",s?additionalQualityLabels[k]:"Pinned historical source row"),
+  link("Back to clinical quality research",route("hospital-additional-quality",{kind:s?k:"",state:validState?state:""}),"button secondary"));
+ if(!s||[...q.keys()].some(x=>!["kind","state","quality_row","quality_pin"].includes(x)||q.getAll(x).length!==1)||
+    (scoped?!validState:q.has("state"))||!/^[1-9][0-9]{0,5}$/.test(o)||Number(o)>s.rows||pin!==s.sha){unavailable();return}
+ const loading=node("p","loading","Verifying this exact CMS source row…");app.append(loading);
+ try{
+  const provider=additionalQualityHospital(k),m=await additionalQualityManifest(s.family,signal);
+  const by=new Map(provider?(await directory("hospital",signal)).map(x=>[x.state+":"+x.ccn,x]):[]);
+  const rows=await additionalQualityRows(m,k,state,signal,by);
+  if(epoch!==serial||signal.aborted)return;
+  const found=rows.filter(([id,v])=>String(id)===o&&additionalQualityObservationState(k,v)===state);
+  if(found.length!==1){loading.remove();unavailable();return}
+  let refs;
+  try{refs=await additionalQualityRefs(m,k,signal)}catch(e){refs={footnotes:new Map(),benchmarks:[],unavailable:true}}
+  if(epoch!==serial||signal.aborted)return;
+  const [row]=found,sec=additionalQualityDetails(m,k,row,refs,true);sec.id="exact-additional-quality-record";
+  if(refs.unavailable)sec.append(node("p","notice","Separate benchmark evidence could not be verified; the original source row above is verified."));
+  if(provider){const r=by.get(additionalQualityKey(k,row[1]));if(r)sec.append(providerLink(r,additionalQualityObservationRoute(k,row)))}
+  loading.replaceWith(sec);
+ }catch(e){if(epoch===serial&&!signal.aborted){loading.remove();unavailable()}}
+}
 async function hospitalAdditionalQualityResearch(p,signal,epoch){
+ const query=new URLSearchParams(location.hash.split("?").slice(1).join("?"));
+ if(query.has("quality_row")||query.has("quality_pin"))return exactAdditionalQualityObservation(query,signal,epoch);
  const k=p.kind||"supplemental-maternal-hospital",state=p.state||"",q=p.q||"";need(Object.hasOwn(additionalQualitySpecs,k)&&(!state||baseline.manifest.jurisdictions.includes(state))&&q.length<=100,"Invalid additional quality research scope");
  app.append(pagehead("Discover / CMS additional clinical quality","Research cancer-hospital and additional clinical measures",additionalQualityScope));
  const form=add(node("form","filterbar"),field("Publisher dataset","kind",k,Object.entries(additionalQualityLabels)),field("Jurisdiction","state",state,stateOpts()),node("button",null,"Open additional quality dataset"));form.addEventListener("submit",e=>{e.preventDefault();set("hospital-additional-quality",Object.fromEntries(new FormData(form)))});app.append(panel("Choose additional clinical dataset",form,node("p","small","Choose a jurisdiction for full hospital-grain research. Benchmark populations remain separate.")));
