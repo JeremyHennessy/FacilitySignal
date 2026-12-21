@@ -1240,6 +1240,56 @@ function publicFiscalRegulatoryDetailCsv(items,source,results,routeHash,originPa
  }))];
 }
 
+function publicFiscalObservationBrowser(items,source,results,routeHash){
+ const hospital=source==="hospital", options=hospital?[["all","All observation types"],["tag","Tag rows"],["memo","Memo rows"]]:[["all","All observation types"],["health_citations","Health citation rows"],["fire_citations","Fire and emergency citation rows"]];
+ const cached=history.state?.facilitySignalFiscalObservations;
+ const valid=cached&&cached.scope===routeHash&&items.some(({report:x})=>x.report_key===cached.report)&&options.some(([id])=>id===cached.kind);
+ const state={report:valid?cached.report:items[0].report.report_key,kind:valid?cached.kind:"all",page:valid&&Number.isSafeInteger(cached.page)&&cached.page>0?cached.page:1};
+ const detail=add(node("details"),node("summary",null,"Browse the exact retained observations"));
+ detail.id="public-fiscal-observation-browser";detail.open=!!(valid&&cached.open);
+ const report=field("Provider report","fiscal_observation_report",state.report,items.map(({provider:r,report:x})=>[x.report_key,r.name+" · "+r.state+" "+r.ccn+" · report "+x.report_key]));
+ const kind=field("Observation type","fiscal_observation_kind",state.kind,options), reportSelect=report.querySelector("select"), kindSelect=kind.querySelector("select");
+ const status=node("p","notice");status.setAttribute("role","status");
+ const list=node("div");list.id="public-fiscal-observation-results";
+ const previous=button("Previous observation page",()=>{state.page--;render(true)},"secondary"),next=button("Next observation page",()=>{state.page++;render(true)},"secondary");
+ const pager=add(node("div","pager"),previous,next);
+ const empty={
+  no_rows_in_period:"No dated rows in this retained edition fall within this report’s fiscal dates.",
+  no_retained_source_record:"This edition has no retained source record for this provider.",
+  ambiguous_directory_association:"The provider association is ambiguous. No substitute observations shown.",
+  unavailable:"This report’s regulatory source could not be verified. No substitute observations shown."
+ };
+ const save=()=>{if(location.hash!==routeHash||!detail.isConnected)return;try{
+  const prior=history.state,keep=prior&&typeof prior==="object"&&!Array.isArray(prior)?prior:{};
+  history.replaceState({...keep,facilitySignalFiscalObservations:{scope:routeHash,...state,open:detail.open}},"");
+ }catch(e){/* Evidence stays visible if the browser disallows history state. */}};
+ const render=remember=>{
+  const i=items.findIndex(({report:x})=>x.report_key===state.report),{provider:r,report:x}=items[i],result=results[i],limit=10;
+  const rows=result.observations.filter(v=>state.kind==="all"||(hospital?(v.kind==="memo"?"memo":"tag"):v.family)===state.kind);
+  const pages=Math.max(1,Math.ceil(rows.length/limit));state.page=Math.min(pages,Math.max(1,state.page));
+  previous.disabled=state.page<=1;next.disabled=state.page>=pages;pager.hidden=pages<=1;
+  if(!rows.length){
+   list.replaceChildren();status.textContent=empty[result.status]||"No observations of this type in the verified fiscal-date window.";
+  }else{
+   const start=(state.page-1)*limit, selected=rows.slice(start,start+limit);
+   status.textContent=n(start+1)+"–"+n(start+selected.length)+" of "+n(rows.length)+" observations · page "+n(state.page)+" of "+n(pages);
+   list.replaceChildren(namedTable("public-fiscal-observation-records","Exact retained observations for report "+x.report_key,
+    ["Reported survey date","Source row type","Reported tag","Retained row","Original evidence"],selected.map(v=>{
+     const memo=hospital&&v.kind==="memo", type=hospital?(memo?"Memo (not a citation)":"Tag row"):(v.family==="health_citations"?"Health citation":"Fire and emergency citation");
+     const position=hospital?v.ordinal:v.position, tag=memo?"Not a citation":((hospital?v.row[4]:v.row[2])||"Not reported");
+     return [v.date,type,tag,String(position),link("Open "+(memo?"memo":hospital?"tag":"citation")+" row "+position,fiscalRegulatoryHref(r,x,v,routeHash))];
+    })));
+  }
+  if(remember)save();
+ };
+ reportSelect.addEventListener("change",()=>{if(!items.some(({report:x})=>x.report_key===reportSelect.value))return;state.report=reportSelect.value;state.page=1;render(true)});
+ kindSelect.addEventListener("change",()=>{if(!options.some(([id])=>id===kindSelect.value))return;state.kind=kindSelect.value;state.page=1;render(true)});
+ detail.addEventListener("toggle",()=>{if(detail.open)render(false);else list.replaceChildren();save()});
+ detail.append(node("p","small","Select one verified public report and inspect its retained survey rows. A memo is not a citation. These dated rows do not establish current compliance or an expense connection."),add(node("div","filterbar"),report,kind),status,list,pager);
+ if(detail.open)render(false);
+ return detail;
+}
+
 async function publicFiscalRegulatoryPanel(items,source,signal,epoch,routeHash){
  const hospital=source==="hospital",header=hospital?["Reported survey keys","Tag rows","Memo rows","Rows without a full key"]:["Health citation rows","Fire and emergency citation rows"];
  const edition=hospital?"CMS QCOR Hospital 2567 · captured November 25, 2026":"CMS nursing home health and fire citations · October 28, 2026 edition";
@@ -1271,6 +1321,7 @@ async function publicFiscalRegulatoryPanel(items,source,signal,epoch,routeHash){
     return [source,r.ccn,r.state,x.report_key,x.period_begin,x.period_end,historicalPins[source].payload,edition,pin,p.status,...p.counts,p.latest?.date||"",absolute(fiscalRegulatoryHref(r,x,p.latest,routeHash)),absolute(a),"Exact CCN, state and date overlap only; no expense attribution or current compliance."]
    })
   ]),"secondary"));
+ sec.append(publicFiscalObservationBrowser(items,source,results,routeHash));
  const detailCount=results.reduce((a,b)=>a+b.observations.length,0);
  if(detailCount)sec.append(node("p","small",n(detailCount)+" retained in-period evidence rows are available. The row download includes exact source links and each report’s coverage state; use the summary for reports without rows."),
   button("Export retained in-period evidence rows CSV",()=>csv("facilitysignal-"+source+"-fiscal-regulatory-rows.csv",publicFiscalRegulatoryDetailCsv(items,source,results,routeHash,location.origin+location.pathname)),"secondary"));
