@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "verified_utc": "2026-12-21T01:24:15.231Z",
+  "protected_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+  "previous_review": "aef74af8410644f88ea626cc7489457ac20ad361",
+  "executable": "1e545b2d47e0b93bd947329a82f66d7989be7a91",
+  "production": {
+    "served": "316ab1db12b862553b6cd546ab78215c145f8eff",
+    "fully_accepted": "f4bc59c12181a548c30cb47f88a623b2c3e4ec36",
+    "main_guard": 50140153775,
+    "restored_reserved": 50148797391
+  },
+  "candidate_asset_git_blobs": {
+    "product/client.css": "ff33e9ef7ff978d8e445a7191137f0c66f81f95d",
+    "product/index.html": "1fa8534d6dbcafefa7dbd48ff8ef66814583a0af",
+    "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+    "product/product.js": "e0cc99f96823eaab49457b3b49d037124e6af13b"
+  },
+  "affiliation_manifest": {
+    "public_path": "web/nursing-chain-evidence.json",
+    "sha256": "93c9c581f78511e79a22255524c14f2b34a62545598a8633eea6bb6efab22322",
+    "edition": "2026-10-28"
+  },
+  "browser": "159.0.8154.108",
+  "scope": "targeted public browser only; not deployed",
+  "cases": [
+    {
+      "affiliationJourney": true,
+      "width": 390,
+      "assigned": 2,
+      "group": "507",
+      "first": "035070",
+      "dates": [
+        "2024-01-01",
+        "2024-12-31"
+      ],
+      "unassignedAndUnavailable": true,
+      "unassignedFixture": "035097"
+    },
+    {
+      "affiliationJourney": true,
+      "width": 768,
+      "assigned": 2,
+      "group": "507",
+      "first": "035070",
+      "dates": [
+        "2024-01-01",
+        "2024-12-31"
+      ],
+      "unassignedAndUnavailable": false,
+      "unassignedFixture": "035097"
+    },
+    {
+      "affiliationJourney": true,
+      "width": 1024,
+      "assigned": 2,
+      "group": "507",
+      "first": "035070",
+      "dates": [
+        "2024-01-01",
+        "2024-12-31"
+      ],
+      "unassignedAndUnavailable": false,
+      "unassignedFixture": "035097"
+    },
+    {
+      "affiliationJourney": true,
+      "width": 1440,
+      "assigned": 2,
+      "group": "507",
+      "first": "035070",
+      "dates": [
+        "2024-01-01",
+        "2024-12-31"
+      ],
+      "unassignedAndUnavailable": true,
+      "unassignedFixture": "035097"
+    },
+    {
+      "affiliationJourney": true,
+      "width": 1920,
+      "assigned": 2,
+      "group": "507",
+      "first": "035070",
+      "dates": [
+        "2024-01-01",
+        "2024-12-31"
+      ],
+      "unassignedAndUnavailable": false,
+      "unassignedFixture": "035097"
+    },
+    {
+      "affiliationJourney": true,
+      "width": 2560,
+      "assigned": 2,
+      "group": "507",
+      "first": "035070",
+      "dates": [
+        "2024-01-01",
+        "2024-12-31"
+      ],
+      "unassignedAndUnavailable": false,
+      "unassignedFixture": "035097"
+    },
+    {
+      "affiliationJourney": true,
+      "width": 3440,
+      "assigned": 2,
+      "group": "507",
+      "first": "035070",
+      "dates": [
+        "2024-01-01",
+        "2024-12-31"
+      ],
+      "unassignedAndUnavailable": false,
+      "unassignedFixture": "035097"
+    }
+  ],
+  "independent_audit": [
+    {
+      "independentChronologyRows": 116,
+      "group": "507",
+      "members": 40,
+      "width": 390,
+      "source": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+      "manifest": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948"
+    },
+    {
+      "independentChronologyRows": 116,
+      "group": "507",
+      "members": 40,
+      "width": 1440,
+      "source": "15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473",
+      "manifest": "509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948"
+    }
+  ],
+  "exact_fiscal_regressions": 14,
+  "qa_logs": {
+    "normal": "[390,\"hospital\",1,[\"rows_in_period\",\"no_rows_in_period\"],[1,0]]\n{\"affiliationJourney\":true,\"width\":390,\"assigned\":2,\"group\":\"507\",\"first\":\"035070\",\"dates\":[\"2024-01-01\",\"2024-12-31\"],\"unassignedAndUnavailable\":true,\"unassignedFixture\":\"035097\"}\n[390,\"nursing\",13,[\"rows_in_period\",\"rows_in_period\"],[12,1]]\n[768,\"hospital\",1,[\"rows_in_period\",\"no_rows_in_period\"],[1,0]]\n{\"affiliationJourney\":true,\"width\":768,\"assigned\":2,\"group\":\"507\",\"first\":\"035070\",\"dates\":[\"2024-01-01\",\"2024-12-31\"],\"unassignedAndUnavailable\":false,\"unassignedFixture\":\"035097\"}\n[768,\"nursing\",13,[\"rows_in_period\",\"rows_in_period\"],[12,1]]\n[1024,\"hospital\",1,[\"rows_in_period\",\"no_rows_in_period\"],[1,0]]\n{\"affiliationJourney\":true,\"width\":1024,\"assigned\":2,\"group\":\"507\",\"first\":\"035070\",\"dates\":[\"2024-01-01\",\"2024-12-31\"],\"unassignedAndUnavailable\":false,\"unassignedFixture\":\"035097\"}\n[1024,\"nursing\",13,[\"rows_in_period\",\"rows_in_period\"],[12,1]]\n[1440,\"hospital\",1,[\"rows_in_period\",\"no_rows_in_period\"],[1,0]]\n{\"affiliationJourney\":true,\"width\":1440,\"assigned\":2,\"group\":\"507\",\"first\":\"035070\",\"dates\":[\"2024-01-01\",\"2024-12-31\"],\"unassignedAndUnavailable\":true,\"unassignedFixture\":\"035097\"}\n[1440,\"nursing\",13,[\"rows_in_period\",\"rows_in_period\"],[12,1]]\n[1920,\"hospital\",1,[\"rows_in_period\",\"no_rows_in_period\"],[1,0]]\n{\"affiliationJourney\":true,\"width\":1920,\"assigned\":2,\"group\":\"507\",\"first\":\"035070\",\"dates\":[\"2024-01-01\",\"2024-12-31\"],\"unassignedAndUnavailable\":false,\"unassignedFixture\":\"035097\"}\n[1920,\"nursing\",13,[\"rows_in_period\",\"rows_in_period\"],[12,1]]\n[2560,\"hospital\",1,[\"rows_in_period\",\"no_rows_in_period\"],[1,0]]\n{\"affiliationJourney\":true,\"width\":2560,\"assigned\":2,\"group\":\"507\",\"first\":\"035070\",\"dates\":[\"2024-01-01\",\"2024-12-31\"],\"unassignedAndUnavailable\":false,\"unassignedFixture\":\"035097\"}\n[2560,\"nursing\",13,[\"rows_in_period\",\"rows_in_period\"],[12,1]]\n[3440,\"hospital\",1,[\"rows_in_period\",\"no_rows_in_period\"],[1,0]]\n{\"affiliationJourney\":true,\"width\":3440,\"assigned\":2,\"group\":\"507\",\"first\":\"035070\",\"dates\":[\"2024-01-01\",\"2024-12-31\"],\"unassignedAndUnavailable\":false,\"unassignedFixture\":\"035097\"}\n[3440,\"nursing\",13,[\"rows_in_period\",\"rows_in_period\"],[12,1]]\n{\"verified\":true,\"ref\":\"1e545b2d47e0b93bd947329a82f66d7989be7a91\",\"chrome\":\"159.0.8154.108\",\"assets\":{\"product/client.css\":\"8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844\",\"product/index.html\":\"b721eb2e891ab8dd3f073d38611d3de3ef8c96dd0d5948c77cf16b992b5016cd\",\"product/product.css\":\"aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512\",\"product/product.js\":\"f264cdf316a0a2bbd2e8cbbf5e7578dc0d393d43d3dd7157528e137917fb0f49\"},\"journeys\":14,\"source\":\"candidate product assets; all hashed data fetched read-only from verified public production\"}",
+    "independent": "[390,\"hospital\",1,[\"rows_in_period\",\"no_rows_in_period\"],[1,0]]\n{\"independentChronologyRows\":116,\"group\":\"507\",\"members\":40,\"width\":390,\"source\":\"15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473\",\"manifest\":\"509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948\"}\n{\"affiliationJourney\":true,\"width\":390,\"assigned\":2,\"group\":\"507\",\"first\":\"035070\",\"dates\":[\"2024-01-01\",\"2024-12-31\"],\"unassignedAndUnavailable\":true,\"unassignedFixture\":\"035097\"}\n[390,\"nursing\",13,[\"rows_in_period\",\"rows_in_period\"],[12,1]]\n[1440,\"hospital\",1,[\"rows_in_period\",\"no_rows_in_period\"],[1,0]]\n{\"independentChronologyRows\":116,\"group\":\"507\",\"members\":40,\"width\":1440,\"source\":\"15185c61678f9bcc663076de666d5054a0ca34249c97206cf9e0e3f4ae922473\",\"manifest\":\"509b708992019d429e4006c91a63e8e535715d1020a72a686b65cbcecdb2d948\"}\n{\"affiliationJourney\":true,\"width\":1440,\"assigned\":2,\"group\":\"507\",\"first\":\"035070\",\"dates\":[\"2024-01-01\",\"2024-12-31\"],\"unassignedAndUnavailable\":true,\"unassignedFixture\":\"035097\"}\n[1440,\"nursing\",13,[\"rows_in_period\",\"rows_in_period\"],[12,1]]\n{\"verified\":true,\"ref\":\"1e545b2d47e0b93bd947329a82f66d7989be7a91\",\"chrome\":\"159.0.8154.108\",\"assets\":{\"product/client.css\":\"8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844\",\"product/index.html\":\"b721eb2e891ab8dd3f073d38611d3de3ef8c96dd0d5948c77cf16b992b5016cd\",\"product/product.css\":\"aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512\",\"product/product.js\":\"f264cdf316a0a2bbd2e8cbbf5e7578dc0d393d43d3dd7157528e137917fb0f49\"},\"journeys\":4,\"source\":\"candidate product assets; all hashed data fetched read-only from verified public production\"}"
+  }
+}

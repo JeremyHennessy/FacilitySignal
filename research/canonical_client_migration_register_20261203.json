@@ -1,4 +1,24 @@
 {
+  "public_fiscal_reported_affiliation_chronology_20261221": {
+    "executable": "1e545b2d47e0b93bd947329a82f66d7989be7a91",
+    "qualified_scope": "Focused public Chrome only, not deployed",
+    "source": {
+      "public_path": "web/nursing-chain-evidence.json",
+      "sha256": "93c9c581f78511e79a22255524c14f2b34a62545598a8633eea6bb6efab22322",
+      "edition": "2026-10-28"
+    },
+    "rows_reconciled": 116,
+    "viewports": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "report": "research/public-fiscal-reported-affiliation-chronology-20261221.md"
+  },
   "composed_public_facility_diligence_20261221": {
     "executable": "00cbf2c47567813a48ca50713b098aba2e238468",
     "status": "scoped Chrome verified only; not deployed",

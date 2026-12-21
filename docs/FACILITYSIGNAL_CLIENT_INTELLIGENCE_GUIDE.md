@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-21 · Exact nursing cost report to reported group chronology
+
+Public-only executable `1e545b2d47e0b93bd947329a82f66d7989be7a91` joins each selected nursing report to its exact publisher-reported affiliation using the existing pinned state/CCN index. The native regulatory chronology opens with the exact fiscal dates (association edition remains separate). [Scope and actual Chrome evidence](../research/public-fiscal-reported-affiliation-chronology-20261221.md): seven viewport widths, 116 exact exported CMS rows independently matched at mobile and desktop, and missing/unassigned cases fail closed. No restored qualification or deployment; protected main and #771 unchanged.
+
 ## 2026-12-21 · Combined public facility diligence candidate
 
 The isolated public-only executable `00cbf2c47567813a48ca50713b098aba2e238468` combines exact six-family survey observations, public quality, organization chronology and fiscal reports on one product tree, with 98 scoped browser journeys across seven widths and cross-family history tested at mobile and desktop sizes. [Evidence and next gate](../research/composed-public-facility-diligence-20261221.md). Main and the protected #771 restored gate are untouched; actual production remains `316ab1db12b862553b6cd546ab78215c145f8eff`, not fully accepted for that revision. Reconcile the independent shared-router change in #783 before any combined promotion.
