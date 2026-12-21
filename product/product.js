@@ -7662,6 +7662,58 @@ function rememberPortfolioComparison(scope,picked){
   return true;
  }catch{return false}
 }
+const portfolioBackupFormat="facilitysignal.public-portfolio.v1";
+function portfolioBackupPanel(all,signal,epoch){
+ const label=node("label","field","Choose a portfolio backup (JSON)"),input=node("input");
+ input.type="file";input.accept=".json,application/json";label.append(input);
+ const status=node("p","notice","Choose a backup to preview it before anything is saved.");status.setAttribute("role","status");
+ const preview=node("div");let pending=null,sequence=0;
+ const download=button("Download portfolio backup",()=>{
+  const records=saved().map(({source,state,ccn})=>({source,state,ccn}));
+  const file=new Blob([JSON.stringify({format:portfolioBackupFormat,records},null,2)+"\n"],{type:"application/json"});
+  const url=URL.createObjectURL(file),a=node("a");a.href=url;a.download="facilitysignal-portfolio-backup.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ },"secondary");download.disabled=!all.length;
+ const restore=button("Add verified providers",()=>{
+  if(!pending||signal.aborted||epoch!==serial)return;
+  try{
+   const added=saveRows(pending);pending=null;restore.disabled=true;preview.replaceChildren();
+   status.textContent=n(added)+(added===1?" provider added.":" providers added.")+" No existing records were replaced.";
+   refresh.hidden=false;
+  }catch(e){status.textContent=e.message;restore.disabled=true;pending=null;preview.replaceChildren()}
+ });restore.disabled=true;
+ const refresh=link("View updated portfolio",route("portfolio"),"button secondary");refresh.hidden=true;
+ if(refresh.getAttribute("href")===location.hash)refresh.addEventListener("click",e=>{e.preventDefault();render()});
+ input.addEventListener("change",async()=>{
+  const item=++sequence;pending=null;restore.disabled=true;preview.replaceChildren();
+  const current=()=>item===sequence&&!signal.aborted&&epoch===serial;
+  const file=input.files?.[0];
+  if(!file){status.textContent="No backup selected.";return}
+  status.textContent="Verifying public provider identifiers…";
+  try{
+   need(file.size<=16384,"Backup is too large. No records added.");
+   let parsed;try{parsed=JSON.parse(await file.text())}catch{throw new Error("Not a valid portfolio JSON file. No records added.")}
+   if(!current())return;
+   need(parsed&&!Array.isArray(parsed)&&Object.keys(parsed).sort().join("|")==="format|records"&&parsed.format===portfolioBackupFormat&&Array.isArray(parsed.records)&&parsed.records.length>0&&parsed.records.length<=100,"Unsupported backup format or record count. No records added.");
+   const rows=parsed.records;
+   need(rows.every(r=>r&&!Array.isArray(r)&&Object.keys(r).sort().join("|")==="ccn|source|state"&&typeof r.source==="string"&&Object.hasOwn(sourcePins,r.source)&&typeof r.state==="string"&&baseline.manifest.jurisdictions.includes(r.state)&&typeof r.ccn==="string"&&/^[A-Z0-9]{6}$/.test(r.ccn)),"Invalid provider identifier in backup. No records added.");
+   need(new Set(rows.map(key)).size===rows.length,"Duplicate provider identifiers in backup. No records added.");
+   const sources=[...new Set(rows.map(r=>r.source))], verified=new Map();
+   try{
+    await Promise.all(sources.map(async source=>{for(const r of await directory(source,signal))verified.set(key(r),r)}));
+   }catch{throw new Error("A required public directory could not be verified. No records added.")}
+   if(!current())return;
+   const found=rows.map(r=>verified.get(key(r))),missing=found.filter(r=>!r).length;
+   need(!missing,n(missing)+" exact provider identifier(s) no longer match the published directory. No records added.");
+   const existing=saved(),known=new Set(existing.map(key)),fresh=found.filter(r=>!known.has(key(r))),duplicates=found.length-fresh.length;
+   need(existing.length+fresh.length<=100,"This backup exceeds the 100-provider portfolio limit. No records added.");
+   if(fresh.length)preview.append(namedTable("portfolio-backup-preview","Verified providers to add",["Provider","Category","Jurisdiction","Current published edition"],fresh.map(r=>[providerLink(r),sourceLabel(r.source),r.state,r.release])));
+   pending=fresh;restore.disabled=!fresh.length;
+   status.textContent=n(fresh.length)+" verified to add · "+n(duplicates)+" already saved. "+(fresh.length?"Nothing changes until you choose Add verified providers.":"Nothing was changed.");
+  }catch(e){if(current())status.textContent=e.message}
+ });
+ const detail=add(node("details"),node("summary",null,"Back up or restore saved providers"),node("p",null,"Back up the full saved list, regardless of the active filter. The file contains public provider identifiers only. It does not upload, sync, or include saved survey findings."),add(controls(),download,label,restore,refresh),status,preview);
+ detail.id="portfolio-backup";return detail;
+}
 async function portfolio(p,signal,epoch){
  const scope=portfolioScope(p);
  if(p.opo_evidence==="1"){app.append(pagehead("Portfolio / browser-local evidence","OPO survey bookmarks","Return to an exact saved CMS-reported organ procurement organization survey."));await savedOpoPanel(scope,signal,epoch);return}
@@ -7696,7 +7748,7 @@ async function portfolio(p,signal,epoch){
  sync();
  const exportCompat=button("Export filtered portfolio CSV",()=>csv("facilitysignal-saved-portfolio.csv",[["source","source_identifier","reported_name_at_save","reported_state","saved_source_release","current_published_release","evidence_scope"],...rows.map(r=>[r.source,r.ccn,r.name,r.state,r.release,sourcePins[r.source][1],"Saved public source record; not a unique property or an inferred ownership relationship"])]),"secondary");
  const box=panel(scoped?n(rows.length)+" of "+n(all.length)+" saved records":n(all.length)+" saved records",form,add(controls(),go,status,link("Saved nursing evidence",route("portfolio",{...scope,nursing_evidence:1}),"button secondary"),link("Saved OPO surveys",route("portfolio",{...scope,opo_evidence:1}),"button secondary"),link("Investigate portfolio evidence",route("portfolio-evidence",{...scope,...origin}),"button secondary"),button("Export saved list",()=>csv("facilitysignal-saved-list.csv",[["source","state","ccn","reported_name","saved_release"],...rows.map(r=>[r.source,r.state,r.ccn,r.name,r.release])]),"secondary"),exportCompat,link("Discover facilities",route("directory"),"button secondary")),rows.length?table(["Select","Provider","Reported state","Saved edition","Action"],data):node("p","notice",all.length?"No saved records match these filters.":"No saved provider records. Start in Discover."));
- box.id="portfolio-list";app.append(box)
+ box.id="portfolio-list";app.append(box,portfolioBackupPanel(all,signal,epoch))
 }
 async function resolvePortfolioEvidence(chosen,signal){
  const dirs=new Map(),citations=new Map(),sources=[...new Set(chosen.map(r=>r.source))];let survey=null;

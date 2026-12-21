@@ -237,3 +237,17 @@
 #water-city-change-rows select{max-width:100%;min-width:0}
 .city-change-records{padding-inline-start:1.25rem;overflow-wrap:anywhere}
 .city-change-records li{padding:.45rem 0}
+
+/* Keep the browser-local portfolio transfer bounded to its own page. */
+main:has(>#portfolio-list){grid-template-columns:minmax(0,1fr)}
+#portfolio-backup{min-width:0;padding:clamp(14px,2vw,24px);background:#fff;border:1px solid var(--line);border-radius:10px}
+#portfolio-backup summary{cursor:pointer;font-weight:750}
+#portfolio-backup .field{display:grid;gap:4px;min-width:0;max-width:100%}
+#portfolio-backup input[type=file]{max-width:100%;width:100%;min-width:0}
+#portfolio-backup [hidden]{display:none}
+#portfolio-backup-preview:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:650px){
+ #portfolio-backup-preview table{min-width:0;table-layout:fixed}
+ #portfolio-backup-preview th,#portfolio-backup-preview td{white-space:normal;overflow-wrap:anywhere;padding:8px 5px;font-size:.78rem}
+ #portfolio-backup-preview th:first-child{width:36%}
+}
