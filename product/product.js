@@ -1398,6 +1398,49 @@ async function publicFiscalOrganizationPanel(items,signal,epoch){
   sec.dataset.ready="unavailable";status.textContent="The published affiliation edition could not be verified. No organization links are shown. The fiscal report is still available.";
  }
 }
+function publicFiscalHospitalQualityPanel(items,providers,signal,epoch,routeHash){
+ const title=node("h3",null,"Separate CMS hospital quality evidence");
+ const sec=add(node("section","panel"),title,hospitalGeneralScope(),
+  node("p","small","Links use the exact provider and reported state. Fiscal report dates identify the compared reports only. CMS quality values are not matched to those dates, attributed to an expense, or used here to infer a compliance or ownership result."));
+ sec.id="public-fiscal-hospital-quality";sec.dataset.ready="idle";
+ const status=node("p","small","");status.setAttribute("role","status");
+ const current=()=>epoch===serial&&!signal.aborted&&location.hash===routeHash&&sec.isConnected;
+ const action=button("Load exact hospital quality evidence",async()=>{
+  if(!current()||action.disabled)return;
+  action.disabled=true;sec.dataset.ready="loading";status.textContent="Checking the pinned CMS hospital quality edition…";
+  let manifest=null, byState=new Map();
+  try{
+   manifest=await hospitalGeneralManifest(signal);
+   const states=[...new Set(items.map(({provider:r})=>r.state))];
+   const shards=await Promise.allSettled(states.map(state=>hospitalGeneralState(manifest,state,signal,providers)));
+   byState=new Map(states.map((state,i)=>[state,shards[i].status==="fulfilled"?new Map(shards[i].value.map(row=>[row[1],row])):null]));
+  }catch(e){/* An edition that cannot be verified never supplies values. */}
+  if(!current())return;
+  const evidence=items.map(({provider:r,report:x})=>{
+   const shard=byState.get(r.state),row=shard?.get(r.ccn)||null;
+   return {r,x,row,availability:row?"Verified source row":shard?"No exact CMS quality row":"Source not verified"};
+  });
+  const verified=evidence.filter(entry=>entry.row),coverage=evidence.map(({r,x,availability})=>r.state+":"+r.ccn+":"+x.report_key+":"+availability).join(" | ");
+  const rating=x=>x?generalRating(x):"Not established";
+  const dossier=({r})=>route("facility",{source:"hospital",state:r.state,ccn:r.ccn,return:routeHash});
+  sec.append(namedTable("public-fiscal-hospital-quality-rows","Quality source status by exact hospital report",
+   ["Exact hospital dossier","Fiscal report","CMS quality source status","Overall rating","Rating footnote","Source edition","Source row"],
+   evidence.map(entry=>{const {r,x,row,availability}=entry;return [add(node("div"),link(r.name,dossier(entry)),node("small",null,r.state+" "+r.ccn)),x.report_key,
+    availability,rating(row),row?generalValue(row[3][12]):"Not established",row?manifest.source.release:"Not established",row?String(row[0]):"Not established"]})));
+  const download=button("Download verified hospital quality source rows",()=>{
+   if(!current()||!verified.length||!manifest)return;
+   const origin=location.origin+location.pathname;
+   csv("facilitysignal-hospital-fiscal-quality-context.csv",[
+    ["quality_source_edition","quality_source_sha256","quality_manifest_sha256","quality_source_ordinal","directory_state","directory_ccn","fiscal_report_key","fiscal_begin","fiscal_end","quality_coverage","exact_hospital_dossier_url",...manifest.source.fields.map(f=>f.field)],
+    ...verified.map(entry=>{const {r,x,row}=entry;return [manifest.source.release,manifest.source.source_sha256,hospitalGeneralPin.manifest,row[0],r.state,r.ccn,x.report_key,x.period_begin,x.period_end,coverage,new URL(dossier(entry),origin).href,...row[3]]})
+   ]);
+  },"secondary");download.disabled=!verified.length;
+  sec.append(add(controls(),download));action.remove();
+  status.textContent=verified.length?n(verified.length)+" of "+n(items.length)+" exact hospital quality rows verified. Only verified rows are included in the download.":"No hospital quality rows could be verified for this comparison. The fiscal and regulatory evidence is unchanged.";
+  sec.dataset.ready=verified.length?"true":"unavailable";
+ },"secondary");
+ sec.append(add(controls(),action),status);return sec;
+}
 async function publicFiscalEvidence(signal,epoch,routeHash){
  need(snfPublic(),"Public fiscal comparison is only available in the published product");
  const q=new URLSearchParams(routeHash.slice(routeHash.indexOf("?")+1)),selection=publicFiscalSelection(q),source=selection.source;
@@ -1420,8 +1463,10 @@ async function publicFiscalEvidence(signal,epoch,routeHash){
     link("Compare the first report with other peers",publicFiscalPeerLink(items[0].provider,items[0].report),"button secondary"))),
   panel("Share this comparison",holder,add(controls(),share),feedback));
  const followUp=source==="nursing"?publicFiscalOrganizationPanel(items,signal,epoch):Promise.resolve();
- if(source==="hospital")await addHospitalAmountPanel(app,items,signal,epoch);
- else await addNursingStatement(app,items,signal,epoch);
+ if(source==="hospital"){
+  await addHospitalAmountPanel(app,items,signal,epoch);
+  if(epoch===serial&&!signal.aborted)app.append(publicFiscalHospitalQualityPanel(items,providers,signal,epoch,routeHash));
+ }else await addNursingStatement(app,items,signal,epoch);
  if(epoch===serial&&!signal.aborted)await publicFiscalRegulatoryPanel(items,source,signal,epoch,routeHash);
  await followUp;
 }
