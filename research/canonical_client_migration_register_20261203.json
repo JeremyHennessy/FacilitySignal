@@ -1,4 +1,20 @@
 {
+  "organization_matched_fiscal_comparison_20261221": {
+    "executable": "4c59c3ab41c775289694a96ffb1c6c8578f0a909",
+    "verified_scope": "seven-width focused browser; not deployed",
+    "matched_reports": 37,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "record": "research/organization-matched-fiscal-comparison-20261221.md",
+    "protected_restored_run": 50148797391
+  },
   "public_fiscal_reported_affiliation_chronology_20261221": {
     "executable": "1e545b2d47e0b93bd947329a82f66d7989be7a91",
     "qualified_scope": "Focused public Chrome only, not deployed",

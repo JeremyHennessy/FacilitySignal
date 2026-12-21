@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-21 · Compare matched-period reports directly from an organization
+
+Exact isolated executable `4c59c3ab41c775289694a96ffb1c6c8578f0a909` lets a user select two to four public cost reports for the same fiscal dates from the current organization page, reopen the exact comparison and follow its qualified group chronology. Verified seven browser widths against the known 37-report affiliate cohort; exports and no-substitute states preserved. [Evidence, limits and release status](../research/organization-matched-fiscal-comparison-20261221.md). Still not deployed; protected #771 remains untouched.
+
 ## 2026-12-21 · Exact nursing cost report to reported group chronology
 
 Public-only executable `1e545b2d47e0b93bd947329a82f66d7989be7a91` joins each selected nursing report to its exact publisher-reported affiliation using the existing pinned state/CCN index. The native regulatory chronology opens with the exact fiscal dates (association edition remains separate). [Scope and actual Chrome evidence](../research/public-fiscal-reported-affiliation-chronology-20261221.md): seven viewport widths, 116 exact exported CMS rows independently matched at mobile and desktop, and missing/unassigned cases fail closed. No restored qualification or deployment; protected main and #771 unchanged.

@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "verified_utc": "2026-12-21T01:53:42.435Z",
+  "executable": "4c59c3ab41c775289694a96ffb1c6c8578f0a909",
+  "parent": "7c1ed9d8eda156a5d460c650d6480814303e5a3a",
+  "protected_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+  "code_scope": "organization historical public comparison selector and asset stamp only",
+  "tests": [
+    {
+      "width": 390,
+      "expectedCohort": 37,
+      "selectedPage": 25,
+      "refs": [
+        "AZ:035171:1429353",
+        "AZ:035183:1429357"
+      ],
+      "backForward": true,
+      "negatives": 3
+    },
+    {
+      "width": 768,
+      "expectedCohort": 37,
+      "selectedPage": 25,
+      "refs": [
+        "AZ:035171:1429353",
+        "AZ:035183:1429357"
+      ],
+      "backForward": true,
+      "negatives": 0
+    },
+    {
+      "width": 1024,
+      "expectedCohort": 37,
+      "selectedPage": 25,
+      "refs": [
+        "AZ:035171:1429353",
+        "AZ:035183:1429357"
+      ],
+      "backForward": true,
+      "negatives": 0
+    },
+    {
+      "width": 1440,
+      "expectedCohort": 37,
+      "selectedPage": 25,
+      "refs": [
+        "AZ:035171:1429353",
+        "AZ:035183:1429357"
+      ],
+      "backForward": true,
+      "negatives": 3
+    },
+    {
+      "width": 1920,
+      "expectedCohort": 37,
+      "selectedPage": 25,
+      "refs": [
+        "AZ:035171:1429353",
+        "AZ:035183:1429357"
+      ],
+      "backForward": true,
+      "negatives": 0
+    },
+    {
+      "width": 2560,
+      "expectedCohort": 37,
+      "selectedPage": 25,
+      "refs": [
+        "AZ:035171:1429353",
+        "AZ:035183:1429357"
+      ],
+      "backForward": true,
+      "negatives": 0
+    },
+    {
+      "width": 3440,
+      "expectedCohort": 37,
+      "selectedPage": 25,
+      "refs": [
+        "AZ:035171:1429353",
+        "AZ:035183:1429357"
+      ],
+      "backForward": true,
+      "negatives": 0
+    }
+  ],
+  "single_report_exclusion": "AZ:035299:1423216",
+  "chrome": "159.0.8154.108",
+  "git_asset_blobs": {
+    "product/client.css": "ff33e9ef7ff978d8e445a7191137f0c66f81f95d",
+    "product/index.html": "9a1519a1905e960a4acb3abc0190d0b1df2b5591",
+    "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+    "product/product.js": "1c5417928a76214727bf7ad98d25fa9ee02eee9e"
+  },
+  "asset_sha256": {
+    "product/client.css": "8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844",
+    "product/index.html": "7926dbcd9d640f46f22c1539f1c21a7c3f215cd83e04cc67b6c58c754b652a93",
+    "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+    "product/product.js": "2cadad4bb532cb3e144a625518a2a079b4a81943211bf3514869b184991f0bb5"
+  },
+  "actual_production": {
+    "served": "316ab1db12b862553b6cd546ab78215c145f8eff",
+    "asset_sha256": {
+      "index.html": "c6680763bd8f36919f0483463f9ae7d70d5a44fc3cfd9befecc71d4ddb0c492d",
+      "product.js": "53da047d54cb5b48f584cd46c02e16256ebaa23126c668d7ef047f9a233d6161",
+      "product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+      "client.css": "5fd3b54cd318790279287162c6ddb0777d0f1f98f7a403f025afd61603b2b482"
+    },
+    "last_full_acceptance": "f4bc59c12181a548c30cb47f88a623b2c3e4ec36",
+    "latest_exact_guard": 50140153775,
+    "reserved_restored": 50148797391
+  },
+  "status": "selected browser qualification; not deployed",
+  "no_new_source_or_private_integration": true
+}

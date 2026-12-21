@@ -1,0 +1,15 @@
+# Start a matched-period cost-report comparison from a reported organization
+
+Exact public-only executable `4c59c3ab41c775289694a96ffb1c6c8578f0a909`, previous isolated review checkpoint `7c1ed9d8eda156a5d460c650d6480814303e5a3a`. On an organization's historical capacity page, select an **exact fiscal period**, then select two to four different member reports from the current page to open the existing shareable fiscal comparison. From the comparison, the existing verified affiliation link takes you to the reported group's regulatory chronology for the exact report dates. Browser Back restores the chosen period, and Forward returns to the same two original report keys. This reuses the already-pinned public fiscal data, the original exact report-link contract, and the current reported affiliation. It does not infer group-wide expenses, ownership, historical membership, or compliance. The comparison selections are page-local; the existing CSV still covers all historical member evidence in scope.
+
+## Verified in Chrome
+
+Seven tested widths, 390–3440px, on the exact four public assets. Arizona group 507 had **37** exact reports for 2024-01-01 through 2024-12-31; 25 on the first page. Every displayed report key matched the independently read public affiliation and fiscal packs. Selected exact reports **035171 / 1429353** and **035183 / 1429357**, verified the canonical URL without tracking parameters, and followed it into the existing group chronology. Keyboard activation and Back/Forward passed at each width. Two and four selections were accepted; zero, one and five were disabled.
+
+At 390 and 1440, existing historical exports still contained all 37 exact reports and did not gain an interactive comparison column. Verified Arizona group 118 had only one exact report in that period (035299 / 1423216), so no comparison was offered. A nonmatching period and a simulated unavailable public fiscal source showed no substitute comparison; the unavailable case also refused the original export. All-period results make no comparable-period claim and expose no compare control. The first harness check initially expected an unquoted CSV header. It was corrected to the existing quoted format and rerun; executable bytes did not change.
+
+## Release status
+
+Four production assets still exactly match `316ab1db12b862553b6cd546ab78215c145f8eff`; that is distinct from last full acceptance `f4bc59c12181a548c30cb47f88a623b2c3e4ec36`. Protected main `eeffe3b846d93abdf499d26bb8611025989f4524` and run `50140153775` are unchanged (qualify passed, prepare failed, deploy/live skipped). The reserved #771 restored job `50148797391` remains skipped; no admission, dispatch, merge, new publication, Azure access, source changes or workflow alterations. This is targeted functional browser evidence, not full restored/legacy, visual or hosted acceptance.
+
+[Exact browser replay](../scripts/verify_organization_matched_fiscal_comparison_20261221.cjs) · [Structured verification](organization-matched-fiscal-comparison-20261221.json)
