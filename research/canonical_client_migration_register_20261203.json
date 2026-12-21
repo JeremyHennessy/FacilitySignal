@@ -1,4 +1,30 @@
 {
+  "same_reported_tower_system_20261221": {
+    "checked_utc": "2026-12-21T10:52:49.848Z",
+    "runtime_commit": "0a649ec1cdec7fda065c6950817e6b52b27cc8d0",
+    "base_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "sources": [
+      "FS-094",
+      "FS-095"
+    ],
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "system": "2000010073",
+    "same_system_rows": 14,
+    "other_system_rows_excluded": 25,
+    "archived_edition_verified": true,
+    "source_mismatch_control": "inspection-only reports unknown registration coverage",
+    "production": false,
+    "status": "Isolated candidate browser-verified; not admitted or deployed.",
+    "evidence": "research/same-reported-tower-system-20261221.md"
+  },
   "portfolio_matched_fiscal_comparison_20261221": {
     "state": "isolated_rendered_candidate_not_admitted_or_live",
     "checked_utc": "2026-12-21T10:24:28.594Z",
