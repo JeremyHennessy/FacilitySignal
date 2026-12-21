@@ -1,4 +1,163 @@
 {
+  "portfolio_reported_nursing_groups_20261221": {
+    "status": "isolated candidate, public exact seven-width browser verification; not restored or deployed",
+    "checked_utc": "2026-12-21T15:23:37.243Z",
+    "base_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "runtime_commit": "1b9f0c9565fc4629cb563610619aa196aec7ad3b",
+    "report": "research/portfolio-reported-nursing-groups-20261221.md",
+    "scope": "Already admitted public CMS nursing directory and group membership; no new source or inferred ownership",
+    "QA": {
+      "runtime": "1b9f0c9565fc4629cb563610619aa196aec7ad3b",
+      "liveAssets": {
+        "product/client.css": "e116a92009dc94850d6b8097d2fea79bd2de444e",
+        "product/index.html": "32dde5b4caa672266cdfb9025416a8b6a8f99535",
+        "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+        "product/product.js": "f23dd54feebc92bf97a5baa043658ab0dfea8c3f"
+      },
+      "widths": [
+        360,
+        390,
+        640,
+        768,
+        1024,
+        1440,
+        1920
+      ],
+      "controls": [
+        "group-source-503-not-unassigned",
+        "directory-503-no-group-inference"
+      ],
+      "national": {
+        "groups": 612,
+        "members": 14686,
+        "assigned": 10227
+      },
+      "group": {
+        "id": "507",
+        "name": "THE ENSIGN GROUP",
+        "count": 347
+      },
+      "fixtures": [
+        [
+          "AK",
+          "025018",
+          "507"
+        ],
+        [
+          "AK",
+          "025036",
+          "507"
+        ],
+        [
+          "AL",
+          "015014",
+          "507"
+        ],
+        [
+          "AK",
+          "025024",
+          "430"
+        ],
+        [
+          "AK",
+          "025010",
+          null
+        ],
+        [
+          "AK",
+          "000000",
+          null
+        ]
+      ],
+      "mainState": "AK",
+      "expected": [
+        [
+          "AK",
+          "025018",
+          "POLARIS TRANSITIONAL CARE",
+          "POLARIS TRANSITIONAL CARE",
+          "2026-10-28",
+          "reported_group",
+          "93c9c581f78511e79a22255524c14f2b34a62545598a8633eea6bb6efab22322",
+          "507",
+          "THE ENSIGN GROUP",
+          "3",
+          "347",
+          "http://localhost:8120/FacilitySignal/product/#organizations?id=507"
+        ],
+        [
+          "AK",
+          "025036",
+          "Polaris Extended Care",
+          "Polaris Extended Care",
+          "2026-10-28",
+          "reported_group",
+          "93c9c581f78511e79a22255524c14f2b34a62545598a8633eea6bb6efab22322",
+          "507",
+          "THE ENSIGN GROUP",
+          "3",
+          "347",
+          "http://localhost:8120/FacilitySignal/product/#organizations?id=507"
+        ],
+        [
+          "AL",
+          "015014",
+          "THE HEALTHCARE CENTER OF EASTVIEW",
+          "THE HEALTHCARE CENTER OF EASTVIEW",
+          "2026-10-28",
+          "reported_group",
+          "93c9c581f78511e79a22255524c14f2b34a62545598a8633eea6bb6efab22322",
+          "507",
+          "THE ENSIGN GROUP",
+          "3",
+          "347",
+          "http://localhost:8120/FacilitySignal/product/#organizations?id=507"
+        ],
+        [
+          "AK",
+          "025024",
+          "PROVIDENCE SEWARD MOUNTAIN HAVEN",
+          "PROVIDENCE SEWARD MOUNTAIN HAVEN",
+          "2026-10-28",
+          "reported_group",
+          "93c9c581f78511e79a22255524c14f2b34a62545598a8633eea6bb6efab22322",
+          "430",
+          "PROVIDENCE HEALTH & SERVICES",
+          "1",
+          "8",
+          "http://localhost:8120/FacilitySignal/product/#organizations?id=430"
+        ],
+        [
+          "AK",
+          "025010",
+          "KETCHIKAN MED CTR NEW HORIZONS TRANSITIONAL CARE",
+          "KETCHIKAN MED CTR NEW HORIZONS TRANSITIONAL CARE",
+          "2026-10-28",
+          "no_group_reported",
+          "93c9c581f78511e79a22255524c14f2b34a62545598a8633eea6bb6efab22322",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "AK",
+          "000000",
+          "Fixture unmatched public source key",
+          "",
+          "2026-10-28",
+          "no_exact_directory_match",
+          "93c9c581f78511e79a22255524c14f2b34a62545598a8633eea6bb6efab22322",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ]
+    }
+  },
   "portfolio_public_evidence_integrated_journey_20261221": {
     "status": "integrated public original-source customer journey passed at seven widths; not authorized, restored, merged or deployed",
     "checked_utc": "2026-12-21T14:54:10.472Z",
