@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 21 · Integrated public research journeys, isolated candidate
+
+[Same-candidate browser acceptance](../research/public-evidence-candidate-integration-20261221.md) fixed return to the originating exact nursing comparison and retested finance and property evidence in the same browser session across eight widths. Pages bytes and guard are unchanged; not restored-qualified or published.
+
 ## December 21 · Reported nursing correction dates, isolated candidate
 
 [Nursing correction evidence](../research/nursing-brief-reported-corrections-20261221.md) adds separately qualified health and fire correction counts and dates with exact chronology links in provider briefs. The public report passed focused screens and exports; no restored qualification or promotion.

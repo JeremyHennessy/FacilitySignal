@@ -1,4 +1,35 @@
 {
+  "public_evidence_candidate_integration_20261221": {
+    "checked_utc": "2026-12-21T22:21:44.651Z",
+    "status": "isolated_candidate_only",
+    "base_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "branch_base": "276f3dead4deec4bf8f82219dbbc607259930d62",
+    "report": "research/public-evidence-candidate-integration-20261221.md",
+    "qa": "scripts/check_public_evidence_candidate_integration_20261221.cjs",
+    "widths": [
+      360,
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "assets": {
+      "js": "66829c9c2007fcfca4d76e62a3f330686a3a5fd1",
+      "html": "89b105825234473c661979c482ab14cca9585984",
+      "stamp": "02eab7f64487c7a0",
+      "baseStamp": "2e822b5c66a94599",
+      "hosted": {
+        "product/client.css": "e116a92009dc94850d6b8097d2fea79bd2de444e",
+        "product/index.html": "32dde5b4caa672266cdfb9025416a8b6a8f99535",
+        "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+        "product/product.js": "f23dd54feebc92bf97a5baa043658ab0dfea8c3f"
+      }
+    },
+    "production_unchanged": true
+  },
   "nursing_brief_reported_corrections_20261221": {
     "checked_utc": "2026-12-21T21:53:28.396Z",
     "status": "isolated_candidate_only",

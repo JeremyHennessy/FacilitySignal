@@ -7506,7 +7506,7 @@ function nursingExpenseBriefRows(r,reports,data){
   })
  })
 }
-function nursingBriefRows(r,reg,affiliation,reports,cycle,financial,includePrivateFinancial=true){
+function nursingBriefRows(r,reg,affiliation,reports,cycle,financial,includePrivateFinancial=true,correctionReturn=""){
  need(r.source==="nursing"&&r.release===sourcePins.nursing[1],"Unqualified nursing brief identity");
  const rows=[],put=(section,metric,value,unit,state,period,source,sha,association,reference,href)=>rows.push({section,metric,value,unit,state,period,source,sha,association,reference,href});
  const dossier=nursingBriefHref(r,"facility"),[,,,_directory,dataset,unit]=sourcePins.nursing,value=cap(r);
@@ -7527,7 +7527,7 @@ function nursingBriefRows(r,reg,affiliation,reports,cycle,financial,includePriva
   const dates=rows?.map(row=>row[index]).filter(fiscalDate)??[];
   const latest=dates.reduce((best,date)=>!best||date>best?date:best,null);
   const evidence=nursingRegulatoryLinks[association]+"; reported correction date only. Not verified remediation, inspection date, enforcement closure or present-day compliance.";
-  const opts={regulatory_source:family,regulatory_focus:1,nursing_chronology:1,nc_axis:nursingDateAxisKey(axis),return:nursingBriefHref(r,"facility-brief")};
+  const opts={regulatory_source:family,regulatory_focus:1,nursing_chronology:1,nc_axis:nursingDateAxisKey(axis),return:correctionReturn||nursingBriefHref(r,"facility-brief")};
   const routeFor=(date)=>nursingBriefHref(r,"facility",{...opts,nc_from:date||"",nc_to:date||""});
   const countState=rows===null?"source_unavailable":!rows.length?"no_retained_rows":dates.length?"retained":"reported_zero";
   const dateState=rows===null?"source_unavailable":!rows.length?"no_retained_rows":latest?"reported":"date_not_reported";
@@ -8474,7 +8474,7 @@ async function portfolioNursingBrief(p,details,signal,epoch,mixed=false,shared=f
   try{const c=aff.value,k=evidenceKey(r);need(c?.membership.has(k),"Exact affiliation unavailable");const id=c.membership.get(k);affiliation=id===null?null:c.groups.get(id);need(affiliation!==undefined,"Reported group unavailable")}catch(e){affiliation=undefined}
   try{if(history.status==="fulfilled")reports=reportRows(history.value,r)}catch(e){reports=undefined}
   if(cycles.status==="fulfilled"&&cycles.value.has(evidenceKey(r)))cycle=cycles.value.get(evidenceKey(r));
-  sections.push({x,rows:[...nursingBriefRows(r,reg,affiliation,reports,cycle,financial?.value,!shared||snfPublic()),...nursingExpenseBriefRows(r,reports,statement?.value)]});
+  sections.push({x,rows:[...nursingBriefRows(r,reg,affiliation,reports,cycle,financial?.value,!shared||snfPublic(),href.length<1000?href:""),...nursingExpenseBriefRows(r,reports,statement?.value)]});
  }
  if(epoch!==serial||signal.aborted)return;loading.remove();
  const [header]=nursingBriefExportRows(null,[],location.href);
