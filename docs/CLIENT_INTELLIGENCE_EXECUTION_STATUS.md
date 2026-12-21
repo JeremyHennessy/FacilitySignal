@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-21 · Review candidate only: annual city building resource evidence in hospital briefs
+
+[Exact city benchmark values](../research/hospital-brief-building-benchmark-values-20261221.md) passed isolated Chrome checks at eight widths. Customers can see reported water use, site energy intensity, floor area and emissions by filing year, download them and open the retained city row. Missing values stay unreported, and address evidence does not establish shared reporting scope or hospital occupancy. Production is unchanged.
+
 ## 2026-12-21 · Review candidate only: hospital to city evidence and back
 
 [Exact hospital return from NYC building evidence](../research/hospital-brief-city-property-return-20261221.md) passed isolated Chrome checks in eight viewport sizes. The return is restricted to the city record’s existing, exact published address candidate. Production is unchanged and the existing release guard remains in force.

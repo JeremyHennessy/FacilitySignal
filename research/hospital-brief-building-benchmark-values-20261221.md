@@ -1,0 +1,11 @@
+# Hospital evidence brief: exact NYC annual building benchmark values
+
+December 21 UTC · Review candidate only. Exact base `365447f136d3c84f156944cd00766378a0940609`; product JavaScript `d3ff83050314c01d939453d64458a31734bc83d4`, HTML `6d3dd34de7c890602d1207d275186bd7345ef316`, script stamp `3ce110eabcd84469`. No source files, archive rights, Azure, protected release or main changed.
+
+**Customer capability.** Where a New York hospital’s already-published city address candidate has a unique independent city building and tax-lot check, the evidence brief and its CSV can now show exact retained FS-190 annual property values, not just the number of rows. The five admitted fields are self-reported floor area, site energy intensity, water use, direct emissions and net emissions. Each opens a single row in the exact admitted city edition. Missing or unparseable values stay unavailable, zero remains a reported zero, and ambiguous row identities are not promoted. No occupancy, equipment responsibility, current compliance, efficiency trend or water quality is inferred. Metered coverage and floor area may differ between reports.
+
+**Primary retained evidence.** NYC Department of Buildings dataset `5zyy-y8am`, edition dated 2026-11-18, exact public pack `02a8d34a68d6fda12e92fd944c34364440a45d00046897bb6b7f402742427c5b`. At hospital NY CMS 330019 and city pair 3182231/3067720004, 2024/2025 reported floor area is 124,630/88,388 sq ft, water use 8,194.3/7,112.4 kgal, site energy intensity 155.5/217.6 kBtu/sq ft, and net emissions not reported both years. These are separate filings, not a matched-footprint comparison.
+
+**Verified.** Prior branch showed row counts but lacked the values. In isolated Chrome, 360/390/768/1024/1440/1920/2560/3440 px each displayed all ten rows, matched original values/row IDs and withheld absent values, with no page errors or page-level overflow. 390 and 1440 px verified CSV field/link parity, removal of the browser query, exact row and edition, reload, app return and browser Back/Forward. The test read actual hosted assets separately; candidate is not on production, full seven-width release acceptance is not claimed. Gate remains at the same guarded main and restored-runtime permit requirement.
+
+[Replay](../scripts/check_hospital_brief_building_benchmark_values_20261221.cjs)
