@@ -1,4 +1,70 @@
 {
+  "portfolio_comparison_selection_recovery_20261221": {
+    "status": "confirmed navigation defect repaired and independently browser-qualified on isolated candidate; not restored, merged or deployed",
+    "checked_utc": "2026-12-21T13:24:16.240Z",
+    "runtime_commit": "d052e116aea3414f78525d76e1acb1dc55a51740",
+    "base_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "before_runtime": "4c7b0335d9d2158a8e1dfcc31e566f29eb928360",
+    "workflow": "Portfolio compare → Back or explicit return → same exact visible picks; no chosen identities in portfolio URL, CSV or server storage",
+    "QA": {
+      "runtime": "d052e116aea3414f78525d76e1acb1dc55a51740",
+      "liveAssets": {
+        "product/client.css": "e116a92009dc94850d6b8097d2fea79bd2de444e",
+        "product/index.html": "32dde5b4caa672266cdfb9025416a8b6a8f99535",
+        "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+        "product/product.js": "f23dd54feebc92bf97a5baa043658ab0dfea8c3f"
+      },
+      "widths": [
+        360,
+        390,
+        640,
+        768,
+        1024,
+        1440,
+        1920
+      ],
+      "controls": [
+        "four-cap-scope-removal-new-tab",
+        "malformed-duplicate-hidden-stale-ignored",
+        "storage-denied-keeps-manual-comparison"
+      ],
+      "fixtures": [
+        [
+          "TX",
+          "670102"
+        ],
+        [
+          "TX",
+          "670321"
+        ],
+        [
+          "TX",
+          "450152"
+        ],
+        [
+          "TX",
+          "451323"
+        ],
+        [
+          "TX",
+          "454101"
+        ],
+        [
+          "TX",
+          "670135"
+        ],
+        [
+          "OK",
+          "370014"
+        ],
+        [
+          "OK",
+          "371326"
+        ]
+      ]
+    },
+    "report": "research/portfolio-comparison-selection-recovery-20261221.md"
+  },
   "saved_portfolio_survey_date_window_20261221": {
     "status": "isolated seven-width browser candidate; not restored, merged or deployed",
     "checked_utc": "2026-12-21T12:53:52.882Z",
