@@ -1,4 +1,11 @@
 {
+  "public_fiscal_hospital_quality_context_20261221": {
+    "status": "isolated scoped product candidate; not admitted or deployed",
+    "executable": "604c702aefe00d0311bdb5f1b93647d2c6bec1b2",
+    "receipt": "research/public-fiscal-hospital-quality-context-20261221.json",
+    "scope": "On-demand already-admitted CMS hospital quality source rows, exact state/CCN, separate observed quality edition and fiscal dates; all 37 admitted original fields in a scoped export.",
+    "next": "Reconcile with the active release queue and qualify the exact candidate with restored/legacy and guarded live acceptance. No production claim."
+  },
   "public_fiscal_observation_browser_20261221": {
     "executable": "d5c76203757ba0a406a2e59ce31c518e2cfec943",
     "status": "targeted Chrome acceptance; not deployed",
