@@ -1303,6 +1303,27 @@ function publicFiscalShareButton(picked,source){
  },"secondary");
  btn.disabled=true;return btn;
 }
+async function publicFiscalOrganizationPanel(items,signal,epoch){
+ const heading=node("h3",null,"Reported nursing affiliations");
+ const status=node("p","small","Checking the published CMS nursing affiliation edition…");status.setAttribute("role","status");
+ const sec=add(node("section","panel"),heading,status);sec.id="public-fiscal-organizations";sec.dataset.ready="loading";app.append(sec);
+ try{
+  const {groups,membership}=await chains(signal);
+  if(epoch!==serial||signal.aborted)return;
+  const rows=items.map(({provider:r,report:x})=>{
+   const id=membership.get(evidenceKey(r)),group=groups.get(id);
+   if(!group)return [providerLink(r),r.state+" "+r.ccn,x.report_key,id===null?"No group reported in this edition":"Affiliation unavailable","No organization link"];
+   const target=route("organizations",{id:group.id,state:r.state,regulatory:"1",orgdates:"1",od_axis:"health_citations:survey_date",od_from:x.period_begin,od_to:x.period_end});
+   const a=link("Open same-date member chronology",target);a.setAttribute("aria-label","Open same-date member chronology for "+r.name+" ("+r.state+" "+r.ccn+")");
+   return [providerLink(r),r.state+" "+r.ccn,x.report_key,group.name+" · CMS group "+group.id,a];
+  });
+  const scope=node("p","small","The CMS affiliation edition is "+sourcePins.nursing[1]+", separate from the fiscal dates above. A link opens the reported group’s members in this jurisdiction and filters retained health citation survey dates to the report dates. It does not establish affiliation during that fiscal period, ownership, or an expense connection.");
+  sec.replaceChildren(heading,scope,namedTable("public-fiscal-organization-members","Reported CMS affiliation by provider",["Provider","Published identifier","Report key","Reported group","Regulatory follow-up"],rows));sec.dataset.ready="true";
+ }catch(e){
+  if(epoch!==serial||signal.aborted)return;
+  sec.dataset.ready="unavailable";status.textContent="The published affiliation edition could not be verified. No organization links are shown. The fiscal report is still available.";
+ }
+}
 async function publicFiscalEvidence(signal,epoch,routeHash){
  need(snfPublic(),"Public fiscal comparison is only available in the published product");
  const q=new URLSearchParams(routeHash.slice(routeHash.indexOf("?")+1)),selection=publicFiscalSelection(q),source=selection.source;
@@ -1324,9 +1345,11 @@ async function publicFiscalEvidence(signal,epoch,routeHash){
    add(controls(),button("Export exact comparison reports CSV",()=>csv("facilitysignal-"+pin.form+"-public-fiscal-reports.csv",historicalExportRows(source,items)),"secondary"),
     link("Compare the first report with other peers",publicFiscalPeerLink(items[0].provider,items[0].report),"button secondary"))),
   panel("Share this comparison",holder,add(controls(),share),feedback));
+ const followUp=source==="nursing"?publicFiscalOrganizationPanel(items,signal,epoch):Promise.resolve();
  if(source==="hospital")await addHospitalAmountPanel(app,items,signal,epoch);
  else await addNursingStatement(app,items,signal,epoch);
  if(epoch===serial&&!signal.aborted)await publicFiscalRegulatoryPanel(items,source,signal,epoch,routeHash);
+ await followUp;
 }
 
 
