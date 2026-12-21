@@ -1,4 +1,29 @@
 {
+  "exact_retained_survey_identifier_search_20261221": {
+    "verified_utc": "2026-12-21T07:52:56.699Z",
+    "candidate_runtime": "b1b9925cc31d074cae754a8cc880b1366c99355a",
+    "base": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "source_manifest_sha256": "4f056c74aee5d710400dda02cff06c3350f48fa571c883431c9249439d09afe5",
+    "matched_families": 6,
+    "browser_journeys": 7,
+    "exact_source_paths": 2,
+    "legacy_fixture_source_paths": 33,
+    "controls": [
+      "target503",
+      "partial",
+      "duplicate",
+      "mixed-detail",
+      "date-excluded",
+      "legacy-missing-shard",
+      "legacy-complete-33-assets"
+    ],
+    "harness": "scripts/verify_exact_retained_survey_identifier_20261221.cjs",
+    "receipt": "research/exact-retained-survey-identifier-browser-receipt-20261221.json",
+    "evidence": "research/exact-retained-survey-identifier-search-20261221.md",
+    "source_admission": false,
+    "deployed": false,
+    "scope": "Existing pinned public source only; exact mode in separate review branch; broad acceptance unchanged."
+  },
   "retained_public_survey_live_failure_location_20261221": {
     "observed_utc": "2026-12-21T07:24:40.469Z",
     "protected_main": "eeffe3b846d93abdf499d26bb8611025989f4524",

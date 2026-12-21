@@ -1,0 +1,166 @@
+{
+  "runtime": "b1b9925cc31d074cae754a8cc880b1366c99355a",
+  "pins": {
+    "product/index.html": "6d466a25b3d923bfaeed0e5e5349c2edb7f61d59",
+    "product/product.js": "7c437ec3311484bedecb7bdb1dfdc67b7354815d",
+    "product/client.css": "ff33e9ef7ff978d8e445a7191137f0c66f81f95d",
+    "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0"
+  },
+  "sha256": {
+    "product/index.html": "ade9e4a9a37a17c008d28e517584dbf26244209592b2666c15f0fca4632357bb",
+    "product/product.js": "8fbc0e72fa9e50327055a56fbb87edd4a26b26b9599ae532448b4773c6a0111c",
+    "product/client.css": "8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844",
+    "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512"
+  },
+  "liveAssets": {
+    "product/index.html": "32dde5b4caa672266cdfb9025416a8b6a8f99535",
+    "product/product.js": "f23dd54feebc92bf97a5baa043658ab0dfea8c3f",
+    "product/client.css": "e116a92009dc94850d6b8097d2fea79bd2de444e",
+    "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0"
+  },
+  "manifest": "4f056c74aee5d710400dda02cff06c3350f48fa571c883431c9249439d09afe5",
+  "journeys": [
+    {
+      "width": 390,
+      "family": "FS-027",
+      "id": "191856",
+      "event": "34245B-H1",
+      "day": "2026-08-26",
+      "ordinal": [
+        279,
+        280,
+        281
+      ],
+      "shard": "web/cms-qcor-extension/shards/FS-027-30.json",
+      "pin": "b11910087538c3c7b46e8d71115fb731800839841661841507167076d6ca2691",
+      "paths": [
+        "web/cms-qcor-extension/manifest.json",
+        "web/cms-qcor-extension/shards/FS-027-30.json"
+      ]
+    },
+    {
+      "width": 768,
+      "family": "FS-024",
+      "id": "019801",
+      "event": "BHEW11",
+      "day": "2013-05-01",
+      "ordinal": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "shard": "web/cms-qcor-extension/shards/FS-024-19.json",
+      "pin": "0c2ed7fa4a956fc6bcdeeef6a96ae1659f28b91295957b6409e528edfe74328c",
+      "paths": [
+        "web/cms-qcor-extension/manifest.json",
+        "web/cms-qcor-extension/shards/FS-024-19.json"
+      ]
+    },
+    {
+      "width": 1024,
+      "family": "FS-026",
+      "id": "013401",
+      "event": "GS0K11",
+      "day": "2023-03-01",
+      "ordinal": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "shard": "web/cms-qcor-extension/shards/FS-026-09.json",
+      "pin": "36d40f49b955d763c406d054d6fbe4c396a253ac61fc2f89d6a7412be378b066",
+      "paths": [
+        "web/cms-qcor-extension/manifest.json",
+        "web/cms-qcor-extension/shards/FS-026-09.json"
+      ]
+    },
+    {
+      "width": 1440,
+      "family": "FS-028",
+      "id": "05X0010073",
+      "event": "341FC4-H1",
+      "day": "2026-02-03",
+      "ordinal": [
+        100,
+        101,
+        102,
+        103
+      ],
+      "shard": "web/cms-qcor-extension/shards/FS-028-24.json",
+      "pin": "433a13e662ccb20d7fd0240be5f303e87240849f769a7870d50b1f4b8aa71e84",
+      "paths": [
+        "web/cms-qcor-extension/manifest.json",
+        "web/cms-qcor-extension/shards/FS-028-24.json"
+      ]
+    },
+    {
+      "width": 1920,
+      "family": "FS-029",
+      "id": "16L008",
+      "event": "31CC84-H1",
+      "day": "2026-08-13",
+      "ordinal": [
+        791,
+        792,
+        793
+      ],
+      "shard": "web/cms-qcor-extension/shards/FS-029-11.json",
+      "pin": "d36a89acd762f49cc2f774ab1bdd0171f9e9426a44a7b7986795c16024aec06b",
+      "paths": [
+        "web/cms-qcor-extension/manifest.json",
+        "web/cms-qcor-extension/shards/FS-029-11.json"
+      ]
+    },
+    {
+      "width": 2560,
+      "family": "FS-030",
+      "id": "234509",
+      "event": "4EQS-H2",
+      "day": "2026-03-23",
+      "ordinal": [
+        352,
+        353
+      ],
+      "shard": "web/cms-qcor-extension/shards/FS-030-23.json",
+      "pin": "12731c8a5c6e1aedf441378e331d494a0052b4ec4b8cc616e55d2e25dce66449",
+      "paths": [
+        "web/cms-qcor-extension/manifest.json",
+        "web/cms-qcor-extension/shards/FS-030-23.json"
+      ]
+    },
+    {
+      "width": 3440,
+      "family": "FS-027",
+      "id": "191856",
+      "event": "34245B-H1",
+      "day": "2026-08-26",
+      "ordinal": [
+        279,
+        280,
+        281
+      ],
+      "shard": "web/cms-qcor-extension/shards/FS-027-30.json",
+      "pin": "b11910087538c3c7b46e8d71115fb731800839841661841507167076d6ca2691",
+      "paths": [
+        "web/cms-qcor-extension/manifest.json",
+        "web/cms-qcor-extension/shards/FS-027-30.json"
+      ]
+    }
+  ],
+  "controls": [
+    "target503",
+    "partial",
+    "duplicate",
+    "mixed-detail",
+    "date-excluded",
+    "legacy-missing-shard",
+    "legacy-complete-33-assets"
+  ],
+  "verified_utc": "2026-12-21T07:52:56.699Z",
+  "status": "isolated browser verified; not deployed"
+}
