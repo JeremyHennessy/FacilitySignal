@@ -1,4 +1,56 @@
 {
+  "portfolio_historical_report_discovery_20261221": {
+    "state": "isolated_rendered_candidate_not_admitted_or_live",
+    "checked_utc": "2026-12-21T09:51:49.651Z",
+    "runtime_commit": "4ae4ce7908ae7867e21312ee2a9386ea181f0139",
+    "asset_blobs": {
+      "product/client.css": "0d85e4ec199f749c4808d227f067e6e3fa14d74e",
+      "product/index.html": "161690c442f6ea790d6810d540f2e4d09796aeb1",
+      "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+      "product/product.js": "f5b3afa6e3c50b2f8daa4f440e3336f8f7436b35"
+    },
+    "live_asset_blobs": {
+      "product/client.css": "e116a92009dc94850d6b8097d2fea79bd2de444e",
+      "product/index.html": "32dde5b4caa672266cdfb9025416a8b6a8f99535",
+      "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+      "product/product.js": "f23dd54feebc92bf97a5baa043658ab0dfea8c3f"
+    },
+    "evidence": "research/portfolio-historical-report-discovery-20261221.md",
+    "reproduction": "research/verify-portfolio-historical-report-discovery-20261221.cjs",
+    "scope": "Browser-local saved hospital and nursing providers, exact existing admitted FY2024 CMS historical report cohorts and export; no additional records, fields, rights, storage or Azure changes",
+    "browser_widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "verified_reports": [
+      [
+        "hospital",
+        "031309",
+        "798909",
+        "2023-10-01",
+        "2024-09-30"
+      ],
+      [
+        "nursing",
+        "035070",
+        "1421179",
+        "2024-01-01",
+        "2024-12-31"
+      ]
+    ],
+    "negative_controls": [
+      "actually published provider absent from historical cohort",
+      "nonapplicable saved dialysis provider",
+      "hospital report source outage leaves verified nursing report and CSV",
+      "portable CSV excludes local return and UTM"
+    ],
+    "remaining": "No restored/prepared/guarded release or actual live acceptance for this slice; exact-main and #771 protected gate remain unchanged."
+  },
   "public_fiscal_brief_portable_measure_20261221": {
     "status": "SCOPED_BROWSER_VERIFIED_NOT_DEPLOYED",
     "verified_utc": "2026-12-21T09:26:25.699Z",
