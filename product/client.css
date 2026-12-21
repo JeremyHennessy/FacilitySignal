@@ -251,3 +251,15 @@ main:has(>#portfolio-list){grid-template-columns:minmax(0,1fr)}
  #portfolio-backup-preview th,#portfolio-backup-preview td{white-space:normal;overflow-wrap:anywhere;padding:8px 5px;font-size:.78rem}
  #portfolio-backup-preview th:first-child{width:36%}
 }
+
+/* The portfolio review queue is a reading list, not another wide matrix. */
+main:has(>#portfolio-coverage-review){grid-template-columns:minmax(0,1fr)}
+#portfolio-coverage-review{min-width:0}
+#portfolio-coverage-review .filterbar{grid-template-columns:minmax(0,22rem) auto;justify-content:start}
+#portfolio-coverage-review .filterbar select{width:100%;min-width:0}
+.portfolio-gap-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:12px;list-style:none;margin:0;padding:0}
+.portfolio-gap-list>li{display:grid;align-content:start;justify-items:start;gap:6px;border:1px solid var(--line);border-radius:8px;padding:13px;min-width:0;overflow-wrap:anywhere}
+.portfolio-gap-list>li p{margin:0}
+.portfolio-gap-list>li small{display:block;margin-top:3px}
+.portfolio-gap-list>li ul{padding-left:19px;margin:4px 0}
+@media(max-width:650px){#portfolio-coverage-review .filterbar{grid-template-columns:minmax(0,1fr)}}

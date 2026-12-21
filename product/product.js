@@ -7935,9 +7935,46 @@ async function appendPortfolioAffiliations(rows,params,signal,epoch){
    node("p","small","Saved counts count exact provider records in the selected scope. Publisher totals count that group in the pinned national edition. Missing evidence is not a statement of independent ownership."));
  sec.dataset.ready="true";
 }
+const portfolioCoverageLanes={
+ all:"All saved records",followup:"Follow-up: unavailable or unmatched",
+ unavailable:"Source unavailable",unmatched:"No exact source match",incomplete:"Historical evidence incomplete",
+ verified:"Historical groups matched",other:"Other provider category"
+};
+function portfolioCoverageRow(x){
+ const nurs=x.saved.source==="nursing",marks=nurs?[x.health,x.fire,x.cycle]:[];
+ const lane=x.resolution==="Source unavailable"?"unavailable":!x.record?"unmatched":!nurs?"other":
+  marks.some(a=>a.status==="Source unavailable")?"unavailable":marks.some(a=>a.value===null)?"incomplete":"verified";
+ return {x,lane};
+}
+function appendPortfolioCoverage(rows,scope){
+ const selected=scope.review||"followup", id="portfolio-coverage-review";
+ const section=panel("Review gaps in portfolio evidence",node("p","small","Follow up on unavailable sources, provider identifiers that no longer match, or missing historical nursing evidence. This is not an inspection risk ranking or current compliance status."));
+ section.id=id;
+ const tagged=rows.map(portfolioCoverageRow),requires=x=>["unavailable","unmatched","incomplete"].includes(x.lane);
+ if(!Object.hasOwn(portfolioCoverageLanes,selected)){
+  section.append(node("p","notice","Unknown evidence filter. No records were selected."),link("Reset review filter",route("portfolio-evidence",{...scope,review:"followup"}),"button secondary"));app.append(section);return;
+ }
+ const form=add(node("form","filterbar"),field("Evidence review filter","review",selected,Object.entries(portfolioCoverageLanes)),node("button",null,"Apply review filter"));
+ form.addEventListener("submit",e=>{e.preventDefault();set("portfolio-evidence",{...scope,review:form.elements.namedItem("review").value})});
+ const result=tagged.filter(r=>selected==="all"||selected==="followup"&&requires(r)||r.lane===selected);
+ section.append(form,node("p","notice",n(result.length)+" shown · "+n(tagged.filter(requires).length)+" of "+n(tagged.length)+" saved records need evidence follow-up."));
+ if(!result.length){section.append(node("p","small","No saved records in this review filter. This is not a statement of compliance."));app.append(section);return}
+ const ul=node("ul","portfolio-gap-list");
+ const reason={unavailable:"Retry the unavailable source before interpreting this record.",unmatched:"Check the saved identifier against the published directory.",incomplete:"Check the named historical source; no count was inferred.",verified:"Review the matched historical records, not current status.",other:"Use this category’s dossier; these nursing checks do not apply."};
+ for(const r of result){
+  const {x,lane}=r,{saved:s,record}=x;
+  const target=record?route("facility",{source:record.source,state:record.state,ccn:record.ccn,regulatory_focus:record.source==="nursing"?"1":undefined,return:location.hash}):route("directory",{source:s.source,state:s.state,q:s.ccn});
+  const evidence=(label,d)=>node("li",null,label+": "+(d.value===null?d.status:n(d.value)+" reported")+" ("+d.release+")");
+  const detail=add(node("li"),add(node("div"),node("strong",null,record?.name||s.name),node("small",null,s.state+" · "+s.ccn+" · "+sourceLabel(s.source))),node("p",null,portfolioCoverageLanes[lane]+". "+reason[lane]));
+  if(s.source==="nursing"&&record)detail.append(add(node("ul"),evidence("Health citation rows",x.health),evidence("Fire citation rows",x.fire),evidence("Cycle 1 fire deficiencies",x.cycle)));
+  detail.append(link(record?"Open "+(record.source==="nursing"?"regulatory ":"")+"dossier":"Find published identifier",target,"button secondary compact"));ul.append(detail);
+ }
+ const header=["source","reported_jurisdiction","public_identifier","provider_name","saved_directory_edition","current_directory_edition","directory_resolution","review_lane","next_step","health_rows","health_status","health_edition","fire_rows","fire_status","fire_edition","cycle_fire_deficiencies","cycle_status","cycle_edition"];
+ section.append(button("Export this evidence review (CSV)",()=>csv("facilitysignal-portfolio-evidence-review.csv",[header,...result.map(({x,lane})=>[x.saved.source,x.saved.state,x.saved.ccn,x.record?.name||x.saved.name,x.saved.release,sourcePins[x.saved.source][1],x.resolution,lane,reason[lane],x.health.value,x.health.status,x.health.release,x.fire.value,x.fire.status,x.fire.release,x.cycle.value,x.cycle.status,x.cycle.release])]),"secondary"),ul);app.append(section);
+}
 async function portfolioEvidence(p,signal,epoch){
  need(!p.source||keys.includes(p.source),"Invalid portfolio category");need(!p.state||baseline.manifest.jurisdictions.includes(p.state),"Invalid portfolio jurisdiction");
- const origin=portfolioOrigin(p),fiscal=p.fiscal==="1",affiliations=p.affiliations==="1",reportParams={source:p.source,state:p.state,portfolio_source:origin.source,portfolio_state:origin.state,fiscal:fiscal?"1":undefined,affiliations:affiliations?"1":undefined},scope={...reportParams,fiscal:"1"},list=saved().filter(r=>(!p.source||r.source===p.source)&&(!p.state||r.state===p.state));
+ const origin=portfolioOrigin(p),fiscal=p.fiscal==="1",affiliations=p.affiliations==="1",reportParams={source:p.source,state:p.state,review:p.review,portfolio_source:origin.source,portfolio_state:origin.state,fiscal:fiscal?"1":undefined,affiliations:affiliations?"1":undefined},scope={...reportParams,fiscal:"1"},list=saved().filter(r=>(!p.source||r.source===p.source)&&(!p.state||r.state===p.state));
  app.append(pagehead("Portfolio / source evidence","Portfolio evidence report","Investigate exact saved source records, reported capacity and dated citation coverage. Missing or unavailable evidence is not zero or a risk conclusion."));
  const form=add(node("form","filterbar"),field("Provider category","source",p.source||"",srcOpts()),field("Reported jurisdiction","state",p.state||"",stateOpts()),node("button",null,"Apply scope"));
  form.addEventListener("submit",e=>{e.preventDefault();set("portfolio-evidence",{...reportParams,...Object.fromEntries(new FormData(form))})});
@@ -7966,6 +8003,7 @@ async function portfolioEvidence(p,signal,epoch){
  const values=rows.map(x=>[x.saved.source,x.saved.ccn,x.saved.state,x.saved.name,x.saved.release,sourcePins[x.saved.source][1],x.resolution,x.record?.name||"",x.capacity,x.unit,x.capacityStatus,x.health.value,x.health.status,x.health.release,x.fire.value,x.fire.status,x.fire.release,x.cycle.value,x.cycle.status,x.cycle.release,x.cycle.processing]);
  const evidenceTable=table(["Provider","Saved edition","Current resolution","Reported capacity","Health citation rows","Fire citation rows","Cycle 1 fire deficiencies"],rows.map(x=>[providerLink(x.saved),x.saved.release,x.resolution,x.capacity===null?x.capacityStatus:n(x.capacity)+" "+x.unit,citationDisplay(x.health),citationDisplay(x.fire),x.cycle.value===null?x.cycle.status:cycleDisplay(x.cycle.value)]));evidenceTable.classList.add("portfolio-evidence-records");
  app.append(panel("Exact record evidence",add(controls(),button("Export portfolio evidence",()=>csv("facilitysignal-portfolio-evidence.csv",[headers,...values]))),evidenceTable,node("p","small","CSV includes saved and published names, releases, resolution and missingness. No private data or inferred property identities.")))
+ appendPortfolioCoverage(rows,reportParams);
  if(nursing.length)await appendPortfolioEnforcement(nursing,p,signal,epoch);
 }
 // Scoped comparison for arbitrary saved nursing records, not an ownership or group match.
