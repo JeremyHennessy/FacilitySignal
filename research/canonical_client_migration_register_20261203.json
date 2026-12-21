@@ -1,4 +1,33 @@
 {
+  "composed_public_facility_diligence_20261221": {
+    "executable": "00cbf2c47567813a48ca50713b098aba2e238468",
+    "status": "scoped Chrome verified only; not deployed",
+    "paths": [
+      "research/composed-public-facility-diligence-20261221.md",
+      "research/composed-public-facility-diligence-20261221.json"
+    ],
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "journeys": {
+      "organization": 21,
+      "fiscal": 14,
+      "exact_qcor": 42,
+      "focused_regression": 21,
+      "cross_family_same_tab": [
+        390,
+        1440
+      ]
+    },
+    "served": "316ab1db12b862553b6cd546ab78215c145f8eff",
+    "restored_gate": 50148797391
+  },
   "public_qcor_observation_links_20261221": {
     "candidate": "48e4df7c86dbd6b7d67321d00e1a9d4d82c07bea",
     "parent_bundle": "bf24d2db33e7b14efe2d5658ee8ef7d4a2a3ef41",

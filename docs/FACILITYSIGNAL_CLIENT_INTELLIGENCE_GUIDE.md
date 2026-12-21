@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-21 · Combined public facility diligence candidate
+
+The isolated public-only executable `00cbf2c47567813a48ca50713b098aba2e238468` combines exact six-family survey observations, public quality, organization chronology and fiscal reports on one product tree, with 98 scoped browser journeys across seven widths and cross-family history tested at mobile and desktop sizes. [Evidence and next gate](../research/composed-public-facility-diligence-20261221.md). Main and the protected #771 restored gate are untouched; actual production remains `316ab1db12b862553b6cd546ab78215c145f8eff`, not fully accepted for that revision. Reconcile the independent shared-router change in #783 before any combined promotion.
+
 ## December 21 — Exact individual observation links in the six public QCOR survey browsers
 
 [Isolated executable evidence](../research/public-qcor-exact-observations-20261221.md) pins `48e4df7c86dbd6b7d67321d00e1a9d4d82c07bea`, continuing the combined public candidate. All six source families and seven widths passed; the 23 sampled retained rows export unchanged original fields with exact per-observation links in a separate CSV. Original cohort and group CSV schemas are preserved. No source admission, main or production changed; #771 and the guarded release remain separate.
