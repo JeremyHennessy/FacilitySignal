@@ -1155,7 +1155,7 @@ async function historicalReport(p,signal,epoch,routeHash){
  const source=p.source,pin=historicalPins[source];need(Object.hasOwn(historicalPins,source)&&baseline.manifest.jurisdictions.includes(p.state)&&/^[A-Z0-9]{6}$/.test(p.ccn||"")&&/^\d{1,20}$/.test(p.report||""),"Invalid exact historical report identity");
  const [reports,providers]=await Promise.all([historicalReports(source,signal),directory(source,signal)]);if(epoch!==serial)return;
  const r=providers.find(x=>x.ccn===p.ccn&&x.state===p.state);need(r,"Exact historical provider not found");const x=reportRows(reports,r).find(x=>x.report_key===p.report);need(x,"Exact historical report not found; no substitute report shown");
- const period=x.period_begin+"/"+x.period_end,back=typeof p.return==="string"&&p.return.length<1000&&/^#(?:historical-reports|fiscal-evidence|cost-evidence|compare|facility|facility-brief|organizations|commercial)(?:\?|$)/.test(p.return)?p.return:route("historical-reports",{source,state:r.state,ccn:r.ccn,period});
+ const period=x.period_begin+"/"+x.period_end,back=typeof p.return==="string"&&p.return.length<1000&&/^#(?:historical-reports|fiscal-evidence|cost-evidence|compare|facility|facility-brief|organizations|commercial|portfolio-evidence)(?:\?|$)/.test(p.return)?p.return:route("historical-reports",{source,state:r.state,ccn:r.ccn,period});
  app.append(link("Back to historical research",back),pagehead("Discover / exact historical report","Historical cost report "+x.report_key,r.name+" · "+sourceLabel(source)+" · "+r.state+" · "+r.ccn),panel("Report identity",facts([["Form",pin.form==="hospital"?"CMS-2552-10":"CMS-2540-10"],["Report key",x.report_key],["CCN",r.ccn],["Reported jurisdiction",r.state],["Fiscal period",x.period_begin+" to "+x.period_end],["Directory edition",r.release]]),provenance("CMS cost-report source",pin.official)),panel("Reported capacity measures",facts(pin.fields.map(f=>[historicalFieldLabels[f],historicalValue(x.measures[f])])),node("p","small","Historical selected FY2024 public measures only; no current capacity, occupancy, financial totals or physical property inference. Missing is not zero."),add(controls(),button("Export exact report",()=>csv("facilitysignal-historical-report.csv",historicalExportRows(source,[{provider:r,report:x}]))),link("Open provider dossier",route("facility",{source,state:r.state,ccn:r.ccn,return:location.hash}),"button secondary"),link("Find reports in the same fiscal period",route("historical-reports",{source,state:r.state,period}),"button secondary"),snfPublic()?link("Compare this report with peers",publicFiscalPeerLink(r,x),"button secondary"):null)));
  if(snfPublic())app.append(publicAccountingReportPicker(r,x));
  if(source==="nursing"&&snfFinancialActive()){let data;try{data=await snfFinancialReports(signal)}catch(e){signal.throwIfAborted()}if(epoch!==serial||signal.aborted)return;app.append(snfFinancialPanel(r,[x],data));if(snfPublic()){
@@ -7556,17 +7556,54 @@ async function appendPortfolioEnforcement(nursing,p,signal,epoch){
  sec.append(downloads,t);sec.dataset.ready="true";
 }
 
+async function portfolioFiscalReports(eligible,scope,signal,epoch){
+ const sec=panel("Historical CMS cost reports",node("p","small","Selected FY2024 public report cohort only. A missing match does not establish an absence of filings. These reports do not establish current capacity or ownership."));
+ sec.id="portfolio-fiscal-reports";sec.dataset.ready="loading";
+ const status=node("p","small","Checking the pinned report editions…");status.setAttribute("role","status");sec.append(status);app.append(sec);
+ const forms=[...new Set(eligible.filter(x=>x.record).map(x=>x.saved.source))];
+ const ready=await Promise.allSettled(forms.map(source=>historicalReports(source,signal)));
+ if(signal.aborted||epoch!==serial||!sec.isConnected)return;
+ const packs=new Map(forms.map((source,i)=>[source,ready[i].status==="fulfilled"?ready[i].value:null]));
+ const confirmed=[],cells=[],back=route("portfolio-evidence",scope);
+ for(const x of eligible){
+  const r=x.record, sv=x.saved,p=r&&packs.get(r.source);
+  let matches=[],state=!r?"Published provider not resolved":!p?"Report source unavailable":"No exact report in this cohort";
+  if(p){try{matches=reportRows(p,r)}catch(e){state="Ambiguous reporting periods; no report linked"}}
+  for(const row of matches){
+   const params={source:r.source,state:r.state,ccn:r.ccn,report:row.report_key},href=route("historical-report",params);
+   const a=link("Open report "+row.report_key,route("historical-report",{...params,return:back}));
+   a.setAttribute("aria-label","Open report "+row.report_key+" for "+r.name+" ("+r.state+" "+r.ccn+")");
+   cells.push([providerLink(r),r.state+" "+r.ccn,sourceLabel(r.source),"Verified historical report",row.period_begin+" to "+row.period_end,a]);
+   confirmed.push({r,row,href});
+  }
+  if(!matches.length)cells.push([r?providerLink(r):sv.name,sv.state+" "+sv.ccn,sourceLabel(sv.source),state,"Not established","No report link"]);
+ }
+ sec.append(namedTable("portfolio-fiscal-report-rows","Historical cost-report evidence by saved provider",["Provider","Exact identifier","Provider category","Evidence status","Fiscal dates","Exact report"],cells));
+ const action=button("Export verified historical report links",()=>{
+  const origin=location.origin+location.pathname;
+  csv("facilitysignal-portfolio-historical-reports.csv",[["provider_category","reported_jurisdiction","provider_ccn","provider_name","directory_edition","report_form","report_key","fiscal_period_begin","fiscal_period_end","report_projection_sha256","exact_historical_report_url"],...confirmed.map(({r,row,href})=>[r.source,r.state,r.ccn,r.name,r.release,historicalPins[r.source].form==="hospital"?"CMS-2552-10":"CMS-2540-10",row.report_key,row.period_begin,row.period_end,historicalPins[r.source].payload,new URL(href,origin).href])]);
+ },"secondary");
+ action.disabled=!confirmed.length;sec.append(add(controls(),action));
+ const matched=new Set(confirmed.map(({r})=>key(r))).size;
+ status.textContent=n(confirmed.length)+" verified reports for "+n(matched)+" of "+n(eligible.length)+" eligible saved providers. Other provider categories are not covered by these two forms.";
+ sec.dataset.ready="true";
+}
 async function portfolioEvidence(p,signal,epoch){
  need(!p.source||keys.includes(p.source),"Invalid portfolio category");need(!p.state||baseline.manifest.jurisdictions.includes(p.state),"Invalid portfolio jurisdiction");
- const origin=portfolioOrigin(p),list=saved().filter(r=>(!p.source||r.source===p.source)&&(!p.state||r.state===p.state));
+ const origin=portfolioOrigin(p),fiscal=p.fiscal==="1",scope={source:p.source,state:p.state,portfolio_source:origin.source,portfolio_state:origin.state,fiscal:"1"},list=saved().filter(r=>(!p.source||r.source===p.source)&&(!p.state||r.state===p.state));
  app.append(pagehead("Portfolio / source evidence","Portfolio evidence report","Investigate exact saved source records, reported capacity and dated citation coverage. Missing or unavailable evidence is not zero or a risk conclusion."));
  const form=add(node("form","filterbar"),field("Provider category","source",p.source||"",srcOpts()),field("Reported jurisdiction","state",p.state||"",stateOpts()),node("button",null,"Apply scope"));
- form.addEventListener("submit",e=>{e.preventDefault();set("portfolio-evidence",{...Object.fromEntries(new FormData(form)),portfolio_source:origin.source,portfolio_state:origin.state})});
+ form.addEventListener("submit",e=>{e.preventDefault();set("portfolio-evidence",{...Object.fromEntries(new FormData(form)),portfolio_source:origin.source,portfolio_state:origin.state,fiscal:fiscal?"1":undefined})});
  app.append(panel("Report scope",form,link("Back to saved portfolio",route("portfolio",origin),"button secondary"),node("p","small",n(list.length)+" saved source records in this scope.")));
  if(!list.length){app.append(node("p","notice","No saved records match this report scope."));return}
  const status=node("p","loading","Resolving exact source records and qualified citation groups…");app.append(status);
  const rows=await resolvePortfolioEvidence(list,signal);if(epoch!==serial)return;
  const exact=rows.filter(x=>x.record).length,unavailable=rows.filter(x=>x.resolution==="Source unavailable").length;status.replaceWith(node("p","notice",n(exact)+" of "+n(rows.length)+" exact published source records resolved; "+n(unavailable)+" source unavailable."));
+ const eligible=rows.filter(({saved:r})=>Object.hasOwn(historicalPins,r.source));
+ if(eligible.length){
+  if(fiscal)void portfolioFiscalReports(eligible,scope,signal,epoch);
+  else app.append(panel("Historical cost-report evidence",node("p","small","Find exact public FY2024 reports for saved hospitals and nursing facilities."),link("Check saved providers for historical reports",route("portfolio-evidence",scope),"button secondary")));
+ }
  const groups=new Map(),geo=new Map();for(const x of rows){if(!groups.has(x.saved.source))groups.set(x.saved.source,[]);groups.get(x.saved.source).push(x);const g=geo.get(x.saved.state)||[0,0];g[0]++;if(x.record)g[1]++;geo.set(x.saved.state,g)}
  const summary=table(["Category","Saved","Exact matches","Numeric capacity coverage","Reported capacity sum"],[...groups].map(([source,items])=>{const unit=sourcePins[source][5],known=items.filter(x=>x.capacity!==null),sum=known.reduce((a,x)=>a+x.capacity,0);return [sourceLabel(source),n(items.length),n(items.filter(x=>x.record).length),unit?n(known.length)+" of "+n(items.length):"Not applicable",unit&&known.length&&Number.isSafeInteger(sum)?n(sum)+" "+unit:unit?"Unavailable":"Not applicable"]}));summary.classList.add("portfolio-evidence-summary");
  app.append(panel("Coverage and capacity",summary,node("p","small","Each source-specific capacity unit is reported separately. These sums are not distinct buildings or verified installed equipment.")));
