@@ -1,4 +1,77 @@
 {
+  "public_portfolio_single_directory_read_20261221": {
+    "status": "isolated_candidate_verified_not_deployed",
+    "runtime_commit": "d53b7767ad2960365e59c474a162cd4402ed8e69",
+    "base_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "checked_utc": "2026-12-21T17:22:54.640Z",
+    "widths": [
+      360,
+      390,
+      640,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "controls": [
+      "fire-503-not-missing-or-zero",
+      "nursing-503-not-missing-or-zero",
+      "fresh-navigation-recovers-after-shared-503",
+      "unknown-filter-fails-closed"
+    ],
+    "fixtures": [
+      [
+        "nursing",
+        "AK",
+        "025039",
+        "verified"
+      ],
+      [
+        "nursing",
+        "AL",
+        "015174",
+        "incomplete"
+      ],
+      [
+        "nursing",
+        "MD",
+        "215373",
+        "incomplete"
+      ],
+      [
+        "nursing",
+        "AK",
+        "000000",
+        "unmatched"
+      ],
+      [
+        "hospice",
+        "AK",
+        "021500",
+        "other"
+      ]
+    ],
+    "directory_cold_reads": {
+      "before": 4,
+      "after": 1
+    },
+    "public_source_sha256": {
+      "nursing": "36363899e56c97433686ce8617a7d4b557b272a155e8a8eba1822c6f7a36e3ce",
+      "health": "34d86813b4abc6bc6453dbb1cbacec847a0d1d330e0a5de1e622b39f7f4e2707",
+      "fire": "60365b05b5241c289049eaea04c39cecce53ee6aebbfb719b5577a315bdba0f0",
+      "cycle": "7013f208cc98eee164bb67e52b53289012a8a9b004407fda88c5ced255dca5d8",
+      "hospice": "3e1cf8b371d40e78ad387a76da5487115c455279087b7672a21bfdc3847b1bb4"
+    },
+    "observed_hosted_asset_blobs": {
+      "product/client.css": "e116a92009dc94850d6b8097d2fea79bd2de444e",
+      "product/index.html": "32dde5b4caa672266cdfb9025416a8b6a8f99535",
+      "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+      "product/product.js": "f23dd54feebc92bf97a5baa043658ab0dfea8c3f"
+    },
+    "evidence": "research/public-portfolio-single-directory-read-20261221.md",
+    "scope": "Public portfolio orchestration only; same data and access",
+    "release_gate": "771 restored-runtime profile allowlist; no release action"
+  },
   "public_saved_fiscal_report_coverage_20261221": {
     "status": "isolated_candidate_verified_not_deployed",
     "runtime_commit": "e7a84fead176da759e9cbfa3be517c0800456089",

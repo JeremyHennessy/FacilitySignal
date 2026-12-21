@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-21 · Faster public portfolio source matching, isolated only
+
+[Reproduced and verified the nursing directory fan-out correction](../research/public-portfolio-single-directory-read-20261221.md): four duplicate cold requests reduced to one without changing exact identity and evidence rules. Seven widths and failure recovery passed. Production eligibility is unchanged.
+
 ## 2026-12-21 · Exact fiscal coverage follow-up, isolated only
 
 [Verified public fiscal coverage review](../research/public-saved-fiscal-coverage-20261221.md) lets a customer export both exact CMS reports and explicit reasons other saved providers could not be linked. Same-period comparisons and the verified-links export are unchanged. Seven Chrome widths passed; production and the protected release prerequisite are unchanged.
