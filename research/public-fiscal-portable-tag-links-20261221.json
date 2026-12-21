@@ -1,0 +1,46 @@
+{
+  "candidate": "c292595dabde665b684b129ea4882fc611f78452",
+  "product_blobs": {
+    "product/client.css": "ff33e9ef7ff978d8e445a7191137f0c66f81f95d",
+    "product/index.html": "a33d796cf4a6b5ec7d6391b7b77b24f15f4faefe",
+    "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+    "product/product.js": "918e73793ad75f221398cc0ff2ad60191c22784d"
+  },
+  "verified_at_utc": "2026-12-21T04:22:29.927Z",
+  "chrome": "159.0.8154.108",
+  "widths": [
+    390,
+    768,
+    1024,
+    1440,
+    1920,
+    2560,
+    3440
+  ],
+  "general_screen_journeys": 14,
+  "fresh_tab_exact_hospital_journeys": 7,
+  "source_report_comparison_round_trips": 2,
+  "positive_hospital_example": {
+    "tag": "A2400",
+    "providers": [
+      "AZ:030085:808934",
+      "AZ:030114:808938"
+    ],
+    "rows": [
+      1,
+      1
+    ]
+  },
+  "captured_checks": [
+    "pinned public sources and exact asset stamps",
+    "CSV including portable URLs without browser query strings",
+    "fresh tab and reload",
+    "wrong family, duplicate parameters and absent tags",
+    "nursing partial and unavailable withheld, verified zero remains zero",
+    "fiscal, regulatory, hospital quality and history regressions"
+  ],
+  "production_assets_match": "316ab1db12b862553b6cd546ab78215c145f8eff",
+  "last_fully_accepted": "f4bc59c12181a548c30cb47f88a623b2c3e4ec36",
+  "release_status": "isolated review candidate, not deployed",
+  "protected_guard": 50140153775
+}

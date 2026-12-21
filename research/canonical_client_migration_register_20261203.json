@@ -1,4 +1,11 @@
 {
+  "public_fiscal_portable_tag_links_20261221": {
+    "status": "isolated review candidate, not deployed",
+    "exact_runtime": "c292595dabde665b684b129ea4882fc611f78452",
+    "evidence": "research/public-fiscal-portable-tag-links-20261221.json",
+    "only_public_data": true,
+    "seven_width_browser_qa": true
+  },
   "public_fiscal_exact_tag_comparison_20261221": {
     "status": "isolated scoped product candidate; not admitted or deployed",
     "executable": "7b7faad47c4867b26c99e2befa88bc0b4e1ec663",
