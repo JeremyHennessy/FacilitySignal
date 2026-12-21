@@ -1,4 +1,31 @@
 {
+  "city_building_change_rows_20261221": {
+    "checked_utc": "2026-12-21T11:21:52.427Z",
+    "runtime_commit": "25c90d2b32712da76281051b4c15e0fe6f46c4ba",
+    "base_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "fixture": "row-p34g.i6qc_3sqj",
+    "changed_rows": 8,
+    "exact_mobile_links": [
+      "current",
+      "December 14 archive"
+    ],
+    "controls": [
+      "zero changes",
+      "archive-only 503"
+    ],
+    "production": false,
+    "status": "Isolated candidate browser-verified; not admitted or deployed.",
+    "evidence": "research/city-building-change-rows-20261221.md"
+  },
   "same_reported_tower_system_20261221": {
     "checked_utc": "2026-12-21T10:52:49.848Z",
     "runtime_commit": "0a649ec1cdec7fda065c6950817e6b52b27cc8d0",
