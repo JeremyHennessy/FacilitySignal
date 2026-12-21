@@ -1,4 +1,59 @@
 {
+  "saved_survey_date_range_older_groups_20261221": {
+    "checked_utc": "2026-12-21T19:22:40.190Z",
+    "status": "isolated_candidate_only",
+    "runtime_commit": "5aac4470fc87884f8d228eabf97e70d46f72637b",
+    "prior": "f618e269187e4ceeb6a166d4b0a9404bdfd8589a",
+    "base_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+    "report": "research/saved-survey-date-range-older-groups-20261221.md",
+    "qa": "scripts/check_saved_survey_date_range_older_groups_20261221.cjs",
+    "reproduction": "scripts/reproduce_saved_survey_date_range_twelve_group_limit_20261221.cjs",
+    "groups": [
+      [
+        "hospital",
+        "101304",
+        19
+      ],
+      [
+        "home-health",
+        "103193",
+        19
+      ],
+      [
+        "hospice",
+        "101545",
+        67
+      ]
+    ],
+    "export_rows": 106,
+    "widths": [
+      360,
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "restored_return_journeys": [
+      [
+        390,
+        "101545",
+        "I8FY12",
+        "2022-02-16",
+        6
+      ],
+      [
+        1440,
+        "101545",
+        "I8FY12",
+        "2022-02-16",
+        6
+      ]
+    ],
+    "restored_qualification_run": 50148797391
+  },
   "saved_survey_comparison_portable_evidence_20261221": {
     "checked_utc": "2026-12-21T18:52:42.651Z",
     "runtime_commit": "707c23cb3d5e148e12da884ce429532d30c824fb",

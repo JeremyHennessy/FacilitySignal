@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-21 · Browse older exact survey evidence in saved date comparisons
+
+[Verified in-app older survey evidence](../research/saved-survey-date-range-older-groups-20261221.md) makes the complete retained date-range result browseable in twelve-group pages. Customers can open the exact source and return with each provider page intact. 105 independently matched Florida groups and the unchanged 106-row CSV passed at eight widths. Isolated candidate only; production and protected qualification remain unchanged.
+
 ## 2026-12-21 · Open exact survey evidence from saved comparison downloads
 
 [Verified portable saved survey links](../research/saved-survey-comparison-portable-evidence-20261221.md) keep the original CSV route field and add a complete evidence URL for each verified record. Three publisher-pinned CAH, home health and hospice survey groups reopened from a fresh browser without a saved portfolio; eight viewport widths passed. Missing and unavailable records have no replacement links. Isolated candidate only; protected qualification and live hosting are unchanged.
