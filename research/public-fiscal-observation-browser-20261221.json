@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "verified_utc": "2026-12-21T02:23:37.058Z",
+  "executable": "d5c76203757ba0a406a2e59ce31c518e2cfec943",
+  "parent": "21c6be5a99836d2527af98bcad93530f61a4ff6c",
+  "protected_main": "eeffe3b846d93abdf499d26bb8611025989f4524",
+  "state": "isolated focused browser qualification only; not deployed",
+  "asset_shas": {
+    "product/client.css": "8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844",
+    "product/index.html": "edf37aeb5d0dcb1c5cc46e79e64ac1ac296f1f21ecddee269226186e03d2d569",
+    "product/product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+    "product/product.js": "39608df90821cf310b28a731e3fbf955f205ec87eb83529a96e8e0a75dd03381"
+  },
+  "git_asset_blobs": {
+    "product/client.css": "ff33e9ef7ff978d8e445a7191137f0c66f81f95d",
+    "product/index.html": "f60aa249aff03b1a526ed2106d0617ead3e99019",
+    "product/product.css": "8d928d6f977fd942e991ef088c6884f85d0d84f0",
+    "product/product.js": "e73e9c7dc9ca1cadc050d9fc8159b36374639283"
+  },
+  "chrome": "159.0.8154.108",
+  "source_cases": [
+    {
+      "observationBrowser": true,
+      "width": 390,
+      "source": "hospital",
+      "verifiedRows": [
+        1,
+        0
+      ],
+      "filteredRows": 1,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 390,
+      "source": "nursing",
+      "verifiedRows": [
+        12,
+        1
+      ],
+      "filteredRows": 4,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 768,
+      "source": "hospital",
+      "verifiedRows": [
+        1,
+        0
+      ],
+      "filteredRows": 1,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 768,
+      "source": "nursing",
+      "verifiedRows": [
+        12,
+        1
+      ],
+      "filteredRows": 4,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 1024,
+      "source": "hospital",
+      "verifiedRows": [
+        1,
+        0
+      ],
+      "filteredRows": 1,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 1024,
+      "source": "nursing",
+      "verifiedRows": [
+        12,
+        1
+      ],
+      "filteredRows": 4,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 1440,
+      "source": "hospital",
+      "verifiedRows": [
+        1,
+        0
+      ],
+      "filteredRows": 1,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 1440,
+      "source": "nursing",
+      "verifiedRows": [
+        12,
+        1
+      ],
+      "filteredRows": 4,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 1920,
+      "source": "hospital",
+      "verifiedRows": [
+        1,
+        0
+      ],
+      "filteredRows": 1,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 1920,
+      "source": "nursing",
+      "verifiedRows": [
+        12,
+        1
+      ],
+      "filteredRows": 4,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 2560,
+      "source": "hospital",
+      "verifiedRows": [
+        1,
+        0
+      ],
+      "filteredRows": 1,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 2560,
+      "source": "nursing",
+      "verifiedRows": [
+        12,
+        1
+      ],
+      "filteredRows": 4,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 3440,
+      "source": "hospital",
+      "verifiedRows": [
+        1,
+        0
+      ],
+      "filteredRows": 1,
+      "backState": true
+    },
+    {
+      "observationBrowser": true,
+      "width": 3440,
+      "source": "nursing",
+      "verifiedRows": [
+        12,
+        1
+      ],
+      "filteredRows": 4,
+      "backState": true
+    }
+  ],
+  "source_unavailable_tests": [
+    {
+      "unavailableFailClosed": true,
+      "width": 390,
+      "coverage": "partial"
+    },
+    {
+      "unavailableFailClosed": true,
+      "width": 1440,
+      "coverage": "none"
+    }
+  ],
+  "actual_served": "316ab1db12b862553b6cd546ab78215c145f8eff",
+  "actual_served_assets": {
+    "index.html": "c6680763bd8f36919f0483463f9ae7d70d5a44fc3cfd9befecc71d4ddb0c492d",
+    "product.js": "53da047d54cb5b48f584cd46c02e16256ebaa23126c668d7ef047f9a233d6161",
+    "product.css": "aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512",
+    "client.css": "5fd3b54cd318790279287162c6ddb0777d0f1f98f7a403f025afd61603b2b482"
+  },
+  "last_fully_accepted": "f4bc59c12181a548c30cb47f88a623b2c3e4ec36",
+  "reserved_non_deploying_gate": 50148797391,
+  "guarded_latest_main": 50140153775,
+  "receipt": "{\"observationBrowser\":true,\"width\":390,\"source\":\"hospital\",\"verifiedRows\":[1,0],\"filteredRows\":1,\"backState\":true}\n[390,\"hospital\",1,[\"rows_in_period\",\"no_rows_in_period\"],[1,0]]\n{\"observationBrowser\":true,\"width\":390,\"source\":\"nursing\",\"verifiedRows\":[12,1],\"filteredRows\":4,\"backState\":true}\n{\"unavailableFailClosed\":true,\"width\":390,\"coverage\":\"partial\"}\n[390,\"nursing\",13,[\"rows_in_period\",\"rows_in_period\"],[12,1]]\n{\"observationBrowser\":true,\"width\":768,\"source\":\"hospital\",\"verifiedRows\":[1,0],\"filteredRows\":1,\"backState\":true}\n[768,\"hospital\",1,[\"rows_in_period\",\"no_rows_in_period\"],[1,0]]\n{\"observationBrowser\":true,\"width\":768,\"source\":\"nursing\",\"verifiedRows\":[12,1],\"filteredRows\":4,\"backState\":true}\n[768,\"nursing\",13,[\"rows_in_period\",\"rows_in_period\"],[12,1]]\n{\"observationBrowser\":true,\"width\":1024,\"source\":\"hospital\",\"verifiedRows\":[1,0],\"filteredRows\":1,\"backState\":true}\n[1024,\"hospital\",1,[\"rows_in_period\",\"no_rows_in_period\"],[1,0]]\n{\"observationBrowser\":true,\"width\":1024,\"source\":\"nursing\",\"verifiedRows\":[12,1],\"filteredRows\":4,\"backState\":true}\n[1024,\"nursing\",13,[\"rows_in_period\",\"rows_in_period\"],[12,1]]\n{\"observationBrowser\":true,\"width\":1440,\"source\":\"hospital\",\"verifiedRows\":[1,0],\"filteredRows\":1,\"backState\":true}\n[1440,\"hospital\",1,[\"rows_in_period\",\"no_rows_in_period\"],[1,0]]\n{\"observationBrowser\":true,\"width\":1440,\"source\":\"nursing\",\"verifiedRows\":[12,1],\"filteredRows\":4,\"backState\":true}\n{\"unavailableFailClosed\":true,\"width\":1440,\"coverage\":\"none\"}\n[1440,\"nursing\",13,[\"rows_in_period\",\"rows_in_period\"],[12,1]]\n{\"observationBrowser\":true,\"width\":1920,\"source\":\"hospital\",\"verifiedRows\":[1,0],\"filteredRows\":1,\"backState\":true}\n[1920,\"hospital\",1,[\"rows_in_period\",\"no_rows_in_period\"],[1,0]]\n{\"observationBrowser\":true,\"width\":1920,\"source\":\"nursing\",\"verifiedRows\":[12,1],\"filteredRows\":4,\"backState\":true}\n[1920,\"nursing\",13,[\"rows_in_period\",\"rows_in_period\"],[12,1]]\n{\"observationBrowser\":true,\"width\":2560,\"source\":\"hospital\",\"verifiedRows\":[1,0],\"filteredRows\":1,\"backState\":true}\n[2560,\"hospital\",1,[\"rows_in_period\",\"no_rows_in_period\"],[1,0]]\n{\"observationBrowser\":true,\"width\":2560,\"source\":\"nursing\",\"verifiedRows\":[12,1],\"filteredRows\":4,\"backState\":true}\n[2560,\"nursing\",13,[\"rows_in_period\",\"rows_in_period\"],[12,1]]\n{\"observationBrowser\":true,\"width\":3440,\"source\":\"hospital\",\"verifiedRows\":[1,0],\"filteredRows\":1,\"backState\":true}\n[3440,\"hospital\",1,[\"rows_in_period\",\"no_rows_in_period\"],[1,0]]\n{\"observationBrowser\":true,\"width\":3440,\"source\":\"nursing\",\"verifiedRows\":[12,1],\"filteredRows\":4,\"backState\":true}\n[3440,\"nursing\",13,[\"rows_in_period\",\"rows_in_period\"],[12,1]]\n{\"verified\":true,\"ref\":\"d5c76203757ba0a406a2e59ce31c518e2cfec943\",\"chrome\":\"159.0.8154.108\",\"assets\":{\"product/client.css\":\"8eacfd0feb7b38c5e776290322ef8d11f7b9f101294e627ae3d5a35280192844\",\"product/index.html\":\"edf37aeb5d0dcb1c5cc46e79e64ac1ac296f1f21ecddee269226186e03d2d569\",\"product/product.css\":\"aa856c3a096cb356dbc2640ad2cf4362f5f8d8d8d1f25f31a8c30a8802eee512\",\"product/product.js\":\"39608df90821cf310b28a731e3fbf955f205ec87eb83529a96e8e0a75dd03381\"},\"journeys\":14,\"source\":\"candidate product assets; all hashed data fetched read-only from verified public production\"}"
+}

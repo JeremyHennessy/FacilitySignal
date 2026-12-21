@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-21 · Browse exact retained regulatory rows inside matched-period fiscal comparisons
+
+Exact isolated executable `d5c76203757ba0a406a2e59ce31c518e2cfec943` adds a per-report observation browser for retained hospital and nursing rows, with source-type separation, paging and exact evidence links. Browser Back restores the selected scope; portable comparison links and existing CSVs stay unchanged. [14 scoped browser journeys and release status](../research/public-fiscal-observation-browser-20261221.md). Not deployed; protected main and restored admission unchanged.
+
 ## 2026-12-21 · Compare matched-period reports directly from an organization
 
 Exact isolated executable `4c59c3ab41c775289694a96ffb1c6c8578f0a909` lets a user select two to four public cost reports for the same fiscal dates from the current organization page, reopen the exact comparison and follow its qualified group chronology. Verified seven browser widths against the known 37-report affiliate cohort; exports and no-substitute states preserved. [Evidence, limits and release status](../research/organization-matched-fiscal-comparison-20261221.md). Still not deployed; protected #771 remains untouched.

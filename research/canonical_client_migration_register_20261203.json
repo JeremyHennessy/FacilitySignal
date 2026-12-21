@@ -1,4 +1,19 @@
 {
+  "public_fiscal_observation_browser_20261221": {
+    "executable": "d5c76203757ba0a406a2e59ce31c518e2cfec943",
+    "status": "targeted Chrome acceptance; not deployed",
+    "journeys": 14,
+    "widths": [
+      390,
+      768,
+      1024,
+      1440,
+      1920,
+      2560,
+      3440
+    ],
+    "record": "research/public-fiscal-observation-browser-20261221.md"
+  },
   "organization_matched_fiscal_comparison_20261221": {
     "executable": "4c59c3ab41c775289694a96ffb1c6c8578f0a909",
     "verified_scope": "seven-width focused browser; not deployed",
