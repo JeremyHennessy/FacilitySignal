@@ -8480,14 +8480,43 @@ function savedSurveyWindowPanel(chosen,range){
   const prefix=[x.saved.source,x.saved.ccn,x.saved.state,x.spec?.source??"",x.spec?.edition??"",range.from,range.to,x.windowStatus,x.state==="qualified"?x.groups.length:""];
   return x.groups.length?x.groups.map(q=>[...prefix,q.date,q.event,q.reporter||"",new URL(route(x.spec.view,q),before).href]):[[...prefix,"","","",""]];
  });
- const summaries=selected.map(x=>{
+ const scope=location.hash,pageSize=12,pages=Object.create(null);
+ const savedPages=history.state?.facilitySignalSavedSurveyPages;
+ function persist(){
+  if(location.hash!==scope)return;
+  try{
+   const prior=history.state,keep=prior&&typeof prior==="object"&&!Array.isArray(prior)?prior:{};
+   history.replaceState({...keep,facilitySignalSavedSurveyPages:{scope,pages:{...pages}}},"");
+  }catch{/* Evidence remains browsable when history state is unavailable. */}
+ }
+ const summaries=selected.map((x,index)=>{
   const title=sourceLabel(x.saved.source)+" · "+x.saved.state+" · "+x.saved.ccn;
   const status=x.windowStatus==="no_qualified_group_in_range"?"No qualified retained survey group in this range":savedSurveyStatus[x.windowStatus];
   const list=x.groups.length?node("ul"):null;
-  if(list)for(const q of x.groups.slice(0,12))list.append(add(node("li"),link(q.date+" · "+q.event+(q.reporter?" · "+q.reporter:""),route(x.spec.view,q))));
-  const card=panel(title,node("p",null,x.saved.name),node("p","notice",status+(x.groups.length?" · "+n(x.groups.length)+" source groups":"")),list,
-     x.groups.length>12?node("p","small","Showing the 12 most recent groups. The CSV includes all "+n(x.groups.length)+" groups in this range."):null);
-  card.dataset.windowStatus=x.windowStatus;return card;
+  const card=panel(title,node("p",null,x.saved.name),node("p","notice",status+(x.groups.length?" · "+n(x.groups.length)+" source groups":"")),list);
+  card.dataset.windowStatus=x.windowStatus;
+  if(!list)return card;
+  const id=key(x.saved),last=Math.ceil(x.groups.length/pageSize)-1,p=last&&savedPages?.scope===scope?savedPages.pages?.[id]:0;
+  let page=Number.isSafeInteger(p)&&p>=0&&p<=last?p:0;
+  function renderList(){
+   list.replaceChildren(...x.groups.slice(page*pageSize,(page+1)*pageSize).map(q=>add(node("li"),link(q.date+" · "+q.event+(q.reporter?" · "+q.reporter:""),route(x.spec.view,q)))));
+  }
+  renderList();
+  if(!last)return card;
+  pages[id]=page;list.id="saved-survey-range-groups-"+index;
+  const summary=node("p","small"),newer=button("Newer survey groups",()=>move(-1,newer),"secondary"),older=button("Older survey groups",()=>move(1,older),"secondary"),bar=add(controls(),newer,older);
+  for(const action of [newer,older]){action.setAttribute("aria-controls",list.id);action.setAttribute("aria-label",action.textContent+" for "+title)}
+  summary.setAttribute("role","status");summary.tabIndex=-1;
+  function update(){
+   summary.textContent="Groups "+n(page*pageSize+1)+"–"+n(Math.min((page+1)*pageSize,x.groups.length))+" of "+n(x.groups.length)+" (newest first)";
+   newer.disabled=page===0;older.disabled=page===last;
+  }
+  function move(by,action){
+   if(page+by<0||page+by>last)return;
+   page+=by;pages[id]=page;renderList();update();persist();
+   if(action.disabled)summary.focus();
+  }
+  update();card.append(summary,bar);return card;
  });
  const section=panel("Retained survey groups in the selected range",
   node("p","muted",range.from+" through "+range.to+" (inclusive)"),
