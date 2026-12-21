@@ -1300,21 +1300,23 @@ function publicFiscalObservationBrowser(items,source,results,routeHash){
  return detail;
 }
 
-function publicFiscalExactTagComparison(items,source,results,routeHash){
+function publicFiscalExactTagComparison(items,source,results,routeHash,tagSelection){
  const hospital=source==="hospital",familyLabel={hospital_qcor:"Hospital QCOR tag",health_citations:"Nursing health citation",fire_citations:"Nursing fire and emergency citation"};
  const prior=history.state?.facilitySignalFiscalTagComparison;
- const tagFor=v=>{const literal=hospital?v.row[4]:v.row[2];return v.kind==="memo"||literal==null||!String(literal).trim()?"":String(literal)};
+ const tagFor=v=>{const literal=hospital?v.row[4]:v.row[2],tag=literal==null?"":String(literal);return v.kind==="memo"||!tag.trim()||tag.length>40||/[\u0000-\u001f\u007f]/.test(tag)?"":tag};
  const raw=results.flatMap(result=>result.observations.filter(v=>tagFor(v)).map(v=>[v.family,tagFor(v)]));
  const options=[...new Map(raw.map(pair=>[JSON.stringify(pair),pair])).values()].sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));
- const selected=prior?.scope===routeHash?options.findIndex(pair=>JSON.stringify(pair)===prior.tag):-1;
+ const selected=prior?.scope===routeHash?options.findIndex(pair=>JSON.stringify(pair)===prior.tag)
+  :tagSelection?options.findIndex(pair=>pair[0]===tagSelection.family&&pair[1]===tagSelection.tag):-1;
+ const notAvailable="The exact linked tag is not available in the verified rows of these reports. No substitute tag was selected.";
  const detail=add(node("details"),node("summary",null,"Compare the same reported tag across fiscal reports"));
  detail.id="public-fiscal-exact-tag-comparison";
- detail.open=!!(prior?.scope===routeHash&&prior.open);
+ detail.open=prior?.scope===routeHash?!!prior.open:!!tagSelection;
  const expl=node("p","small","Matches the exact published tag within one source family and each report’s dates. Counts refer to source rows, not distinct inspections or current violations. This does not establish a connection to expenses. Hospital memos have no citation tag and are excluded.");
  const status=node("p","small","");status.setAttribute("role","status");
  const body=node("div");body.id="public-fiscal-exact-tag-results";
  if(!options.length){
-  detail.append(expl,node("p","notice","No verified tagged rows are available in the selected fiscal windows. See coverage by report above."));
+  detail.append(expl,node("p","notice",tagSelection?notAvailable:"No verified tagged rows are available in the selected fiscal windows. See coverage by report above."));
   return detail;
  }
  const control=field("Exact reported tag and source family","fiscal_exact_compare_tag",selected<0?"":String(selected),[["","Choose a reported tag"],...options.map(([family,tag],i)=>[String(i),familyLabel[family]+" · "+tag])]);
@@ -1328,8 +1330,16 @@ function publicFiscalExactTagComparison(items,source,results,routeHash){
  };
  const draw=()=>{
   const pair=choice();
-  if(!pair){body.replaceChildren();status.textContent="Choose a tag to check each report’s retained rows.";return}
+  if(!pair){body.replaceChildren();status.textContent=tagSelection&&selected<0?notAvailable:"Choose a tag to check each report’s retained rows.";return}
   const [family,tag]=pair;
+  const tagLink=publicFiscalLink(items,source,{family,tag}),absoluteTag=publicFiscalAddress(tagLink);
+  const address=node("input");address.type="url";address.readOnly=true;address.value=absoluteTag;
+  const addressLabel=add(node("label","fiscal-share-address","Shareable exact tag comparison link"),address);
+  const copyNote=node("p","small","");copyNote.setAttribute("role","status");
+  const copy=button("Copy exact tag comparison link",async()=>{
+   try{await navigator.clipboard.writeText(absoluteTag);copyNote.textContent="Exact tag comparison link copied."}
+   catch{address.focus();address.select();copyNote.textContent="The exact tag link is selected for copying."}
+  },"secondary");
   const entries=items.map(({provider:r,report:x},i)=>{
    const result=results[i],tested=result.status==="rows_in_period"||result.status==="no_rows_in_period";
    const matching=tested?result.observations.filter(v=>v.family===family&&tagFor(v)===tag):[];
@@ -1339,14 +1349,14 @@ function publicFiscalExactTagComparison(items,source,results,routeHash){
   const download=button("Download exact tag comparison CSV",()=>{
    if(location.hash!==routeHash||!detail.isConnected)return;
    csv("facilitysignal-"+source+"-exact-fiscal-tag-comparison.csv",[
-    ["source_family","exact_reported_tag","state","ccn","report_key","period_begin","period_end","source_verification","matched_retained_rows","regulatory_manifest_sha256","latest_exact_source_row_url"],
-    ...entries.map(e=>[family,tag,e.r.state,e.r.ccn,e.x.report_key,e.x.period_begin,e.x.period_end,e.status,e.count===null?"":e.count,hospital?hospitalQcorPin:nursingRegulatoryPin,abs(fiscalRegulatoryHref(e.r,e.x,e.latest,routeHash))])
+    ["source_family","exact_reported_tag","state","ccn","report_key","period_begin","period_end","source_verification","matched_retained_rows","regulatory_manifest_sha256","latest_exact_source_row_url","exact_tag_comparison_url"],
+    ...entries.map(e=>[family,tag,e.r.state,e.r.ccn,e.x.report_key,e.x.period_begin,e.x.period_end,e.status,e.count===null?"":e.count,hospital?hospitalQcorPin:nursingRegulatoryPin,abs(fiscalRegulatoryHref(e.r,e.x,e.latest,tagLink)),absoluteTag])
    ]);
   },"secondary");
   status.textContent=familyLabel[family]+" "+tag+" checked against "+n(entries.filter(e=>e.tested).length)+" of "+n(items.length)+" reports.";
   body.replaceChildren(namedTable("public-fiscal-exact-tag-rows","Retained tag observations by fiscal report",["Provider","Report key","Verified coverage","Matching source rows","Latest exact source row"],entries.map(e=>[
-   providerLink(e.r,routeHash),e.x.report_key,fiscalRegulatoryStatuses[e.status],e.count===null?"Not established":n(e.count),e.latest?link("Open latest matching row",fiscalRegulatoryHref(e.r,e.x,e.latest,routeHash)):"No matching row link"
-  ])),add(controls(),download));
+   providerLink(e.r,routeHash),e.x.report_key,fiscalRegulatoryStatuses[e.status],e.count===null?"Not established":n(e.count),e.latest?link("Open latest matching row",fiscalRegulatoryHref(e.r,e.x,e.latest,tagLink)):"No matching row link"
+  ])),addressLabel,add(controls(),copy,download),copyNote);
  };
  select.addEventListener("change",()=>{draw();save()});
  detail.addEventListener("toggle",()=>{if(detail.open)draw();save()});
@@ -1355,7 +1365,7 @@ function publicFiscalExactTagComparison(items,source,results,routeHash){
  return detail;
 }
 
-async function publicFiscalRegulatoryPanel(items,source,signal,epoch,routeHash){
+async function publicFiscalRegulatoryPanel(items,source,signal,epoch,routeHash,tagSelection){
  const hospital=source==="hospital",header=hospital?["Reported survey keys","Tag rows","Memo rows","Rows without a full key"]:["Health citation rows","Fire and emergency citation rows"];
  const edition=hospital?"CMS QCOR Hospital 2567 · captured November 25, 2026":"CMS nursing home health and fire citations · October 28, 2026 edition";
  const pin=hospital?hospitalQcorPin:nursingRegulatoryPin;
@@ -1386,7 +1396,7 @@ async function publicFiscalRegulatoryPanel(items,source,signal,epoch,routeHash){
     return [source,r.ccn,r.state,x.report_key,x.period_begin,x.period_end,historicalPins[source].payload,edition,pin,p.status,...p.counts,p.latest?.date||"",absolute(fiscalRegulatoryHref(r,x,p.latest,routeHash)),absolute(a),"Exact CCN, state and date overlap only; no expense attribution or current compliance."]
    })
   ]),"secondary"));
- sec.append(publicFiscalObservationBrowser(items,source,results,routeHash),publicFiscalExactTagComparison(items,source,results,routeHash));
+ sec.append(publicFiscalObservationBrowser(items,source,results,routeHash),publicFiscalExactTagComparison(items,source,results,routeHash,tagSelection));
  const detailCount=results.reduce((a,b)=>a+b.observations.length,0);
  if(detailCount)sec.append(node("p","small",n(detailCount)+" retained in-period evidence rows are available. The row download includes exact source links and each report’s coverage state; use the summary for reports without rows."),
   button("Export retained in-period evidence rows CSV",()=>csv("facilitysignal-"+source+"-fiscal-regulatory-rows.csv",publicFiscalRegulatoryDetailCsv(items,source,results,routeHash,location.origin+location.pathname)),"secondary"));
@@ -1398,9 +1408,18 @@ function publicFiscalEdition(source){
  const statement=source==="hospital"?hospitalFiscalPin.sha+"."+hospitalDetailPin.sha:nursingStatementPin.sha;
  return historicalPins[source].payload+"."+statement;
 }
+function publicFiscalTagSelection(source,family,tag){
+ const allowed=source==="hospital"?["hospital_qcor"]:["health_citations","fire_citations"];
+ need(allowed.includes(family)&&typeof tag==="string"&&tag.trim()&&tag.length<=40&&!/[\u0000-\u001f\u007f]/.test(tag),"Invalid exact fiscal tag selection");
+ return {family,tag};
+}
+function publicFiscalAddress(hash){return new URL(hash,location.origin+location.pathname).href}
 function publicFiscalSelection(query){
  const keys=["source","edition","reports"],source=query.get("source"),packed=query.get("reports")||"";
- need([...query.keys()].length===3&&keys.every(k=>query.getAll(k).length===1)&&Object.hasOwn(historicalPins,source)&&packed.length<=124,"Invalid exact fiscal comparison link");
+ const requestsTag=query.has("tag_family")||query.has("tag");
+ if(requestsTag)keys.push("tag_family","tag");
+ need([...query.keys()].length===keys.length&&keys.every(k=>query.getAll(k).length===1)&&Object.hasOwn(historicalPins,source)&&packed.length<=124,"Invalid exact fiscal comparison link");
+ const tagSelection=requestsTag?publicFiscalTagSelection(source,query.get("tag_family"),query.get("tag")):null;
  need(query.get("edition")===publicFiscalEdition(source),"This edition of the fiscal comparison is not available. No substitute edition selected.");
  const refs=packed.split("|").map(raw=>{
   const m=/^([A-Z]{2}):([A-Z0-9]{6}):(\d{1,20})$/.exec(raw);
@@ -1408,7 +1427,7 @@ function publicFiscalSelection(query){
   return {state:m[1],ccn:m[2],id:m[3]};
  });
  need(refs.length>=2&&refs.length<=4&&new Set(refs.map(x=>x.ccn)).size===refs.length&&new Set(refs.map(x=>x.id)).size===refs.length,"Choose two to four distinct exact provider reports");
- return {source,refs};
+ return {source,refs,tagSelection};
 }
 function publicFiscalItems(selection,reports,providers){
  const byProvider=new Map(providers.map(r=>[evidenceKey(r),r]));
@@ -1422,9 +1441,10 @@ function publicFiscalItems(selection,reports,providers){
  need(nursingSharedPeriod(items),"Different fiscal periods are not compared. No substitute period selected.");
  return items;
 }
-function publicFiscalLink(items,source){
+function publicFiscalLink(items,source,tagSelection=null){
  need(nursingSharedPeriod(items)&&items.every(({provider:r,report:x})=>r.source===source&&r.state===x.state&&r.ccn===x.ccn),"Choose two to four exact reports with identical fiscal dates");
- return route("fiscal-evidence",{source,edition:publicFiscalEdition(source),reports:items.map(({provider:r,report:x})=>r.state+":"+r.ccn+":"+x.report_key).join("|")});
+ const tag=tagSelection?publicFiscalTagSelection(source,tagSelection.family,tagSelection.tag):null;
+ return route("fiscal-evidence",{source,edition:publicFiscalEdition(source),reports:items.map(({provider:r,report:x})=>r.state+":"+r.ccn+":"+x.report_key).join("|"),tag_family:tag?.family,tag:tag?.tag});
 }
 function publicFiscalShareButton(picked,source){
  const btn=button("Open shareable fiscal comparison",()=>{
@@ -1522,7 +1542,7 @@ async function publicFiscalEvidence(signal,epoch,routeHash){
   await addHospitalAmountPanel(app,items,signal,epoch);
   if(epoch===serial&&!signal.aborted)app.append(publicFiscalHospitalQualityPanel(items,providers,signal,epoch,routeHash));
  }else await addNursingStatement(app,items,signal,epoch);
- if(epoch===serial&&!signal.aborted)await publicFiscalRegulatoryPanel(items,source,signal,epoch,routeHash);
+ if(epoch===serial&&!signal.aborted)await publicFiscalRegulatoryPanel(items,source,signal,epoch,routeHash,selection.tagSelection);
  await followUp;
 }
 
