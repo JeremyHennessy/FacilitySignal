@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-21 · Recover exact saved-provider evidence after directory outages, isolated only
+
+[Verified correction](../research/public-portfolio-directory-recovery-20261221.md) removes dossier links when identity cannot be verified, distinguishes an unavailable directory from a missing published match, and retries the same filtered report without a history change. Candidate Chromium verified all seven prescribed widths plus 360 px; production and the protected release prerequisite are unchanged.
+
 ## 2026-12-21 · Faster public portfolio source matching, isolated only
 
 [Reproduced and verified the nursing directory fan-out correction](../research/public-portfolio-single-directory-read-20261221.md): four duplicate cold requests reduced to one without changing exact identity and evidence rules. Seven widths and failure recovery passed. Production eligibility is unchanged.
