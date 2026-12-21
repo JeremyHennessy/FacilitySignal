@@ -7834,6 +7834,7 @@ async function appendPortfolioEnforcement(nursing,p,signal,epoch){
 }
 
 
+const portfolioFiscalSession="facilitysignal.public.portfolio-fiscal-selection.v1";
 function portfolioFiscalPairs(confirmed){
  const grouped=new Map();
  for(const entry of confirmed){
@@ -7847,24 +7848,47 @@ function portfolioFiscalPairs(confirmed){
  if(!available.length){sec.append(node("p","notice","No verified pairs share both a CMS form and exact fiscal dates in this scope."));return sec}
  const named=([k,v])=>{const [source,begin,end]=k.split("|");return sourceLabel(source)+" · "+begin+" to "+end+" · "+n(v.length)+" saved providers"};
  const fieldset=field("Comparable report group","matched_group","",[["","Choose a matched report group"],...available.map(g=>[g[0],named(g)])]),select=fieldset.querySelector("select");
+
  const tray=node("div");tray.id="portfolio-fiscal-selection";
- select.addEventListener("change",()=>{
+ const returnHash=location.hash,reportId=({r,row})=>key(r)+"|"+row.report_key;
+ let initial=null;
+ try{
+  const raw=sessionStorage.getItem(portfolioFiscalSession),m=raw&&raw.length<=1024?JSON.parse(raw):null;
+  if(returnHash.length<=640&&m?.scope===returnHash&&available.some(([k])=>k===m.group)&&Array.isArray(m.ids)&&m.ids.length<=4&&m.ids.every(s=>typeof s==="string"&&s.length<=64)&&new Set(m.ids).size===m.ids.length)initial=m;
+ }catch{/* No session restore. The comparison remains usable. */}
+ function remember(group,ids){
+  try{
+   if(returnHash.length<=640)sessionStorage.setItem(portfolioFiscalSession,JSON.stringify({scope:returnHash,group,ids}));
+   return true;
+  }catch{return false}
+ }
+ function draw(restored=[]){
   tray.replaceChildren();
   const current=available.find(([k])=>k===select.value)?.[1];if(!current)return;
-  const picks=new Map(),brief=publicFiscalShareButton(()=>[...picks.values()],current[0].r.source);
-  const feedback=node("p","small","0 selected. Choose 2 to 4 providers.");feedback.setAttribute("role","status");
-  const table=namedTable("portfolio-fiscal-pair-rows","Exact reports in the selected matched group",["Select","Provider","Reported identity","Report key"],current.map(({r,row,href})=>{
-   const id=key(r),check=node("input");check.type="checkbox";
+  const picks=new Map(restored.flatMap(id=>{
+   const e=current.find(v=>reportId(v)===id);
+   return e?[[id,{provider:e.r,report:e.row}]]:[];
+  })),brief=publicFiscalShareButton(()=>[...picks.values()],current[0].r.source);
+  const feedback=node("p","small");feedback.setAttribute("role","status");
+  function sync(write=false){
+   brief.disabled=picks.size<2;
+   const kept=!write||remember(select.value,[...picks.keys()]);
+   feedback.textContent=n(picks.size)+" selected. "+(brief.disabled?"Choose 2 to 4 providers.":"The exact public comparison is ready.")+(kept?"":" This tab could not remember the selection.");
+  }
+  const table=namedTable("portfolio-fiscal-pair-rows","Exact reports in the selected matched group",["Select","Provider","Reported identity","Report key"],current.map(({r,row})=>{
+   const id=reportId({r,row}),check=node("input");check.type="checkbox";check.checked=picks.has(id);
    check.setAttribute("aria-label","Select "+r.name+" ("+r.state+" "+r.ccn+"), report "+row.report_key);
    check.addEventListener("change",()=>{
     if(check.checked&&picks.size===4){check.checked=false;feedback.textContent="Only four providers can be compared. Remove one to select another.";return}
     if(check.checked)picks.set(id,{provider:r,report:row});else picks.delete(id);
-    brief.disabled=picks.size<2;feedback.textContent=n(picks.size)+" selected. "+(brief.disabled?"Choose 2 to 4 providers.":"The exact public comparison is ready.");
+    sync(true);
    });
-   return [check,providerLink(r),r.state+" "+r.ccn,link(row.report_key,href)];
+   return [check,providerLink(r),r.state+" "+r.ccn,link(row.report_key,route("historical-report",{source:r.source,state:r.state,ccn:r.ccn,report:row.report_key,return:returnHash}))];
   }));
-  tray.append(table,add(controls(),brief),feedback);
- });
+  tray.append(table,add(controls(),brief),feedback);sync();
+ }
+ select.addEventListener("change",()=>{remember(select.value,[]);draw()});
+ if(initial){select.value=initial.group;draw(initial.ids)}
  sec.append(add(node("div","filterbar"),fieldset),tray);return sec;
 }
 async function portfolioFiscalReports(eligible,scope,signal,epoch){
