@@ -1226,17 +1226,17 @@ function fiscalRegulatoryObservations(source,report,payload,summary){
  }));
  return nursingPeriodRows(payload.records,report).map(({family,position,row})=>({family,position,date:row[0],kind:"citation",row}));
 }
-function publicFiscalRegulatoryDetailCsv(items,source,results,routeHash,originPath){
+function publicFiscalRegulatoryDetailCsv(items,source,results,routeHash,originPath,selection){
  const hospital=source==="hospital", fields=hospital?hospitalQcorFields:nursingRegulatorySources.health_citations[4];
  need(hospital||JSON.stringify(fields)===JSON.stringify(nursingRegulatorySources.fire_citations[4]),"Citation source fields differ; no combined export");
  const pin=hospital?hospitalQcorPin:nursingRegulatoryPin;
  const scope=items.map(({provider:r,report:x},i)=>r.state+":"+r.ccn+":"+x.report_key+":"+results[i].status).join(" | ");
- const columns=["form","state","ccn","provider","report_key","period_begin","period_end","source_family","source_dataset","source_sha256","regulatory_manifest_sha256","retained_position","compare_source_coverage","original_evidence_url","exact_report_url",...fields];
+ const columns=["form","state","ccn","provider","report_key","period_begin","period_end","source_family","source_dataset","source_sha256","regulatory_manifest_sha256","retained_position","compare_source_coverage","original_evidence_url","exact_report_url",...(selection?["observation_filter","export_scope"]:[]),...fields];
  return [columns,...items.flatMap(({provider:r,report:x},i)=>results[i].observations.map(v=>{
   const family=hospital?["QCOR Hospital 2567",hospitalQcorSource]:nursingRegulatorySources[v.family];
   const original=new URL(fiscalRegulatoryHref(r,x,v,routeHash),originPath).href;
   const report=new URL(route("historical-report",{source,state:r.state,ccn:r.ccn,report:x.report_key,return:routeHash}),originPath).href;
-  return [source,r.state,r.ccn,r.name,x.report_key,x.period_begin,x.period_end,v.family,family[0],family[1],pin,hospital?"":v.position,scope,original,report,...v.row];
+  return [source,r.state,r.ccn,r.name,x.report_key,x.period_begin,x.period_end,v.family,family[0],family[1],pin,hospital?"":v.position,scope,original,report,...(selection?[selection,"One exact fiscal report; all matching verified rows across pages"]:[]),...v.row];
  }))];
 }
 
@@ -1263,9 +1263,19 @@ function publicFiscalObservationBrowser(items,source,results,routeHash){
   const prior=history.state,keep=prior&&typeof prior==="object"&&!Array.isArray(prior)?prior:{};
   history.replaceState({...keep,facilitySignalFiscalObservations:{scope:routeHash,...state,open:detail.open}},"");
  }catch(e){/* Evidence stays visible if the browser disallows history state. */}};
+ const filtered=result=>result.observations.filter(v=>state.kind==="all"||(hospital?(v.kind==="memo"?"memo":"tag"):v.family)===state.kind);
+ const download=button("Download selected report evidence CSV",()=>{
+  const i=items.findIndex(({report:x})=>x.report_key===state.report);
+  if(i<0||location.hash!==routeHash||!detail.isConnected)return;
+  const result=results[i], rows=filtered(result),{provider:r,report:x}=items[i];
+  if(result.status!=="rows_in_period"||!rows.length)return;
+  const label=options.find(([id])=>id===state.kind)[1];
+  csv("facilitysignal-"+source+"-"+r.state+"-"+r.ccn+"-report-"+x.report_key+"-"+state.kind+"-regulatory.csv",
+   publicFiscalRegulatoryDetailCsv([items[i]],source,[{...result,observations:rows}],routeHash,location.origin+location.pathname,label));
+ },"secondary");download.disabled=true;
  const render=remember=>{
   const i=items.findIndex(({report:x})=>x.report_key===state.report),{provider:r,report:x}=items[i],result=results[i],limit=10;
-  const rows=result.observations.filter(v=>state.kind==="all"||(hospital?(v.kind==="memo"?"memo":"tag"):v.family)===state.kind);
+  const rows=filtered(result);download.disabled=!rows.length||result.status!=="rows_in_period";
   const pages=Math.max(1,Math.ceil(rows.length/limit));state.page=Math.min(pages,Math.max(1,state.page));
   previous.disabled=state.page<=1;next.disabled=state.page>=pages;pager.hidden=pages<=1;
   if(!rows.length){
@@ -1285,7 +1295,7 @@ function publicFiscalObservationBrowser(items,source,results,routeHash){
  reportSelect.addEventListener("change",()=>{if(!items.some(({report:x})=>x.report_key===reportSelect.value))return;state.report=reportSelect.value;state.page=1;render(true)});
  kindSelect.addEventListener("change",()=>{if(!options.some(([id])=>id===kindSelect.value))return;state.kind=kindSelect.value;state.page=1;render(true)});
  detail.addEventListener("toggle",()=>{if(detail.open)render(false);else list.replaceChildren();save()});
- detail.append(node("p","small","Select one verified public report and inspect its retained survey rows. A memo is not a citation. These dated rows do not establish current compliance or an expense connection."),add(node("div","filterbar"),report,kind),status,list,pager);
+ detail.append(node("p","small","Select one verified public report and inspect its retained survey rows. A memo is not a citation. These dated rows do not establish current compliance or an expense connection."),add(node("div","filterbar"),report,kind),status,list,pager,add(controls(),download),node("p","small","The selected-report download includes all matching rows across pages. Use the comparison exports to keep all selected reports together."));
  if(detail.open)render(false);
  return detail;
 }
