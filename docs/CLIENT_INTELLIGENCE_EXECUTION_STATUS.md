@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-22 UTC · Home-care dated source chronology (review branch only)
+
+[Isolated candidate](../research/home-care-dated-regulatory-chronology-20261222.md) presents exact home-health and hospice survey/notice dates together while retaining source-grain and current-status limitations. Twenty-four browser fixture journeys at eight widths, exact mobile and desktop CSVs, and a corrupted-notice control passed. Not deployed; main and source admissions unchanged.
+
 ## 2026-12-22 UTC · Hospital QCOR latest reported date (review branch only)
 
 The [isolated candidate](../research/hospital-brief-latest-dated-qcor-20261222.md) separates exact same-day QCOR event keys, tag and memo counts, ungrouped rows, and edition-pinned evidence in hospital briefs and CSVs. Eight rendered widths passed; exact live release remains blocked by the existing guarded-main gate. No new source admission or publishing.

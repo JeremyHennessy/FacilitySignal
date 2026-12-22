@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-22 UTC · Read dated home-care evidence (review branch only)
+
+From an exact home-health or hospice regulatory brief, use **Reported dates at a glance** for the verified dated survey groups and public notices. The registry remains a separate snapshot. The chronology CSV opens exact historical evidence; same-day entries do not imply linkage. [Source and browser report](../research/home-care-dated-regulatory-chronology-20261222.md). Candidate only, pending the existing guarded release.
+
 ## 2026-12-21 · Compare historical registry records in combined reports
 
 [Verified candidate comparison](../research/combined-facility-historical-registry-20261221.md) connects exact hospital, home-health and hospice registry rows in one report while preserving source states, dates, status codes and limitations. Three raw records and CSV parity passed across eight Chrome widths; injected hospital registry failure isolated cleanly and retry recovered the exact record. Candidate only; production and protected qualification unchanged.

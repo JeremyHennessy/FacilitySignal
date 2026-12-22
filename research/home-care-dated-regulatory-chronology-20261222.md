@@ -1,0 +1,15 @@
+# Home-care dated regulatory chronology (review candidate)
+
+Exact candidate parent `20984c9733092d5a73f959ffb9aa1ebfa5b2e0f7`; guarded main `eeffe3b846d93abdf499d26bb8611025989f4524`. On the existing exact home-health and hospice regulatory brief, published survey groups and legal notices were visible only in separate sections. Sorting the verified dates together is useful for a facility due-diligence review, but does not authorize joining their events. The existing source panels and original report download are unchanged.
+
+The optional **Reported dates at a glance** timeline puts verified dated survey groups (CMS FS-032 or FS-021) and exact historical CMS legal-notice rows (FS-181) in reverse date order. Same-day evidence keeps both labels and links; do not infer same event, chronology within the day, cause, certification or compliance. Undated/ineligible rows and the historical iQIES registry snapshot are not events. They remain in their original evidence sections, with explicit failure/missing states. The new timeline CSV includes clean links pinning the exact underlying source edition and event or notice ordinal. Page read path uses only existing public evidence and does not touch saved portfolios, Azure, new sources or any restricted data.
+
+## Independent public-data checks
+
+The test rehashes each published manifest and shard and derives the source records independently of app output. Michigan home health 239074: three survey groups (2021-10-27, 2023-01-18, 2024-08-01) and notice 2 dated 2026-11-24. California hospice 051689: notice 295 on 2025-07-25 precedes two survey groups (2025-12-18, 2026-01-22). Alaska hospice 021500: four dated survey groups and no matched notice in the retained edition. Neither counts nor chronology are present-day status.
+
+Exact isolated Chrome on Windows passed all three source fixtures at 360, 390, 768, 1024, 1440, 1920, 2560 and 3440 pixels. It checked keyboard opening, horizontal fit, all exact link targets, full sorted source-row CSV parity at 390 and 1440, and forward/back/reload of survey and notice routes. A separate injected notice-shard digest failure left the survey dates visible and the notice unavailable. Exact synthetic controls retain same-day different kinds and reject an invalid calendar date, unqualified rows, an undated notice and a dated registry snapshot. The parent at 390 had no chronology.
+
+Reviewed runtime Git blobs: JS `da4c84c02ccd37c349b1f065482559d09359d131`, index `81aa537d43fd8425723b500f40bf5081f12f7db5`, asset stamp `354378728045cd8f`. Styles unchanged. The actual hosted JS, HTML, and both stylesheet blobs stayed at the previously observed release. This was isolated candidate verification, not full restored-runtime qualification or live deployment. Do not bypass the existing exact-main guard.
+
+Replay: `node scripts/check_home_care_dated_regulatory_chronology_20261222.cjs` with `PLAYWRIGHT_MODULE` and `BROWSER_EXECUTABLE` set to an existing local Playwright and Chrome; only public exact-version product assets and published source data are used.
