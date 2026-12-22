@@ -1,0 +1,11 @@
+# Open an exact public hospital cost report from a CMS survey finding
+
+December 22 UTC · Isolated review only · Parent `f7128fbdadb71a61841c64d2341db423e725f5f2` · Protected main `eeffe3b846d93abdf499d26bb8611025989f4524`.
+
+From an exact retained hospital QCOR observation, **Check the matching hospital fiscal period** checks the same verified CMS certification number and state against the already admitted public CMS-2552-10 reporting periods. A date interval is inclusive of both endpoints. Exactly one matched report can be opened or exported together with the exact QCOR observation, source edition, source capture date, fiscal cohort digest and both complete app links. The new check does not run on the standard finding URL before requested. Browser Back, Forward and reload retain the requested fiscal context. The original evidence and CSV remain independent. An expired, out-of-period or missing candidate is not replaced by a nearby filing; the page never connects expenses to the finding or implies current compliance.
+
+- AZ 030014: QCOR 931311, row 7220, 2024-10-22 → fiscal report 812175, 2024-01-01 through 2024-12-31. Row 7215 on 2025-12-02 had no matching period in this cohort.
+- MA 220049: QCOR 09XW11, row 125390, 2024-03-14 → fiscal report 837590, 2023-10-01 through 2024-09-30. Row 125389 on 2026-01-23 had no matching period.
+- Missing/invalid fiscal bytes leave the source observation intact with a separate unavailable state; no CSV or report link is offered. The unmodified parent has no on-demand check here.
+
+[Source and browser replay](../scripts/check_hospital_finding_fiscal_context_20261222.cjs): independently pinned existing public hospital report index and exact AZ/MA QCOR manifests/shards; isolated headless Chrome at 360/390/768/1024/1440/1920/2560/3440 px; keyboard activation, verified portable CSV content and exact report navigation, reload and Back/Forward at 390 and 1440, no-match and corrupt-fiscal cases. Candidate JS blob `a3191c75b53ac533ffe3d3681b753b00d2ab6a82`; HTML `cb35fc039b0256054dc2cf8ce95bd2ed09c1a9ab`; cache stamp `31d1c05e103595bf`. Served production asset blobs were separately observed unchanged. No private data, new source admission, Azure activity, protected release dispatch or production deployment.

@@ -4233,6 +4233,19 @@ function hospitalEarlierWaterPanel(record,anchor,manifest,back,context,associati
 }
 
 /* A source-native reading view, not a reconstructed survey report. */
+async function hospitalFindingPeriodContext(ccn,state,row,manifest,signal,epoch){
+ const title="Hospital fiscal period on this reported survey date",sec=panel(title,node("p","small","Matched by exact hospital CCN and state, and only when the reported survey date falls within an admitted fiscal period. This does not link a finding to an expense, condition, or present compliance."));
+ sec.id="hospital-finding-fiscal-context";const status=node("p","notice","Checking the published historical cost-report periods…");status.setAttribute("role","status");sec.append(status);app.append(sec);
+ let matches;try{matches=reportRows(await historicalReports("hospital",signal),{ccn,state}).filter(x=>x.period_begin<=row[2]&&row[2]<=x.period_end)}catch(e){signal.throwIfAborted();if(epoch===serial){status.textContent="The published hospital fiscal evidence could not be verified. The source finding above is unchanged.";sec.dataset.state="unavailable"}return}
+ if(epoch!==serial||signal.aborted)return;
+ if(matches.length!==1){status.textContent="No verified matching fiscal period is retained in this selected FY2024 public cost-report edition. This is not evidence that no report was filed.";sec.dataset.state="no_match";return}
+ const x=matches[0],url=route("historical-report",{source:"hospital",state,ccn,report:x.report_key}),finding=route("hospital-finding",{ccn,state,ordinal:row[0],period_context:"1"});
+ status.textContent="One matching retained fiscal period for the same hospital.";sec.dataset.state="matched";
+ sec.append(facts([["Exact cost-report key",x.report_key],["Reported fiscal period",x.period_begin+" to "+x.period_end],["Reported survey date",row[2]]]),add(controls(),link("Open exact cost report "+x.report_key,url,"button secondary"),button("Download source and report link (CSV)",()=>{
+  const base=location.origin+location.pathname;
+  csv("facilitysignal-survey-fiscal-period-"+state+"-"+ccn+"-"+row[0]+".csv",[["reported_state","reported_ccn","survey_source","survey_source_edition_sha256","survey_source_capture","survey_source_ordinal","reported_survey_event","reported_survey_date","report_cohort_sha256","report_key","period_begin","period_end","exact_finding_url","exact_report_url"],[state,ccn,"FS-020",hospitalQcorSource,manifest.source.source_capture,row[0],row[1],row[2],historicalPins.hospital.payload,x.report_key,x.period_begin,x.period_end,new URL(finding,base).href,new URL(url,base).href]]);
+ },"secondary")));
+}
 async function hospitalFindingDetail(p,signal,epoch){
  const ccn=String(p.ccn||"").trim().toUpperCase(),state=String(p.state||"").trim().toUpperCase(),ordinal=String(p.ordinal||"");
  need(/^[A-Z0-9]{6}$/.test(ccn)&&/^[A-Z]{2}$/.test(state)&&/^[1-9][0-9]{0,7}$/.test(ordinal),"Invalid hospital finding source key");
@@ -4277,6 +4290,12 @@ async function hospitalFindingDetail(p,signal,epoch){
   results.replaceChildren(table(["Source row","Reported tag","Generic tag description","Tag type","Record kind"],group.slice((page-1)*25,page*25).map(x=>[x[0]===row[0]?String(x[0]):link(String(x[0]),route("hospital-finding",{...back,ordinal:x[0],source:p.source,...(briefReturn?{brief:"1",brief_event:p.brief_event,brief_date:p.brief_date,brief_edition:p.brief_edition}:{}),...timelineReturn})),x[4],x[5],x[6],x[7]==="memo"?"Memo":"Deficiency-tag observation"])),pager);
  }
  event.append(add(controls(),exportGroup),results);draw();app.append(event,panel("Source and coverage",facts([["Publisher","CMS — QCOR Hospital 2567"],["Source register","FS-020"],["Capture",m.source.source_capture],["Publisher release date","Not reported"],["Reported subtype",row[8]],["CMS region",row[9]],["Source workbook SHA-256",hospitalQcorSource]]),node("p","small","Accreditation applicability and missing narrative fields remain separate source qualifications. Source ordinals and original fields are preserved in export.")));
+ if(candidates.length===1&&candidates[0]==="hospital"&&fiscalDate(row[2])){
+  const current=new URLSearchParams(location.hash.slice(location.hash.indexOf("?")+1));
+  if(current.getAll("period_context").length===1&&current.get("period_context")==="1")await hospitalFindingPeriodContext(ccn,state,row,m,signal,epoch);
+  else{current.set("period_context","1");finding.append(add(controls(),link("Check the matching hospital fiscal period","#hospital-finding?"+current.toString(),"button secondary")))}
+ }
+
 }
 
 const emtalaPin="3f031da1b74a89b68b8c234f8833fe80f9010e4ed21cc60d96f2288778757713";

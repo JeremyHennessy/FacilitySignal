@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-22 UTC · Hospital finding to exact fiscal report (review branch only)
+
+[Two-state source and browser qualification](../research/hospital-finding-exact-fiscal-context-20261222.md) passed for positive, out-of-period and digest-failure cases. This is an isolated public workflow improvement, not production acceptance or a private financial release.
+
 ## 2026-12-22 UTC · Exact home-care timeline filters (review branch only)
 
 [Isolated source and browser evidence](../research/home-care-chronology-evidence-filters-20261222.md) verifies scoped exports, Back/Forward, and a digest failure without suppressing unrelated surveys. No change to protected main, production, private data, or source admissions.

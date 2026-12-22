@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-22 UTC · Link an exact hospital survey finding to the matching fiscal period (review branch only)
+
+From an exact QCOR observation, check the same hospital's retained fiscal report for that date and export both records' identities. The page distinguishes unmatched coverage from unverified fiscal data, and retains the source observation regardless. [Verified example and replay](../research/hospital-finding-exact-fiscal-context-20261222.md).
+
 ## 2026-12-22 UTC · Share home-care timelines by regulatory evidence type (review branch only)
 
 On an exact home-health or hospice brief, share all dated evidence, survey groups only, or notices only. Each scope retains its source links and has a matching CSV when verified rows are available; the original brief and source-status panels remain. [Source and browser evidence](../research/home-care-chronology-evidence-filters-20261222.md).
