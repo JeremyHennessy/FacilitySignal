@@ -4149,6 +4149,9 @@ async function hospitalFindingDetail(p,signal,epoch){
  const incomingTimeline=timelineSource?hospitalTimelineState(p,timelineSource):null;
  const timelineReturn=incomingTimeline&&!incomingTimeline.error?hospitalTimelineRouteState(incomingTimeline):{};
  if(timelineReturn.timeline_focus)links.unshift(link("Back to filtered facility timeline",route("facility",{source:timelineSource,state,ccn,...timelineReturn}),"button secondary"));
+ const briefReturn=p.brief==="1";
+ if(briefReturn)need(p.brief_edition===hospitalQcorSource&&p.brief_event===row[1]&&p.brief_date===row[2]&&fiscalDate(p.brief_date)&&typeof row[1]==="string"&&row[1].trim()!==""&&candidates.length===1&&candidates[0]==="hospital","The exact hospital brief survey key or edition could not be verified; no other record was substituted.");
+ if(briefReturn)links.unshift(link("Back to hospital evidence brief",route("hospital-brief",{source:"hospital",ccn,state}),"button secondary"));
  if(candidates.length===1)links.push(link("Open "+sourceLabel(candidates[0])+" directory candidate",route("facility",{source:candidates[0],ccn,state,return:route("hospital-regulatory",back)}),"button secondary"));
  app.append(pagehead("Regulatory / CMS hospital QCOR",title,"Read one exact historical source record and its related source-scoped survey records. The source does not establish current compliance."),add(controls(),links));
  const finding=panel("Reported finding details",facts([["CMS certification number (CCN)",ccn],["Reported state",state],["Survey date",row[2]],["Survey event ID",row[1]],["Survey type",row[3]],["Reported tag",row[4]],["Reported tag type",row[6]],["Source row",row[0]],["Record kind",isMemo?"Memo — not a deficiency citation":"Deficiency-tag observation"],["Directory association",association]]));
@@ -4165,7 +4168,7 @@ async function hospitalFindingDetail(p,signal,epoch){
   const pages=Math.max(1,Math.ceil(group.length/25));
   page=Math.max(1,Math.min(page,pages));
   const pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+pages));if(page>1)pager.append(button("Previous",()=>{page--;draw()},"secondary"));if(page<pages)pager.append(button("Next",()=>{page++;draw()},"secondary"));
-  results.replaceChildren(table(["Source row","Reported tag","Generic tag description","Tag type","Record kind"],group.slice((page-1)*25,page*25).map(x=>[x[0]===row[0]?String(x[0]):link(String(x[0]),route("hospital-finding",{...back,ordinal:x[0],source:p.source,...timelineReturn})),x[4],x[5],x[6],x[7]==="memo"?"Memo":"Deficiency-tag observation"])),pager);
+  results.replaceChildren(table(["Source row","Reported tag","Generic tag description","Tag type","Record kind"],group.slice((page-1)*25,page*25).map(x=>[x[0]===row[0]?String(x[0]):link(String(x[0]),route("hospital-finding",{...back,ordinal:x[0],source:p.source,...(briefReturn?{brief:"1",brief_event:p.brief_event,brief_date:p.brief_date,brief_edition:p.brief_edition}:{}),...timelineReturn})),x[4],x[5],x[6],x[7]==="memo"?"Memo":"Deficiency-tag observation"])),pager);
  }
  event.append(add(controls(),exportGroup),results);draw();app.append(event,panel("Source and coverage",facts([["Publisher","CMS — QCOR Hospital 2567"],["Source register","FS-020"],["Capture",m.source.source_capture],["Publisher release date","Not reported"],["Reported subtype",row[8]],["CMS region",row[9]],["Source workbook SHA-256",hospitalQcorSource]]),node("p","small","Accreditation applicability and missing narrative fields remain separate source qualifications. Source ordinals and original fields are preserved in export.")));
 }
@@ -7576,7 +7579,7 @@ function nursingBriefExportRows(r,rows,base){
   return u.href
  };
  const headers=["directory_source","directory_edition","directory_ccn","directory_state","published_provider","evidence_section","metric","value","unit","evidence_state","source_edition_or_fiscal_period","source_dataset_or_form","source_or_qualified_pack_sha256","association","source_reference","facilitysignal_url"];
- return [headers,...rows.map(x=>[r.source,r.release,r.ccn,r.state,r.name,x.section,x.metric,x.value,x.unit,x.state,x.period,x.source,x.sha,x.association,x.reference,x.section==="Reported correction evidence"?portableCorrectionUrl(x):new URL(x.href,["NYC reported building benchmarks","NYC reported boiler inspections"].includes(x.section)?location.origin+location.pathname:base).href])];
+ return [headers,...rows.map(x=>[r.source,r.release,r.ccn,r.state,r.name,x.section,x.metric,x.value,x.unit,x.state,x.period,x.source,x.sha,x.association,x.reference,x.section==="Reported correction evidence"?portableCorrectionUrl(x):new URL(x.href,["NYC reported building benchmarks","NYC reported boiler inspections","Latest dated hospital QCOR observations"].includes(x.section)?location.origin+location.pathname:base).href])];
 }
 async function nursingFacilityBrief(p,signal,epoch){
  need(p.source==="nursing"&&baseline.manifest.jurisdictions.includes(p.state)&&/^[A-Z0-9]{6}$/.test(p.ccn||""),"Invalid exact nursing brief identity");
@@ -8251,6 +8254,25 @@ function hospitalBriefNoticeRows(r,scope){
   state==="no_retained_rows"?"No matching row in the pinned notice edition; not a compliance determination":"Notice edition could not be verified; no count inferred";
  return [make("Historical notice observations",null,"source rows",state,null,href,note)];
 }
+function hospitalBriefLatestQcor(r,raw,latest,base){
+ const section="Latest dated hospital QCOR observations";
+ const association="Exact reported hospital CCN and state. This is the latest usable survey date in the retained QCOR edition, not the current inspection status. Event IDs and dates form source keys; tag and memo rows are not distinct inspections. EMTALA is not combined.";
+ const atDate=raw.filter(x=>x[2]===latest),groupable=atDate.filter(x=>typeof x[1]==="string"&&x[1].trim()!=="");
+ const {groups}=hospitalReportedSurveyGroups(groupable),ordinalCounts=new Map();
+ for(const x of raw)ordinalCounts.set(x[0],(ordinalCounts.get(x[0])||0)+1);
+ const linked=groups.filter(g=>g.ordinal>0&&ordinalCounts.get(g.ordinal)===1);
+ const href=route("hospital-regulatory",{ccn:r.ccn,state:r.state,qcor_view:"survey"});
+ const row=(metric,value,unit,reference=null,path=href)=>({...base,section,association,period:latest,metric,value,unit,reference,href:path,state:value===0?"reported_zero":"reported"});
+ const result=[row("Retained source rows on this date",atDate.length,"source rows"),
+  row("Dated rows without a usable event ID",atDate.length-groupable.length,"source rows"),
+  row("Survey keys without a unique exact source anchor",groups.length-linked.length,"reported survey keys")];
+ for(const g of linked){
+  const path=route("hospital-finding",{ccn:r.ccn,state:r.state,ordinal:g.ordinal,qcor_view:"survey",brief:"1",brief_event:g.event,brief_date:latest,brief_edition:base.sha});
+  const ref=g.event+" · row "+g.ordinal;
+  result.push(row(g.event+" · deficiency-tag observations",g.tags,"source rows",ref,path),row(g.event+" · memo observations",g.memos,"source rows",ref,path));
+ }
+ return result
+}
 function hospitalBriefRows(r,qcor,emtala,general,reports,hpt,notices,balances){
  need(r.source==="hospital"&&r.release===sourcePins.hospital[1],"Unqualified hospital brief identity");
  const rows=[],put=(section,metric,value,unit,state,period,source,sha,association,reference,href)=>rows.push({section,metric,value,unit,state,period,source,sha,association,reference,href});
@@ -8267,6 +8289,7 @@ function hospitalBriefRows(r,qcor,emtala,general,reports,hpt,notices,balances){
    const latest=raw?.reduce((best,x)=>fiscalDate(x[2])&&(!best||x[2]>best[2]||x[2]===best[2]&&x[0]<best[0])?x:best,null)??null;
    const latestHref=latest?route("hospital-finding",{...params,ordinal:latest[0],qcor_view:"survey"}):href;
    put("Historical regulatory evidence","Most recent retained hospital QCOR survey date",latest?.[2]??null,"source date",raw?(latest?"reported":"date_not_reported"):state,capture,source,sha,association,"survey_date",latestHref);
+   if(latest)rows.push(...hospitalBriefLatestQcor(r,raw,latest[2],{source,sha}));
   }
  }
  for(const [i,label,unit] of [[7,"Hospital type","reported classification"],[8,"Reported hospital ownership","reported institutional classification"],[9,"Emergency services","reported service"],[10,"Birthing-Friendly designation","reported designation"],[11,"CMS overall hospital quality rating","CMS stars"],[12,"CMS rating footnote","publisher code"]]){
@@ -8414,6 +8437,7 @@ async function hospitalFacilityBrief(p,signal,epoch){
   const displayRows=rows.filter(x=>x.section===section).map(x=>[x.metric,x.value===null?nursingBriefStates[x.state]:typeof x.value==="number"?n(x.value):x.value,nursingBriefStates[x.state],x.period,x.source,link(x.reference===null?"Open evidence":"Open "+x.reference,x.href)]);
   if(section==="NYC address candidates")app.append(node("p","small",propertyRows[0].association));
   if(["NYC reported building benchmarks","NYC reported boiler inspections"].includes(section))app.append(node("p","small",propertyRows.find(row=>row.section===section).association));
+  if(section==="Latest dated hospital QCOR observations")app.append(node("p","small",rows.find(row=>row.section===section).association));
   app.append(panel(section,namedTable("hospital-brief-"+section.toLowerCase().replaceAll(" ","-"),section,["Evidence","Reported value","Evidence status","Edition / period","Source","Drill-down"],displayRows)));
  }
 }

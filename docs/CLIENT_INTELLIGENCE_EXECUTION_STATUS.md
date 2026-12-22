@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-22 UTC · Hospital QCOR latest reported date (review branch only)
+
+The [isolated candidate](../research/hospital-brief-latest-dated-qcor-20261222.md) separates exact same-day QCOR event keys, tag and memo counts, ungrouped rows, and edition-pinned evidence in hospital briefs and CSVs. Eight rendered widths passed; exact live release remains blocked by the existing guarded-main gate. No new source admission or publishing.
+
 ## 2026-12-22 · Review candidate only: dated NYC boiler filings in hospital briefs
 
 [Reported boiler defect flags with exact dated records](../research/hospital-brief-boiler-inspection-filings-20261222.md) passed isolated Chrome checks at eight widths. Historical and latest facts are separate and not reported as compliance. Export links point to the exact retained city filing. Production remains guarded and unchanged.
