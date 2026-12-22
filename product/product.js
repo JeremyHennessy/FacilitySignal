@@ -1228,6 +1228,32 @@ function hospitalSiblingReports(r,x,items){
  },"secondary");
  return add(box,table,add(controls(),dl));
 }
+function hospitalSiblingStatements(r,x,items,evidence){
+ if(items.length<2)return null;
+ const ids=["net_revenue","operating_expense","net_income"];
+ const indices=ids.map(id=>fiscalMeasures.findIndex(v=>v[0]===id));
+ const scope="Amounts are reported on separate historical CMS-2552-10 filings. Different periods are not comparable totals. Values are not annualized, combined or used to infer current financial condition.";
+ const box=panel("Reported amounts across retained filings",node("p","small",scope));box.id="hospital-sibling-statements";
+ const records=[...items].sort((a,b)=>a.period_begin.localeCompare(b.period_begin)||a.period_end.localeCompare(b.period_end)||a.report_key.localeCompare(b.report_key)).map(report=>{
+  const v=evidence?hospitalAmountsFor(evidence,r,report):[];
+  return {report,lines:indices.map((i,k)=>({value:v[i],id:ids[k],label:fiscalMeasures[i][1],cell:hospitalCoordinate(i)}))};
+ });
+ if(records.some(y=>y.lines.some(a=>a.value===undefined)))return add(box,node("p","notice","The source statement could not be verified. No amounts or statement links are shown."));
+ const href=y=>route("historical-report",{source:"hospital",state:r.state,ccn:r.ccn,report:y.report_key});
+ const view=(y,a)=>link(a.value===null?"Not reported":showHospitalAmount(a.value),publicAccountingEvidenceHref(r,y,a.id));
+ const table=namedTable("hospital-sibling-statement-table","Reported patient revenue, expenses and net income by filing",
+  ["Report key","Fiscal dates (inclusive days)",...indices.map(i=>fiscalMeasures[i][1]+" (USD)")],records.map(({report:y,lines})=>[
+   link(y.report_key,href(y)),y.period_begin+" to "+y.period_end+" ("+n(hospitalFiscalDuration(y.period_begin,y.period_end))+" days)",...lines.map(a=>view(y,a))
+ ]));
+ const dl=button("Export reported filing amounts CSV",()=>{
+  const absolute=h=>new URL(h,location.origin+location.pathname).href,{pin}=fiscalSource(indices[0]);
+  csv("facilitysignal-hospital-"+x.report_key+"-reported-filing-amounts.csv",[
+   ["form","state","ccn","report_key","period_begin","period_end","inclusive_days","metric","reported_usd","status","worksheet","evidence_url","report_url","statement_projection_sha256","scope"],
+   ...records.flatMap(({report:y,lines})=>lines.map(a=>["CMS-2552-10",r.state,r.ccn,y.report_key,y.period_begin,y.period_end,hospitalFiscalDuration(y.period_begin,y.period_end),a.id,a.value,a.value===null?"not_reported":"reported",a.cell,absolute(publicAccountingEvidenceHref(r,y,a.id)),absolute(href(y)),pin.sha,scope]))
+  ]);
+ },"secondary");
+ return add(box,table,add(controls(),dl));
+}
 async function historicalReport(p,signal,epoch,routeHash){
  const query=new URLSearchParams(routeHash.slice(1).split("?").slice(1).join("?"));
  need(exactHistoricalReportQuery(query),"Invalid or ambiguous exact historical report link. No different report was substituted.");
@@ -1244,7 +1270,7 @@ async function historicalReport(p,signal,epoch,routeHash){
  if(source==="hospital"&&snfPublic()){
   app.append(hospitalSiblingReports(r,x,reportRows(reports,r)));
   const findings=await addHospitalAmountPanel(app,[{provider:r,report:x}],signal,epoch);
-  if(epoch===serial&&!signal.aborted){app.append(hospitalOperatingContext(r,x,findings));await appendHospitalPeriodSurveys(r,x,signal,epoch,back)}
+  if(epoch===serial&&!signal.aborted){const statements=hospitalSiblingStatements(r,x,reportRows(reports,r),findings);if(statements)app.append(statements);app.append(hospitalOperatingContext(r,x,findings));await appendHospitalPeriodSurveys(r,x,signal,epoch,back)}
  }
 }
 async function appendHistoricalComparison(p,details,signal,epoch){

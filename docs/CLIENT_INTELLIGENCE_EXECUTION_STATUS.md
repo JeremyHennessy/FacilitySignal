@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-22 UTC · Retained hospital filing amounts with exact worksheets (review branch only)
+
+[Source and browser checks](../research/hospital-related-filing-statement-lines-20261222.md) passed for verified positive, negative, missing and singleton examples. The isolated candidate adds no source, changes no private data, and is not deployed.
+
 ## 2026-12-22 UTC · Exact linked hospital filing periods (review branch only)
 
 [Isolated evidence](../research/hospital-related-filing-dates-20261222.md) recovered 55 same-provider filing pairs from the 3,561 published historical files. Browser, export and digest rejection passed. Production and source admissions are unchanged.

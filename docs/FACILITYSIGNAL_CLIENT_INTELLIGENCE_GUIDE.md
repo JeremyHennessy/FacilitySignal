@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-22 UTC · Read the actual amounts across retained hospital filings (review branch only)
+
+**Reported amounts across retained filings** links exact historical G-3 revenue, expense and net-income lines without adding or annualizing reports. Dates, lengths, negatives and missing values stay visible in the view and CSV. [Verified evidence](../research/hospital-related-filing-statement-lines-20261222.md).
+
 ## 2026-12-22 UTC · Follow the same hospital's other filings (review branch only)
 
 **Other retained filings for this hospital** links exact public cost reports by state and CCN and compares their reported dates without combining financial amounts. Export or open the reporting periods side by side. [Source and browser verification](../research/hospital-related-filing-dates-20261222.md).
