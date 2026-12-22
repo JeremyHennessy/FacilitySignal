@@ -7576,7 +7576,7 @@ function nursingBriefExportRows(r,rows,base){
   return u.href
  };
  const headers=["directory_source","directory_edition","directory_ccn","directory_state","published_provider","evidence_section","metric","value","unit","evidence_state","source_edition_or_fiscal_period","source_dataset_or_form","source_or_qualified_pack_sha256","association","source_reference","facilitysignal_url"];
- return [headers,...rows.map(x=>[r.source,r.release,r.ccn,r.state,r.name,x.section,x.metric,x.value,x.unit,x.state,x.period,x.source,x.sha,x.association,x.reference,x.section==="Reported correction evidence"?portableCorrectionUrl(x):new URL(x.href,x.section==="NYC reported building benchmarks"?location.origin+location.pathname:base).href])];
+ return [headers,...rows.map(x=>[r.source,r.release,r.ccn,r.state,r.name,x.section,x.metric,x.value,x.unit,x.state,x.period,x.source,x.sha,x.association,x.reference,x.section==="Reported correction evidence"?portableCorrectionUrl(x):new URL(x.href,["NYC reported building benchmarks","NYC reported boiler inspections"].includes(x.section)?location.origin+location.pathname:base).href])];
 }
 async function nursingFacilityBrief(p,signal,epoch){
  need(p.source==="nursing"&&baseline.manifest.jurisdictions.includes(p.state)&&/^[A-Z0-9]{6}$/.test(p.ccn||""),"Invalid exact nursing brief identity");
@@ -8331,6 +8331,36 @@ function hospitalBuildingBenchmarkRows(d,site,cityBack,base){
  }
  return result
 }
+function hospitalBoilerInspectionRows(d,site,cityBack,base){
+ const family="FS-191",section="NYC reported boiler inspections",records=site.records[family].map(x=>waterValues(x,d.columns[family])),src=d.sources[family];
+ const resolve=waterExactRecordResolver(d,site,{family,back:cityBack},family);
+ const association=buildingScopes[family]+" Exact city building and lot only; hospital association is street and ZIP only. Counts are retained filings, not boilers. A filing marked Accepted is not clearance.";
+ const prefix=site.bin_bbl+" · ", group={...base,section,association,source:family+" · "+src.dataset,period:src.rows_updated_utc,
+  href:waterRoute({site:site.row,family,back:cityBack}),reference:null,unit:"source rows"};
+ const exactDate=v=>{
+  const m=/^([0-9]{2})\/([0-9]{2})\/([0-9]{4})(?:[ T].*)?$/.exec(String(v??""));
+  if(!m)return "";
+  const date=m[3]+"-"+m[1]+"-"+m[2],t=new Date(date+"T00:00:00Z");
+  return Number.isFinite(t.getTime())&&t.toISOString().slice(0,10)===date?date:""
+ };
+ const count=(metric,value,extra={})=>({...group,metric:prefix+metric,value,state:value===0?"reported_zero":"reported",...extra});
+ const dated=records.map(r=>({r,date:exactDate(r.inspection_date)})),latest=dated.map(x=>x.date).sort().at(-1);
+ const result=[count("Historical filings reporting defects",records.filter(r=>r.defects_exist==="Yes").length),
+  count("Historical filings with no usable defect flag",records.filter(r=>r.defects_exist!=="Yes"&&r.defects_exist!=="No").length),
+  count("Historical filings with no usable inspection date",dated.filter(x=>!x.date).length)];
+ if(!latest)return result;
+ const groupLatest=dated.filter(x=>x.date===latest);
+ result.push(count("Filings on the latest reported inspection date",groupLatest.length,{period:latest}),
+  count("Filings reporting defects on the latest reported date",groupLatest.filter(({r})=>r.defects_exist==="Yes").length,{period:latest}));
+ for(const {r} of groupLatest){
+  const href=resolve(r.row);
+  if(!href)continue;
+  const usable=r.defects_exist==="Yes"||r.defects_exist==="No";
+  result.push({...group,metric:prefix+"Defects reported on filing "+r.row,value:usable?r.defects_exist:null,state:usable?"reported":"not_reported",
+   unit:"reported defect flag",period:latest,reference:r.row,href});
+ }
+ return result
+}
 function hospitalPropertyRows(r,d,sites){
  const href=waterRoute({source:"hospital",ccn:r.ccn}),section="NYC address candidates";
  const association="Street and ZIP match only. Verify facility identity, equipment use, ownership and current conditions independently. Source rows may repeat visits.";
@@ -8351,6 +8381,7 @@ function hospitalPropertyRows(r,d,sites){
    const propertyScope=["FS-188","FS-189","FS-190"].includes(family)?buildingScopes[family]+" "+association:association;
    result.push({...row,association:propertyScope,metric:pair+" · "+waterFamilies[family]+" (rows)",value:records.length});
    if(family==="FS-190")result.push(...hospitalBuildingBenchmarkRows(d,site,cityBack,base));
+   if(family==="FS-191"&&checked)result.push(...hospitalBoilerInspectionRows(d,site,cityBack,base));
    if(family==="FS-094"){
     const ids=waterTowerReview(d,[site]).filter(x=>x[1]&&x[2]).length;
     result.push({...row,metric:pair+" · Distinct registered system IDs",value:ids||null,state:ids?"retained":"not_reported",unit:"system IDs"})
@@ -8382,7 +8413,7 @@ async function hospitalFacilityBrief(p,signal,epoch){
  for(const section of [...new Set(rows.map(x=>x.section))]){
   const displayRows=rows.filter(x=>x.section===section).map(x=>[x.metric,x.value===null?nursingBriefStates[x.state]:typeof x.value==="number"?n(x.value):x.value,nursingBriefStates[x.state],x.period,x.source,link(x.reference===null?"Open evidence":"Open "+x.reference,x.href)]);
   if(section==="NYC address candidates")app.append(node("p","small",propertyRows[0].association));
-  if(section==="NYC reported building benchmarks")app.append(node("p","small",propertyRows.find(row=>row.section===section).association));
+  if(["NYC reported building benchmarks","NYC reported boiler inspections"].includes(section))app.append(node("p","small",propertyRows.find(row=>row.section===section).association));
   app.append(panel(section,namedTable("hospital-brief-"+section.toLowerCase().replaceAll(" ","-"),section,["Evidence","Reported value","Evidence status","Edition / period","Source","Drill-down"],displayRows)));
  }
 }

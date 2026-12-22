@@ -1,0 +1,9 @@
+# Hospital briefs: historical and latest NYC boiler filing flags
+
+December 22 UTC · Review only · Exact base `d04f03da7846865313f9c1afa01f9c5b7c0ae14c`. JavaScript `f17d94769564f5950cd02b0ff67b46b644e974de`; HTML `805775b9eb26a820dfb355a52c85c1373cfc97d8`; script cache `9998e19829dd6125`.
+
+Hospital due diligence previously showed only the number of NYC boiler filing rows. At an already-approved street-and-ZIP candidate with a unique independent city building and lot check, the brief and CSV now distinguish all retained filings reporting defects, missing flags and missing dates from the most recent usable reported date. Each latest exact row links to its retained filing. Duplicate or invalid exact link identities are not substituted. “No” is the published row’s flag, not a conclusion about the boiler, occupant, current status, or compliance. “Accepted” is a filing status, not clearance. Counts are source rows, not distinct boilers, inspections or repairs.
+
+At NY 330019, city pair 3182231/3067720004, the retained FS-191 DOB edition (publisher `52dp-yji6`, 2026-12-16T20:59:24+00:00) contains 31 source rows and two reporting defects. The latest reported inspection date is 2026-10-08: all three exact latest rows report “No.” Historical flags are still shown. Only the admitted `02a8d34a68d6fda12e92fd944c34364440a45d00046897bb6b7f402742427c5b` pack was used.
+
+[Isolated Chrome replay](../scripts/check_hospital_brief_boiler_inspection_filings_20261222.cjs) confirmed base count-only behavior, candidate parity at 360/390/768/1024/1440/1920/2560/3440 px, all three exact row IDs and flags, eight CSV rows with clean links, exact-row reload and browser Back/Forward at 390/1440, no uncaught errors or full-page overflow. Existing live assets were separately rehashed, not deployed from this branch. Main, private refresh, source admissions and guard unchanged. Not full release acceptance.

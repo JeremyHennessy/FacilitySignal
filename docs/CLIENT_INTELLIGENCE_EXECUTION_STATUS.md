@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-22 · Review candidate only: dated NYC boiler filings in hospital briefs
+
+[Reported boiler defect flags with exact dated records](../research/hospital-brief-boiler-inspection-filings-20261222.md) passed isolated Chrome checks at eight widths. Historical and latest facts are separate and not reported as compliance. Export links point to the exact retained city filing. Production remains guarded and unchanged.
+
 ## 2026-12-21 · Review candidate only: annual city building resource evidence in hospital briefs
 
 [Exact city benchmark values](../research/hospital-brief-building-benchmark-values-20261221.md) passed isolated Chrome checks at eight widths. Customers can see reported water use, site energy intensity, floor area and emissions by filing year, download them and open the retained city row. Missing values stay unreported, and address evidence does not establish shared reporting scope or hospital occupancy. Production is unchanged.
