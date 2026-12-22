@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-22 UTC · Share home-care timelines by regulatory evidence type (review branch only)
+
+On an exact home-health or hospice brief, share all dated evidence, survey groups only, or notices only. Each scope retains its source links and has a matching CSV when verified rows are available; the original brief and source-status panels remain. [Source and browser evidence](../research/home-care-chronology-evidence-filters-20261222.md).
+
 ## 2026-12-22 UTC · Read the actual amounts across retained hospital filings (review branch only)
 
 **Reported amounts across retained filings** links exact historical G-3 revenue, expense and net-income lines without adding or annualizing reports. Dates, lengths, negatives and missing values stay visible in the view and CSV. [Verified evidence](../research/hospital-related-filing-statement-lines-20261222.md).

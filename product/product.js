@@ -9056,15 +9056,22 @@ function homeCareChronologyRows(rows){
   (x[3]===homeCareBriefKinds[1]&&x[4]==="exact_historical_row")
  )).sort((a,b)=>b[8].localeCompare(a[8])||a[3].localeCompare(b[3])||a[9].localeCompare(b[9])||a[11].localeCompare(b[11]));
 }
-function homeCareChronologyPanel(record,rows){
- const dated=homeCareChronologyRows(rows),days=new Map();
+function homeCareChronologyPanel(record,rows,scope,reportBack){
+ const all=homeCareChronologyRows(rows),surveys=all.filter(x=>x[3]===homeCareBriefKinds[0]).length,notices=all.length-surveys;
+ const dated=scope==="surveys"?all.filter(x=>x[3]===homeCareBriefKinds[0]):scope==="notices"?all.filter(x=>x[3]===homeCareBriefKinds[1]):all,days=new Map();
  for(const r of dated){if(!days.has(r[8]))days.set(r[8],[]);days.get(r[8]).push(r)}
- const surveys=dated.filter(x=>x[3]===homeCareBriefKinds[0]).length,notices=dated.length-surveys;
  const sec=panel("Reported dates at a glance",node("p","small","Survey groups and public notices are separate historical records. A shared date or list order does not link them. The separate registry is a snapshot and is not treated as an event."));
  sec.id="home-care-dated-chronology";
  sec.append(node("p","small",n(surveys)+" dated survey groups · "+n(notices)+" dated public notices. These counts cover the verified retained evidence shown here, not all activity."));
- if(!dated.length){sec.append(node("p","notice","No verified dated survey group or notice can be shown. Check the individual source results below."));return sec}
+ const filters=controls();filters.setAttribute("role","group");filters.setAttribute("aria-label","Dated evidence type");
+ for(const [val,label] of [["all","All dated evidence"],["surveys","Survey groups only"],["notices","Public notices only"]]){
+  const choice=link(label,route("home-care-brief",{source:record.source,state:record.state,ccn:record.ccn,...(reportBack?{return:reportBack}:{}),...(val==="all"?{}:{chronology:val})}),"button "+(val===scope?"":"secondary"));
+  if(val===scope)choice.setAttribute("aria-current","true");filters.append(choice);
+ }
+ sec.append(filters);
+ if(!dated.length){sec.append(node("p","notice",scope==="all"?"No verified dated survey group or notice can be shown. Check the individual source results below.":scope==="surveys"?"No verified dated survey group is available for this selection. Check the source status below.":"No verified dated public notice is available for this selection. Check the source status below."));return sec}
  const details=add(node("details"),node("summary",null,"Show "+n(days.size)+" reported "+(days.size===1?"date":"dates")+" (newest first)"));
+ details.open=scope!=="all";
  for(const [date,items] of days){
   const subset=node("ul","distribution");
   for(const r of items){
@@ -9074,9 +9081,9 @@ function homeCareChronologyPanel(record,rows){
   }
   const h=node("h3",null,date);h.dataset.reportedDate=date;details.append(h,subset);
  }
- sec.append(details,add(controls(),button("Download dated chronology (CSV)",()=>{
+ sec.append(details,add(controls(),button(scope==="all"?"Download dated chronology (CSV)":scope==="surveys"?"Download dated survey groups (CSV)":"Download dated public notices (CSV)",()=>{
   const base=location.origin+location.pathname;
-  csv("facilitysignal-home-care-chronology-"+record.state+"-"+record.ccn+".csv",[
+  csv("facilitysignal-home-care-chronology-"+record.state+"-"+record.ccn+(scope==="all"?"":"-"+scope)+".csv",[
    [...homeCareBriefFields.slice(0,-1),"exact_evidence_url"],
    ...dated.map(r=>[...r.slice(0,-1),new URL(r[11],base).href])
   ]);
@@ -9085,8 +9092,10 @@ function homeCareChronologyPanel(record,rows){
 }
 async function homeCareBrief(p,signal,epoch){
  const q=new URLSearchParams(location.hash.slice(1).split("?").slice(1).join("?"));
- const returnCount=q.getAll("return").length;
- need(returnCount<=1&&q.size===3+returnCount&&["source","state","ccn"].every(k=>q.getAll(k).length===1),"Ambiguous exact home care provider key");
+ const returnCount=q.getAll("return").length,scopeCount=q.getAll("chronology").length;
+ need(returnCount<=1&&scopeCount<=1&&q.size===3+returnCount+scopeCount&&["source","state","ccn"].every(k=>q.getAll(k).length===1),"Ambiguous exact home care provider key");
+ const scope=scopeCount?q.get("chronology"):"all";
+ need(!scopeCount||["surveys","notices"].includes(scope),"Invalid dated evidence type");
  need(["home-health","hospice"].includes(p.source)&&baseline.manifest.jurisdictions.includes(p.state)&&/^[A-Z0-9]{6}$/.test(p.ccn||""),
   "Invalid exact home care provider key");
  const record=(await directory(p.source,signal)).find(r=>r.ccn===p.ccn&&r.state===p.state&&r.release===sourcePins[p.source][1]);
@@ -9116,7 +9125,7 @@ async function homeCareBrief(p,signal,epoch){
   }
   result.append(panel(kind,records))
  }
- result.dataset.ready="true";loading.replaceWith(homeCareChronologyPanel(record,rows),result)
+ result.dataset.ready="true";loading.replaceWith(homeCareChronologyPanel({...record,source:p.source},rows,scope,reportBack),result)
 }
 
 async function compare(p,signal,epoch){if(Object.hasOwn(p,"providers")){

@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-22 UTC · Exact home-care timeline filters (review branch only)
+
+[Isolated source and browser evidence](../research/home-care-chronology-evidence-filters-20261222.md) verifies scoped exports, Back/Forward, and a digest failure without suppressing unrelated surveys. No change to protected main, production, private data, or source admissions.
+
 ## 2026-12-22 UTC · Retained hospital filing amounts with exact worksheets (review branch only)
 
 [Source and browser checks](../research/hospital-related-filing-statement-lines-20261222.md) passed for verified positive, negative, missing and singleton examples. The isolated candidate adds no source, changes no private data, and is not deployed.
