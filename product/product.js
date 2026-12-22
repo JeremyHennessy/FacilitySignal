@@ -4671,8 +4671,8 @@ async function extensionQcorManifest(signal){
 const browseFamilies=["FS-024","FS-026","FS-027","FS-028","FS-029","FS-030"];
 const surveyScope="These historical CMS QCOR rows do not identify the source state or confirm a link to a property. A memo is not a deficiency. Tag text, survey type, corrections and narratives are unavailable. No current compliance conclusion follows.";
 function surveyRequest(q){
- const p=Object.fromEntries(q),{sid,browse,contains="",survey_match="",from="",to="",kind="",page="",ccn="",survey_id="",survey_day="",survey_pin="",survey_row=""}=p;
- const fields=["sid","browse","contains","survey_match","from","to","kind","page"],group=["ccn","survey_id","survey_day","survey_pin","survey_row"];
+ const p=Object.fromEntries(q),{sid,browse,contains="",survey_match="",from="",to="",kind="",page="",summary_edition="",ccn="",survey_id="",survey_day="",survey_pin="",survey_row=""}=p;
+ const fields=["sid","browse","contains","survey_match","from","to","kind","page","summary_edition"],group=["ccn","survey_id","survey_day","survey_pin","survey_row"];
  const detail=group.some(k=>q.has(k));
  need(browse==="surveys"&&browseFamilies.includes(sid)&&[...q.keys()].every(k=>[...fields,...group].includes(k)&&q.getAll(k).length===1)&&
   /^[A-Za-z0-9-]{0,20}$/.test(contains)&&(!from||fiscalDate(from))&&(!to||fiscalDate(to))&&(!from||!to||from<=to)&&
@@ -4680,7 +4680,8 @@ function surveyRequest(q){
  need(survey_match===""||survey_match==="exact"&&extensionQcorKey(sid,contains.toUpperCase())&&(!detail||ccn===contains.toUpperCase()),"Invalid exact survey identifier");
  if(detail)need(extensionQcorKey(sid,ccn)&&/^[0-9A-Z-]{6,9}$/.test(survey_id)&&fiscalDate(survey_day)&&survey_pin===extensionQcorSources[sid][1],"Invalid survey identity or edition");
  if(q.has("survey_row"))need(/^[1-9][0-9]{0,8}$/.test(survey_row)&&Number(survey_row)>=2&&Number(survey_row)<=extensionQcorSources[sid][2]+1,"Invalid survey source ordinal");
- const filters={sid,browse,contains,survey_match,from,to,kind,page};
+ if(q.has("summary_edition"))need(summary_edition===extensionQcorSources[sid][1],"The retained survey summary edition no longer matches");
+ const filters={sid,browse,contains,survey_match,from,to,kind,page,summary_edition};
  return {filters,detail:detail?{ccn,survey_id,survey_day,survey_pin,row:survey_row||null}:null};
 }
 function surveyGroups(sid,ccn,rows){
@@ -4739,6 +4740,45 @@ function surveyObservationLink(g,row,f={}){
 function surveyLinkedExport(g,rows){
  const [header,...data]=surveyExport([{...g,rows}]);
  return [[...header,"exact_observation_url"],...data.map((r,i)=>[...r,"https://jeremyhennessy.github.io/FacilitySignal/product/"+surveyObservationLink(g,rows[i])])];
+}
+function surveyYearBreakdown(groups,filters){
+ const by=new Map();
+ for(const g of groups){
+  const year=g.day.slice(0,4);
+  if(!by.has(year))by.set(year,{year,ids:new Set(),groups:0,rows:0,memos:0,first:g.day,last:g.day});
+  const a=by.get(year);a.ids.add(g.ccn);a.groups++;a.rows+=g.rows.length;a.memos+=g.memos;
+  if(g.day<a.first)a.first=g.day;
+  if(g.day>a.last)a.last=g.day;
+ }
+ return [...by.values()].sort((a,b)=>b.year.localeCompare(a.year)).map(a=>{
+  const lo=a.year+"-01-01",hi=a.year+"-12-31";
+  const f={...filters,page:"",from:filters.from&&filters.from>lo?filters.from:lo,
+   to:filters.to&&filters.to<hi?filters.to:hi,summary_edition:extensionQcorSources[filters.sid][1]};
+  return {...a,identifiers:a.ids.size,nonMemos:a.rows-a.memos,from:f.from,to:f.to,href:route("additional-regulatory",f)}
+ });
+}
+function surveyYearSummary(groups,filters){
+ const years=surveyYearBreakdown(groups,filters),source=extensionQcorSources[filters.sid];
+ const box=add(node("details","panel"),node("summary",null,"Review survey years ("+n(years.length)+")"),
+  node("p","small","Counts reflect the matching archive records only. One survey group means one reported identifier, event ID and date. Identifiers may repeat in different years. No count is a finding count, current compliance status, or destination property."));
+ box.id="retained-survey-years";
+ const output=node("ul","distribution");
+ for(const z of years){
+  const row=node("li");row.dataset.surveyYear=z.year;
+  row.append(node("h3",null,z.year),node("p","small","Earliest to latest retained date in scope: "+z.first+" to "+z.last+"."),
+   facts([["Source identifiers",n(z.identifiers)],["Survey groups",n(z.groups)],["Source rows",n(z.rows)],
+    ["Memo rows",n(z.memos)],["Non-memo tag rows",n(z.nonMemos)]]),
+   link("Open "+z.year+" source groups",z.href,"button secondary"));output.append(row)
+ }
+ const exportYears=button("Download survey year summary (CSV)",()=>{
+  const base=location.origin+location.pathname;
+  csv("facilitysignal-"+filters.sid+"-survey-year-summary.csv",[
+   ["source_family","source_sha256","archive_capture_utc","reported_survey_year","filter_from","filter_to","earliest_retained_survey_date","latest_retained_survey_date",
+    "distinct_source_identifiers","survey_groups","source_rows","memo_rows","nonmemo_tag_rows","edition_pinned_survey_results_url"],
+   ...years.map(z=>[filters.sid,source[1],source[4],z.year,z.from,z.to,z.first,z.last,z.identifiers,z.groups,z.rows,z.memos,z.nonMemos,new URL(z.href,base).href])
+  ]);
+ },"secondary");
+ return add(box,add(controls(),exportYears),output)
 }
 async function browseAdditional(q,signal,epoch){
  let req;
@@ -4818,7 +4858,7 @@ async function browseAdditional(q,signal,epoch){
    const pager=add(node("div","pager"),node("span","page-count","Page "+page+" of "+pages));
    if(page>1)pager.append(link("Previous surveys",route("additional-regulatory",{...f,page:page-1})));
    if(page<pages)pager.append(link("Next surveys",route("additional-regulatory",{...f,page:page+1})));
-   sec.append(pager);
+   sec.append(pager,surveyYearSummary(groups,f));
   }else sec.append(node("p","notice",exactId?"No survey groups match this exact reported identifier and these filters. This does not establish compliance.":"No survey groups match these filters. This does not establish compliance."));
   loading.replaceWith(sec);
  }catch(e){if(epoch===serial&&!signal.aborted)loading.replaceWith(node("p","notice",exactId?"The exact reported identifier could not be verified. No substitute results or exports are available.":"The complete survey family could not be verified. No partial results or exports are available."))}

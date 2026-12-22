@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-22 UTC · Six-family survey-year drill-down (review branch only)
+
+[Isolated candidate](../research/six-family-retained-survey-year-summary-20261222.md) groups matching reduced CMS survey evidence by verified reported year, with pinned drill-downs and CSV. Eight rendered widths, all six families, national FQHC source reconciliation and stale-edition refusal passed. Main, production and source admissions unchanged.
+
 ## 2026-12-22 UTC · Home-care dated source chronology (review branch only)
 
 [Isolated candidate](../research/home-care-dated-regulatory-chronology-20261222.md) presents exact home-health and hospice survey/notice dates together while retaining source-grain and current-status limitations. Twenty-four browser fixture journeys at eight widths, exact mobile and desktop CSVs, and a corrupted-notice control passed. Not deployed; main and source admissions unchanged.

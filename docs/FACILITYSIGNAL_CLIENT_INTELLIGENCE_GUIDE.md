@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-22 UTC · Browse retained surveys by reported year (review branch only)
+
+From **Additional survey sources**, select one of the six date-browsable reduced CMS archives. **Review survey years** separates source groups, identifiers and row kinds. Open the year or use the CSV to reproduce the same filtered evidence in the pinned edition. [Source and browser report](../research/six-family-retained-survey-year-summary-20261222.md). Candidate only, pending the existing guarded release.
+
 ## 2026-12-22 UTC · Read dated home-care evidence (review branch only)
 
 From an exact home-health or hospice regulatory brief, use **Reported dates at a glance** for the verified dated survey groups and public notices. The registry remains a separate snapshot. The chronology CSV opens exact historical evidence; same-day entries do not imply linkage. [Source and browser report](../research/home-care-dated-regulatory-chronology-20261222.md). Candidate only, pending the existing guarded release.
