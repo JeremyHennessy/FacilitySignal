@@ -1201,6 +1201,33 @@ function hospitalOperatingContext(r,x,evidence){
  dl.disabled=items.some(a=>a.value===undefined);
  return add(box,list,add(controls(),dl));
 }
+function hospitalSiblingPeriod(x,y){
+ const a=x.period_begin,b=x.period_end,c=y.period_begin,d=y.period_end;
+ if(![a,b,c,d].every(fiscalDate)||b<a||d<c)return ["unavailable",null];
+ if(a===c&&b===d)return ["same_dates",hospitalFiscalDuration(a,b)];
+ const first=a>c?a:c,last=b<d?b:d;
+ if(first<=last)return ["overlap",hospitalFiscalDuration(first,last)];
+ const days=hospitalFiscalDuration(b<c?b:d,b<c?c:a)-2;
+ return [days===0?"adjacent":"separated",days];
+}
+function hospitalSiblingReports(r,x,items){
+ const href=id=>route("historical-report",{source:"hospital",state:r.state,ccn:r.ccn,report:id});
+ const lhs=href(x.report_key), labels={same_dates:"Same reported dates",overlap:"Overlapping dates",adjacent:"Adjacent dates",separated:"Dates apart",unavailable:"Dates not comparable"};
+ const details=items.filter(v=>v.report_key!==x.report_key).sort((a,b)=>a.period_begin.localeCompare(b.period_begin)||a.period_end.localeCompare(b.period_end)||a.report_key.localeCompare(b.report_key)).map(v=>[v,...hospitalSiblingPeriod(x,v)]);
+ const scope="Selected FY2024 public CMS-2552-10 cohort for this exact state and CCN. These are distinct filings, not necessarily distinct fiscal years. Days between two filings do not establish a gap in coverage. No reports are combined or treated as amendments.";
+ const box=panel("Other retained filings for this hospital",node("p","small",scope));box.id="hospital-sibling-periods";
+ if(!details.length)return add(box,node("p","notice","No other filing for this hospital in the retained cohort."));
+ const table=namedTable("hospital-sibling-period-table","Other exact hospital filings",["Report key","Reported dates","Relation to this filing","Shared or between days"],details.map(([v,kind,days])=>[
+  link(v.report_key,href(v.report_key)),v.period_begin+" to "+v.period_end,labels[kind],days===null?"Not available":n(days)
+ ]));
+ const dl=button("Export related filing dates CSV",()=>{
+  const absolute=h=>new URL(h,location.origin+location.pathname).href;
+  csv("facilitysignal-hospital-"+x.report_key+"-related-filing-dates.csv",[["form","state","ccn","anchor_report_key","anchor_period_begin","anchor_period_end","other_report_key","other_period_begin","other_period_end","date_relation","shared_or_between_days","anchor_report_url","other_report_url","public_period_projection_sha256","scope"],
+   ...details.map(([v,kind,days])=>["CMS-2552-10",r.state,r.ccn,x.report_key,x.period_begin,x.period_end,v.report_key,v.period_begin,v.period_end,kind,days,absolute(lhs),absolute(href(v.report_key)),historicalPins.hospital.payload,scope])
+  ]);
+ },"secondary");
+ return add(box,table,add(controls(),dl));
+}
 async function historicalReport(p,signal,epoch,routeHash){
  const query=new URLSearchParams(routeHash.slice(1).split("?").slice(1).join("?"));
  need(exactHistoricalReportQuery(query),"Invalid or ambiguous exact historical report link. No different report was substituted.");
@@ -1215,6 +1242,7 @@ async function historicalReport(p,signal,epoch,routeHash){
    if(epoch===serial&&!signal.aborted)await appendReportFindings(r,x,signal,epoch,back)
   }}
  if(source==="hospital"&&snfPublic()){
+  app.append(hospitalSiblingReports(r,x,reportRows(reports,r)));
   const findings=await addHospitalAmountPanel(app,[{provider:r,report:x}],signal,epoch);
   if(epoch===serial&&!signal.aborted){app.append(hospitalOperatingContext(r,x,findings));await appendHospitalPeriodSurveys(r,x,signal,epoch,back)}
  }

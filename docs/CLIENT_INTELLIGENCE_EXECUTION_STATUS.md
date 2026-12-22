@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-22 UTC · Exact linked hospital filing periods (review branch only)
+
+[Isolated evidence](../research/hospital-related-filing-dates-20261222.md) recovered 55 same-provider filing pairs from the 3,561 published historical files. Browser, export and digest rejection passed. Production and source admissions are unchanged.
+
 ## 2026-12-22 UTC · Hospital reporting-length search (review branch only)
 
 [Isolated candidate](../research/hospital-reporting-length-search-20261222.md) reconciled all 3,561 retained public reports into exact fiscal-length buckets. Browser navigation and CSV at eight widths with full mobile and desktop source checks. No change to the production guard or private finance.

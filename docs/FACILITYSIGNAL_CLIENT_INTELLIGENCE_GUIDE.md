@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-22 UTC · Follow the same hospital's other filings (review branch only)
+
+**Other retained filings for this hospital** links exact public cost reports by state and CCN and compares their reported dates without combining financial amounts. Export or open the reporting periods side by side. [Source and browser verification](../research/hospital-related-filing-dates-20261222.md).
+
 ## 2026-12-22 UTC · Screen hospital amounts by reporting length (review branch only)
 
 In **Hospital costs and property balances**, choose **Reporting length** to separate shorter, year-length and extended historical filings before sorting reported dollars. The table shows inclusive days, and the existing CSV follows the selected filter. Use identical fiscal dates for comparisons; nothing is annualized. [Source and browser verification](../research/hospital-reporting-length-search-20261222.md).
