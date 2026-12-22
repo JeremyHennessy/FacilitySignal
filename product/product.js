@@ -1149,6 +1149,48 @@ function historicalExportRows(source,items,expense){const pin=historicalPins[sou
 function exactHistoricalReportQuery(query){
  return ["source","state","ccn","report"].every(k=>query.getAll(k).length===1)&&query.getAll("return").length<=1;
 }
+function hospitalOperatingCalculation(revenue,expenses){
+ if(revenue===undefined||expenses===undefined)return {status:"source_unverified",difference:null};
+ if(revenue===null||expenses===null)return {status:"input_not_reported",difference:null};
+ if(!Number.isSafeInteger(revenue)||!Number.isSafeInteger(expenses))return {status:"input_outside_range",difference:null};
+ if(revenue<0||expenses<0)return {status:"negative_input_not_used",difference:null};
+ return {status:"calculated",difference:revenue-expenses};
+}
+function hospitalOperatingContext(r,x,evidence){
+ const values=evidence?hospitalAmountsFor(evidence,r,x):[];
+ const ids=["net_revenue","operating_expense","net_income"],items=ids.map(id=>{
+  const i=fiscalMeasures.findIndex(v=>v[0]===id),{pin}=fiscalSource(i);
+  return {id,label:fiscalMeasures[i][1],value:values[i],coordinate:hospitalCoordinate(i),pin,
+   href:publicAccountingEvidenceHref(r,x,id)};
+ });
+ const [revenue,expense,income]=items,{status,difference}=hospitalOperatingCalculation(revenue.value,expense.value);
+ const limit="Net patient revenue less reported total operating expenses is a simple comparison of two lines from the same historical report. It is not reported net income, an operating margin, cash flow or a measure of current financial condition.";
+ const labels={calculated:"Calculated from both reported lines",source_unverified:"Source could not be verified",input_not_reported:"At least one input was not reported",input_outside_range:"An input is outside the supported numeric range",negative_input_not_used:"A negative input was preserved but not used"};
+ const reading=v=>v===undefined?"Source not verified":v===null?"Not reported":showHospitalAmount(v);
+ const box=panel("Patient revenue and operating expenses",node("p","small",limit),
+  facts([["Net patient revenue less operating expenses",difference===null?"Not calculable":showHospitalAmount(difference)],["Calculation status",labels[status]]]));
+ box.id="public-hospital-operating-context";
+ const list=node("ul","distribution");
+ for(const a of items){
+  const action=a.value===undefined?null:link("Open "+a.label.toLowerCase()+" evidence",a.href,"button secondary");
+  const wrap=add(node("li"),node("h3",null,a.label),node("p",null,reading(a.value)),node("p","small","Reported worksheet: "+a.coordinate),action);
+  wrap.dataset.operatingInput=a.id;list.append(wrap)
+ }
+ const dl=button("Download revenue and expense context (CSV)",()=>{
+  const base=location.origin+location.pathname;
+  const href=route("historical-report",{source:r.source,state:r.state,ccn:r.ccn,report:x.report_key});
+  csv("facilitysignal-hospital-"+x.report_key+"-revenue-expense-context.csv",[
+   ["form","state","ccn","report_key","fiscal_period_begin","fiscal_period_end","net_patient_revenue_usd","net_patient_revenue_worksheet","net_patient_revenue_evidence_url",
+    "total_operating_expenses_usd","total_operating_expenses_worksheet","total_operating_expenses_evidence_url","revenue_less_expenses_usd","calculation_status",
+    "reported_net_income_usd","reported_net_income_worksheet","reported_net_income_evidence_url","statement_source_sha256","public_statement_projection_sha256","exact_report_url","interpretation_limit"],
+   ["CMS-2552-10",r.state,r.ccn,x.report_key,x.period_begin,x.period_end,revenue.value,revenue.coordinate,new URL(revenue.href,base).href,
+    expense.value,expense.coordinate,new URL(expense.href,base).href,difference,status,income.value,income.coordinate,new URL(income.href,base).href,
+    revenue.pin.header.puf,revenue.pin.sha,new URL(href,base).href,limit]
+  ])
+ },"secondary");
+ dl.disabled=items.some(a=>a.value===undefined);
+ return add(box,list,add(controls(),dl));
+}
 async function historicalReport(p,signal,epoch,routeHash){
  const query=new URLSearchParams(routeHash.slice(1).split("?").slice(1).join("?"));
  need(exactHistoricalReportQuery(query),"Invalid or ambiguous exact historical report link. No different report was substituted.");
@@ -1163,8 +1205,8 @@ async function historicalReport(p,signal,epoch,routeHash){
    if(epoch===serial&&!signal.aborted)await appendReportFindings(r,x,signal,epoch,back)
   }}
  if(source==="hospital"&&snfPublic()){
-  await addHospitalAmountPanel(app,[{provider:r,report:x}],signal,epoch);
-  if(epoch===serial&&!signal.aborted)await appendHospitalPeriodSurveys(r,x,signal,epoch,back)
+  const findings=await addHospitalAmountPanel(app,[{provider:r,report:x}],signal,epoch);
+  if(epoch===serial&&!signal.aborted){app.append(hospitalOperatingContext(r,x,findings));await appendHospitalPeriodSurveys(r,x,signal,epoch,back)}
  }
 }
 async function appendHistoricalComparison(p,details,signal,epoch){

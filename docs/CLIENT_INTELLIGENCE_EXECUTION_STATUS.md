@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-22 UTC · Verified hospital revenue and expense context (review branch only)
+
+[Isolated candidate](../research/hospital-exact-revenue-expense-context-20261222.md) uses the existing public exact cost-report statement. Three actual reports, eight browser widths, source-linked CSV and digest refusal passed. Release and source admissions unchanged.
+
 ## 2026-12-22 UTC · Six-family survey-year drill-down (review branch only)
 
 [Isolated candidate](../research/six-family-retained-survey-year-summary-20261222.md) groups matching reduced CMS survey evidence by verified reported year, with pinned drill-downs and CSV. Eight rendered widths, all six families, national FQHC source reconciliation and stale-edition refusal passed. Main, production and source admissions unchanged.

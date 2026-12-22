@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-22 UTC · Compare hospital revenue and operating expenses (review branch only)
+
+In an exact historical hospital report, **Patient revenue and operating expenses** separates the two verified G-3 amounts, their calculated difference and reported net income. The CSV carries the same reporting period and opens each underlying worksheet line. [Independent source and browser checks](../research/hospital-exact-revenue-expense-context-20261222.md). Candidate only; no private financial data or release changes.
+
 ## 2026-12-22 UTC · Browse retained surveys by reported year (review branch only)
 
 From **Additional survey sources**, select one of the six date-browsable reduced CMS archives. **Review survey years** separates source groups, identifiers and row kinds. Open the year or use the CSV to reproduce the same filtered evidence in the pinned edition. [Source and browser report](../research/six-family-retained-survey-year-summary-20261222.md). Candidate only, pending the existing guarded release.
