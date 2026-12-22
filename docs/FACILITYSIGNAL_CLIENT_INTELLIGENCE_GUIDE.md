@@ -1,5 +1,9 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## 2026-12-22 UTC · Screen hospital amounts by reporting length (review branch only)
+
+In **Hospital costs and property balances**, choose **Reporting length** to separate shorter, year-length and extended historical filings before sorting reported dollars. The table shows inclusive days, and the existing CSV follows the selected filter. Use identical fiscal dates for comparisons; nothing is annualized. [Source and browser verification](../research/hospital-reporting-length-search-20261222.md).
+
 ## 2026-12-22 UTC · Compare hospital revenue and operating expenses (review branch only)
 
 In an exact historical hospital report, **Patient revenue and operating expenses** separates the two verified G-3 amounts, their calculated difference and reported net income. The CSV carries the same reporting period and opens each underlying worksheet line. [Independent source and browser checks](../research/hospital-exact-revenue-expense-context-20261222.md). Candidate only; no private financial data or release changes.

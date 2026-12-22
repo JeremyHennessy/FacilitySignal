@@ -1,5 +1,9 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## 2026-12-22 UTC · Hospital reporting-length search (review branch only)
+
+[Isolated candidate](../research/hospital-reporting-length-search-20261222.md) reconciled all 3,561 retained public reports into exact fiscal-length buckets. Browser navigation and CSV at eight widths with full mobile and desktop source checks. No change to the production guard or private finance.
+
 ## 2026-12-22 UTC · Verified hospital revenue and expense context (review branch only)
 
 [Isolated candidate](../research/hospital-exact-revenue-expense-context-20261222.md) uses the existing public exact cost-report statement. Three actual reports, eight browser widths, source-linked CSV and digest refusal passed. Release and source admissions unchanged.

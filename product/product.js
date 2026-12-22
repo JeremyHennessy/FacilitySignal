@@ -1059,22 +1059,31 @@ async function addHospitalAmountPanel(container,items,signal,epoch){
  try{evidence=await hospitalAmountsForReports(signal)}catch(e){signal.throwIfAborted()}
  if(epoch===serial&&!signal.aborted){container.append(hospitalAmountPanel(evidence,items));return evidence}
 }
+function hospitalFiscalDuration(begin,end){
+ if(!fiscalDate(begin)||!fiscalDate(end)||end<begin)return null;
+ const days=(Date.parse(end+"T00:00:00Z")-Date.parse(begin+"T00:00:00Z"))/86400000+1;
+ return Number.isSafeInteger(days)&&days>=1?days:null;
+}
+const hospitalFiscalDurationChoices=[["all","Any reporting length"],["under-year","Under 365 days"],["year-length","365 or 366 days"],["over-year","Over 366 days"]];
+function hospitalFiscalDurationBand(days){
+ return days===null?null:days<365?"under-year":days<=366?"year-length":"over-year";
+}
 async function fiscalSearch(p,rows,periods,signal,epoch){
- const allowed=["source","finance","q","state","ccn","period","amount_state","at_least","page","order"];
- const order=p.order||"directory";
+ const allowed=["source","finance","q","state","ccn","period","amount_state","at_least","page","order","duration"];
+ const order=p.order||"directory",duration=p.duration||"all";
  const i=fiscalMeasures.findIndex(x=>x[0]===p.finance),mode=p.amount_state||"all",floor=p.at_least||"",q=(p.q||"").trim(),ccn=(p.ccn||"").toUpperCase();
- need(["directory","highest","lowest"].includes(order)&&i>=0&&p.source==="hospital"&&Object.keys(p).every(k=>allowed.includes(k))&&["all","reported","missing","negative"].includes(mode)&&
+ need(hospitalFiscalDurationChoices.some(([id])=>id===duration)&&["directory","highest","lowest"].includes(order)&&i>=0&&p.source==="hospital"&&Object.keys(p).every(k=>allowed.includes(k))&&["all","reported","missing","negative"].includes(mode)&&
   (!floor||(/^\d{1,15}$/.test(floor)&&["all","reported"].includes(mode)))&&(!p.page||/^[1-9]\d{0,3}$/.test(p.page)),"Invalid hospital cost filters");
  const form=add(node("form","search-form"),add(node("div","filterbar"),field("Measure","finance",p.finance,fiscalMeasures.map(([id,label])=>[id,label])),
   field("Reported jurisdiction","state",p.state||"",stateOpts()),field("Provider name","q",q),node("button",null,"Find reports")),
   add(node("div","advanced-grid"),field("Exact CMS CCN","ccn",ccn),field("Exact fiscal period","period",p.period||"",[["","All fiscal periods"],...periods.map(x=>[x,x.replace("/"," to ")])]),
    field("Amount status","amount_state",mode,[["all","All reports"],["reported","Amount reported"],["missing","Not reported"],["negative","Negative amount"]]),field("Minimum USD","at_least",floor),
-   field("Order reports by","order",order,[["directory","Directory order"],["highest","Highest amount first"],["lowest","Lowest amount first"]])));
+   field("Order reports by","order",order,[["directory","Directory order"],["highest","Highest amount first"],["lowest","Lowest amount first"]]),field("Reporting length","duration",duration,hospitalFiscalDurationChoices)));
  const min=form.elements.at_least,kind=form.elements.amount_state;
  min.type="number";min.min="0";min.max="999999999999999";min.step="1";
  const sync=()=>{min.disabled=["missing","negative"].includes(kind.value);if(min.disabled)min.value=""};sync();kind.addEventListener("change",sync);
  form.addEventListener("submit",e=>{e.preventDefault();set("historical-reports",{source:"hospital",...Object.fromEntries(new FormData(form))})});
- app.append(panel("Hospital costs and property balances",form,node("p","small",i>=16?fiscalDetailNote:hospitalLimit),link("Back to capacity research",route("historical-reports",{source:"hospital"}))));
+ app.append(panel("Hospital costs and property balances",form,node("p","small","Reporting length counts both reported fiscal dates. Amounts are as reported, not annualized. Comparisons still require identical fiscal dates."),node("p","small",i>=16?fiscalDetailNote:hospitalLimit),link("Back to capacity research",route("historical-reports",{source:"hospital"}))));
  let evidence;
  try{
   evidence=await hospitalAmountsForReports(signal);
@@ -1085,8 +1094,8 @@ async function fiscalSearch(p,rows,periods,signal,epoch){
  if(epoch!==serial||signal.aborted)return;
  const amount=({provider:r,report:x})=>hospitalAmountsFor(evidence,r,x)[i];
  const hits=rows.filter(item=>{
-  const {provider:r,report:x}=item,v=amount(item);
-  return (!p.state||r.state===p.state)&&(!q||r.name.toLowerCase().includes(q.toLowerCase()))&&(!ccn||r.ccn===ccn)&&(!p.period||p.period===x.period_begin+"/"+x.period_end)&&
+  const {provider:r,report:x}=item,v=amount(item),days=hospitalFiscalDuration(x.period_begin,x.period_end);
+  return (duration==="all"||hospitalFiscalDurationBand(days)===duration)&&(!p.state||r.state===p.state)&&(!q||r.name.toLowerCase().includes(q.toLowerCase()))&&(!ccn||r.ccn===ccn)&&(!p.period||p.period===x.period_begin+"/"+x.period_end)&&
     (mode==="all"||mode==="reported"&&v!==null||mode==="missing"&&v===null||mode==="negative"&&v!==null&&v<0)&&(!floor||v!==null&&v>=Number(floor))
  });
  if(order!=="directory"){
@@ -1132,7 +1141,8 @@ async function fiscalSearch(p,rows,periods,signal,epoch){
      const shared=samePeriod();compareReports.disabled=share.disabled=!shared;
      feedback.textContent=n(selected.size)+" reports selected. "+(shared?"Shared fiscal period "+shared.replace("/"," to ")+".":"To compare, select two to four hospitals with the same fiscal dates.")
     });
-    return [c,providerLink(r),reportLink(r,x),x.period_begin+" to "+x.period_end,showHospitalAmount(amount(item))]
+    const days=hospitalFiscalDuration(x.period_begin,x.period_end);
+    return [c,providerLink(r),reportLink(r,x),add(node("div",null,x.period_begin+" to "+x.period_end),node("div","small",days===null?"Reporting length unavailable":n(days)+" days (inclusive)")),showHospitalAmount(amount(item))]
    })));
   const bar=add(node("div","pager"),node("span","page-count","Page "+page+" of "+pages));
   if(page>1)bar.append(link("Previous",route("historical-reports",{...p,page:page-1}),"button secondary"));
@@ -1862,8 +1872,8 @@ async function historicalResearch(p,signal,epoch,routeHash){
   need(snfPublic()&&source==="nursing"&&p.snf_cost,"Exact nursing expense research requires the published product");
   return researchNursingCosts(p,rows,periods,signal,epoch)
  }
- if(p.finance||p.amount_state||p.at_least){
-  need(snfPublic()&&p.finance,"Exact hospital financial research requires the published product");
+ if(p.finance||p.amount_state||p.at_least||Object.hasOwn(p,"duration")){
+  need(snfPublic()&&p.finance&&(!raw.has("duration")||raw.getAll("duration").length===1&&hospitalFiscalDurationChoices.some(([id])=>id===raw.get("duration"))),"Invalid hospital reporting-length filter or unpublished financial research");
   return fiscalSearch(p,rows,periods,signal,epoch)
  }
  const category=field("Cost-report form","source",source,[["hospital","Hospital"],["nursing","Skilled nursing"]]),date=field("Exact fiscal period","period",period,[["","All periods (individual reports)"],...periods.map(p=>[p,p.replace("/"," to ")])]);const minField=field("Minimum available beds","min",min);const mi=minField.querySelector("input");mi.type="number";mi.min="0";mi.max="1000000";mi.step="1";
