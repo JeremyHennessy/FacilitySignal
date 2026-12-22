@@ -1,5 +1,10 @@
 # FacilitySignal — rolling client intelligence execution status
 
+## December 22 · Hospital finding fiscal coverage gaps (isolated review)
+
+[Exact neighboring reporting periods](../research/hospital-finding-fiscal-coverage-gap-20261222.md) disclose the nearest admitted period on either side of an unmatched finding, for the same hospital only. Out-of-period records never become matches or enter the matched export. Protected main and deployed assets unchanged; release guard remains in force.
+
+
 ## 2026-12-22 UTC · Hospital finding to exact fiscal report (review branch only)
 
 [Two-state source and browser qualification](../research/hospital-finding-exact-fiscal-context-20261222.md) passed for positive, out-of-period and digest-failure cases. This is an isolated public workflow improvement, not production acceptance or a private financial release.

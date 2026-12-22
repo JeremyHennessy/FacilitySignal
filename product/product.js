@@ -4236,9 +4236,29 @@ function hospitalEarlierWaterPanel(record,anchor,manifest,back,context,associati
 async function hospitalFindingPeriodContext(ccn,state,row,manifest,signal,epoch){
  const title="Hospital fiscal period on this reported survey date",sec=panel(title,node("p","small","Matched by exact hospital CCN and state, and only when the reported survey date falls within an admitted fiscal period. This does not link a finding to an expense, condition, or present compliance."));
  sec.id="hospital-finding-fiscal-context";const status=node("p","notice","Checking the published historical cost-report periods…");status.setAttribute("role","status");sec.append(status);app.append(sec);
- let matches;try{matches=reportRows(await historicalReports("hospital",signal),{ccn,state}).filter(x=>x.period_begin<=row[2]&&row[2]<=x.period_end)}catch(e){signal.throwIfAborted();if(epoch===serial){status.textContent="The published hospital fiscal evidence could not be verified. The source finding above is unchanged.";sec.dataset.state="unavailable"}return}
+ let reports;try{reports=reportRows(await historicalReports("hospital",signal),{ccn,state})}catch(e){signal.throwIfAborted();if(epoch===serial){status.textContent="The published hospital fiscal evidence could not be verified. The source finding above is unchanged.";sec.dataset.state="unavailable"}return}
  if(epoch!==serial||signal.aborted)return;
- if(matches.length!==1){status.textContent="No verified matching fiscal period is retained in this selected FY2024 public cost-report edition. This is not evidence that no report was filed.";sec.dataset.state="no_match";return}
+ const matches=reports.filter(x=>x.period_begin<=row[2]&&row[2]<=x.period_end);
+ if(matches.length>1){status.textContent="More than one retained fiscal period contains this reported survey date. No single match can be verified.";sec.dataset.state="ambiguous";return}
+ if(!matches.length){
+  status.textContent="No verified matching fiscal period is retained in this selected FY2024 public cost-report edition. This is not evidence that no report was filed.";sec.dataset.state="no_match";
+  const previous=reports.filter(x=>x.period_end<row[2]).sort((a,b)=>b.period_end.localeCompare(a.period_end));
+  const following=reports.filter(x=>x.period_begin>row[2]).sort((a,b)=>a.period_begin.localeCompare(b.period_begin));
+  const sides=[["Closest earlier",previous,"period_end"],["Closest later",following,"period_begin"]];
+  if(reports.length){
+   sec.append(node("p","small","These are reporting periods for the same hospital, outside the reported survey date ("+row[2]+"). They are not matches and do not establish when the report was filed."));
+   const list=node("ul");
+   for(const [label,side,field] of sides){
+    const nearest=side[0];if(!nearest){list.append(node("li","small",label+": not retained in this edition."));continue}
+    const item=node("li"),ties=side.filter(x=>x[field]===nearest[field]).sort((a,b)=>String(a.report_key).localeCompare(String(b.report_key)));
+    item.append(node("p","small",label+(ties.length>1?" (tied dates)":"")));
+    for(const x of ties){const entry=node("p","small",x.period_begin+" to "+x.period_end+" ");entry.append(link("Open cost report "+x.report_key+" (outside survey date)",route("historical-report",{source:"hospital",state,ccn,report:x.report_key})));item.append(entry)}
+    list.append(item);
+   }
+   sec.append(list);
+  }else sec.append(node("p","small","No reporting periods for this exact hospital are retained in the selected edition."));
+  return;
+ }
  const x=matches[0],url=route("historical-report",{source:"hospital",state,ccn,report:x.report_key}),finding=route("hospital-finding",{ccn,state,ordinal:row[0],period_context:"1"});
  status.textContent="One matching retained fiscal period for the same hospital.";sec.dataset.state="matched";
  sec.append(facts([["Exact cost-report key",x.report_key],["Reported fiscal period",x.period_begin+" to "+x.period_end],["Reported survey date",row[2]]]),add(controls(),link("Open exact cost report "+x.report_key,url,"button secondary"),button("Download source and report link (CSV)",()=>{

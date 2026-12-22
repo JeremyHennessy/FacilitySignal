@@ -1,5 +1,10 @@
 # FacilitySignal — CMS completeness and client intelligence execution guide
 
+## December 22 · Hospital finding fiscal coverage gaps (isolated review)
+
+[Exact neighboring reporting periods](../research/hospital-finding-fiscal-coverage-gap-20261222.md) disclose the nearest admitted period on either side of an unmatched finding, for the same hospital only. Out-of-period records never become matches or enter the matched export. Protected main and deployed assets unchanged; release guard remains in force.
+
+
 ## 2026-12-22 UTC · Link an exact hospital survey finding to the matching fiscal period (review branch only)
 
 From an exact QCOR observation, check the same hospital's retained fiscal report for that date and export both records' identities. The page distinguishes unmatched coverage from unverified fiscal data, and retains the source observation regardless. [Verified example and replay](../research/hospital-finding-exact-fiscal-context-20261222.md).
