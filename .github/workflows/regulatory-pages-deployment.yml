@@ -351,7 +351,8 @@ jobs:
           MANIFEST=$(find "$RUNNER_TEMP/prepared-evidence" -name regulatory-pages-manifest.json -type f)
           test -n "$MANIFEST"
           python -m scripts.regulatory_pages_deployment live --manifest "$MANIFEST" --marker-sha256 "$MARKER_SHA"
-      - run: python -m playwright install --with-deps chromium
+      - name: Start pinned Chromium for the public live checks
+        run: bash scripts/install_regulatory_live_browser.sh
       - name: Ordinary public product and legacy browser checks
         run: |
           python -m scripts.check_snf_public_runtime --live --out "$RUNNER_TEMP/greenfield-product-live/snf-public"
